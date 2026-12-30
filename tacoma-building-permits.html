@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tacoma WA Building Permits | BuildFilings</title>
+<meta name="description" content="Recent Tacoma building permits pulled from official municipal open data and matched with county assessor records.">
+<link rel="canonical" href="https://t-wong.github.io/buildfilings/tacoma-building-permits.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "Tacoma WA Building Permits | BuildFilings", "description": "Recent Tacoma building permits pulled from official municipal open data and matched with county assessor records.", "dateModified": "2026-12-30", "url": "https://t-wong.github.io/buildfilings/tacoma-building-permits.html", "creator": {"@type": "Organization", "name": "BuildFilings"}}</script>
+<style>
+  :root {
+    --sheet:#F6F7F4; --surface:#FFFFFF; --surface-alt:#EFF2F6; --rule:#D6DCE4; --rule-strong:#94A3B8;
+    --ink:#111827; --muted:#4B5563; --blue:#154B82; --blue-hover:#0F3A66; --blue-tint:#EAF2FA;
+    --ok:#14532D; --ok-bg:#DCFCE7; --amber:#92400E; --amber-bg:#FEF3C7;
+    --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Consolas,monospace;
+  }
+  *, *::before, *::after { box-sizing:border-box; }
+  body { margin:0; font-family:var(--sans); background:var(--sheet); color:var(--ink); line-height:1.55; -webkit-font-smoothing:antialiased; }
+  a { color:var(--blue); text-underline-offset:3px; }
+  a:hover { color:var(--blue-hover); }
+  :focus-visible { outline:2px solid var(--blue); outline-offset:2px; border-radius:3px; }
+  .wrap { max-width:1020px; margin:0 auto; padding:0 20px; }
+  header { background:var(--surface); border-bottom:1px solid var(--rule); position:sticky; top:0; z-index:20; }
+  .nav-bar { display:flex; align-items:center; gap:6px; min-height:60px; flex-wrap:wrap; padding:8px 0; }
+  .brand { display:inline-flex; align-items:center; gap:10px; font-weight:700; font-size:1.05rem; letter-spacing:-0.02em; color:var(--ink); text-decoration:none; margin-right:auto; }
+  .brand-mark { width:22px; height:22px; border:2px solid var(--blue); display:inline-grid; place-items:center; border-radius:3px; background:var(--blue-tint); }
+  .brand-mark::after { content:""; width:8px; height:8px; background:var(--blue); display:block; }
+  .nav-links { display:flex; gap:4px; flex-wrap:wrap; }
+  .nav-links a { color:var(--muted); text-decoration:none; font-size:0.9rem; font-weight:500; padding:10px 12px; border-radius:6px; min-height:44px; display:inline-flex; align-items:center; }
+  .nav-links a:hover { background:var(--surface-alt); color:var(--ink); }
+  main { padding:34px 0 64px; }
+  h1 { margin:0 0 10px; font-size:clamp(1.6rem,3vw,2.15rem); letter-spacing:-0.025em; line-height:1.18; max-width:30ch; }
+  h2 { font-size:1.18rem; font-weight:600; letter-spacing:-0.015em; margin:32px 0 12px; }
+  p { max-width:68ch; }
+  .muted { color:var(--muted); }
+  .mono { font-family:var(--mono); font-variant-numeric:tabular-nums; }
+  .panel { background:var(--surface); border:1px solid var(--rule); border-radius:6px; padding:18px 20px; margin:14px 0; }
+  .cta { background:var(--blue-tint); border:1px solid #B7CFE8; border-left:4px solid var(--blue); border-radius:6px; padding:16px 20px; display:flex; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap; margin:18px 0 22px; }
+  .btn { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:9px 16px; border-radius:6px; border:1px solid transparent; background:var(--blue); color:#fff; font-family:var(--sans); font-size:0.92rem; font-weight:600; text-decoration:none; cursor:pointer; }
+  .btn:hover { background:var(--blue-hover); color:#fff; }
+  .btn.secondary { background:var(--surface); color:var(--ink); border-color:var(--rule-strong); }
+  .btn.secondary:hover { background:var(--surface-alt); color:var(--ink); }
+  .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:10px; margin:18px 0; }
+  .stat { background:var(--surface); border:1px solid var(--rule); border-radius:6px; padding:12px 14px; }
+  .stat strong { display:block; font-family:var(--mono); font-variant-numeric:tabular-nums; font-size:1.3rem; }
+  .stat span { font-size:0.82rem; color:var(--muted); }
+  label.field-label { display:block; font-size:0.82rem; font-weight:600; margin-bottom:4px; }
+  select, input[type=text] { min-height:44px; padding:8px 11px; border:1px solid var(--rule-strong); border-radius:6px; font-size:0.92rem; font-family:var(--sans); background:var(--surface); color:var(--ink); }
+  .chip { display:inline-flex; align-items:center; gap:6px; background:var(--sheet); border:1px solid var(--rule); border-radius:5px; padding:8px 12px; font-size:0.86rem; cursor:pointer; min-height:44px; }
+  .chip input { accent-color:var(--blue); }
+  .ledger { background:var(--surface); border:1px solid var(--rule); border-radius:6px; overflow:hidden; }
+  .card { padding:16px 20px; border-bottom:1px solid var(--rule); border-left:3px solid transparent; }
+  .card:last-child { border-bottom:0; }
+  .card.is-ob { border-left-color:var(--amber); background:#FFFCF5; }
+  .meta { display:flex; gap:8px; font-size:0.82rem; color:var(--muted); margin-bottom:5px; flex-wrap:wrap; align-items:center; }
+  .city { font-family:var(--mono); color:var(--blue); background:var(--blue-tint); font-weight:600; padding:2px 7px; border-radius:4px; }
+  .val { font-family:var(--mono); font-variant-numeric:tabular-nums; color:var(--ink); font-weight:600; }
+  .score { background:var(--ok-bg); color:var(--ok); padding:2px 7px; border-radius:4px; font-weight:600; font-family:var(--mono); font-size:0.78rem; }
+  .ob-badge { background:var(--amber-bg); color:var(--amber); padding:2px 7px; border-radius:4px; font-weight:600; font-family:var(--mono); font-size:0.78rem; }
+  .card h3 { margin:0 0 4px; font-size:1.02rem; }
+  .card h3 a { color:var(--ink); text-decoration:none; }
+  .card h3 a:hover { color:var(--blue); text-decoration:underline; }
+  .pitch { color:var(--ink); font-size:0.9rem; margin:3px 0 7px; }
+  .prop { display:flex; flex-wrap:wrap; gap:8px 18px; background:var(--sheet); border:1px solid var(--rule); border-radius:5px; padding:8px 12px; font-size:0.83rem; margin:7px 0; }
+  .prop-cell strong { color:var(--muted); font-weight:500; margin-right:4px; }
+  .prop-cell span, .prop-cell a.tel { font-family:var(--mono); font-variant-numeric:tabular-nums; }
+  .card p { margin:4px 0 0; color:var(--muted); font-size:0.89rem; max-width:78ch; }
+  .pills { display:flex; flex-wrap:wrap; gap:6px; margin:10px 0; }
+  .pill { background:var(--surface); border:1px solid var(--rule); color:var(--blue); text-decoration:none; font-size:0.84rem; padding:7px 11px; border-radius:5px; }
+  .pill:hover { background:var(--blue-tint); }
+  footer { border-top:1px solid var(--rule); background:var(--surface); color:var(--muted); font-size:0.84rem; padding:22px 0; }
+  .footer-inner { display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="nav-bar">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>BuildFilings</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="index.html">Live permits</a>
+        <a href="buildfilings_puget_sound.csv" download>Download CSV</a>
+        <a href="terms.html">Terms</a>
+        <a href="privacy.html">Privacy</a>
+      </nav>
+    </div>
+  </div>
+</header>
+<main>
+  <div class="wrap">
+    <div class="muted" style="font-size:0.86rem;margin-bottom:6px;"><a href="index.html">All Puget Sound permits</a> (updated 2026-12-30)</div>
+    <h1>Tacoma building permits</h1>
+    <p class="muted">Early-stage building permits matched with King and Pierce County Assessor records and WA L&amp;I contractor phone numbers. Showing 15 active permits ($2,100,756 combined est. value).</p>
+
+    <div class="cta">
+      <div>
+        <strong>Free Puget Sound beta for local trades</strong>
+        <div class="muted" style="font-size:0.88rem;">Download this week's parcel-matched CSV free, or request Monday email delivery filtered to your trade and ZIP codes.</div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a class="btn secondary" href="buildfilings_puget_sound.csv" download>Download full CSV</a>
+        <a class="btn" href="mailto:wongtyler1@gmail.com?subject=BuildFilings%20Free%20Weekly%20CSV%20Request&amp;body=Hi%2C%20please%20add%20me%20to%20the%20free%20Monday%20Puget%20Sound%20permit%20CSV.%0A%0AMy%20trade%3A%0ATarget%20cities/ZIPs%3A%0A">Request free weekly email</a>
+      </div>
+    </div>
+
+    <div class="ledger">
+      <article class="card">
+  <div class="meta">
+    <span class="city">Tacoma</span>
+    <span class=score>Score 96</span>
+    
+    <span class="val">Est. $100,000</span>
+    <span>2026-12-24</span>
+  </div>
+  <h3><a href="https://aca-prod.accela.com/TACOMA/urlrouting.ashx?type=1000&amp;Module=Permits&amp;capID1=DUB26&amp;capID2=00000&amp;capID3=00QX4&amp;agencyCode=TACOMA" target="_blank" rel="noopener">Building/Mechanical — 3303 S 35TH ST # B1</a></h3>
+  <div class="pitch">Listed GC: GREAT SUN (ask for Kevin Ta), WA L&amp;I phone (206) 329-8027.</div>
+  <div class="prop"><div class="prop-cell"><strong>GC phone</strong><a class="tel" href="tel:(206) 329-8027">(206) 329-8027</a><span> (Kevin Ta)</span></div><div class="prop-cell"><strong>Assessed</strong><span>$39,491,200</span></div><div class="prop-cell"><strong>Lot</strong><span>693,623 sq ft</span></div><div class="prop-cell"><strong>Zone</strong><span>M2-STGPD-STMIC</span></div><div class="prop-cell"><strong>Tax mail</strong><span>8149 SANTA MONICA BLVD UNIT 298, LOS ANGELES, CA, 90024</span></div><div class="prop-cell"><a href="https://www.google.com/maps/search/?api=1&amp;query=3303+S+35TH+ST+%23+B1%2C+Tacoma%2C+WA+98409" target="_blank" rel="noopener">Google Maps</a></div><div class="prop-cell"><a href="https://atip.piercecountywa.gov/app/v2/parcelDetail/0320073071/summary" target="_blank" rel="noopener">County assessor</a></div></div>
+  <p>Est. $100,000 | Applicant: GREAT SUN | Status: Pending Intake Screening | Filed: 2026-12-24. Installing one walk-in cooler and freezer combo unit</p>
+</article><article class="card">
+  <div class="meta">
+    <span class="city">Tacoma</span>
+    <span class=score>Score 84</span>
+    
+    <span class="val">Est. $350,000</span>
+    <span>2026-12-21</span>
+  </div>
+  <h3><a href="https://aca-prod.accela.com/TACOMA/urlrouting.ashx?type=1000&amp;Module=Permits&amp;capID1=DUB26&amp;capID2=00000&amp;capID3=00QO6&amp;agencyCode=TACOMA" target="_blank" rel="noopener">Building/Commercial — 2214 S 48TH ST</a></h3>
+  <div class="pitch">Off-site property owner in Tacoma; tax mailing address differs from the job site.</div>
+  <div class="prop"><div class="prop-cell"><strong>Owner</strong><span>BEST BUY</span></div><div class="prop-cell"><strong>Assessed</strong><span>$6,654,300</span></div><div class="prop-cell"><strong>Lot</strong><span>82,956 sq ft</span></div><div class="prop-cell"><strong>Zone</strong><span>UCX-STGPD</span></div><div class="prop-cell"><strong>Tax mail</strong><span>1570 LINDA VISTA DR, SAN MARCOS, CA, 92078</span></div><div class="prop-cell"><a href="https://www.google.com/maps/search/?api=1&amp;query=2214+S+48TH+ST%2C+Tacoma%2C+WA+98409" target="_blank" rel="noopener">Google Maps</a></div><div class="prop-cell"><a href="https://atip.piercecountywa.gov/app/v2/parcelDetail/2320000082/summary" target="_blank" rel="noopener">County assessor</a></div></div>
+  <p>Est. $350,000 | Applicant: PULLEY STUDIOS | Status: Plan Review in Process | Filed: 2026-12-21. Interior alteration of the existing Best Buy store (#0830), with a 20,480 SF area of work limited to the existing sales floor. Work includes a reflow of existing sales floor fixtures, new display fixtures, new flooring, fixture anchoring, electrical and low voltage disconnects/reconnects, additional circuits, and updated hanging wayfinding signage. Existing lighting, fire prot…</p>
+</article><article class="card">
+  <div class="meta">
+    <span class="city">Tacoma</span>
+    <span class=score>Score 76</span>
+    
+    <span class="val">Est. $270,000</span>
+    <span>2026-12-25</span>
+  </div>
+  <h3><a href="https://aca-prod.accela.com/TACOMA/urlrouting.ashx?type=1000&amp;Module=Permits&amp;capID1=DUB26&amp;capID2=00000&amp;capID3=00QX6&amp;agencyCode=TACOMA" target="_blank" rel="noopener">Building/Residential — 5427 S OAKES ST</a></h3>
+  <div class="pitch">Off-site property owner in Tacoma; tax mailing address differs from the job site.</div>
+  <div class="prop"><div class="prop-cell"><strong>Assessed</strong><span>$319,100</span></div><div class="prop-cell"><strong>Lot</strong><span>5,998 sq ft</span></div><div class="prop-cell"><strong>Zone</strong><span>UR3-STGPD</span></div><div class="prop-cell"><strong>Tax mail</strong><span>7010 S FIFE ST, TACOMA, WA, 98409-5926</span></div><div class="prop-cell"><a href="https://www.google.com/maps/search/?api=1&amp;query=5427+S+OAKES+ST%2C+Tacoma%2C+WA+98409" target="_blank" rel="noopener">Google Maps</a></div><div class="prop-cell"><a href="https://atip.piercecountywa.gov/app/v2/parcelDetail/7770101590/summary" target="_blank" rel="noopener">County assessor</a></div></div>
+  <p>Est. $270,000 | Applicant: ALEX PI | Status: Pending Intake Screening | Filed: 2026-12-25. NEW FULL 2ND STORY ADDITION (3 BED / 2 BATH + LAUNDRY) OVER EXISTING 1ST FLOOR. INTERIOR REMODEL OF 1ST FLOOR (1 BED / 1 BATH), NEW ROOF FRAMING.</p>
+</article><article class="card">
+  <div class="meta">
+    <span class="city">Tacoma</span>
+    <span class=score>Score 70</span>
+    
+    <span class="val">Est. $235,255</span>
+    <span>2026-12-22</span>
+  </div>
+  <h3><a href="https://aca-prod.accela.com/TACOMA/urlrouting.ashx?type=1000&amp;Module=Permits&amp;capID1=DUB26&amp;capID2=00000&amp;capID3=00QOV&amp;agencyCode=TACOMA" target="_blank" rel="noopener">Building/Residential — 921 S I ST (+7 related permits on site)</a></h3>
+  <div class="pitch">Off-site property owner in Tacoma; tax mailing address differs from the job site.</div>
+  <div class="prop"><div class="prop-cell"><strong>Owner</strong><span>DIAMOND PARKING SERVICE</span></div><div class="prop-cell"><strong>Assessed</strong><span>$369,600</span></div><div class="prop-cell"><strong>Lot</strong><span>6,499 sq ft</span></div><div class="prop-cell"><strong>Zone</strong><span>RCX</span></div><div class="prop-cell"><strong>Tax mail</strong><span>1130 N L ST, TACOMA, WA, 98403-1840</span></div><div class="prop-cell"><a href="https://www.google.com/maps/search/?api=1&amp;query=921+S+I+ST%2C+Tacoma%2C+WA+98405" target="_blank" rel="noopener">Google Maps</a></div><div class="prop-cell"><a href="https://atip.piercecountywa.gov/app/v2/parcelDetail/2009170080/summary" target="_blank" rel="noopener">County assessor</a></div></div>
+  <p>Est. $235,255 | Applicant: MD ARCHITECTS | Status: Permit Fees Due | Filed: 2026-12-22. Construction of a 1389 sq ft, 3- level duplex. **Plumbing and Mechanical included**</p>
+</article><article class="card">
+  <div class="meta">
+    <span class="city">Tacoma</span>
+    <span class=score>Score 70</span>
+    
+    <span class="val">Est. $127,575</span>
+    <span>2026-12-21</span>
+  </div>
+  <h3><a href="https://aca-prod.accela.com/TACOMA/urlrouting.ashx?type=1000&amp;Module=Permits&amp;capID1=DUB26&amp;capID2=00000&amp;capID3=00QNK&amp;agencyCode=TACOMA" target="_blank" rel="noopener">Building/Residential — 4415 N 32ND ST</a></h3>
+  <div class="pitch">Early Tacoma filing ahead of permit issuance.</div>
+  <div class="prop"><div class="prop-cell"><strong>Assessed</strong><span>$699,400</span></div><div class="prop-cell"><strong>Lot</strong><span>9,405 sq ft</span></div><div class="prop-cell"><strong>Zone</strong><span>UR1</span></div><div class="prop-cell"><a href="https://www.google.com/maps/search/?api=1&amp;query=4415+N+32ND+ST%2C+Tacoma%2C+WA+98407" target="_blank" rel="noopener">Google Maps</a></div><div class="prop-cell"><a href="https://atip.piercecountywa.gov/app/v2/parcelDetail/4170000790/summary" target="_blank" rel="noopener">County assessor</a></div></div>
+  <p>Est. $127,575 | Applicant: No Primary Applicant Available | Status: Permit Fees Due | Filed: 2026-12-21. Construct a 739sqft 1bed/1.25ba DADU. Includes plumbing and mechanical scopes per plans.</p>
+</article><article class="card">
+  <div class="meta">
+    <span class="city">Tacoma</span>
+    <span class=score>Score 70</span>
+    
+    <span class="val">Est. $80,000</span>
+    <span>2026-12-22</span>
+  </div>
+  <h3><a href="https://aca-prod.accela.com/TACOMA/urlrouting.ashx?type=1000&amp;Module=Permits&amp;capID1=DUB26&amp;capID2=00000&amp;capID3=00QS9&amp;agencyCode=TACOMA" target="_blank" rel="noopener">Building/Residential — 5565 BROAD VIEW AVE NE</a></h3>
+  <div class="pitch">Early Tacoma filing ahead of permit issuance.</div>
+  <div class="prop"><div class="prop-cell"><strong>Assessed</strong><span>$948,600</span></div><div class="prop-cell"><strong>Lot</strong><span>10,520 sq ft</span></div><div class="prop-cell"><strong>Zone</strong><span>UR1-VSD 20</span></div><div class="prop-cell"><a href="https://www.google.com/maps/search/?api=1&amp;query=5565+BROAD+VIEW+AVE+NE%2C+Tacoma%2C+WA+98422" target="_blank" rel="noopener">Google Maps</a></div><div class="prop-cell"><a href="https://atip.piercecountywa.gov/app/v2/parcelDetail/7515200290/summary" target="_blank" rel="noopener">County assessor</a></div></div>
+  <p>Est. $80,000 | Applicant: AMENTO GROUP, INC. | Status: Permit Fees Due | Filed: 2026-12-22. Removal and replacement of a structural beam in-like-kind and attachment of beam to existing posts at SFD. *No Plumbing or mechanical*</p>
+</article><article class="card">
+  <div class="meta">
+    <span class="city">Tacoma</span>
+    <span class=score>Score 68</span>
+    
+    <span class="val">Est. $400,510</span>
+    <span>2026-12-18</span>
+  </div>
+  <h3><a href="https://aca-prod.accela.com/TACOMA/urlrouting.ashx?type=1000&amp;Module=Permits&amp;capID1=DUB26&amp;capID2=00000&amp;capID3=00QJP&amp;agencyCode=TACOMA" target="_blank" rel="noopener">Building/Residential — 3217 S 17TH ST</a></h3>
+  <div class="pitch">Listed GC: PNW INVESTMENTS LLC (ask for Jacob Joseph Duenich), WA L&amp;I phone (509) 951-4171.</div>
+  <div class="prop"><div class="prop-cell"><strong>GC phone</strong><a class="tel" href="tel:(509) 951-4171">(509) 951-4171</a><span> (Jacob Joseph Duenich)</span></div><div class="prop-cell"><strong>Assessed</strong><span>$508,200</span></div><div class="prop-cell"><strong>Lot</strong><span>5,998 sq ft</span></div><div class="prop-cell"><strong>Zone</strong><span>UR3</span></div><div class="prop-cell"><a href="https://www.google.com/maps/search/?api=1&amp;query=3217+S+17TH+ST%2C+Tacoma%2C+WA+98405" target="_blank" rel="noopener">Google Maps</a></div><div class="prop-cell"><a href="https://atip.piercecountywa.gov/app/v2/parcelDetail/4945200130/summary" target="_blank" rel="noopener">County assessor</a></div></div>
+  <p>Est. $400,510 | Applicant: PNW INVESTMENTS LLC | Status: Plan Review in Process | Filed: 2026-12-18. Built of (2) DADU&#x27;s - Each DADU with 4 BTHRM/3 BDRM/ 1 Kitchen/attached Garage *Plumbing and Mechanical Included ***</p>
+</article><article class="card">
+  <div class="meta">
+    <span class="city">Tacoma</span>
+    <span class=score>Score 68</span>
+    
+    <span class="val">Est. $30,000</span>
+    <span>2026-12-24</span>
+  </div>
+  <h3><a href="https://aca-prod.accela.com/TACOMA/urlrouting.ashx?type=1000&amp;Module=Permits&amp;capID1=DUB26&amp;capID2=00000&amp;capID3=00QW1&amp;agencyCode=TACOMA" target="_blank" rel="noopener">Building/Residential — 6870 E SONIA ST</a></h3>
+  <div class="pitch">Off-site property owner in Tacoma; tax mailing address differs from the job site.</div>
+  <div class="prop"><div class="prop-cell"><strong>Assessed</strong><span>$524,800</span></div><div class="prop-cell"><strong>Lot</strong><span>8,921 sq ft</span></div><div class="prop-cell"><strong>Zone</strong><span>UR3</span></div><div class="prop-cell"><strong>Tax mail</strong><span>6870 SONIA ST, TACOMA, WA, 98404-4233</span></div><div class="prop-cell"><a href="https://www.google.com/maps/search/?api=1&amp;query=6870+E+SONIA+ST%2C+Tacoma%2C+WA+98404" target="_blank" rel="noopener">Google Maps</a></div><div class="prop-cell"><a href="https://atip.piercecountywa.gov/app/v2/parcelDetail/4455300250/summary" target="_blank" rel="noopener">County assessor</a></div></div>
+  <p>Est. $30,000 | Applicant: WILLIAM ARAKA | Status: Pending Intake Screening | Filed: 2026-12-24. 1. CONVERT GARAGE TO LIVING ROOM, (1) BEDROOM, (1) BATHROOM &amp; LAUNDRY AREA</p>
+</article><article class="card">
+  <div class="meta">
+    <span class="city">Tacoma</span>
+    <span class=score>Score 62</span>
+    
+    <span class="val">Est. $141,080</span>
+    <span>2026-12-21</span>
+  </div>
+  <h3><a href="https://aca-prod.accela.com/TACOMA/urlrouting.ashx?type=1000&amp;Module=Permits&amp;capID1=DUB26&amp;capID2=00000&amp;capID3=00QNF&amp;agencyCode=TACOMA" target="_blank" rel="noopener">Building/Residential — 920 S HUSON ST</a></h3>
+  <div class="pitch">Early Tacoma filing ahead of permit issuance.</div>
+  <div class="prop"><div class="prop-cell"><strong>Assessed</strong><span>$502,700</span></div><div class="prop-cell"><strong>Lot</strong><span>9,169 sq ft</span></div><div class="prop-cell"><strong>Zone</strong><span>UR2</span></div><div class="prop-cell"><a href="https://www.google.com/maps/search/?api=1&amp;query=920+S+HUSON+ST%2C+Tacoma%2C+WA+98405" target="_blank" rel="noopener">Google Maps</a></div><div class="prop-cell"><a href="https://atip.piercecountywa.gov/app/v2/parcelDetail/0220012231/summary" target="_blank" rel="noopener">County assessor</a></div></div>
+  <p>Est. $141,080 | Applicant: NORTHEND CONSTRUCTION OF TACOMA | Status: Plan Review in Process | Filed: 2026-12-21. Construction/Addition of 1009 square feet (593sqft heated and 416sqft attached garage) to 520 square foot existing SFD.</p>
+</article><article class="card">
+  <div class="meta">
+    <span class="city">Tacoma</span>
+    <span class=score>Score 62</span>
+    
+    <span class="val">Est. $37,271</span>
+    <span>2026-12-22</span>
+  </div>
+  <h3><a href="https://aca-prod.accela.com/TACOMA/urlrouting.ashx?type=1000&amp;Module=Permits&amp;capID1=DUB26&amp;capID2=00000&amp;capID3=00QQT&amp;agencyCode=TACOMA" target="_blank" rel="noopener">Building/Residential — 2208 N PUGET SOUND AVE</a></h3>
+  <div class="pitch">Early Tacoma filing ahead of permit issuance.</div>
+  <div class="prop"><div class="prop-cell"><strong>Assessed</strong><span>$693,900</span></div><div class="prop-cell"><strong>Lot</strong><span>6,247 sq ft</span></div><div class="prop-cell"><strong>Zone</strong><span>UR2</span></div><div class="prop-cell"><a href="https://www.google.com/maps/search/?api=1&amp;query=2208+N+PUGET+SOUND+AVE%2C+Tacoma%2C+WA+98406" target="_blank" rel="noopener">Google Maps</a></div><div class="prop-cell"><a href="https://atip.piercecountywa.gov/app/v2/parcelDetail/2775001130/summary" target="_blank" rel="noopener">County assessor</a></div></div>
+  <p>Est. $37,271 | Applicant: YOUR GIRL FRIDAY, LLC | Status: Permit Fees Due | Filed: 2026-12-22. Construct 80 SF sunroom addition to rear of existing SFD. **No Plumbing or Mechanical**</p>
+</article><article class="card">
+  <div class="meta">
+    <span class="city">Tacoma</span>
+    <span class=score>Score 60</span>
+    
+    <span class="val">Est. $60,469</span>
+    <span>2026-12-22</span>
+  </div>
+  <h3><a href="https://aca-prod.accela.com/TACOMA/urlrouting.ashx?type=1000&amp;Module=Permits&amp;capID1=DUB26&amp;capID2=00000&amp;capID3=00QRD&amp;agencyCode=TACOMA" target="_blank" rel="noopener">Building/Residential — 2609 N CEDAR ST</a></h3>
+  <div class="pitch">Listed GC: DEAR ELECTRIC (ask for David Hirst), WA L&amp;I phone (206) 735-7604.</div>
+  <div class="prop"><div class="prop-cell"><strong>GC phone</strong><a class="tel" href="tel:(206) 735-7604">(206) 735-7604</a><span> (David Hirst)</span></div><div class="prop-cell"><strong>Assessed</strong><span>$477,800</span></div><div class="prop-cell"><strong>Lot</strong><span>3,014 sq ft</span></div><div class="prop-cell"><strong>Zone</strong><span>UR1</span></div><div class="prop-cell"><a href="https://www.google.com/maps/search/?api=1&amp;query=2609+N+CEDAR+ST%2C+Tacoma%2C+WA+98407" target="_blank" rel="noopener">Google Maps</a></div><div class="prop-cell"><a href="https://atip.piercecountywa.gov/app/v2/parcelDetail/9730000341/summary" target="_blank" rel="noopener">County assessor</a></div></div>
+  <p>Est. $60,469 | Applicant: DEAR ELECTRIC | Status: Permit Fees Due | Filed: 2026-12-22. Re-pipe interior crawlspace drain system &amp; water system 2.5 bath at SFD. *Plumbing Included*</p>
+</article><article class="card">
+  <div class="meta">
+    <span class="city">Tacoma</span>
+    <span class=score>Score 60</span>
+    
+    <span class="val">Est. $50,000</span>
+    <span>2026-12-22</span>
+  </div>
+  <h3><a href="https://aca-prod.accela.com/TACOMA/urlrouting.ashx?type=1000&amp;Module=Permits&amp;capID1=DUB26&amp;capID2=00000&amp;capID3=00QQX&amp;agencyCode=TACOMA" target="_blank" rel="noopener">Building/Commercial (FIREC26-0262)</a></h3>
+  <div class="pitch">Listed GC: EVERGREEN FIRE PROTECTION, INC. (ask for Michael David Hutchinson), WA L&amp;I phone (253) 252-7942.</div>
+  <div class="prop"><div class="prop-cell"><strong>GC phone</strong><a class="tel" href="tel:(253) 252-7942">(253) 252-7942</a><span> (Michael David Hutchinson)</span></div><div class="prop-cell"><strong>Assessed</strong><span>$199,200</span></div><div class="prop-cell"><strong>Lot</strong><span>6,499 sq ft</span></div><div class="prop-cell"><strong>Zone</strong><span>URX-STGPD</span></div><div class="prop-cell"><a href="https://atip.piercecountywa.gov/app/v2/parcelDetail/2890000820/summary" target="_blank" rel="noopener">County assessor</a></div></div>
+  <p>Est. $50,000 | Applicant: EVERGREEN FIRE PROTECTION, INC. | Status: Permit Fees Due | Filed: 2026-12-22. 13R fire sprinkler in an apartment</p>
+</article><article class="card">
+  <div class="meta">
+    <span class="city">Tacoma</span>
+    <span class=score>Score 58</span>
+    
+    <span class="val">Est. $100,000</span>
+    <span>2026-12-21</span>
+  </div>
+  <h3><a href="https://aca-prod.accela.com/TACOMA/urlrouting.ashx?type=1000&amp;Module=Permits&amp;capID1=DUB26&amp;capID2=00000&amp;capID3=00QOG&amp;agencyCode=TACOMA" target="_blank" rel="noopener">Building/Residential — 1108 E 60TH ST</a></h3>
+  <div class="pitch">Listed GC: JMC GENERAL (ask for Martin Chavez Quiroz), WA L&amp;I phone (425) 346-3753.</div>
+  <div class="prop"><div class="prop-cell"><strong>GC phone</strong><a class="tel" href="tel:(425) 346-3753">(425) 346-3753</a><span> (Martin Chavez Quiroz)</span></div><div class="prop-cell"><strong>Assessed</strong><span>$528,500</span></div><div class="prop-cell"><strong>Lot</strong><span>11,996 sq ft</span></div><div class="prop-cell"><strong>Zone</strong><span>UR1</span></div><div class="prop-cell"><a href="https://www.google.com/maps/search/?api=1&amp;query=1108+E+60TH+ST%2C+Tacoma%2C+WA+98404" target="_blank" rel="noopener">Google Maps</a></div><div class="prop-cell"><a href="https://atip.piercecountywa.gov/app/v2/parcelDetail/5625001801/summary" target="_blank" rel="noopener">County assessor</a></div></div>
+  <p>Est. $100,000 | Applicant: JMC GENERAL | Status: Missing Required Documents | Filed: 2026-12-21. Fire damage repair Replace floor joist in living room and dining room and beam .There was some water lines cut due to fire and drains that will be replaced , Up grade electrical panel and rewire some areas&#x27; Drywall and patch up after electrical</p>
+</article><article class="card">
+  <div class="meta">
+    <span class="city">Tacoma</span>
+    <span class=score>Score 54</span>
+    
+    <span class="val">Est. $68,596</span>
+    <span>2026-12-21</span>
+  </div>
+  <h3><a href="https://aca-prod.accela.com/TACOMA/urlrouting.ashx?type=1000&amp;Module=Permits&amp;capID1=DUB26&amp;capID2=00000&amp;capID3=00QN2&amp;agencyCode=TACOMA" target="_blank" rel="noopener">Building/Residential — 1913 S M ST</a></h3>
+  <div class="pitch">Early Tacoma filing ahead of permit issuance.</div>
+  <div class="prop"><div class="prop-cell"><strong>Assessed</strong><span>$470,900</span></div><div class="prop-cell"><strong>Lot</strong><span>6,499 sq ft</span></div><div class="prop-cell"><strong>Zone</strong><span>UR2-STGPD</span></div><div class="prop-cell"><a href="https://www.google.com/maps/search/?api=1&amp;query=1913+S+M+ST%2C+Tacoma%2C+WA+98405" target="_blank" rel="noopener">Google Maps</a></div><div class="prop-cell"><a href="https://atip.piercecountywa.gov/app/v2/parcelDetail/2019250050/summary" target="_blank" rel="noopener">County assessor</a></div></div>
+  <p>Est. $68,596 | Applicant: ARIEL JAMISON | Status: Plan Review in Process | Filed: 2026-12-21. New construction two car garage with workshop to be constructed in rear yard of existing lot with existing primary residence. Main access for garage will be off existing adjacent alley.</p>
+</article><article class="card">
+  <div class="meta">
+    <span class="city">Tacoma</span>
+    <span class=score>Score 54</span>
+    
+    <span class="val">Est. $50,000</span>
+    <span>2026-12-17</span>
+  </div>
+  <h3><a href="https://aca-prod.accela.com/TACOMA/urlrouting.ashx?type=1000&amp;Module=Permits&amp;capID1=DUB26&amp;capID2=00000&amp;capID3=00QGU&amp;agencyCode=TACOMA" target="_blank" rel="noopener">Building/Residential — 1745 S ANDERSON ST</a></h3>
+  <div class="pitch">Early Tacoma filing ahead of permit issuance.</div>
+  <div class="prop"><div class="prop-cell"><strong>Assessed</strong><span>$388,200</span></div><div class="prop-cell"><strong>Lot</strong><span>4,996 sq ft</span></div><div class="prop-cell"><strong>Zone</strong><span>UR3</span></div><div class="prop-cell"><a href="https://www.google.com/maps/search/?api=1&amp;query=1745+S+ANDERSON+ST%2C+Tacoma%2C+WA+98405" target="_blank" rel="noopener">Google Maps</a></div><div class="prop-cell"><a href="https://atip.piercecountywa.gov/app/v2/parcelDetail/2830001860/summary" target="_blank" rel="noopener">County assessor</a></div></div>
+  <p>Est. $50,000 | Applicant: PERMIT ADMIN | Status: Plan Review in Process | Filed: 2026-12-17. Interior kitchen remodel to remove wall at SFD Plumbing and mechanical included</p>
+</article>
+    </div>
+
+    <h2>Other Puget Sound trade and ZIP feeds</h2>
+    <div class="pills"><a class="pill" href="bellevue-building-permits.html">Bellevue building permits</a><a class="pill" href="bellevue-adu-permits.html">Bellevue: ADU &amp; Backyard Cottage</a><a class="pill" href="bellevue-remodel-permits.html">Bellevue: Residential Remodel &amp; Addition</a><a class="pill" href="bellevue-commercial-ti-permits.html">Bellevue: Commercial Tenant Improvement</a><a class="pill" href="bellevue-electrical-permits.html">Bellevue: Electrical &amp; Panel Upgrade</a><a class="pill" href="bellevue-owner-builder-permits.html">Bellevue: Owner-Builder (No GC Listed)</a><a class="pill" href="seattle-building-permits.html">Seattle building permits</a><a class="pill" href="seattle-remodel-permits.html">Seattle: Residential Remodel &amp; Addition</a><a class="pill" href="seattle-foundation-permits.html">Seattle: Foundation, Shoring &amp; Structural</a><a class="pill" href="seattle-hvac-permits.html">Seattle: HVAC &amp; Mechanical</a><a class="pill" href="seattle-commercial-ti-permits.html">Seattle: Commercial Tenant Improvement</a><a class="pill" href="seattle-pre-construction-permits.html">Seattle: Pre-Construction Land Use</a><a class="pill" href="tacoma-adu-permits.html">Tacoma: ADU &amp; Backyard Cottage</a><a class="pill" href="tacoma-remodel-permits.html">Tacoma: Residential Remodel &amp; Addition</a><a class="pill" href="tacoma-foundation-permits.html">Tacoma: Foundation, Shoring &amp; Structural</a><a class="pill" href="tacoma-hvac-permits.html">Tacoma: HVAC &amp; Mechanical</a><a class="pill" href="tacoma-commercial-ti-permits.html">Tacoma: Commercial Tenant Improvement</a><a class="pill" href="tacoma-electrical-permits.html">Tacoma: Electrical &amp; Panel Upgrade</a></div>
+  </div>
+</main>
+<footer>
+  <div class="wrap footer-inner">
+    <div>BuildFilings &middot; Public municipal permits and county assessor records for Puget Sound trades. Verify details independently before bidding.</div>
+    <div style="display:flex;gap:16px;flex-wrap:wrap;">
+      <span><a href="mailto:wongtyler1@gmail.com">wongtyler1@gmail.com</a></span>
+      <a href="terms.html">Terms</a>
+      <a href="privacy.html">Privacy</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
