@@ -321,6 +321,91 @@
   }
   .pill-btn.special-ob.active { background: var(--cedar); border-color: var(--cedar); color: #FFFDF9; }
   .pill-btn.special-gc.active { background: var(--call-bg); border-color: var(--call-bg); color: #FFFDF9; }
+  .pill-btn.special-watch.active { background: var(--slate-ink); border-color: var(--slate-ink); color: #FFFDF9; }
+  .tag-watch { background: #E3F3EC; color: var(--call-bg); border: 1px solid #9FD3BC; }
+  .tag-flip { background: #FEF3C7; color: #92400E; }
+
+  /* Free vs Pro Comparison */
+  .compare-section { margin-top: 44px; }
+  .compare-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 16px;
+  }
+  @media (max-width: 780px) { .compare-grid { grid-template-columns: 1fr; } }
+  .plan-card {
+    background: var(--card);
+    border: 1px solid var(--rule);
+    border-radius: 12px;
+    padding: 24px 26px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .plan-card.pro {
+    border: 2px solid var(--pine);
+    background: #FFFDF9;
+  }
+  .plan-price {
+    font-family: var(--mono);
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 6px 0 12px;
+  }
+  .plan-price span { font-size: 0.86rem; font-weight: 500; color: var(--ink-soft); font-family: var(--sans); }
+  .plan-list {
+    margin: 0 0 20px;
+    padding-left: 18px;
+    color: var(--ink);
+    font-size: 0.92rem;
+    line-height: 1.6;
+  }
+  .plan-list li { margin-bottom: 6px; }
+
+  /* 4x6 Postcard Preview Modal */
+  dialog.pc-dialog {
+    border: 1px solid var(--rule-strong);
+    border-radius: 14px;
+    padding: 0;
+    max-width: 680px;
+    width: calc(100% - 28px);
+    background: var(--paper);
+    color: var(--ink);
+    box-shadow: 0 24px 60px rgba(16,42,35,0.35);
+  }
+  dialog.pc-dialog::backdrop { background: rgba(16,42,35,0.58); }
+  .pc-head {
+    background: var(--pine);
+    color: #FFFDF9;
+    padding: 16px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .pc-body { padding: 18px 20px 22px; }
+  .pc-inputs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  @media (max-width: 600px) { .pc-inputs { grid-template-columns: 1fr; } }
+  .pc-card-preview {
+    background: #FFFDF9;
+    border: 1px solid var(--rule-strong);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 12px;
+  }
+  @media print {
+    body > *:not(#postcard-modal) { display: none !important; }
+    dialog.pc-dialog { position: static; border: 0; box-shadow: none; max-width: 100%; width: 100%; background: #fff; }
+    .pc-head, .pc-inputs, .pc-actions-bar { display: none !important; }
+    .pc-card-preview { page-break-inside: avoid; margin-bottom: 16px; border: 1px solid #ccc; }
+  }
   .search-input {
     min-height: 42px;
     padding: 8px 13px;
@@ -524,6 +609,7 @@
       <nav class="nav-links" aria-label="Main navigation">
         <a href="index.html#jobs">Browse Jobs</a>
         <a href="index.html#how">How It Works</a>
+        <a href="index.html#plans">Free vs. Pro</a>
         <a href="buildfilings_puget_sound.csv" download>Download Excel/CSV</a>
         <a href="terms.html">Terms</a>
         <a class="nav-cta" href="mailto:wongtyler1@gmail.com?subject=BuildFilings%20Free%20Weekly%20Sheet&amp;body=Hi%2C%20send%20me%20the%20free%20weekly%20Puget%20Sound%20permit%20list.%0A%0AMy%20trade%3A%0AMy%20cities%20or%20ZIP%20codes%3A%0A">Get Free Weekly List</a>
@@ -534,7 +620,7 @@
 <main>
   <div class="wrap">
     <h1 class="section-title" style="font-size:2rem;margin-bottom:18px;">Privacy Policy</h1>
-    <div class="legal-panel"><p><strong>1. No ad trackers.</strong> This site sets no advertising cookies or third-party tracking scripts. If you email us asking for the free weekly list, we keep only your email address and the city/trade filters you requested.</p><p><strong>2. How we use your email.</strong> Strictly to send you the weekly permit spreadsheet you asked for and answer your emails. We never sell or rent your contact info.</p><p><strong>3. Where the job listings come from.</strong> Every permit, property value, and contractor phone number displayed here comes directly from official public City of Seattle, City of Bellevue, City of Tacoma, King County Assessor, Pierce County Assessor, and Washington State L&amp;I open-data portals.</p><p><strong>4. Opt out anytime.</strong> Email <a href="mailto:wongtyler1@gmail.com">wongtyler1@gmail.com</a> to stop receiving lists or delete your email immediately.</p></div>
+    <div class="legal-panel"><p><strong>1. No ad trackers.</strong> This site sets no advertising cookies or third-party tracking scripts. If you email us asking for the free weekly list, we keep only your email address and the city/trade filters you requested.</p><p><strong>2. How we use your email.</strong> Strictly to send you the weekly permit spreadsheet you asked for and answer your emails. We never sell or rent your contact info.</p><p><strong>3. Where the job listings come from.</strong> Every permit, property value, and contractor phone number displayed here comes directly from official public City of Seattle, City of Bellevue, City of Kirkland, City of Tacoma, City of Kent, Pierce County, King County Assessor, Pierce County Assessor, and Washington State L&amp;I open-data portals.</p><p><strong>4. Opt out anytime.</strong> Email <a href="mailto:wongtyler1@gmail.com">wongtyler1@gmail.com</a> to stop receiving lists or delete your email immediately.</p></div>
   </div>
 </main>
 <footer class="site-footer">
