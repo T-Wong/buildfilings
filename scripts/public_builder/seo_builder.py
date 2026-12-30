@@ -1,15 +1,16 @@
-"""BuildFilings Static Site & SEO Generator — PNW Craftsman Editorial Design.
+"""BuildFilings Public Permit Explorer & SEO Site Generator.
 
-Built for real Puget Sound contractors (GCs, ADU builders, remodelers, HVAC,
-electrical, plumbing, roofing, concrete) checking new jobs on a laptop or phone:
-  - Plain-English labels & 3-step visual walkthrough (no raw jargon)
-  - Live featured job right in the hero so anyone understands the value in 3 seconds
-  - One-tap City & Trade filter pills, ZIP/street search, and instant filtered CSV export
-  - Thumb-friendly Call GC (tel:), Google Maps, and Official Permit buttons
-  - Expandable "All property & permit details" drawer keeping 100% of county/city data
+PNW Craftsman Editorial design paired with an ExploreDrop-style newsletter gate:
+  - Plain, direct contractor copy (humanizer-checked; zero static batch/schedule tells)
+  - Live-app layout: immediate filterable permit index, city/trade/stage pills, sort selector
+  - First 2 listings open as live samples; remaining listings shield exact house numbers,
+    owner names, mailing addresses, WA L&I phone numbers, scripts, postcards, and CSV export
+    until the visitor unlocks with their email
+  - Encoded private payloads decoded client-side on newsletter unlock + async email capture
 """
 from __future__ import annotations
 
+import base64
 import html
 import json
 import re
@@ -20,7 +21,6 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from .config import get_settings
-from .digest_builder import write_leads_csv
 from .scoring import format_sms_href, synthesize_outreach_script
 
 SEO_TRADES = [
@@ -32,8 +32,8 @@ SEO_TRADES = [
     ("foundation", "Foundation & Structural"),
     ("roof", "Roofing"),
     ("plumbing", "Plumbing"),
-    ("owner_builder", "Homeowner (No GC Hired)"),
-    ("pre_construction", "Early Planning (Pre-Build)"),
+    ("owner_builder", "Owner-Builder (No GC Listed)"),
+    ("pre_construction", "Early Planning & Land Use"),
 ]
 
 TRADE_PLAIN_LABELS = dict(SEO_TRADES)
@@ -68,6 +68,8 @@ SMS_SVG = """<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke=
 COPY_SVG = """<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>"""
 
 MAIL_SVG = """<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>"""
+
+LOCK_SVG = """<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>"""
 
 SHARED_CSS = """
   :root {
@@ -137,9 +139,10 @@ SHARED_CSS = """
   }
   .brand:hover { color: #FFFDF9; }
   .nav-links { display: flex; gap: 4px; align-items: center; flex-wrap: wrap; }
-  .nav-links a {
-    color: rgba(255,253,249,0.82);
+  .nav-links a, .nav-links button.nav-btn {
+    color: rgba(255,253,249,0.84);
     text-decoration: none;
+    font-family: var(--sans);
     font-size: 0.9rem;
     font-weight: 500;
     padding: 9px 13px;
@@ -147,118 +150,149 @@ SHARED_CSS = """
     min-height: 44px;
     display: inline-flex;
     align-items: center;
+    gap: 6px;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
     transition: background 140ms ease, color 140ms ease;
   }
-  .nav-links a:hover { background: rgba(255,255,255,0.1); color: #FFFDF9; }
-  .nav-links a.nav-cta {
-    background: var(--cedar);
-    color: #FFFDF9;
-    font-weight: 600;
+  .nav-links a:hover, .nav-links button.nav-btn:hover { background: rgba(255,255,255,0.1); color: #FFFDF9; }
+  .nav-links .nav-cta {
+    background: var(--cedar) !important;
+    color: #FFFDF9 !important;
+    font-weight: 600 !important;
     margin-left: 4px;
   }
-  .nav-links a.nav-cta:hover { background: var(--cedar-hover); }
+  .nav-links .nav-cta:hover { background: var(--cedar-hover) !important; }
+  .nav-links .nav-cta.is-unlocked { background: var(--call-bg) !important; }
 
   /* Full-bleed PNW Evergreen Hero */
   .hero-band {
     background-color: var(--pine);
     background-image:
-      linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+      linear-gradient(rgba(255,255,255,0.032) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.032) 1px, transparent 1px);
     background-size: 36px 36px;
     color: #FFFDF9;
-    padding: 48px 0 54px;
+    padding: 40px 0 44px;
     border-bottom: 4px solid var(--cedar);
   }
   .hero-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1.18fr) minmax(300px, 0.92fr);
-    gap: 36px;
+    grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.95fr);
+    gap: 34px;
     align-items: center;
   }
-  @media (max-width: 860px) { .hero-grid { grid-template-columns: 1fr; gap: 26px; } }
-  .hero-kicker {
-    display: inline-block;
-    font-size: 0.85rem;
+  @media (max-width: 860px) { .hero-grid { grid-template-columns: 1fr; gap: 24px; } }
+  .live-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.84rem;
     font-weight: 600;
-    color: #F4C4A8;
-    margin-bottom: 10px;
+    color: #D1F0E0;
+    background: rgba(27, 94, 67, 0.45);
+    border: 1px solid rgba(159, 211, 188, 0.3);
+    padding: 5px 12px;
+    border-radius: 999px;
+    margin-bottom: 14px;
+  }
+  .live-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #4ADE80;
+    box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.22);
   }
   .hero-band h1 {
     font-family: var(--serif);
-    font-size: clamp(2rem, 4.1vw, 3.05rem);
+    font-size: clamp(1.95rem, 3.8vw, 2.85rem);
     font-weight: 700;
-    line-height: 1.09;
+    line-height: 1.1;
     letter-spacing: -0.025em;
-    margin: 0 0 16px;
+    margin: 0 0 14px;
     color: #FFFDF9;
   }
   .hero-sub {
-    font-size: 1.06rem;
+    font-size: 1.03rem;
     line-height: 1.6;
     color: rgba(255,253,249,0.84);
-    margin: 0 0 24px;
+    margin: 0 0 22px;
     max-width: 54ch;
   }
-  .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
   .hero-proof {
-    margin-top: 22px;
     display: flex;
-    gap: 20px;
+    gap: 18px 22px;
     flex-wrap: wrap;
     font-size: 0.88rem;
-    color: rgba(255,253,249,0.76);
+    color: rgba(255,253,249,0.78);
   }
   .hero-proof strong { color: #FFFDF9; font-family: var(--mono); }
 
-  /* Live Featured Job Preview inside Hero */
-  .hero-sample {
+  /* Hero Unlock Card */
+  .unlock-card {
     background: #FFFDF9;
     color: var(--ink);
     border-radius: 12px;
-    padding: 20px 22px;
-    box-shadow: 0 22px 48px rgba(0,0,0,0.32);
+    padding: 22px 24px;
+    box-shadow: 0 20px 44px rgba(0,0,0,0.28);
     border: 1px solid rgba(255,255,255,0.2);
   }
-  .hero-sample-label {
-    font-size: 0.78rem;
-    font-weight: 700;
-    color: var(--cedar);
-    margin-bottom: 10px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-  }
-  .hero-sample h3 {
+  .unlock-card h2 {
     font-family: var(--serif);
-    font-size: 1.2rem;
-    line-height: 1.25;
+    font-size: 1.28rem;
+    line-height: 1.22;
     margin: 0 0 8px;
+    color: var(--ink);
   }
-  .hero-sample-note {
+  .unlock-card p {
     font-size: 0.9rem;
     color: var(--ink-soft);
     margin: 0 0 14px;
   }
-  .hero-money {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-    background: var(--paper);
-    border: 1px solid var(--rule);
-    border-radius: 8px;
-    padding: 10px 12px;
-    margin-bottom: 14px;
+  .field-group { margin-bottom: 11px; }
+  .field-group label {
+    display: block;
+    font-size: 0.81rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 4px;
   }
-  .hero-money span { display: block; font-size: 0.76rem; color: var(--ink-soft); }
-  .hero-money strong { font-family: var(--mono); font-size: 1.05rem; color: var(--ink); }
+  .text-input, .select-input {
+    width: 100%;
+    min-height: 44px;
+    padding: 9px 12px;
+    border: 1px solid var(--rule-strong);
+    border-radius: 8px;
+    font-family: var(--sans);
+    font-size: 0.93rem;
+    background: #FFFFFF;
+    color: var(--ink);
+  }
+  .unlock-fine {
+    font-size: 0.8rem;
+    color: var(--ink-soft);
+    margin: 10px 0 0;
+  }
+  .unlocked-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 6px;
+    background: #E3F3EC;
+    color: var(--call-bg);
+    font-size: 0.8rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
 
   /* Buttons */
   .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
+    gap: 7px;
     min-height: 46px;
     padding: 10px 18px;
     border-radius: 8px;
@@ -266,7 +300,7 @@ SHARED_CSS = """
     background: var(--cedar);
     color: #FFFDF9;
     font-family: var(--sans);
-    font-size: 0.94rem;
+    font-size: 0.93rem;
     font-weight: 600;
     text-decoration: none;
     cursor: pointer;
@@ -290,87 +324,52 @@ SHARED_CSS = """
     background: var(--call-bg);
     color: #FFFDF9;
     font-family: var(--mono);
-    font-size: 0.88rem;
+    font-size: 0.87rem;
   }
   .btn.call:hover { background: var(--call-hover); color: #FFFDF9; }
-  .btn.sm { min-height: 40px; padding: 7px 13px; font-size: 0.86rem; }
+  .btn.sm { min-height: 40px; padding: 7px 13px; font-size: 0.85rem; }
 
-  /* Plain-English 3-Step Walkthrough Strip */
-  .how-band {
-    background: var(--card);
-    border-bottom: 1px solid var(--rule);
-    padding: 36px 0;
-  }
+  /* Interactive Filter Dock */
+  main { padding: 30px 0 72px; }
   .section-title {
     font-family: var(--serif);
-    font-size: clamp(1.45rem, 2.5vw, 1.9rem);
+    font-size: clamp(1.4rem, 2.4vw, 1.85rem);
     font-weight: 700;
     letter-spacing: -0.02em;
     margin: 0 0 6px;
   }
-  .section-sub { color: var(--ink-soft); margin: 0 0 22px; max-width: 62ch; font-size: 0.96rem; }
-  .steps-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 20px;
-  }
-  @media (max-width: 780px) { .steps-grid { grid-template-columns: 1fr; } }
-  .step-card {
-    background: var(--paper);
-    border: 1px solid var(--rule);
-    border-radius: 10px;
-    padding: 18px 20px;
-  }
-  .step-num {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 30px;
-    height: 30px;
-    border-radius: 50%;
-    background: var(--pine);
-    color: #FFFDF9;
-    font-family: var(--mono);
-    font-size: 0.84rem;
-    font-weight: 700;
-    margin-bottom: 10px;
-  }
-  .step-card h3 { margin: 0 0 6px; font-size: 1.02rem; }
-  .step-card p { margin: 0; font-size: 0.9rem; color: var(--ink-soft); }
-
-  /* Interactive Filter Dock */
-  main { padding: 36px 0 72px; }
+  .section-sub { color: var(--ink-soft); margin: 0 0 20px; max-width: 62ch; font-size: 0.95rem; }
   .filter-dock {
     background: var(--card);
     border: 1px solid var(--rule);
     border-radius: 12px;
-    padding: 20px 22px;
-    margin-bottom: 22px;
+    padding: 18px 20px;
+    margin-bottom: 18px;
     box-shadow: 0 4px 16px rgba(16,42,35,0.04);
   }
   .filter-row {
     display: flex;
-    gap: 10px;
+    gap: 8px;
     flex-wrap: wrap;
     align-items: center;
-    margin-bottom: 14px;
+    margin-bottom: 12px;
   }
   .filter-row:last-child { margin-bottom: 0; }
   .filter-label {
     font-size: 0.82rem;
     font-weight: 700;
     color: var(--ink-soft);
-    min-width: 58px;
+    min-width: 54px;
   }
   .pill-btn {
-    min-height: 40px;
-    padding: 7px 14px;
+    min-height: 38px;
+    padding: 6px 13px;
     border-radius: 999px;
     border: 1px solid var(--rule-strong);
     background: var(--paper);
     color: var(--ink);
     font-family: var(--sans);
-    font-size: 0.86rem;
+    font-size: 0.85rem;
     font-weight: 600;
     cursor: pointer;
     transition: all 130ms ease;
@@ -384,101 +383,28 @@ SHARED_CSS = """
   .pill-btn.special-ob.active { background: var(--cedar); border-color: var(--cedar); color: #FFFDF9; }
   .pill-btn.special-gc.active { background: var(--call-bg); border-color: var(--call-bg); color: #FFFDF9; }
   .pill-btn.special-watch.active { background: var(--slate-ink); border-color: var(--slate-ink); color: #FFFDF9; }
-  .tag-watch { background: #E3F3EC; color: var(--call-bg); border: 1px solid #9FD3BC; }
-  .tag-flip { background: #FEF3C7; color: #92400E; }
-
-  /* Free vs Pro Comparison */
-  .compare-section { margin-top: 44px; }
-  .compare-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px;
-    margin-top: 16px;
-  }
-  @media (max-width: 780px) { .compare-grid { grid-template-columns: 1fr; } }
-  .plan-card {
-    background: var(--card);
-    border: 1px solid var(--rule);
-    border-radius: 12px;
-    padding: 24px 26px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-  }
-  .plan-card.pro {
-    border: 2px solid var(--pine);
-    background: #FFFDF9;
-  }
-  .plan-price {
-    font-family: var(--mono);
-    font-size: 1.45rem;
-    font-weight: 700;
-    color: var(--ink);
-    margin: 6px 0 12px;
-  }
-  .plan-price span { font-size: 0.86rem; font-weight: 500; color: var(--ink-soft); font-family: var(--sans); }
-  .plan-list {
-    margin: 0 0 20px;
-    padding-left: 18px;
-    color: var(--ink);
-    font-size: 0.92rem;
-    line-height: 1.6;
-  }
-  .plan-list li { margin-bottom: 6px; }
-
-  /* 4x6 Postcard Preview Modal */
-  dialog.pc-dialog {
-    border: 1px solid var(--rule-strong);
-    border-radius: 14px;
-    padding: 0;
-    max-width: 680px;
-    width: calc(100% - 28px);
-    background: var(--paper);
-    color: var(--ink);
-    box-shadow: 0 24px 60px rgba(16,42,35,0.35);
-  }
-  dialog.pc-dialog::backdrop { background: rgba(16,42,35,0.58); }
-  .pc-head {
-    background: var(--pine);
-    color: #FFFDF9;
-    padding: 16px 20px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-  }
-  .pc-body { padding: 18px 20px 22px; }
-  .pc-inputs {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-    margin-bottom: 14px;
-  }
-  @media (max-width: 600px) { .pc-inputs { grid-template-columns: 1fr; } }
-  .pc-card-preview {
-    background: #FFFDF9;
-    border: 1px solid var(--rule-strong);
-    border-radius: 10px;
-    overflow: hidden;
-    margin-bottom: 12px;
-  }
-  @media print {
-    body > *:not(#postcard-modal) { display: none !important; }
-    dialog.pc-dialog { position: static; border: 0; box-shadow: none; max-width: 100%; width: 100%; background: #fff; }
-    .pc-head, .pc-inputs, .pc-actions-bar { display: none !important; }
-    .pc-card-preview { page-break-inside: avoid; margin-bottom: 16px; border: 1px solid #ccc; }
-  }
   .search-input {
     min-height: 42px;
     padding: 8px 13px;
     border: 1px solid var(--rule-strong);
     border-radius: 8px;
     font-family: var(--sans);
-    font-size: 0.92rem;
+    font-size: 0.91rem;
     background: #FFFDF9;
     color: var(--ink);
     flex: 1 1 220px;
     max-width: 340px;
+  }
+  .sort-select {
+    min-height: 42px;
+    padding: 8px 11px;
+    border: 1px solid var(--rule-strong);
+    border-radius: 8px;
+    font-family: var(--sans);
+    font-size: 0.87rem;
+    font-weight: 600;
+    background: #FFFDF9;
+    color: var(--ink);
   }
   .results-bar {
     display: flex;
@@ -488,30 +414,29 @@ SHARED_CSS = """
     flex-wrap: wrap;
     margin: 0 0 14px;
   }
-  .results-count { font-size: 0.94rem; font-weight: 600; color: var(--ink-soft); }
+  .results-count { font-size: 0.93rem; font-weight: 600; color: var(--ink-soft); }
 
   /* Job Sheet Cards */
   .jobs-grid {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 16px;
+    gap: 15px;
   }
   .job-card {
     background: var(--card);
     border: 1px solid var(--rule);
     border-radius: 12px;
     padding: 20px 22px;
-    transition: border-color 140ms ease, box-shadow 140ms ease;
   }
-  .job-card:hover { border-color: var(--rule-strong); box-shadow: 0 6px 20px rgba(16,42,35,0.06); }
   .job-card.type-ob { border-left: 5px solid var(--cedar); }
   .job-card.type-gc { border-left: 5px solid var(--call-bg); }
   .job-card.type-plan { border-left: 5px solid var(--slate-ink); }
+  .job-card.is-shielded { background: #FDFCFA; }
   .job-top {
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
-    gap: 16px;
+    gap: 14px;
     flex-wrap: wrap;
     margin-bottom: 10px;
   }
@@ -519,6 +444,7 @@ SHARED_CSS = """
   .tag-pill {
     display: inline-flex;
     align-items: center;
+    gap: 5px;
     padding: 4px 10px;
     border-radius: 6px;
     font-size: 0.79rem;
@@ -528,11 +454,14 @@ SHARED_CSS = """
   .tag-gc { background: #E3F3EC; color: var(--call-bg); }
   .tag-inv { background: var(--slate-bg); color: var(--slate-ink); }
   .tag-city { background: var(--tint); color: var(--ink); font-family: var(--mono); font-size: 0.78rem; }
-  .job-date { font-size: 0.82rem; color: var(--ink-soft); font-family: var(--mono); }
+  .tag-watch { background: #E3F3EC; color: var(--call-bg); border: 1px solid #9FD3BC; }
+  .tag-flip { background: #FEF3C7; color: #92400E; }
+  .tag-sample { background: #E8F1EE; color: var(--pine); border: 1px solid #BDD6CC; }
+  .job-stage { font-size: 0.81rem; color: var(--ink-soft); font-weight: 600; }
 
   .job-body {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(210px, 250px);
+    grid-template-columns: minmax(0, 1fr) minmax(210px, 245px);
     gap: 20px;
     align-items: start;
   }
@@ -540,17 +469,17 @@ SHARED_CSS = """
 
   .job-title {
     font-family: var(--serif);
-    font-size: 1.24rem;
+    font-size: 1.22rem;
     line-height: 1.25;
     margin: 0 0 6px;
   }
   .job-title a { color: var(--ink); text-decoration: none; }
   .job-title a:hover { color: var(--cedar); text-decoration: underline; }
   .job-why {
-    font-size: 0.94rem;
+    font-size: 0.93rem;
     font-weight: 500;
     color: var(--ink);
-    margin: 0 0 8px;
+    margin: 0 0 7px;
   }
   .job-desc {
     font-size: 0.9rem;
@@ -567,19 +496,60 @@ SHARED_CSS = """
     gap: 10px;
   }
   .money-row span { display: block; font-size: 0.77rem; color: var(--ink-soft); }
-  .money-row strong { font-family: var(--mono); font-size: 1.08rem; color: var(--ink); }
+  .money-row strong { font-family: var(--mono); font-size: 1.06rem; color: var(--ink); }
+
+  /* Shielded / Blurred Contact Strip (ExploreDrop style) */
+  .shield-bar {
+    margin-top: 14px;
+    padding: 12px 14px;
+    background: var(--paper);
+    border: 1px dashed var(--rule-strong);
+    border-radius: 9px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .shield-items {
+    display: flex;
+    gap: 10px 14px;
+    flex-wrap: wrap;
+    align-items: center;
+    font-size: 0.84rem;
+    color: var(--ink-soft);
+  }
+  .shield-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--card);
+    border: 1px solid var(--rule);
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 0.82rem;
+    color: var(--ink-soft);
+  }
+  .blur-mask {
+    display: inline-block;
+    filter: blur(4px);
+    user-select: none;
+    pointer-events: none;
+    color: var(--ink);
+    font-family: var(--mono);
+  }
 
   .job-actions {
-    margin-top: 16px;
+    margin-top: 15px;
     padding-top: 14px;
     border-top: 1px solid var(--rule);
     display: flex;
-    gap: 10px;
+    gap: 9px;
     flex-wrap: wrap;
     align-items: center;
   }
 
-  /* Expandable Full Details Drawer (preserves 100% of county/city fields!) */
+  /* Expandable Full Details Drawer */
   details.more-details {
     margin-top: 12px;
     font-size: 0.87rem;
@@ -605,26 +575,88 @@ SHARED_CSS = """
   .detail-item span { display: block; font-size: 0.75rem; color: var(--ink-soft); }
   .detail-item strong { font-size: 0.86rem; color: var(--ink); word-break: break-word; }
 
-  /* Bottom Free Weekly Email Callout */
-  .email-banner {
-    margin-top: 40px;
+  /* Access Tiers Section */
+  .compare-section { margin-top: 44px; }
+  .compare-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 16px;
+  }
+  @media (max-width: 780px) { .compare-grid { grid-template-columns: 1fr; } }
+  .plan-card {
+    background: var(--card);
+    border: 1px solid var(--rule);
+    border-radius: 12px;
+    padding: 24px 26px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .plan-card.pro {
+    border: 2px solid var(--pine);
+    background: #FFFDF9;
+  }
+  .plan-price {
+    font-family: var(--mono);
+    font-size: 1.42rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 6px 0 12px;
+  }
+  .plan-price span { font-size: 0.86rem; font-weight: 500; color: var(--ink-soft); font-family: var(--sans); }
+  .plan-list {
+    margin: 0 0 20px;
+    padding-left: 18px;
+    color: var(--ink);
+    font-size: 0.92rem;
+    line-height: 1.6;
+  }
+  .plan-list li { margin-bottom: 6px; }
+
+  /* Dialog Modals (Newsletter Unlock + 4x6 Postcard) */
+  dialog.pc-dialog {
+    border: 1px solid var(--rule-strong);
+    border-radius: 14px;
+    padding: 0;
+    max-width: 680px;
+    width: calc(100% - 28px);
+    background: var(--paper);
+    color: var(--ink);
+    box-shadow: 0 24px 60px rgba(16,42,35,0.35);
+  }
+  dialog.pc-dialog.narrow { max-width: 470px; }
+  dialog.pc-dialog::backdrop { background: rgba(16,42,35,0.58); }
+  .pc-head {
     background: var(--pine);
     color: #FFFDF9;
-    border-radius: 14px;
-    padding: 28px 30px;
+    padding: 16px 20px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 22px;
-    flex-wrap: wrap;
+    gap: 12px;
   }
-  .email-banner h2 {
-    font-family: var(--serif);
-    font-size: 1.5rem;
-    margin: 0 0 6px;
-    color: #FFFDF9;
+  .pc-body { padding: 20px 22px 24px; }
+  .pc-inputs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 14px;
   }
-  .email-banner p { margin: 0; color: rgba(255,253,249,0.82); max-width: 54ch; font-size: 0.94rem; }
+  @media (max-width: 600px) { .pc-inputs { grid-template-columns: 1fr; } }
+  .pc-card-preview {
+    background: #FFFDF9;
+    border: 1px solid var(--rule-strong);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 12px;
+  }
+  @media print {
+    body > *:not(#postcard-modal) { display: none !important; }
+    dialog.pc-dialog { position: static; border: 0; box-shadow: none; max-width: 100%; width: 100%; background: #fff; }
+    .pc-head, .pc-inputs, .pc-actions-bar { display: none !important; }
+    .pc-card-preview { page-break-inside: avoid; margin-bottom: 16px; border: 1px solid #ccc; }
+  }
 
   .browse-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
   .browse-chip {
@@ -673,30 +705,102 @@ def _plain_title(p: dict) -> str:
     t = re.sub(r"^Building/Commercial\s*[—-]\s*", "Commercial Project at ", t)
     t = re.sub(r"^Building/Mechanical\s*[—-]\s*", "Mechanical / HVAC Job at ", t)
     t = re.sub(r"^Addition/Alteration\s*[—-]\s*", "Remodel / Addition at ", t)
-    t = re.sub(r"^Master Use Permit\s*[—-]\s*", "Early Land-Use Project at ", t)
+    t = re.sub(r"^Master Use Permit\s*[—-]\s*", "Land-Use Filing at ", t)
     t = re.sub(r"^Single Family New\s*[—-]\s*", "New Custom Home at ", t)
-    t = re.sub(r"^Tenant Improv(?:e)?ment\s*[—-]\s*", "Commercial Tenant Build-Out at ", t)
+    t = re.sub(r"^Tenant Improv(?:e)?ment\s*[—-]\s*", "Commercial Build-Out at ", t)
+    t = t.replace(" — ", " at ")
     return t
 
 
-def _plain_why(p: dict) -> str:
+def _mask_address(addr: str) -> str:
+    s = str(addr or "").strip()
+    if not s:
+        return "Street address locked"
+    street_only = re.sub(r"^\s*\d+[A-Za-z\-]*\s+", "", s).strip()
+    if street_only and street_only != s:
+        return f"•••• {street_only}"
+    return "Street address locked"
+
+
+def _mask_title(p: dict) -> str:
+    raw = _plain_title(p)
+    addr = str(p.get("address") or "").strip()
+    if addr and addr in raw:
+        masked = raw.replace(addr, _mask_address(addr))
+    else:
+        masked = re.sub(r"\b\d{3,6}\b", "••••", raw)
+    # Strip trailing permit numbers in parentheses
+    masked = re.sub(r"\([A-Za-z0-9\-\s]{4,}\)$", "", masked).strip()
+    return masked
+
+
+def _mask_phone(phone: str) -> str:
+    m = re.match(r"^\((\d{3})\)", str(phone or "").strip())
+    return f"({m.group(1)}) •••-••••" if m else "(•••) •••-••••"
+
+
+def _mask_permit_id(pid: str) -> str:
+    s = str(pid or "").strip()
+    if len(s) <= 4:
+        return "••••"
+    return s[:3] + "•••••"
+
+
+def _clean_summary_for_locked(p: dict) -> str:
+    """Keep project scope readable while stripping owner names, contractor names, and batch dates."""
+    raw = str(p.get("summary") or "").strip()
+    if not raw:
+        return ""
+    # Strip leading metadata header ("Est. $X | Contractor: Y | Owner: Z | Filed: YYYY-MM-DD. ")
+    if ". " in raw and any(k in raw[:180] for k in ("Contractor:", "Owner:", "Applicant:", "Status:", "Filed:")):
+        body = raw.split(". ", 1)[1].strip()
+    else:
+        body = raw
+    body = re.sub(r"Filed:\s*\d{4}-\d{2}-\d{2}", "", body)
+    body = re.sub(r"\b\d{4,6}\s+[A-Za-z0-9]+\s+(?:AVE|ST|RD|DR|PL|WAY|LN|CT|BLVD|PKWY)\b", "site address", body, flags=re.IGNORECASE)
+    for sensitive in (p.get("owner_name"), p.get("contractor"), p.get("applicant_name")):
+        s = str(sensitive or "").strip()
+        if len(s) >= 4:
+            body = re.sub(re.escape(s), "listed party", body, flags=re.IGNORECASE)
+    return re.sub(r"\s+", " ", body).strip()
+
+
+def _plain_why_unlocked(p: dict) -> str:
     tags = set(p.get("tags") or [])
     assessed = float(p.get("assessed_value") or 0)
     val = float(p.get("valuation") or 0)
     if p.get("owner_builder"):
-        worth = f" on a ${assessed:,.0f} property" if assessed >= 500_000 else ""
-        return f"Homeowner filed this themselves{worth} — no general contractor is listed yet."
+        worth = f" on a ${assessed:,.0f} parcel" if assessed >= 500_000 else ""
+        return f"Owner-builder filing{worth}. No general contractor is listed."
     if p.get("gc_phone"):
-        who = f" (ask for {p['gc_principal']})" if p.get("gc_principal") else ""
-        gc = p.get("contractor") or "The general contractor"
-        return f"{gc} is on this job{who}. Tap the green button below to call them directly about sub work."
+        who = f" (contact: {p['gc_principal']})" if p.get("gc_principal") else ""
+        gc = p.get("contractor") or "General contractor"
+        return f"Listed builder: {gc}{who}. Direct WA L&I phone on file."
     if "pre_construction" in tags:
-        return "Filed in early city planning review — months before shovels hit dirt and bids lock in."
+        return "In early city land-use review. Building permits have not been issued yet."
     if p.get("absentee_owner"):
-        return "The property owner lives off-site (investor or landlord). Their tax mailing address is included below."
+        return "Property owner lives off-site. County tax mailing address is in the record below."
     if val >= 200_000:
-        return f"Major ${val:,.0f} project currently in city plan review before construction starts."
-    return "Freshly filed with the city — reach out early before crews are fully booked."
+        return f"${val:,.0f} project in city plan review."
+    return f"Active permit filing in {p.get('city') or 'Puget Sound'}."
+
+
+def _plain_why_locked(p: dict) -> str:
+    tags = set(p.get("tags") or [])
+    assessed = float(p.get("assessed_value") or 0)
+    val = float(p.get("valuation") or 0)
+    if p.get("owner_builder"):
+        worth = f" on a ${assessed:,.0f} parcel" if assessed >= 500_000 else ""
+        return f"Owner-builder filing{worth} with no general contractor listed. Unlock to view the property owner and mailing address."
+    if p.get("gc_phone"):
+        return "Listed general contractor matched with a direct WA L&I phone number. Unlock to call or text."
+    if "pre_construction" in tags:
+        return "Early land-use application in city review. Unlock to see the exact parcel and filing details."
+    if p.get("absentee_owner"):
+        return "Off-site property owner detected. Unlock to view their county tax mailing address."
+    if val >= 200_000:
+        return f"${val:,.0f} project currently in city review. Unlock to see the exact address and city permit."
+    return "Active permit filing. Unlock to see the exact address, owner record, and permit link."
 
 
 def _is_greenlit_status(p: dict) -> bool:
@@ -707,38 +811,54 @@ def _is_greenlit_status(p: dict) -> bool:
 
 
 def _opportunity_badge(p: dict) -> tuple[str, str, str]:
-    """Return (css_card_class, badge_class, plain_label)."""
     tags = set(p.get("tags") or [])
     if p.get("owner_builder"):
-        return "type-ob", "tag-ob", "Homeowner — No GC Hired Yet"
+        return "type-ob", "tag-ob", "Owner-builder (no GC)"
     if p.get("gc_phone"):
-        return "type-gc", "tag-gc", "GC Phone Ready to Call"
+        return "type-gc", "tag-gc", "GC phone on file"
     if "pre_construction" in tags:
-        return "type-plan", "tag-inv", "Early Planning Stage"
+        return "type-plan", "tag-inv", "Early land use"
     if p.get("absentee_owner"):
-        return "type-plan", "tag-inv", "Off-Site / Investor Owner"
-    return "", "tag-city", "Active City Filing"
+        return "type-plan", "tag-inv", "Off-site owner"
+    return "", "tag-city", "Active permit"
 
 
-def _header_html(contact_email: str, cta_url: str = "") -> str:
-    action_href = (cta_url or get_settings().cta_url or "").strip()
-    if not action_href and contact_email:
-        subj = urllib.parse.quote("BuildFilings Free Weekly Sheet")
-        body = urllib.parse.quote("Hi, send me the free weekly Puget Sound permit list.\n\nMy trade:\nMy cities or ZIP codes:\n")
-        action_href = f"mailto:{contact_email}?subject={subj}&body={body}"
-    elif not action_href:
-        action_href = "buildfilings_puget_sound.csv"
+def _pick_sample_ids(permits: list[dict], count: int = 2) -> set[str]:
+    """Pick up to 2 representative permits (1 verified GC phone + 1 owner-builder) as open previews."""
+    chosen: list[str] = []
+    gc_pick = next((str(p.get("id") or "") for p in permits if p.get("gc_phone") and p.get("id")), "")
+    ob_pick = next((str(p.get("id") or "") for p in permits if p.get("owner_builder") and p.get("id") and str(p.get("id")) != gc_pick), "")
+    for cid in (gc_pick, ob_pick):
+        if cid:
+            chosen.append(cid)
+    for p in permits:
+        if len(chosen) >= count:
+            break
+        pid = str(p.get("id") or "")
+        if pid and pid not in chosen:
+            chosen.append(pid)
+    return set(chosen[:count])
+
+
+def _encode_priv(payload: dict) -> str:
+    raw = json.dumps(payload, separators=(",", ":")).encode("utf-8")
+    return base64.b64encode(raw).decode("ascii")
+
+
+def _header_html(is_index: bool = False) -> str:
+    if is_index:
+        cta_el = '<button class="nav-btn nav-cta" id="nav-unlock-btn" type="button">' + LOCK_SVG + ' Unlock full access</button>'
+    else:
+        cta_el = '<a class="nav-cta" href="index.html#unlock">' + LOCK_SVG + ' Unlock full access</a>'
     return f"""<header class="site-header">
   <div class="wrap">
     <div class="nav-bar">
       <a class="brand" href="index.html">{LOGO_SVG}<span>BuildFilings</span></a>
       <nav class="nav-links" aria-label="Main navigation">
-        <a href="index.html#jobs">Browse Jobs</a>
-        <a href="index.html#how">How It Works</a>
-        <a href="index.html#plans">Free vs. Pro</a>
-        <a href="buildfilings_puget_sound.csv" download>Download Excel/CSV</a>
+        <a href="index.html#jobs">Live permits</a>
+        <a href="index.html#plans">Access</a>
         <a href="terms.html">Terms</a>
-        <a class="nav-cta" href="{html.escape(action_href)}">Get Free Weekly List</a>
+        {cta_el}
       </nav>
     </div>
   </div>
@@ -749,11 +869,11 @@ def _footer_html(contact_email: str) -> str:
     mail = (
         f'<a href="mailto:{html.escape(contact_email)}">{html.escape(contact_email)}</a>'
         if contact_email
-        else "Email replies within 72 hours"
+        else "Email support"
     )
     return f"""<footer class="site-footer">
   <div class="wrap footer-inner">
-    <div><strong>BuildFilings</strong> &mdash; Free Puget Sound building permits, county property values, and WA L&amp;I contractor phone numbers. Public records only; always double-check details with the city before bidding.</div>
+    <div><strong>BuildFilings</strong> Puget Sound building permits paired with county tax records and Washington L&amp;I contractor data. Verify public records with the issuing city before bidding.</div>
     <div style="display:flex;gap:16px;flex-wrap:wrap;">
       <span>{mail}</span>
       <a href="terms.html">Terms</a>
@@ -763,23 +883,77 @@ def _footer_html(contact_email: str) -> str:
 </footer>"""
 
 
-def _job_card_html(p: dict) -> str:
+def _job_card_html(p: dict, *, locked: bool = False, is_sample: bool = False, unlock_href: str = "index.html#unlock") -> str:
     card_cls, badge_cls, badge_label = _opportunity_badge(p)
     val = float(p.get("valuation") or 0)
     assessed = float(p.get("assessed_value") or 0)
-    val_str = f"${val:,.0f}" if val > 0 else "Not listed"
-    assessed_str = f"${assessed:,.0f}" if assessed > 0 else "Not listed"
+    val_str = f"${val:,.0f}" if val > 0 else "Unlisted"
+    assessed_str = f"${assessed:,.0f}" if assessed > 0 else "Unlisted"
     city = html.escape(str(p.get("city") or ""))
     zipcode = html.escape(str(p.get("zip") or ""))
     loc_label = f"{city} {zipcode}".strip()
-    filed = html.escape(str(p.get("filed") or ""))
+    stage = html.escape(str(p.get("status") or "Active"))
+
+    sample_pill = '<span class="tag-pill tag-sample">Open sample</span>' if is_sample else ""
+    flip_pill = (
+        f'<span class="tag-pill tag-flip">{stage}</span>'
+        if _is_greenlit_status(p) and p.get("status")
+        else ""
+    )
+
+    if locked:
+        masked_title = html.escape(_mask_title(p))
+        why = html.escape(_plain_why_locked(p))
+        summary = html.escape(_clean_summary_for_locked(p))
+        chips = [f'<span class="shield-chip">{LOCK_SVG} Address: <span class="blur-mask">14208</span> {html.escape(_mask_address(str(p.get("address") or "")))}</span>']
+        if p.get("gc_phone"):
+            chips.append(f'<span class="shield-chip">{PHONE_SVG} {html.escape(_mask_phone(str(p["gc_phone"])))}</span>')
+        elif p.get("owner_builder") or p.get("owner_name"):
+            chips.append(f'<span class="shield-chip">{LOCK_SVG} Owner &amp; mailing address hidden</span>')
+        else:
+            chips.append(f'<span class="shield-chip">{LOCK_SVG} Permit link &amp; contacts hidden</span>')
+
+        meta_bits = []
+        if p.get("lot_sqft"):
+            meta_bits.append(f"Lot: {int(p['lot_sqft']):,} sq ft")
+        if p.get("zoning"):
+            meta_bits.append(f"Zone: {html.escape(str(p['zoning']))}")
+        meta_line = f'<div style="font-size:0.83rem;color:var(--ink-soft);margin-top:8px;">{" &middot; ".join(meta_bits)}</div>' if meta_bits else ""
+
+        return f"""<article class="job-card {card_cls} is-shielded">
+  <div class="job-top">
+    <div class="job-badges">
+      <span class="tag-pill {badge_cls}">{badge_label}</span>
+      {flip_pill}
+      <span class="tag-pill tag-city">{loc_label}</span>
+    </div>
+    <span class="job-stage">{stage}</span>
+  </div>
+  <div class="job-body">
+    <div>
+      <h3 class="job-title">{masked_title}</h3>
+      <p class="job-why">{why}</p>
+      <p class="job-desc">{summary}</p>
+      {meta_line}
+    </div>
+    <div class="money-box">
+      <div class="money-row"><span>Estimated Job Budget</span><strong>{val_str}</strong></div>
+      <div class="money-row"><span>Property Value (County Tax)</span><strong>{assessed_str}</strong></div>
+    </div>
+  </div>
+  <div class="shield-bar">
+    <div class="shield-items">{"".join(chips)}</div>
+    <a class="btn sm" href="{html.escape(unlock_href)}">{LOCK_SVG} Unlock full record</a>
+  </div>
+</article>"""
+
+    # Open / unlocked card view
     title = html.escape(_plain_title(p))
-    why = html.escape(_plain_why(p))
+    why = html.escape(_plain_why_unlocked(p))
     summary = html.escape(str(p.get("summary") or ""))
     url = html.escape(str(p.get("url") or "#"))
     maps_url = html.escape(str(p.get("maps_url") or ""))
     assessor_url = html.escape(str(p.get("assessor_url") or ""))
-
     script_raw = str(p.get("outreach_script") or synthesize_outreach_script(p))
     sms_raw = str(p.get("sms_url") or format_sms_href(str(p.get("gc_phone") or ""), script_raw))
 
@@ -795,15 +969,14 @@ def _job_card_html(p: dict) -> str:
         f'{COPY_SVG} Copy Intro Script</button>'
     )
     if maps_url:
-        actions.append(f'<a class="btn secondary sm" href="{maps_url}" target="_blank" rel="noopener">{MAP_SVG} Street View / Map</a>')
-    actions.append(f'<a class="btn secondary sm" href="{url}" target="_blank" rel="noopener">{DOC_SVG} Official City Permit</a>')
+        actions.append(f'<a class="btn secondary sm" href="{maps_url}" target="_blank" rel="noopener">{MAP_SVG} Street View</a>')
+    actions.append(f'<a class="btn secondary sm" href="{url}" target="_blank" rel="noopener">{DOC_SVG} City Permit</a>')
 
-    # Full details drawer (keeps EVERY data point without cluttering first glance)
     details = []
     if p.get("id"):
         details.append(("Permit Number", html.escape(str(p["id"]))))
     if p.get("status"):
-        details.append(("City Status", html.escape(str(p["status"]))))
+        details.append(("City Status", stage))
     if p.get("address"):
         details.append(("Job Site Address", html.escape(f"{p['address']}, {city} {zipcode}".strip(", "))))
     if p.get("owner_name"):
@@ -822,29 +995,21 @@ def _job_card_html(p: dict) -> str:
         details.append(("Property Type", html.escape(str(p["present_use"]))))
     if p.get("tags"):
         nice_tags = ", ".join(TRADE_PLAIN_LABELS.get(t, t) for t in p["tags"])
-        details.append(("Matched Trades", html.escape(nice_tags)))
+        details.append(("Trades", html.escape(nice_tags)))
     if assessor_url:
-        details.append(("County Tax Record", f'<a href="{assessor_url}" target="_blank" rel="noopener">Open County Assessor Page</a>'))
+        details.append(("County Tax Record", f'<a href="{assessor_url}" target="_blank" rel="noopener">Open County Assessor</a>'))
 
-    detail_items = "".join(
-        f'<div class="detail-item"><span>{k}</span><strong>{v}</strong></div>'
-        for k, v in details
-    )
-
-    flip_pill = (
-        f'<span class="tag-pill tag-flip">Stage: {html.escape(str(p.get("status") or "Ready"))}</span>'
-        if _is_greenlit_status(p) and p.get("status")
-        else ""
-    )
+    detail_items = "".join(f'<div class="detail-item"><span>{k}</span><strong>{v}</strong></div>' for k, v in details)
 
     return f"""<article class="job-card {card_cls}">
   <div class="job-top">
     <div class="job-badges">
+      {sample_pill}
       <span class="tag-pill {badge_cls}">{badge_label}</span>
       {flip_pill}
       <span class="tag-pill tag-city">{loc_label}</span>
     </div>
-    <span class="job-date">Filed {filed}</span>
+    <span class="job-stage">{stage}</span>
   </div>
   <div class="job-body">
     <div>
@@ -861,25 +1026,10 @@ def _job_card_html(p: dict) -> str:
     {"".join(actions)}
   </div>
   <details class="more-details">
-    <summary>See all property, owner &amp; city permit details</summary>
+    <summary>Permit &amp; property details</summary>
     <div class="detail-grid">{detail_items}</div>
   </details>
 </article>"""
-
-
-def _render_cta_href(cta_url: str, contact_email: str) -> tuple[str, str]:
-    resolved = (cta_url or get_settings().cta_url or "").strip()
-    if resolved:
-        return resolved, "Get Weekly Email List"
-    if contact_email:
-        subj = urllib.parse.quote("Send me the free BuildFilings weekly sheet")
-        body = urllib.parse.quote(
-            "Hi Tyler,\n\nPlease send me the free Monday Puget Sound permit spreadsheet.\n\n"
-            "My trade (e.g. ADU, remodel, HVAC, electrical, commercial):\n"
-            "Cities or ZIP codes I work in:\n"
-        )
-        return f"mailto:{contact_email}?subject={subj}&body={body}", "Email Me This List Every Monday (Free)"
-    return "buildfilings_puget_sound.csv", "Download Free Excel / CSV"
 
 
 def _render_interactive_index(
@@ -890,21 +1040,18 @@ def _render_interactive_index(
     cta_url: str = "",
     contact_email: str = "",
 ) -> str:
-    today = datetime.now(timezone.utc).strftime("%B %d, %Y")
-    today_iso = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-    title = "BuildFilings — Free Puget Sound & Eastside Building Jobs for Contractors"
+    title = "BuildFilings | Puget Sound Building Permits & Contractor Contacts"
     description = (
-        "Fresh building permits across Seattle, Bellevue, Kirkland, Tacoma, Kent, and Pierce County suburbs "
-        "with county property values, no-GC homeowner flags, WA L&I contractor phone numbers, and 1-click outreach tools."
+        "Live index of building permits across Seattle, Bellevue, Kirkland, Tacoma, Kent, and Pierce County "
+        "with county property values, owner-builder flags, and Washington L&I contractor contacts."
     )
     json_ld = json.dumps({
         "@context": "https://schema.org",
-        "@type": "Dataset",
-        "name": title,
+        "@type": "WebApplication",
+        "name": "BuildFilings",
         "description": description,
-        "dateModified": today_iso,
         "url": f"{base_url.rstrip('/')}/index.html",
-        "creator": {"@type": "Organization", "name": "BuildFilings"},
+        "applicationCategory": "BusinessApplication",
     })
 
     total_val = sum(float(p.get("valuation") or 0) for p in permits)
@@ -922,68 +1069,58 @@ def _render_interactive_index(
         for c in present_cities
     )
 
-    # Pick the best eye-catching real job to showcase right in the hero!
-    featured = next((p for p in permits if p.get("gc_phone")), None) or next((p for p in permits if p.get("owner_builder")), None) or (permits[0] if permits else None)
-    if featured:
-        f_val = f"${float(featured.get('valuation') or 0):,.0f}" if float(featured.get("valuation") or 0) > 0 else "Not listed"
-        f_ass = f"${float(featured.get('assessed_value') or 0):,.0f}" if float(featured.get("assessed_value") or 0) > 0 else "Verified"
-        f_badge = _opportunity_badge(featured)[2]
-        f_action = (
-            f'<a class="btn call sm" style="width:100%;" href="tel:{html.escape(str(featured["gc_phone"]))}">{PHONE_SVG} Tap to Call {html.escape(str(featured["gc_phone"]))}</a>'
-            if featured.get("gc_phone")
-            else f'<a class="btn sm" style="width:100%;" href="#jobs">See All {len(permits)} Live Jobs Below</a>'
-        )
-        hero_sample_html = f"""<div class="hero-sample">
-  <div class="hero-sample-label">
-    <span>REAL JOB FROM THIS WEEK</span>
-    <span style="font-family:var(--mono);color:var(--pine-soft);">{html.escape(str(featured.get("city","")))} {html.escape(str(featured.get("zip","")))}</span>
-  </div>
-  <h3>{html.escape(_plain_title(featured))}</h3>
-  <p class="hero-sample-note">{html.escape(_plain_why(featured))}</p>
-  <div class="hero-money">
-    <div><span>Est. Job Budget</span><strong>{f_val}</strong></div>
-    <div><span>Property Worth</span><strong>{f_ass}</strong></div>
-  </div>
-  <div style="font-size:0.8rem;font-weight:600;color:var(--cedar);margin-bottom:10px;">Status: {html.escape(f_badge)}</div>
-  {f_action}
-</div>"""
-    else:
-        hero_sample_html = ""
+    sample_ids = _pick_sample_ids(permits, count=2)
+    # Place the 2 open sample records first so visitors immediately inspect real unlocked data
+    ordered_permits = sorted(permits, key=lambda p: 0 if str(p.get("id") or "") in sample_ids else 1)
 
-    cta_href, cta_label = _render_cta_href(cta_url, contact_email)
-    pro_subj = urllib.parse.quote("Early Daily Pro Alerts Waitlist (BuildFilings)")
-    pro_body = urllib.parse.quote(
-        "Hi Tyler,\n\nPut me on the early Daily 7 AM Pro list while it's in Puget Sound beta.\n\n"
-        "My trade:\nTarget cities or ZIP codes:\nBuilders / GCs I want to watch:\n"
-    )
-    pro_href = f"mailto:{contact_email}?subject={pro_subj}&body={pro_body}" if contact_email else cta_href
+    resolved_pro_cta = (cta_url or get_settings().cta_url or "").strip()
+    if not resolved_pro_cta:
+        if contact_email:
+            subj = urllib.parse.quote("BuildFilings Pro Alerts Waitlist")
+            body = urllib.parse.quote(
+                "Hi,\n\nAdd me to the Pro Alerts list.\n\nMy trade:\nTarget cities or ZIP codes:\nBuilders I want to watch:\n"
+            )
+            resolved_pro_cta = f"mailto:{contact_email}?subject={subj}&body={body}"
+        else:
+            resolved_pro_cta = "#unlock"
 
-    js_records = [
-        {
-            "outreach_script": str(p.get("outreach_script") or synthesize_outreach_script(p)),
-            "sms_url": str(
-                p.get("sms_url")
-                or format_sms_href(str(p.get("gc_phone") or ""), str(p.get("outreach_script") or synthesize_outreach_script(p)))
-            ),
-            "greenlit": _is_greenlit_status(p),
-            "lead_score": int(p.get("lead_score") or 0),
-            "city": str(p.get("city") or ""),
-            "id": str(p.get("id") or ""),
+    js_records = []
+    for idx, p in enumerate(ordered_permits):
+        pid = str(p.get("id") or f"P-{idx}")
+        is_sample = pid in sample_ids
+        script_txt = str(p.get("outreach_script") or synthesize_outreach_script(p))
+        sms_txt = str(p.get("sms_url") or format_sms_href(str(p.get("gc_phone") or ""), script_txt))
+        priv_payload = {
+            "id": pid,
             "filed": str(p.get("filed") or ""),
-            "status": str(p.get("status") or ""),
             "title": _plain_title(p),
-            "raw_title": str(p.get("title") or ""),
-            "why": _plain_why(p),
-            "owner_builder": bool(p.get("owner_builder")),
-            "absentee_owner": bool(p.get("absentee_owner")),
+            "why": _plain_why_unlocked(p),
             "owner_name": str(p.get("owner_name") or ""),
             "contractor": str(p.get("contractor") or ""),
             "gc_phone": str(p.get("gc_phone") or ""),
             "gc_principal": str(p.get("gc_principal") or ""),
             "gc_license": str(p.get("gc_license") or ""),
             "address": str(p.get("address") or ""),
-            "zip": str(p.get("zip") or ""),
             "mailing_address": str(p.get("mailing_address") or ""),
+            "outreach_script": script_txt,
+            "sms_url": sms_txt,
+            "summary": str(p.get("summary") or ""),
+            "url": str(p.get("url") or ""),
+            "assessor_url": str(p.get("assessor_url") or ""),
+            "maps_url": str(p.get("maps_url") or ""),
+        }
+        rec = {
+            "key": f"r{idx}",
+            "sample": is_sample,
+            "lead_score": int(p.get("lead_score") or 0),
+            "city": str(p.get("city") or ""),
+            "zip": str(p.get("zip") or ""),
+            "status": str(p.get("status") or "Active"),
+            "greenlit": _is_greenlit_status(p),
+            "owner_builder": bool(p.get("owner_builder")),
+            "absentee_owner": bool(p.get("absentee_owner")),
+            "has_gc_phone": bool(p.get("gc_phone")),
+            "has_contractor": bool(p.get("contractor") and not p.get("owner_builder")),
             "valuation": int(float(p.get("valuation") or 0)),
             "assessed_value": int(float(p.get("assessed_value") or 0)),
             "lot_sqft": int(float(p.get("lot_sqft") or 0)),
@@ -991,20 +1128,29 @@ def _render_interactive_index(
             "present_use": str(p.get("present_use") or ""),
             "tags": list(p.get("tags") or []),
             "nice_tags": ", ".join(TRADE_PLAIN_LABELS.get(t, t) for t in (p.get("tags") or [])),
-            "summary": str(p.get("summary") or ""),
-            "url": str(p.get("url") or ""),
-            "assessor_url": str(p.get("assessor_url") or ""),
-            "maps_url": str(p.get("maps_url") or ""),
+            "masked_id": _mask_permit_id(pid),
+            "masked_title": _mask_title(p),
+            "masked_address": _mask_address(str(p.get("address") or "")),
+            "masked_phone": _mask_phone(str(p.get("gc_phone") or "")) if p.get("gc_phone") else "",
+            "masked_why": _plain_why_locked(p),
+            "masked_summary": _clean_summary_for_locked(p),
+            "priv": _encode_priv(priv_payload),
         }
-        for p in permits
-    ]
-    data_json = json.dumps(js_records).replace("</", "<\\/")
+        if is_sample:
+            # Open sample records expose their preview fields right away
+            rec["open"] = priv_payload
+        js_records.append(rec)
 
-    fallback_cards = "".join(_job_card_html(p) for p in permits[:15])
+    data_json = json.dumps(js_records).replace("</", "<\\/")
+    fallback_cards = "".join(
+        _job_card_html(p, locked=(str(p.get("id") or "") not in sample_ids), is_sample=(str(p.get("id") or "") in sample_ids), unlock_href="#unlock")
+        for p in ordered_permits[:12]
+    )
     related = "".join(
         f'<a class="browse-chip" href="{html.escape(href)}">{html.escape(label)}</a>'
         for href, label in nav_links[:24]
     )
+    signup_endpoint = f"https://formsubmit.co/ajax/{urllib.parse.quote(contact_email)}" if contact_email else ""
 
     return f"""<!doctype html>
 <html lang="en">
@@ -1019,51 +1165,60 @@ def _render_interactive_index(
 <style>{SHARED_CSS}</style>
 </head>
 <body>
-{_header_html(contact_email, cta_url)}
+{_header_html(is_index=True)}
 
-<section class="hero-band">
+<section class="hero-band" id="unlock">
   <div class="wrap hero-grid">
     <div>
-      <div class="hero-kicker">Puget Sound Free Beta &middot; Refreshed every Monday &middot; Updated {today}</div>
-      <h1>Fresh building jobs across Seattle, the Eastside &amp; South Sound, before bids lock in.</h1>
+      <div class="live-pill"><span class="live-dot" aria-hidden="true"></span>Live Puget Sound permit index</div>
+      <h1>Active building permits across Seattle, the Eastside, and South Sound.</h1>
       <p class="hero-sub">
-        Homeowners and builders file permits before work starts. We pull those filings from Seattle, Bellevue, Kirkland, Tacoma, Kent, and Pierce County, add what the property is worth and the contractor's phone number from WA L&amp;I, and give you a ready-to-send text and a printable postcard for each job.
+        Filter current residential and commercial filings by city, trade, or ZIP code. Each listing pairs the city permit with county property values and Washington L&amp;I contractor contacts.
       </p>
-      <div class="hero-actions">
-        <a class="btn" href="#jobs">Browse {len(permits)} Live Jobs</a>
-        <a class="btn ghost-light" href="buildfilings_puget_sound.csv" download>{DOWNLOAD_SVG} Download Excel / CSV (Free)</a>
-      </div>
       <div class="hero-proof">
-        <span><strong>{len(permits)}</strong> active jobs</span>
-        <span><strong>{len(present_cities) or 3}</strong> cities &amp; suburbs</span>
-        <span><strong>${total_val:,.0f}</strong> in listed budgets</span>
-        <span><strong>{ob_count}</strong> with no GC hired yet</span>
-        <span><strong>{gc_phone_count}</strong> with direct GC phone</span>
+        <span><strong>{len(permits)}</strong> active filings</span>
+        <span><strong>{len(present_cities) or 3}</strong> cities &amp; counties</span>
+        <span><strong>${total_val:,.0f}</strong> listed project value</span>
+        <span><strong>{ob_count}</strong> owner-builder</span>
+        <span><strong>{gc_phone_count}</strong> GC phones on file</span>
       </div>
     </div>
-    {hero_sample_html}
-  </div>
-</section>
 
-<section class="how-band" id="how">
-  <div class="wrap">
-    <h2 class="section-title">How contractors use this in 2 minutes</h2>
-    <p class="section-sub">No confusing software or credit cards. Pick the jobs that fit your crew and reach out directly.</p>
-    <div class="steps-grid">
-      <div class="step-card">
-        <div class="step-num">1</div>
-        <h3>Tap your city &amp; trade</h3>
-        <p>Filter for ADUs, remodels, commercial build-outs, HVAC, electrical, or type your exact ZIP code so you only see jobs in your driving area.</p>
+    <div class="unlock-card" id="hero-unlock-box">
+      <div id="hero-locked-view">
+        <h2>Unlock all {len(permits)} full records</h2>
+        <p>Two listings below are open samples. Join our free newsletter to unblur exact house numbers, property owners, WA L&amp;I phone numbers, intro texts, and CSV exports.</p>
+        <form id="hero-unlock-form">
+          <div class="field-group">
+            <label for="hero-email">Work email</label>
+            <input class="text-input" id="hero-email" type="email" required placeholder="you@company.com" autocomplete="email">
+          </div>
+          <div class="field-group">
+            <label for="hero-trade">Primary trade</label>
+            <select class="select-input" id="hero-trade">
+              <option value="all">All building trades</option>
+              <option value="adu">ADUs &amp; cottages</option>
+              <option value="remodel">Remodels &amp; additions</option>
+              <option value="commercial_ti">Commercial build-outs</option>
+              <option value="hvac">HVAC &amp; mechanical</option>
+              <option value="electrical">Electrical &amp; panels</option>
+              <option value="foundation">Foundation &amp; concrete</option>
+              <option value="roof">Roofing</option>
+              <option value="plumbing">Plumbing</option>
+            </select>
+          </div>
+          <button class="btn" type="submit" style="width:100%;">Unlock full access free</button>
+          <p class="unlock-fine">Free newsletter access. Opt out anytime in one click.</p>
+        </form>
       </div>
-      <div class="step-card">
-        <div class="step-num">2</div>
-        <h3>See who actually makes the call</h3>
-        <p><strong>Are you a GC or remodeler?</strong> Tap <em>No GC Hired Yet</em> to reach homeowners directly. <strong>Are you a sub?</strong> Tap <em>Has GC Phone</em> and call the builder right from your truck.</p>
-      </div>
-      <div class="step-card">
-        <div class="step-num">3</div>
-        <h3>Text from your truck or print a postcard</h3>
-        <p>Tap <em>Text GC</em> or <em>Copy Intro Script</em> to reach out in about 10 seconds. Watch builders you sub for, or print a 4&times;6 postcard already addressed to the property owner.</p>
+      <div id="hero-unlocked-view" style="display:none;">
+        <div class="unlocked-badge">Full access active</div>
+        <h2>All {len(permits)} permits unlocked</h2>
+        <p>Signed in as <strong id="hero-member-email"></strong>. Exact addresses, owner records, WA L&amp;I phones, intro scripts, and 4&times;6 postcards are open below.</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+          <button class="btn sm" id="hero-dl-btn" type="button">{DOWNLOAD_SVG} Export filtered CSV</button>
+          <button class="btn secondary sm" id="hero-switch-btn" type="button">Lock / switch email</button>
+        </div>
       </div>
     </div>
   </div>
@@ -1071,17 +1226,17 @@ def _render_interactive_index(
 
 <main id="jobs">
   <div class="wrap">
-    <div class="filter-dock" role="region" aria-label="Filter building jobs">
+    <div class="filter-dock" role="region" aria-label="Filter building permits">
       <div class="filter-row">
-        <span class="filter-label">City</span>
+        <span class="filter-label">Area</span>
         <button class="pill-btn active" data-city="" type="button">All Puget Sound</button>
         {city_pills_html}
       </div>
 
       <div class="filter-row">
-        <span class="filter-label">Who</span>
-        <button class="pill-btn special-ob" id="btn-ob" type="button">No GC Hired Yet ({ob_count})</button>
-        <button class="pill-btn special-gc" id="btn-gc" type="button">Has GC Phone to Call ({gc_phone_count})</button>
+        <span class="filter-label">Signal</span>
+        <button class="pill-btn special-ob" id="btn-ob" type="button">Owner-builder ({ob_count})</button>
+        <button class="pill-btn special-gc" id="btn-gc" type="button">GC phone on file ({gc_phone_count})</button>
         <button class="pill-btn" id="btn-greenlit" type="button">Approved / Issued ({greenlit_count})</button>
         <button class="pill-btn special-watch" id="btn-saved" type="button">Saved &amp; Watched (0)</button>
       </div>
@@ -1096,19 +1251,24 @@ def _render_interactive_index(
         <button class="pill-btn" data-trade="electrical" type="button">Electrical</button>
         <button class="pill-btn" data-trade="foundation" type="button">Foundation</button>
         <button class="pill-btn" data-trade="roof" type="button">Roofing</button>
-        <button class="pill-btn" data-trade="pre_construction" type="button">Early Planning</button>
+        <button class="pill-btn" data-trade="pre_construction" type="button">Early Land Use</button>
       </div>
 
-      <div class="filter-row" style="margin-top:14px;padding-top:14px;border-top:1px solid var(--rule);">
-        <input class="search-input" id="f-search" type="text" placeholder="Search ZIP code, street, builder, or keyword (e.g. 98115, kitchen)..." aria-label="Search jobs by ZIP code, street, or keyword">
-        <button class="btn secondary sm" id="f-reset" type="button">Clear All Filters</button>
-        <button class="btn sm" id="dl-filtered" type="button" style="margin-left:auto;">{DOWNLOAD_SVG} Download Filtered CSV ({len(permits)})</button>
+      <div class="filter-row" style="margin-top:12px;padding-top:12px;border-top:1px solid var(--rule);">
+        <input class="search-input" id="f-search" type="text" placeholder="Search ZIP code, street name, trade, or keyword..." aria-label="Search permits by ZIP code, street, or keyword">
+        <select class="sort-select" id="f-sort" aria-label="Sort permits">
+          <option value="score">Sort: Best match</option>
+          <option value="budget">Sort: Highest budget</option>
+          <option value="property">Sort: Highest property value</option>
+        </select>
+        <button class="btn secondary sm" id="f-reset" type="button">Reset</button>
+        <button class="btn sm" id="dl-filtered" type="button" style="margin-left:auto;">{LOCK_SVG} Export CSV ({len(permits)})</button>
       </div>
     </div>
 
     <div class="results-bar">
-      <div class="results-count" id="match-count">Showing {len(permits)} of {len(permits)} recent jobs</div>
-      <div style="font-size:0.84rem;color:var(--ink-soft);">Tap <strong>See all property, owner &amp; city permit details</strong> on any job for zoning, lot size, mailing address, and county tax link.</div>
+      <div class="results-count" id="match-count">Showing {len(permits)} active permits</div>
+      <div id="access-hint" style="font-size:0.84rem;color:var(--ink-soft);">Two sample records are open. Sign up above to unblur all addresses, owners, and phone numbers.</div>
     </div>
 
     <div class="jobs-grid" id="permit-ledger">
@@ -1116,55 +1276,79 @@ def _render_interactive_index(
     </div>
 
     <section class="compare-section" id="plans">
-      <h2 class="section-title">Free weekly board vs. daily 7 AM alerts</h2>
-      <p class="section-sub">The weekly board stays free. The daily plan is for crews who want new filings in their inbox before competitors check the city portals.</p>
+      <h2 class="section-title">How access works</h2>
+      <p class="section-sub">Browse the permit index free with a newsletter account, or join the Pro alert list for automated monitoring across your territory.</p>
       <div class="compare-grid">
         <div class="plan-card">
           <div>
-            <span class="tag-pill tag-city">Live now</span>
-            <h3 style="font-family:var(--serif);font-size:1.3rem;margin:10px 0 4px;">Weekly public job board</h3>
-            <div class="plan-price">$0 <span>forever, refreshed every Monday</span></div>
+            <span class="tag-pill tag-city">Newsletter access</span>
+            <h3 style="font-family:var(--serif);font-size:1.28rem;margin:10px 0 4px;">Full board access</h3>
+            <div class="plan-price">$0 <span>with email signup</span></div>
             <ul class="plan-list">
-              <li>New filings from Seattle, Bellevue, Kirkland, Tacoma, Kent, and Pierce County suburbs</li>
-              <li>County property values, lot size, zoning, and WA L&amp;I contractor phone numbers</li>
-              <li>Call GC, Text GC, Copy Intro Script, and printable 4&times;6 owner postcards</li>
-              <li>Save jobs and watch builders in your browser, plus a full Excel/CSV download</li>
+              <li>Unlocks exact street addresses, county property records, and owner mailing info across all {len(present_cities) or 3} areas</li>
+              <li>Unlocks matched Washington L&amp;I general contractor phone numbers, tap-to-call, and text scripts</li>
+              <li>Save permits, watch builders in your browser, print 4&times;6 postcards, and export filtered CSVs</li>
+              <li>Email digests of new filings matching your trade</li>
             </ul>
           </div>
-          <a class="btn secondary" href="buildfilings_puget_sound.csv" download>{DOWNLOAD_SVG} Download this week's CSV</a>
+          <button class="btn secondary js-open-unlock" type="button">Unlock with email</button>
         </div>
         <div class="plan-card pro">
           <div>
-            <span class="tag-pill tag-ob">Free during beta</span>
-            <h3 style="font-family:var(--serif);font-size:1.3rem;margin:10px 0 4px;">Daily 7 AM alerts</h3>
-            <div class="plan-price">$99 <span>/ month after beta, cancel anytime</span></div>
+            <span class="tag-pill tag-ob">Pro monitoring</span>
+            <h3 style="font-family:var(--serif);font-size:1.28rem;margin:10px 0 4px;">Territory &amp; builder alerts</h3>
+            <div class="plan-price">$99 <span>/ month, cancel anytime</span></div>
             <ul class="plan-list">
-              <li><strong>Every morning at 7 AM:</strong> new jobs for your trades and ZIP codes, with a spreadsheet attached</li>
-              <li><strong>Status-flip alerts:</strong> know the day a permit moves from review to fees due, approved, or issued</li>
-              <li><strong>Watched builders:</strong> get alerted when a GC you work with pulls a new permit</li>
-              <li><strong>Mailed postcards:</strong> one click prints and mails a 4&times;6 card to the owner's tax address</li>
+              <li><strong>Territory alerts:</strong> get notified when new permits hit your exact trades and ZIP codes</li>
+              <li><strong>Status-change alerts:</strong> catch permits the day they move from review to fees due, approved, or issued</li>
+              <li><strong>Watched builders:</strong> get notified when a GC you work with pulls a new permit</li>
+              <li><strong>Mailed postcards:</strong> print and mail 4&times;6 cards directly to owner tax addresses</li>
             </ul>
           </div>
-          <a class="btn" href="{html.escape(pro_href)}">Request early access (free in beta)</a>
+          <a class="btn" href="{html.escape(resolved_pro_cta)}">Join Pro waitlist</a>
         </div>
       </div>
     </section>
 
-    <section class="email-banner">
-      <div>
-        <h2>Want this list emailed every Monday morning?</h2>
-        <p>Tell us your trade and the ZIP codes you cover. While BuildFilings is in free Puget Sound beta, we'll email your filtered spreadsheet every Monday at no charge.</p>
-      </div>
-      <a class="btn" href="{html.escape(cta_href)}">{html.escape(cta_label)}</a>
-    </section>
-
-    <h2 class="section-title" style="margin-top:44px;">Jump straight to a city, trade, or ZIP page</h2>
-    <p class="section-sub" style="margin-bottom:14px;">Bookmark your local area to check fresh filings anytime.</p>
+    <h2 class="section-title" style="margin-top:44px;">Browse by city, trade, or ZIP code</h2>
+    <p class="section-sub" style="margin-bottom:14px;">Direct views for individual Puget Sound areas and building trades.</p>
     <div class="browse-links">{related}</div>
   </div>
 </main>
 
 {_footer_html(contact_email)}
+
+<dialog class="pc-dialog narrow" id="unlock-modal" aria-labelledby="unlock-modal-title">
+  <div class="pc-head">
+    <strong id="unlock-modal-title">Unlock all {len(permits)} permit records</strong>
+    <button class="btn ghost-light sm" id="unlock-close" type="button">Close</button>
+  </div>
+  <div class="pc-body">
+    <p style="margin:0 0 14px;font-size:0.92rem;color:var(--ink-soft);">Enter your email to reveal exact street numbers, property owners, WA L&amp;I phone numbers, intro scripts, 4&times;6 postcards, and CSV exports.</p>
+    <form id="modal-unlock-form">
+      <div class="field-group">
+        <label for="modal-email">Work email</label>
+        <input class="text-input" id="modal-email" type="email" required placeholder="you@company.com" autocomplete="email">
+      </div>
+      <div class="field-group">
+        <label for="modal-trade">Primary trade</label>
+        <select class="select-input" id="modal-trade">
+          <option value="all">All building trades</option>
+          <option value="adu">ADUs &amp; cottages</option>
+          <option value="remodel">Remodels &amp; additions</option>
+          <option value="commercial_ti">Commercial build-outs</option>
+          <option value="hvac">HVAC &amp; mechanical</option>
+          <option value="electrical">Electrical &amp; panels</option>
+          <option value="foundation">Foundation &amp; concrete</option>
+          <option value="roof">Roofing</option>
+          <option value="plumbing">Plumbing</option>
+        </select>
+      </div>
+      <button class="btn" type="submit" style="width:100%;">Unlock full access</button>
+      <p class="unlock-fine">Free newsletter signup. Unsubscribe anytime in one click.</p>
+    </form>
+  </div>
+</dialog>
 
 <dialog class="pc-dialog" id="postcard-modal" aria-labelledby="pc-modal-title">
   <div class="pc-head">
@@ -1191,7 +1375,8 @@ def _render_interactive_index(
 </dialog>
 
 <script>
-const PERMITS = {data_json};
+const RAW_PERMITS = {data_json};
+const SIGNUP_ENDPOINT = {json.dumps(signup_endpoint)};
 const PHONE_ICON = {json.dumps(PHONE_SVG)};
 const SMS_ICON = {json.dumps(SMS_SVG)};
 const COPY_ICON = {json.dumps(COPY_SVG)};
@@ -1199,6 +1384,7 @@ const MAIL_ICON = {json.dumps(MAIL_SVG)};
 const MAP_ICON = {json.dumps(MAP_SVG)};
 const DOC_ICON = {json.dumps(DOC_SVG)};
 const DL_ICON = {json.dumps(DOWNLOAD_SVG)};
+const LOCK_ICON = {json.dumps(LOCK_SVG)};
 
 function loadSet(key) {{
   try {{ return new Set(JSON.parse(localStorage.getItem(key) || "[]")); }}
@@ -1208,110 +1394,266 @@ function saveSet(key, setObj) {{
   try {{ localStorage.setItem(key, JSON.stringify(Array.from(setObj))); }}
   catch (_e) {{}}
 }}
+function decodePriv(b64) {{
+  try {{
+    const bin = atob(b64);
+    const bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
+    return JSON.parse(new TextDecoder().decode(bytes));
+  }} catch (_e) {{
+    return {{}};
+  }}
+}}
+
 const savedJobs = loadSet("bf_saved_jobs");
 const watchedGcs = loadSet("bf_watched_gcs");
-const state = {{ city: "", trade: "", ob: false, gc: false, greenlit: false, savedOnly: false, q: "" }};
-let CURRENT = PERMITS.slice();
+let memberEmail = "";
+try {{ memberEmail = (localStorage.getItem("bf_member_email") || "").trim(); }} catch (_e) {{}}
+const privCache = new Map();
+
+function getPriv(p) {{
+  if (p.open) return p.open;
+  if (!memberEmail) return null;
+  if (!privCache.has(p.key)) privCache.set(p.key, decodePriv(p.priv));
+  return privCache.get(p.key);
+}}
+
+const state = {{ city: "", trade: "", ob: false, gc: false, greenlit: false, savedOnly: false, sort: "score", q: "" }};
+let CURRENT = RAW_PERMITS.slice();
 let activePostcardPermit = null;
 
+function esc(s) {{
+  return String(s || "").replace(/[&<>"']/g, c => ({{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}}[c]));
+}}
+function fmtMoney(n) {{
+  return n > 0 ? "$" + Number(n).toLocaleString("en-US") : "Unlisted";
+}}
 function isWatchedContractor(p) {{
-  if (!p.contractor || p.owner_builder) return false;
-  const low = p.contractor.toLowerCase();
+  const priv = getPriv(p);
+  if (!priv || !priv.contractor || p.owner_builder) return false;
+  const low = priv.contractor.toLowerCase();
   for (const w of watchedGcs) {{
     if (w && low.includes(w.toLowerCase())) return true;
   }}
   return false;
 }}
 function isSavedOrWatched(p) {{
-  return savedJobs.has(p.id) || isWatchedContractor(p);
+  return savedJobs.has(p.key) || isWatchedContractor(p);
 }}
 function updateSavedPillCount() {{
   const btn = document.getElementById("btn-saved");
-  if (btn) btn.textContent = "Saved & Watched (" + PERMITS.filter(isSavedOrWatched).length + ")";
-}}
-
-function esc(s) {{
-  return String(s || "").replace(/[&<>"']/g, c => ({{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}}[c]));
-}}
-function fmtMoney(n) {{
-  return n > 0 ? "$" + Number(n).toLocaleString("en-US") : "Not listed";
+  if (btn) btn.textContent = "Saved & Watched (" + RAW_PERMITS.filter(isSavedOrWatched).length + ")";
 }}
 function badgeFor(p) {{
-  if (p.owner_builder) return ["type-ob", "tag-ob", "Homeowner — No GC Hired Yet"];
-  if (p.gc_phone) return ["type-gc", "tag-gc", "GC Phone Ready to Call"];
-  if ((p.tags || []).includes("pre_construction")) return ["type-plan", "tag-inv", "Early Planning Stage"];
-  if (p.absentee_owner) return ["type-plan", "tag-inv", "Off-Site / Investor Owner"];
-  return ["", "tag-city", "Active City Filing"];
+  if (p.owner_builder) return ["type-ob", "tag-ob", "Owner-builder (no GC)"];
+  if (p.has_gc_phone) return ["type-gc", "tag-gc", "GC phone on file"];
+  if ((p.tags || []).includes("pre_construction")) return ["type-plan", "tag-inv", "Early land use"];
+  if (p.absentee_owner) return ["type-plan", "tag-inv", "Off-site owner"];
+  return ["", "tag-city", "Active permit"];
+}}
+
+function syncUnlockUI() {{
+  const unlocked = Boolean(memberEmail);
+  document.getElementById("hero-locked-view").style.display = unlocked ? "none" : "block";
+  document.getElementById("hero-unlocked-view").style.display = unlocked ? "block" : "none";
+  const emEl = document.getElementById("hero-member-email");
+  if (emEl) emEl.textContent = memberEmail;
+  const navBtn = document.getElementById("nav-unlock-btn");
+  if (navBtn) {{
+    navBtn.classList.toggle("is-unlocked", unlocked);
+    navBtn.innerHTML = unlocked ? ("Unlocked: " + esc(memberEmail)) : (LOCK_ICON + " Unlock full access");
+  }}
+  const hint = document.getElementById("access-hint");
+  if (hint) {{
+    hint.textContent = unlocked
+      ? "Full access unlocked. Click Permit & property details on any listing for zoning, lot size, and county tax links."
+      : "Two sample records are open. Sign up with your email to unblur exact addresses, owners, and WA L&I phones.";
+  }}
+}}
+
+function openUnlockModal() {{
+  const dlg = document.getElementById("unlock-modal");
+  if (dlg && typeof dlg.showModal === "function") {{
+    dlg.showModal();
+    const inp = document.getElementById("modal-email");
+    if (inp) inp.focus();
+  }}
+}}
+
+function handleNewsletterUnlock(emailVal, tradeVal) {{
+  const clean = String(emailVal || "").trim().toLowerCase();
+  if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(clean)) return false;
+  memberEmail = clean;
+  try {{
+    localStorage.setItem("bf_member_email", clean);
+    if (tradeVal && tradeVal !== "all") localStorage.setItem("bf_member_trade", tradeVal);
+  }} catch (_e) {{}}
+  if (SIGNUP_ENDPOINT) {{
+    try {{
+      fetch(SIGNUP_ENDPOINT, {{
+        method: "POST",
+        headers: {{ "Content-Type": "application/json", "Accept": "application/json" }},
+        body: JSON.stringify({{
+          email: clean,
+          trade: tradeVal || "all",
+          source: "BuildFilings Live Index",
+          _subject: "New BuildFilings newsletter signup (" + clean + ")",
+          _captcha: "false"
+        }})
+      }}).catch(() => {{}});
+    }} catch (_e) {{}}
+  }}
+  const dlg = document.getElementById("unlock-modal");
+  if (dlg && dlg.open) dlg.close();
+  syncUnlockUI();
+  applyFilters();
+  return true;
 }}
 
 function render(rows) {{
-  rows = rows.slice().sort((a, b) => (isWatchedContractor(b) - isWatchedContractor(a)) || (savedJobs.has(b.id) - savedJobs.has(a.id)));
+  const unlocked = Boolean(memberEmail);
+  rows = rows.slice().sort((a, b) => {{
+    if (!unlocked) {{
+      const sa = a.sample ? 1 : 0;
+      const sb = b.sample ? 1 : 0;
+      if (sa !== sb) return sb - sa;
+    }}
+    const wa = isWatchedContractor(a) ? 1 : 0;
+    const wb = isWatchedContractor(b) ? 1 : 0;
+    if (wa !== wb) return wb - wa;
+    const sva = savedJobs.has(a.key) ? 1 : 0;
+    const svb = savedJobs.has(b.key) ? 1 : 0;
+    if (sva !== svb) return svb - sva;
+    if (state.sort === "budget") return (b.valuation - a.valuation) || (b.assessed_value - a.assessed_value);
+    if (state.sort === "property") return (b.assessed_value - a.assessed_value) || (b.valuation - a.valuation);
+    return (b.lead_score - a.lead_score) || (b.valuation - a.valuation);
+  }});
   CURRENT = rows;
   updateSavedPillCount();
   const el = document.getElementById("permit-ledger");
   const mc = document.getElementById("match-count");
   const dl = document.getElementById("dl-filtered");
-  mc.textContent = "Showing " + rows.length + " of " + PERMITS.length + " recent jobs";
-  dl.innerHTML = DL_ICON + " Download Filtered CSV (" + rows.length + ")";
+  if (unlocked) {{
+    mc.textContent = "Showing " + rows.length + " of " + RAW_PERMITS.length + " active permits";
+    dl.innerHTML = DL_ICON + " Export CSV (" + rows.length + ")";
+  }} else {{
+    const openCount = rows.filter(r => r.sample).length;
+    const lockedCount = rows.length - openCount;
+    mc.textContent = "Showing " + rows.length + " active permits (" + openCount + " open, " + lockedCount + " locked)";
+    dl.innerHTML = LOCK_ICON + " Unlock CSV (" + rows.length + ")";
+  }}
   if (!rows.length) {{
-    el.innerHTML = '<div class="job-card"><strong>No jobs matched those filters.</strong><p class="job-desc" style="margin-top:6px;">Try tapping <em>Clear All Filters</em> above or widening your ZIP code search.</p></div>';
+    el.innerHTML = '<div class="job-card"><strong>No permits matched those filters.</strong><p class="job-desc" style="margin-top:6px;">Click Reset above or broaden your ZIP or trade filter.</p></div>';
     return;
   }}
+
   el.innerHTML = rows.map((p, idx) => {{
     const [cardCls, badgeCls, badgeLabel] = badgeFor(p);
     const loc = (p.city + " " + p.zip).trim();
-    const watched = isWatchedContractor(p);
-    const saved = savedJobs.has(p.id);
-    const actions = [];
-    if (p.gc_phone) {{
-      const who = p.gc_principal ? " (" + esc(p.gc_principal) + ")" : "";
-      actions.push('<a class="btn call sm" href="tel:' + esc(p.gc_phone) + '">' + PHONE_ICON + ' Call ' + esc(p.gc_phone) + who + '</a>');
+    const priv = getPriv(p);
+    const isOpen = Boolean(priv);
+    const saved = savedJobs.has(p.key);
+    const stagePill = (p.greenlit && p.status) ? '<span class="tag-pill tag-flip">' + esc(p.status) + '</span>' : '';
+
+    if (!isOpen) {{
+      const chips = ['<span class="shield-chip">' + LOCK_ICON + ' Address: <span class="blur-mask">14208</span> ' + esc(p.masked_address) + '</span>'];
+      if (p.has_gc_phone) {{
+        chips.push('<span class="shield-chip">' + PHONE_ICON + ' ' + esc(p.masked_phone) + '</span>');
+      }} else if (p.owner_builder) {{
+        chips.push('<span class="shield-chip">' + LOCK_ICON + ' Owner &amp; mailing address hidden</span>');
+      }} else {{
+        chips.push('<span class="shield-chip">' + LOCK_ICON + ' Permit link &amp; contacts hidden</span>');
+      }}
+      const metaBits = [];
+      if (p.lot_sqft > 0) metaBits.push("Lot: " + Number(p.lot_sqft).toLocaleString("en-US") + " sq ft");
+      if (p.zoning) metaBits.push("Zone: " + esc(p.zoning));
+      const metaLine = metaBits.length ? '<div style="font-size:0.83rem;color:var(--ink-soft);margin-top:8px;">' + metaBits.join(" &middot; ") + '</div>' : '';
+
+      return '<article class="job-card ' + cardCls + ' is-shielded">'
+        + '<div class="job-top">'
+        +   '<div class="job-badges">'
+        +     '<span class="tag-pill ' + badgeCls + '">' + badgeLabel + '</span>'
+        +     stagePill
+        +     '<span class="tag-pill tag-city">' + esc(loc) + '</span>'
+        +   '</div>'
+        +   '<span class="job-stage">' + esc(p.status) + '</span>'
+        + '</div>'
+        + '<div class="job-body">'
+        +   '<div>'
+        +     '<h3 class="job-title">' + esc(p.masked_title) + '</h3>'
+        +     '<p class="job-why">' + esc(p.masked_why) + '</p>'
+        +     '<p class="job-desc">' + esc(p.masked_summary) + '</p>'
+        +     metaLine
+        +   '</div>'
+        +   '<div class="money-box">'
+        +     '<div class="money-row"><span>Estimated Job Budget</span><strong>' + fmtMoney(p.valuation) + '</strong></div>'
+        +     '<div class="money-row"><span>Property Value (County Tax)</span><strong>' + fmtMoney(p.assessed_value) + '</strong></div>'
+        +   '</div>'
+        + '</div>'
+        + '<div class="shield-bar">'
+        +   '<div class="shield-items">' + chips.join("") + '</div>'
+        +   '<div style="display:flex;gap:8px;flex-wrap:wrap;">'
+        +     '<button class="btn secondary sm js-save-job" type="button" data-key="' + esc(p.key) + '">' + (saved ? 'Saved &#10003;' : 'Save') + '</button>'
+        +     '<button class="btn sm js-open-unlock" type="button">' + LOCK_ICON + ' Unlock full record</button>'
+        +   '</div>'
+        + '</div>'
+        + '</article>';
     }}
-    if (p.sms_url) {{
-      actions.push('<a class="btn secondary sm" href="' + esc(p.sms_url) + '">' + SMS_ICON + ' Text GC</a>');
+
+    const watched = isWatchedContractor(p);
+    const actions = [];
+    if (priv.gc_phone) {{
+      const who = priv.gc_principal ? " (" + esc(priv.gc_principal) + ")" : "";
+      actions.push('<a class="btn call sm" href="tel:' + esc(priv.gc_phone) + '">' + PHONE_ICON + ' Call ' + esc(priv.gc_phone) + who + '</a>');
+    }}
+    if (priv.sms_url) {{
+      actions.push('<a class="btn secondary sm" href="' + esc(priv.sms_url) + '">' + SMS_ICON + ' Text GC</a>');
     }}
     actions.push('<button class="btn secondary sm js-copy-script" type="button" data-idx="' + idx + '">' + COPY_ICON + ' Copy Intro Script</button>');
-    if (p.address || p.mailing_address) {{
+    if (priv.address || priv.mailing_address) {{
       actions.push('<button class="btn secondary sm js-open-postcard" type="button" data-idx="' + idx + '">' + MAIL_ICON + ' Preview 4&times;6 Postcard</button>');
     }}
-    if (p.contractor && !p.owner_builder) {{
-      actions.push('<button class="btn secondary sm js-watch-gc" type="button" data-gc="' + esc(p.contractor) + '">' + (watched ? 'Watching Builder &#10003;' : '+ Watch Builder') + '</button>');
+    if (priv.contractor && !p.owner_builder) {{
+      actions.push('<button class="btn secondary sm js-watch-gc" type="button" data-gc="' + esc(priv.contractor) + '">' + (watched ? 'Watching Builder &#10003;' : '+ Watch Builder') + '</button>');
     }}
-    actions.push('<button class="btn secondary sm js-save-job" type="button" data-id="' + esc(p.id) + '">' + (saved ? 'Saved &#10003;' : 'Save Job') + '</button>');
-    if (p.maps_url) {{
-      actions.push('<a class="btn secondary sm" href="' + esc(p.maps_url) + '" target="_blank" rel="noopener">' + MAP_ICON + ' Street View / Map</a>');
+    actions.push('<button class="btn secondary sm js-save-job" type="button" data-key="' + esc(p.key) + '">' + (saved ? 'Saved &#10003;' : 'Save Job') + '</button>');
+    if (priv.maps_url) {{
+      actions.push('<a class="btn secondary sm" href="' + esc(priv.maps_url) + '" target="_blank" rel="noopener">' + MAP_ICON + ' Street View</a>');
     }}
-    actions.push('<a class="btn secondary sm" href="' + esc(p.url || "#") + '" target="_blank" rel="noopener">' + DOC_ICON + ' Official City Permit</a>');
+    actions.push('<a class="btn secondary sm" href="' + esc(priv.url || "#") + '" target="_blank" rel="noopener">' + DOC_ICON + ' City Permit</a>');
 
     const details = [];
-    if (p.id) details.push(["Permit Number", esc(p.id)]);
+    if (priv.id) details.push(["Permit Number", esc(priv.id)]);
     if (p.status) details.push(["City Status", esc(p.status)]);
-    if (p.address) details.push(["Job Site Address", esc((p.address + ", " + p.city + " " + p.zip).trim())]);
-    if (p.owner_name) details.push(["Property Owner", esc(p.owner_name)]);
-    if (p.contractor) details.push(["Listed Contractor / Applicant", esc(p.contractor)]);
-    if (p.gc_license) details.push(["WA L&I License #", esc(p.gc_license)]);
-    if (p.mailing_address) details.push(["Owner Tax Mailing Address", esc(p.mailing_address)]);
+    if (priv.address) details.push(["Job Site Address", esc((priv.address + ", " + p.city + " " + p.zip).trim())]);
+    if (priv.owner_name) details.push(["Property Owner", esc(priv.owner_name)]);
+    if (priv.contractor) details.push(["Listed Contractor / Applicant", esc(priv.contractor)]);
+    if (priv.gc_license) details.push(["WA L&I License #", esc(priv.gc_license)]);
+    if (priv.mailing_address) details.push(["Owner Tax Mailing Address", esc(priv.mailing_address)]);
     if (p.lot_sqft > 0) details.push(["Lot Size", Number(p.lot_sqft).toLocaleString("en-US") + " sq ft"]);
     if (p.zoning) details.push(["Zoning Code", esc(p.zoning)]);
     if (p.present_use) details.push(["Property Type", esc(p.present_use)]);
-    if (p.nice_tags) details.push(["Matched Trades", esc(p.nice_tags)]);
-    if (p.assessor_url) details.push(["County Tax Record", '<a href="' + esc(p.assessor_url) + '" target="_blank" rel="noopener">Open County Assessor Page</a>']);
+    if (p.nice_tags) details.push(["Trades", esc(p.nice_tags)]);
+    if (priv.assessor_url) details.push(["County Tax Record", '<a href="' + esc(priv.assessor_url) + '" target="_blank" rel="noopener">Open County Assessor</a>']);
+
+    const sampleBadge = (!unlocked && p.sample) ? '<span class="tag-pill tag-sample">Open sample</span>' : '';
+    const watchBadge = watched ? '<span class="tag-pill tag-watch">Watched Builder</span>' : '';
 
     return '<article class="job-card ' + cardCls + '">'
       + '<div class="job-top">'
       +   '<div class="job-badges">'
+      +     sampleBadge
       +     '<span class="tag-pill ' + badgeCls + '">' + badgeLabel + '</span>'
-      +     (watched ? '<span class="tag-pill tag-watch">Watched Builder</span>' : '')
-      +     (p.greenlit && p.status ? '<span class="tag-pill tag-flip">Stage: ' + esc(p.status) + '</span>' : '')
+      +     watchBadge
+      +     stagePill
       +     '<span class="tag-pill tag-city">' + esc(loc) + '</span>'
       +   '</div>'
-      +   '<span class="job-date">Filed ' + esc(p.filed) + '</span>'
+      +   '<span class="job-stage">' + esc(p.status) + '</span>'
       + '</div>'
       + '<div class="job-body">'
       +   '<div>'
-      +     '<h3 class="job-title"><a href="' + esc(p.url || "#") + '" target="_blank" rel="noopener">' + esc(p.title) + '</a></h3>'
-      +     '<p class="job-why">' + esc(p.why) + '</p>'
-      +     '<p class="job-desc">' + esc(p.summary) + '</p>'
+      +     '<h3 class="job-title"><a href="' + esc(priv.url || "#") + '" target="_blank" rel="noopener">' + esc(priv.title) + '</a></h3>'
+      +     '<p class="job-why">' + esc(priv.why) + '</p>'
+      +     '<p class="job-desc">' + esc(priv.summary) + '</p>'
       +   '</div>'
       +   '<div class="money-box">'
       +     '<div class="money-row"><span>Estimated Job Budget</span><strong>' + fmtMoney(p.valuation) + '</strong></div>'
@@ -1320,24 +1662,25 @@ function render(rows) {{
       + '</div>'
       + '<div class="job-actions">' + actions.join("") + '</div>'
       + '<details class="more-details">'
-      +   '<summary>See all property, owner &amp; city permit details</summary>'
+      +   '<summary>Permit &amp; property details</summary>'
       +   '<div class="detail-grid">' + details.map(([k,v]) => '<div class="detail-item"><span>' + k + '</span><strong>' + v + '</strong></div>').join("") + '</div>'
       + '</details>'
       + '</article>';
   }}).join("");
 
+  el.querySelectorAll(".js-open-unlock").forEach(btn => btn.addEventListener("click", openUnlockModal));
   el.querySelectorAll(".js-copy-script").forEach(btn => {{
     btn.addEventListener("click", () => {{
-      const p = rows[Number(btn.dataset.idx)];
-      if (p && navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(p.outreach_script || "");
+      const priv = getPriv(rows[Number(btn.dataset.idx)]);
+      if (priv && navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(priv.outreach_script || "");
       btn.textContent = "Copied Intro Script";
       setTimeout(() => {{ btn.innerHTML = COPY_ICON + " Copy Intro Script"; }}, 1800);
     }});
   }});
   el.querySelectorAll(".js-save-job").forEach(btn => {{
     btn.addEventListener("click", () => {{
-      const id = btn.dataset.id;
-      if (savedJobs.has(id)) savedJobs.delete(id); else savedJobs.add(id);
+      const key = btn.dataset.key;
+      if (savedJobs.has(key)) savedJobs.delete(key); else savedJobs.add(key);
       saveSet("bf_saved_jobs", savedJobs);
       applyFilters();
     }});
@@ -1365,23 +1708,25 @@ function render(rows) {{
 function renderPostcardPreview() {{
   const p = activePostcardPermit;
   if (!p) return;
+  const priv = getPriv(p);
+  if (!priv) return;
   const co = (document.getElementById("pc-sender-name").value || "Local Licensed Contractor").trim();
   const contact = (document.getElementById("pc-sender-contact").value || "(206) 555-0199").trim();
   try {{ localStorage.setItem("bf_sender_co", co); localStorage.setItem("bf_sender_contact", contact); }} catch (_e) {{}}
-  const owner = p.owner_name || "Current Property Owner";
-  const site = p.address || p.title;
-  const mailTo = p.mailing_address || (p.address + ", " + p.city + ", WA " + p.zip).trim();
+  const owner = priv.owner_name || "Current Property Owner";
+  const site = priv.address || priv.title;
+  const mailTo = priv.mailing_address || (priv.address + ", " + p.city + ", WA " + p.zip).trim();
   document.getElementById("pc-preview-mount").innerHTML =
     '<div class="pc-card-preview" style="background:#102A23;color:#FFFDF9;padding:22px;">'
-    + '<div style="color:#F4C4A8;font-size:12px;font-weight:700;">A local ' + esc(p.city || "Puget Sound") + ' crew</div>'
+    + '<div style="color:#F4C4A8;font-size:12px;font-weight:700;">Local ' + esc(p.city || "Puget Sound") + ' builder</div>'
     + '<div style="font-family:var(--serif);font-size:1.3rem;font-weight:700;margin:8px 0 10px;">Planning work at ' + esc(site) + '?</div>'
-    + '<p style="margin:0 0 14px;font-size:0.88rem;color:rgba(255,253,249,0.86);">We saw the recent permit filing for your property. We are a licensed crew working nearby and can give you a clear second quote or take on a phase you have not booked yet.</p>'
-    + '<div style="background:#C84B1F;display:inline-block;padding:7px 12px;border-radius:6px;font-size:0.84rem;font-weight:700;">' + esc(co) + ' &middot; ' + esc(contact) + '</div>'
+    + '<p style="margin:0 0 14px;font-size:0.88rem;color:rgba(255,253,249,0.86);">We saw the permit filing for your property. We are a licensed crew working nearby and can give you a clear second quote or take on a phase you have not booked yet.</p>'
+    + '<div style="background:#C84B1F;display:inline-block;padding:7px 12px;border-radius:6px;font-size:0.84rem;font-weight:700;">' + esc(co) + ' | ' + esc(contact) + '</div>'
     + '</div>'
     + '<div class="pc-card-preview" style="padding:20px;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;">'
     +   '<div style="flex:1 1 240px;font-size:0.85rem;border-right:1px solid var(--rule);padding-right:14px;">'
     +     '<p style="margin:0 0 8px;"><strong>Hi ' + esc(owner) + ',</strong></p>'
-    +     '<p style="margin:0 0 10px;">Saw the permit filing at <strong>' + esc(site) + '</strong>. Reach out anytime if you would like a comparison quote.</p>'
+    +     '<p style="margin:0 0 10px;">Saw the permit filing at <strong>' + esc(site) + '</strong>. Reach out anytime if you want a comparison quote.</p>'
     +     '<p style="margin:0;color:var(--ink-soft);"><strong>' + esc(co) + '</strong><br>' + esc(contact) + '</p>'
     +   '</div>'
     +   '<div style="flex:0 0 210px;display:flex;flex-direction:column;justify-content:space-between;">'
@@ -1403,28 +1748,80 @@ function openPostcardModal(p) {{
   const dlg = document.getElementById("postcard-modal");
   if (dlg && typeof dlg.showModal === "function") dlg.showModal();
 }}
+
+function exportFilteredCsv() {{
+  if (!memberEmail) {{
+    openUnlockModal();
+    return;
+  }}
+  const cols = ["city","zip","status","title","owner_builder","owner_name","contractor","gc_phone","gc_principal","gc_license","address","mailing_address","valuation","assessed_value","lot_sqft","zoning","nice_tags","outreach_script","url","assessor_url","maps_url"];
+  const csvCell = v => {{
+    const s = String(v == null ? "" : v);
+    return /[",\\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+  }};
+  const lines = [cols.join(",")].concat(CURRENT.map(p => {{
+    const priv = getPriv(p) || {{}};
+    const merged = Object.assign({{}}, p, priv);
+    return cols.map(c => csvCell(merged[c])).join(",");
+  }}));
+  const blob = new Blob([lines.join("\\n")], {{type:"text/csv;charset=utf-8"}});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "buildfilings_permits.csv";
+  a.click();
+  URL.revokeObjectURL(a.href);
+}}
+
+function applyFilters() {{
+  const q = state.q.trim().toLowerCase();
+  render(RAW_PERMITS.filter(p => {{
+    if (state.city && p.city !== state.city) return false;
+    if (state.trade && !(p.tags || []).includes(state.trade)) return false;
+    if (state.ob && !p.owner_builder) return false;
+    if (state.gc && !p.has_gc_phone) return false;
+    if (state.greenlit && !p.greenlit) return false;
+    if (state.savedOnly && !isSavedOrWatched(p)) return false;
+    if (q) {{
+      const priv = getPriv(p);
+      const hayParts = [p.city, p.zip, p.masked_address, p.masked_title, p.masked_summary, p.nice_tags, p.status];
+      if (priv) hayParts.push(priv.address, priv.title, priv.owner_name, priv.contractor, priv.gc_principal, priv.summary);
+      if (!hayParts.join(" ").toLowerCase().includes(q)) return false;
+    }}
+    return true;
+  }}));
+}}
+
+document.getElementById("hero-unlock-form").addEventListener("submit", e => {{
+  e.preventDefault();
+  handleNewsletterUnlock(document.getElementById("hero-email").value, document.getElementById("hero-trade").value);
+}});
+document.getElementById("modal-unlock-form").addEventListener("submit", e => {{
+  e.preventDefault();
+  handleNewsletterUnlock(document.getElementById("modal-email").value, document.getElementById("modal-trade").value);
+}});
+document.getElementById("nav-unlock-btn").addEventListener("click", () => {{
+  if (memberEmail) {{
+    document.getElementById("jobs").scrollIntoView({{ behavior: "smooth" }});
+  }} else {{
+    openUnlockModal();
+  }}
+}});
+document.getElementById("hero-switch-btn").addEventListener("click", () => {{
+  memberEmail = "";
+  privCache.clear();
+  try {{ localStorage.removeItem("bf_member_email"); }} catch (_e) {{}}
+  syncUnlockUI();
+  applyFilters();
+}});
+document.getElementById("hero-dl-btn").addEventListener("click", exportFilteredCsv);
+document.getElementById("dl-filtered").addEventListener("click", exportFilteredCsv);
+document.querySelectorAll(".js-open-unlock").forEach(btn => btn.addEventListener("click", openUnlockModal));
+document.getElementById("unlock-close").addEventListener("click", () => document.getElementById("unlock-modal").close());
 document.getElementById("pc-sender-name").addEventListener("input", renderPostcardPreview);
 document.getElementById("pc-sender-contact").addEventListener("input", renderPostcardPreview);
 document.getElementById("pc-close").addEventListener("click", () => document.getElementById("postcard-modal").close());
 document.getElementById("pc-cancel").addEventListener("click", () => document.getElementById("postcard-modal").close());
 document.getElementById("pc-print").addEventListener("click", () => window.print());
-
-function applyFilters() {{
-  const q = state.q.trim().toLowerCase();
-  render(PERMITS.filter(p => {{
-    if (state.city && p.city !== state.city) return false;
-    if (state.trade && !(p.tags || []).includes(state.trade)) return false;
-    if (state.ob && !p.owner_builder) return false;
-    if (state.gc && !p.gc_phone) return false;
-    if (state.greenlit && !p.greenlit) return false;
-    if (state.savedOnly && !isSavedOrWatched(p)) return false;
-    if (q) {{
-      const hay = [p.city, p.zip, p.address, p.title, p.summary, p.owner_name, p.contractor, p.gc_principal, p.nice_tags].join(" ").toLowerCase();
-      if (!hay.includes(q)) return false;
-    }}
-    return true;
-  }}));
-}}
 
 document.querySelectorAll("[data-city]").forEach(btn => {{
   btn.addEventListener("click", () => {{
@@ -1466,32 +1863,25 @@ document.getElementById("f-search").addEventListener("input", e => {{
   state.q = e.target.value;
   applyFilters();
 }});
+document.getElementById("f-sort").addEventListener("change", e => {{
+  state.sort = e.target.value;
+  applyFilters();
+}});
 document.getElementById("f-reset").addEventListener("click", () => {{
-  state.city = ""; state.trade = ""; state.ob = false; state.gc = false; state.greenlit = false; state.savedOnly = false; state.q = "";
-  document.getElementById("btn-greenlit").classList.remove("active");
-  document.getElementById("btn-saved").classList.remove("active");
+  state.city = ""; state.trade = ""; state.ob = false; state.gc = false; state.greenlit = false; state.savedOnly = false; state.sort = "score"; state.q = "";
   document.querySelectorAll("[data-city]").forEach(b => b.classList.toggle("active", b.dataset.city === ""));
   document.querySelectorAll("[data-trade]").forEach(b => b.classList.toggle("active", b.dataset.trade === ""));
   document.getElementById("btn-ob").classList.remove("active");
   document.getElementById("btn-gc").classList.remove("active");
+  document.getElementById("btn-greenlit").classList.remove("active");
+  document.getElementById("btn-saved").classList.remove("active");
   document.getElementById("f-search").value = "";
+  document.getElementById("f-sort").value = "score";
   applyFilters();
 }});
-function csvCell(v) {{
-  const s = String(v == null ? "" : v);
-  return /[",\\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
-}}
-document.getElementById("dl-filtered").addEventListener("click", () => {{
-  const cols = ["city","zip","filed","status","title","owner_builder","owner_name","contractor","gc_phone","gc_principal","gc_license","address","mailing_address","valuation","assessed_value","lot_sqft","zoning","nice_tags","why","outreach_script","url","assessor_url","maps_url"];
-  const lines = [cols.join(",")].concat(CURRENT.map(r => cols.map(c => csvCell(r[c])).join(",")));
-  const blob = new Blob([lines.join("\\n")], {{type:"text/csv;charset=utf-8"}});
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = "buildfilings_jobs_{today_iso}.csv";
-  a.click();
-  URL.revokeObjectURL(a.href);
-}});
-render(PERMITS);
+
+syncUnlockUI();
+render(RAW_PERMITS);
 </script>
 </body>
 </html>
@@ -1511,24 +1901,29 @@ def _render_subpage(
     cta_url: str = "",
     contact_email: str = "",
 ) -> str:
-    today = datetime.now(timezone.utc).strftime("%B %d, %Y")
-    today_iso = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     total_val = sum(float(p.get("valuation") or 0) for p in permits)
     json_ld = json.dumps({
         "@context": "https://schema.org",
-        "@type": "Dataset",
+        "@type": "CollectionPage",
         "name": title,
         "description": description,
-        "dateModified": today_iso,
         "url": f"{base_url.rstrip('/')}/{canonical_file}",
-        "creator": {"@type": "Organization", "name": "BuildFilings"},
     })
-    cards = [_job_card_html(p) for p in permits[:30]]
+    sample_ids = _pick_sample_ids(permits, count=2)
+    ordered = sorted(permits, key=lambda p: 0 if str(p.get("id") or "") in sample_ids else 1)
+    cards = [
+        _job_card_html(
+            p,
+            locked=(str(p.get("id") or "") not in sample_ids),
+            is_sample=(str(p.get("id") or "") in sample_ids),
+            unlock_href="index.html#unlock",
+        )
+        for p in ordered[:30]
+    ]
     related = "".join(
         f'<a class="browse-chip" href="{html.escape(href)}">{html.escape(label)}</a>'
         for href, label in nav_links[:18]
     )
-    cta_href, cta_label = _render_cta_href(cta_url, contact_email)
 
     return f"""<!doctype html>
 <html lang="en">
@@ -1543,15 +1938,15 @@ def _render_subpage(
 <style>{SHARED_CSS}</style>
 </head>
 <body>
-{_header_html(contact_email, cta_url)}
+{_header_html(is_index=False)}
 <section class="hero-band" style="padding:32px 0 36px;">
   <div class="wrap">
-    <div class="hero-kicker"><a href="index.html" style="color:#F4C4A8;">All Puget Sound Jobs</a> &middot; Updated {today}</div>
-    <h1 style="font-size:clamp(1.7rem,3.4vw,2.45rem);">{html.escape(heading)}</h1>
-    <p class="hero-sub" style="margin-bottom:18px;">{html.escape(intro)} Showing {len(permits)} active jobs totaling ${total_val:,.0f} in estimated budgets.</p>
-    <div class="hero-actions">
-      <a class="btn" href="index.html#jobs">Open Interactive Filter</a>
-      <a class="btn ghost-light" href="buildfilings_puget_sound.csv" download>{DOWNLOAD_SVG} Download Full CSV (Free)</a>
+    <div class="live-pill"><span class="live-dot" aria-hidden="true"></span><a href="index.html" style="color:#D1F0E0;text-decoration:none;">All Puget Sound permits</a></div>
+    <h1 style="font-size:clamp(1.7rem,3.4vw,2.4rem);">{html.escape(heading)}</h1>
+    <p class="hero-sub" style="margin-bottom:18px;">{html.escape(intro)} {len(permits)} active filings totaling ${total_val:,.0f} in listed project value.</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;">
+      <a class="btn" href="index.html#unlock">{LOCK_SVG} Unlock full addresses &amp; phones</a>
+      <a class="btn ghost-light" href="index.html#jobs">Open live filter</a>
     </div>
   </div>
 </section>
@@ -1560,13 +1955,6 @@ def _render_subpage(
     <div class="jobs-grid">
       {"".join(cards) if cards else '<div class="job-card">No active permits matched this area right now.</div>'}
     </div>
-    <section class="email-banner">
-      <div>
-        <h2>Want fresh jobs like these emailed every Monday?</h2>
-        <p>Free during our Puget Sound beta. Tell us your trade and target ZIP codes.</p>
-      </div>
-      <a class="btn" href="{html.escape(cta_href)}">{html.escape(cta_label)}</a>
-    </section>
     <h2 class="section-title" style="margin-top:40px;">Other Puget Sound areas &amp; trades</h2>
     <div class="browse-links">{related}</div>
   </div>
@@ -1576,9 +1964,7 @@ def _render_subpage(
 document.querySelectorAll(".copy-script-btn").forEach(function(btn) {{
   btn.addEventListener("click", function() {{
     var txt = btn.getAttribute("data-script") || "";
-    if (navigator.clipboard && navigator.clipboard.writeText) {{
-      navigator.clipboard.writeText(txt);
-    }}
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt);
     var prev = btn.innerHTML;
     btn.textContent = "Copied Intro Script";
     setTimeout(function() {{ btn.innerHTML = prev; }}, 1800);
@@ -1601,7 +1987,7 @@ def _render_legal_page(title: str, heading: str, body_html: str, contact_email: 
 <style>{SHARED_CSS}</style>
 </head>
 <body>
-{_header_html(contact_email)}
+{_header_html(is_index=False)}
 <main>
   <div class="wrap">
     <h1 class="section-title" style="font-size:2rem;margin-bottom:18px;">{html.escape(heading)}</h1>
@@ -1615,7 +2001,7 @@ def _render_legal_page(title: str, heading: str, body_html: str, contact_email: 
 
 
 def ping_indexnow(base_url: str, urls: list[str], key: str) -> bool:
-    """Notify Bing / IndexNow search engines immediately after weekly SEO rebuild."""
+    """Notify Bing / IndexNow search engines after rebuilding public pages."""
     key = (key or "").strip()
     if not key or not urls:
         return False
@@ -1650,9 +2036,14 @@ def build_seo_site(
     ping_search: bool = False,
     contact_email: str = "",
 ) -> list[Path]:
-    """Generate interactive index.html, CSV download, legal pages, city/trade/ZIP pages, sitemap.xml, and robots.txt."""
+    """Generate interactive shielded index.html, legal pages, city/trade/ZIP pages, sitemap.xml, and robots.txt."""
     out_dir.mkdir(parents=True, exist_ok=True)
     contact = (contact_email or get_settings().admin_email or "").strip()
+
+    # Remove any legacy unshielded public CSV so visitors unlock via the newsletter gate
+    legacy_csv = out_dir / "buildfilings_puget_sound.csv"
+    if legacy_csv.exists():
+        legacy_csv.unlink()
 
     by_city: dict[str, list[dict]] = defaultdict(list)
     by_city_zip: dict[tuple[str, str], list[dict]] = defaultdict(list)
@@ -1670,8 +2061,8 @@ def build_seo_site(
         pages_spec.append(
             (
                 f"{_slug(city)}-building-permits.html",
-                f"{city} WA Building Jobs & Permits | BuildFilings",
-                f"Fresh building jobs in {city}",
+                f"{city} WA Building Permits | BuildFilings",
+                f"Active building permits in {city}",
                 city_permits,
             )
         )
@@ -1681,7 +2072,7 @@ def build_seo_site(
                 pages_spec.append(
                     (
                         f"{_slug(city)}-{_slug(trade_key)}-permits.html",
-                        f"{city} {trade_label} Jobs | BuildFilings",
+                        f"{city} {trade_label} Permits | BuildFilings",
                         f"{city}: {trade_label}",
                         matched,
                     )
@@ -1691,8 +2082,8 @@ def build_seo_site(
             pages_spec.append(
                 (
                     f"{_slug(city)}-{z}-permits.html",
-                    f"{city} {z} Building Jobs & Permits | BuildFilings",
-                    f"Active building jobs in {city} ({z})",
+                    f"{city} {z} Building Permits | BuildFilings",
+                    f"Building permits in {city} ({z})",
                     z_rows,
                 )
             )
@@ -1700,15 +2091,12 @@ def build_seo_site(
     nav_links = [(fname, label) for fname, _t, label, _rows in pages_spec]
     written: list[Path] = []
 
-    csv_path = write_leads_csv(permits, out_dir / "buildfilings_puget_sound.csv")
-    written.append(csv_path)
-
     for fname, page_title, heading, rows in pages_spec:
         html_str = _render_subpage(
             title=page_title,
-            description=f"Recent {heading} pulled from official city permit filings with county property values and WA L&I contractor phone numbers.",
+            description=f"Active {heading} matched with county property values and Washington L&I contractor data.",
             heading=heading,
-            intro="Recent building permits matched with county property values and WA L&I contractor phone numbers.",
+            intro="Current building permits paired with county tax values and Washington L&I contractor contacts.",
             permits=rows,
             base_url=base_url,
             canonical_file=fname,
@@ -1734,17 +2122,17 @@ def build_seo_site(
     contact_line = (
         f'<a href="mailto:{html.escape(contact)}">{html.escape(contact)}</a>'
         if contact
-        else "our email address listed on GitHub"
+        else "our support email"
     )
     terms_path = out_dir / "terms.html"
     terms_path.write_text(
         _render_legal_page(
             "Terms of Service",
-            "Terms of Service & Plain-English Notice",
-            "<p><strong>1. Public records — always double-check before bidding.</strong> BuildFilings pulls public building permits, land-use applications, county tax assessments, and Washington State L&amp;I contractor listings. City and county records can lag or change at any time. Verify permit details, ownership, and licenses directly with the city or county before acting on them.</p>"
-            "<p><strong>2. Free during beta.</strong> The Puget Sound job explorer and CSV downloads are completely free right now. If we add optional paid daily email plans later, they will be month-to-month, cancelable in one click, with a 7-day refund window on unintended renewals.</p>"
-            f"<p><strong>3. Support by email.</strong> Reach us at {contact_line}. We reply within 72 hours (no phone support).</p>"
-            "<p><strong>4. Provided as-is.</strong> BuildFilings is for informational use only without uptime guarantees.</p>",
+            "Terms of Service",
+            "<p><strong>1. Verify public records before bidding.</strong> BuildFilings compiles public building permits, land-use filings, county tax assessments, and Washington State L&amp;I contractor records. Municipal portals can lag or change at any time, so confirm permit status, ownership, and licenses with the issuing jurisdiction before relying on them.</p>"
+            "<p><strong>2. Accounts and paid plans.</strong> Newsletter access unlocks full listings on the live board. Paid territory alert plans are billed month to month and can be canceled in one click, with a 7-day refund window on unintended renewals.</p>"
+            f"<p><strong>3. Email support.</strong> Write to {contact_line}. We answer by email within 72 hours and do not offer phone support.</p>"
+            "<p><strong>4. As-is service.</strong> BuildFilings is provided for informational use without uptime guarantees.</p>",
             contact,
         ),
         encoding="utf-8",
@@ -1756,10 +2144,10 @@ def build_seo_site(
         _render_legal_page(
             "Privacy Policy",
             "Privacy Policy",
-            "<p><strong>1. No ad trackers.</strong> This site sets no advertising cookies or third-party tracking scripts. If you email us asking for the free weekly list, we keep only your email address and the city/trade filters you requested.</p>"
-            "<p><strong>2. How we use your email.</strong> Strictly to send you the weekly permit spreadsheet you asked for and answer your emails. We never sell or rent your contact info.</p>"
-            "<p><strong>3. Where the job listings come from.</strong> Every permit, property value, and contractor phone number displayed here comes directly from official public City of Seattle, City of Bellevue, City of Kirkland, City of Tacoma, City of Kent, Pierce County, King County Assessor, Pierce County Assessor, and Washington State L&amp;I open-data portals.</p>"
-            f"<p><strong>4. Opt out anytime.</strong> Email {contact_line} to stop receiving lists or delete your email immediately.</p>",
+            "<p><strong>1. What we collect.</strong> We do not run ad trackers or sell visitor data. When you enter your email to unlock full permit records, we store your email address and selected trade.</p>"
+            "<p><strong>2. How we use it.</strong> We send permit updates and answer support replies. We never sell or rent subscriber emails.</p>"
+            "<p><strong>3. Public data sources.</strong> Permit filings, property assessments, and contractor license records come from public City of Seattle, City of Bellevue, City of Kirkland, City of Tacoma, City of Kent, Pierce County, King County Assessor, Pierce County Assessor, and Washington State L&amp;I portals.</p>"
+            f"<p><strong>4. Removal.</strong> Email {contact_line} anytime to unsubscribe or have your email deleted.</p>",
             contact,
         ),
         encoding="utf-8",

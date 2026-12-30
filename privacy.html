@@ -75,9 +75,10 @@
   }
   .brand:hover { color: #FFFDF9; }
   .nav-links { display: flex; gap: 4px; align-items: center; flex-wrap: wrap; }
-  .nav-links a {
-    color: rgba(255,253,249,0.82);
+  .nav-links a, .nav-links button.nav-btn {
+    color: rgba(255,253,249,0.84);
     text-decoration: none;
+    font-family: var(--sans);
     font-size: 0.9rem;
     font-weight: 500;
     padding: 9px 13px;
@@ -85,118 +86,149 @@
     min-height: 44px;
     display: inline-flex;
     align-items: center;
+    gap: 6px;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
     transition: background 140ms ease, color 140ms ease;
   }
-  .nav-links a:hover { background: rgba(255,255,255,0.1); color: #FFFDF9; }
-  .nav-links a.nav-cta {
-    background: var(--cedar);
-    color: #FFFDF9;
-    font-weight: 600;
+  .nav-links a:hover, .nav-links button.nav-btn:hover { background: rgba(255,255,255,0.1); color: #FFFDF9; }
+  .nav-links .nav-cta {
+    background: var(--cedar) !important;
+    color: #FFFDF9 !important;
+    font-weight: 600 !important;
     margin-left: 4px;
   }
-  .nav-links a.nav-cta:hover { background: var(--cedar-hover); }
+  .nav-links .nav-cta:hover { background: var(--cedar-hover) !important; }
+  .nav-links .nav-cta.is-unlocked { background: var(--call-bg) !important; }
 
   /* Full-bleed PNW Evergreen Hero */
   .hero-band {
     background-color: var(--pine);
     background-image:
-      linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+      linear-gradient(rgba(255,255,255,0.032) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.032) 1px, transparent 1px);
     background-size: 36px 36px;
     color: #FFFDF9;
-    padding: 48px 0 54px;
+    padding: 40px 0 44px;
     border-bottom: 4px solid var(--cedar);
   }
   .hero-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1.18fr) minmax(300px, 0.92fr);
-    gap: 36px;
+    grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.95fr);
+    gap: 34px;
     align-items: center;
   }
-  @media (max-width: 860px) { .hero-grid { grid-template-columns: 1fr; gap: 26px; } }
-  .hero-kicker {
-    display: inline-block;
-    font-size: 0.85rem;
+  @media (max-width: 860px) { .hero-grid { grid-template-columns: 1fr; gap: 24px; } }
+  .live-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.84rem;
     font-weight: 600;
-    color: #F4C4A8;
-    margin-bottom: 10px;
+    color: #D1F0E0;
+    background: rgba(27, 94, 67, 0.45);
+    border: 1px solid rgba(159, 211, 188, 0.3);
+    padding: 5px 12px;
+    border-radius: 999px;
+    margin-bottom: 14px;
+  }
+  .live-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #4ADE80;
+    box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.22);
   }
   .hero-band h1 {
     font-family: var(--serif);
-    font-size: clamp(2rem, 4.1vw, 3.05rem);
+    font-size: clamp(1.95rem, 3.8vw, 2.85rem);
     font-weight: 700;
-    line-height: 1.09;
+    line-height: 1.1;
     letter-spacing: -0.025em;
-    margin: 0 0 16px;
+    margin: 0 0 14px;
     color: #FFFDF9;
   }
   .hero-sub {
-    font-size: 1.06rem;
+    font-size: 1.03rem;
     line-height: 1.6;
     color: rgba(255,253,249,0.84);
-    margin: 0 0 24px;
+    margin: 0 0 22px;
     max-width: 54ch;
   }
-  .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
   .hero-proof {
-    margin-top: 22px;
     display: flex;
-    gap: 20px;
+    gap: 18px 22px;
     flex-wrap: wrap;
     font-size: 0.88rem;
-    color: rgba(255,253,249,0.76);
+    color: rgba(255,253,249,0.78);
   }
   .hero-proof strong { color: #FFFDF9; font-family: var(--mono); }
 
-  /* Live Featured Job Preview inside Hero */
-  .hero-sample {
+  /* Hero Unlock Card */
+  .unlock-card {
     background: #FFFDF9;
     color: var(--ink);
     border-radius: 12px;
-    padding: 20px 22px;
-    box-shadow: 0 22px 48px rgba(0,0,0,0.32);
+    padding: 22px 24px;
+    box-shadow: 0 20px 44px rgba(0,0,0,0.28);
     border: 1px solid rgba(255,255,255,0.2);
   }
-  .hero-sample-label {
-    font-size: 0.78rem;
-    font-weight: 700;
-    color: var(--cedar);
-    margin-bottom: 10px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-  }
-  .hero-sample h3 {
+  .unlock-card h2 {
     font-family: var(--serif);
-    font-size: 1.2rem;
-    line-height: 1.25;
+    font-size: 1.28rem;
+    line-height: 1.22;
     margin: 0 0 8px;
+    color: var(--ink);
   }
-  .hero-sample-note {
+  .unlock-card p {
     font-size: 0.9rem;
     color: var(--ink-soft);
     margin: 0 0 14px;
   }
-  .hero-money {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-    background: var(--paper);
-    border: 1px solid var(--rule);
-    border-radius: 8px;
-    padding: 10px 12px;
-    margin-bottom: 14px;
+  .field-group { margin-bottom: 11px; }
+  .field-group label {
+    display: block;
+    font-size: 0.81rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 4px;
   }
-  .hero-money span { display: block; font-size: 0.76rem; color: var(--ink-soft); }
-  .hero-money strong { font-family: var(--mono); font-size: 1.05rem; color: var(--ink); }
+  .text-input, .select-input {
+    width: 100%;
+    min-height: 44px;
+    padding: 9px 12px;
+    border: 1px solid var(--rule-strong);
+    border-radius: 8px;
+    font-family: var(--sans);
+    font-size: 0.93rem;
+    background: #FFFFFF;
+    color: var(--ink);
+  }
+  .unlock-fine {
+    font-size: 0.8rem;
+    color: var(--ink-soft);
+    margin: 10px 0 0;
+  }
+  .unlocked-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 6px;
+    background: #E3F3EC;
+    color: var(--call-bg);
+    font-size: 0.8rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
 
   /* Buttons */
   .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
+    gap: 7px;
     min-height: 46px;
     padding: 10px 18px;
     border-radius: 8px;
@@ -204,7 +236,7 @@
     background: var(--cedar);
     color: #FFFDF9;
     font-family: var(--sans);
-    font-size: 0.94rem;
+    font-size: 0.93rem;
     font-weight: 600;
     text-decoration: none;
     cursor: pointer;
@@ -228,87 +260,52 @@
     background: var(--call-bg);
     color: #FFFDF9;
     font-family: var(--mono);
-    font-size: 0.88rem;
+    font-size: 0.87rem;
   }
   .btn.call:hover { background: var(--call-hover); color: #FFFDF9; }
-  .btn.sm { min-height: 40px; padding: 7px 13px; font-size: 0.86rem; }
+  .btn.sm { min-height: 40px; padding: 7px 13px; font-size: 0.85rem; }
 
-  /* Plain-English 3-Step Walkthrough Strip */
-  .how-band {
-    background: var(--card);
-    border-bottom: 1px solid var(--rule);
-    padding: 36px 0;
-  }
+  /* Interactive Filter Dock */
+  main { padding: 30px 0 72px; }
   .section-title {
     font-family: var(--serif);
-    font-size: clamp(1.45rem, 2.5vw, 1.9rem);
+    font-size: clamp(1.4rem, 2.4vw, 1.85rem);
     font-weight: 700;
     letter-spacing: -0.02em;
     margin: 0 0 6px;
   }
-  .section-sub { color: var(--ink-soft); margin: 0 0 22px; max-width: 62ch; font-size: 0.96rem; }
-  .steps-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 20px;
-  }
-  @media (max-width: 780px) { .steps-grid { grid-template-columns: 1fr; } }
-  .step-card {
-    background: var(--paper);
-    border: 1px solid var(--rule);
-    border-radius: 10px;
-    padding: 18px 20px;
-  }
-  .step-num {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 30px;
-    height: 30px;
-    border-radius: 50%;
-    background: var(--pine);
-    color: #FFFDF9;
-    font-family: var(--mono);
-    font-size: 0.84rem;
-    font-weight: 700;
-    margin-bottom: 10px;
-  }
-  .step-card h3 { margin: 0 0 6px; font-size: 1.02rem; }
-  .step-card p { margin: 0; font-size: 0.9rem; color: var(--ink-soft); }
-
-  /* Interactive Filter Dock */
-  main { padding: 36px 0 72px; }
+  .section-sub { color: var(--ink-soft); margin: 0 0 20px; max-width: 62ch; font-size: 0.95rem; }
   .filter-dock {
     background: var(--card);
     border: 1px solid var(--rule);
     border-radius: 12px;
-    padding: 20px 22px;
-    margin-bottom: 22px;
+    padding: 18px 20px;
+    margin-bottom: 18px;
     box-shadow: 0 4px 16px rgba(16,42,35,0.04);
   }
   .filter-row {
     display: flex;
-    gap: 10px;
+    gap: 8px;
     flex-wrap: wrap;
     align-items: center;
-    margin-bottom: 14px;
+    margin-bottom: 12px;
   }
   .filter-row:last-child { margin-bottom: 0; }
   .filter-label {
     font-size: 0.82rem;
     font-weight: 700;
     color: var(--ink-soft);
-    min-width: 58px;
+    min-width: 54px;
   }
   .pill-btn {
-    min-height: 40px;
-    padding: 7px 14px;
+    min-height: 38px;
+    padding: 6px 13px;
     border-radius: 999px;
     border: 1px solid var(--rule-strong);
     background: var(--paper);
     color: var(--ink);
     font-family: var(--sans);
-    font-size: 0.86rem;
+    font-size: 0.85rem;
     font-weight: 600;
     cursor: pointer;
     transition: all 130ms ease;
@@ -322,101 +319,28 @@
   .pill-btn.special-ob.active { background: var(--cedar); border-color: var(--cedar); color: #FFFDF9; }
   .pill-btn.special-gc.active { background: var(--call-bg); border-color: var(--call-bg); color: #FFFDF9; }
   .pill-btn.special-watch.active { background: var(--slate-ink); border-color: var(--slate-ink); color: #FFFDF9; }
-  .tag-watch { background: #E3F3EC; color: var(--call-bg); border: 1px solid #9FD3BC; }
-  .tag-flip { background: #FEF3C7; color: #92400E; }
-
-  /* Free vs Pro Comparison */
-  .compare-section { margin-top: 44px; }
-  .compare-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px;
-    margin-top: 16px;
-  }
-  @media (max-width: 780px) { .compare-grid { grid-template-columns: 1fr; } }
-  .plan-card {
-    background: var(--card);
-    border: 1px solid var(--rule);
-    border-radius: 12px;
-    padding: 24px 26px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-  }
-  .plan-card.pro {
-    border: 2px solid var(--pine);
-    background: #FFFDF9;
-  }
-  .plan-price {
-    font-family: var(--mono);
-    font-size: 1.45rem;
-    font-weight: 700;
-    color: var(--ink);
-    margin: 6px 0 12px;
-  }
-  .plan-price span { font-size: 0.86rem; font-weight: 500; color: var(--ink-soft); font-family: var(--sans); }
-  .plan-list {
-    margin: 0 0 20px;
-    padding-left: 18px;
-    color: var(--ink);
-    font-size: 0.92rem;
-    line-height: 1.6;
-  }
-  .plan-list li { margin-bottom: 6px; }
-
-  /* 4x6 Postcard Preview Modal */
-  dialog.pc-dialog {
-    border: 1px solid var(--rule-strong);
-    border-radius: 14px;
-    padding: 0;
-    max-width: 680px;
-    width: calc(100% - 28px);
-    background: var(--paper);
-    color: var(--ink);
-    box-shadow: 0 24px 60px rgba(16,42,35,0.35);
-  }
-  dialog.pc-dialog::backdrop { background: rgba(16,42,35,0.58); }
-  .pc-head {
-    background: var(--pine);
-    color: #FFFDF9;
-    padding: 16px 20px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-  }
-  .pc-body { padding: 18px 20px 22px; }
-  .pc-inputs {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-    margin-bottom: 14px;
-  }
-  @media (max-width: 600px) { .pc-inputs { grid-template-columns: 1fr; } }
-  .pc-card-preview {
-    background: #FFFDF9;
-    border: 1px solid var(--rule-strong);
-    border-radius: 10px;
-    overflow: hidden;
-    margin-bottom: 12px;
-  }
-  @media print {
-    body > *:not(#postcard-modal) { display: none !important; }
-    dialog.pc-dialog { position: static; border: 0; box-shadow: none; max-width: 100%; width: 100%; background: #fff; }
-    .pc-head, .pc-inputs, .pc-actions-bar { display: none !important; }
-    .pc-card-preview { page-break-inside: avoid; margin-bottom: 16px; border: 1px solid #ccc; }
-  }
   .search-input {
     min-height: 42px;
     padding: 8px 13px;
     border: 1px solid var(--rule-strong);
     border-radius: 8px;
     font-family: var(--sans);
-    font-size: 0.92rem;
+    font-size: 0.91rem;
     background: #FFFDF9;
     color: var(--ink);
     flex: 1 1 220px;
     max-width: 340px;
+  }
+  .sort-select {
+    min-height: 42px;
+    padding: 8px 11px;
+    border: 1px solid var(--rule-strong);
+    border-radius: 8px;
+    font-family: var(--sans);
+    font-size: 0.87rem;
+    font-weight: 600;
+    background: #FFFDF9;
+    color: var(--ink);
   }
   .results-bar {
     display: flex;
@@ -426,30 +350,29 @@
     flex-wrap: wrap;
     margin: 0 0 14px;
   }
-  .results-count { font-size: 0.94rem; font-weight: 600; color: var(--ink-soft); }
+  .results-count { font-size: 0.93rem; font-weight: 600; color: var(--ink-soft); }
 
   /* Job Sheet Cards */
   .jobs-grid {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 16px;
+    gap: 15px;
   }
   .job-card {
     background: var(--card);
     border: 1px solid var(--rule);
     border-radius: 12px;
     padding: 20px 22px;
-    transition: border-color 140ms ease, box-shadow 140ms ease;
   }
-  .job-card:hover { border-color: var(--rule-strong); box-shadow: 0 6px 20px rgba(16,42,35,0.06); }
   .job-card.type-ob { border-left: 5px solid var(--cedar); }
   .job-card.type-gc { border-left: 5px solid var(--call-bg); }
   .job-card.type-plan { border-left: 5px solid var(--slate-ink); }
+  .job-card.is-shielded { background: #FDFCFA; }
   .job-top {
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
-    gap: 16px;
+    gap: 14px;
     flex-wrap: wrap;
     margin-bottom: 10px;
   }
@@ -457,6 +380,7 @@
   .tag-pill {
     display: inline-flex;
     align-items: center;
+    gap: 5px;
     padding: 4px 10px;
     border-radius: 6px;
     font-size: 0.79rem;
@@ -466,11 +390,14 @@
   .tag-gc { background: #E3F3EC; color: var(--call-bg); }
   .tag-inv { background: var(--slate-bg); color: var(--slate-ink); }
   .tag-city { background: var(--tint); color: var(--ink); font-family: var(--mono); font-size: 0.78rem; }
-  .job-date { font-size: 0.82rem; color: var(--ink-soft); font-family: var(--mono); }
+  .tag-watch { background: #E3F3EC; color: var(--call-bg); border: 1px solid #9FD3BC; }
+  .tag-flip { background: #FEF3C7; color: #92400E; }
+  .tag-sample { background: #E8F1EE; color: var(--pine); border: 1px solid #BDD6CC; }
+  .job-stage { font-size: 0.81rem; color: var(--ink-soft); font-weight: 600; }
 
   .job-body {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(210px, 250px);
+    grid-template-columns: minmax(0, 1fr) minmax(210px, 245px);
     gap: 20px;
     align-items: start;
   }
@@ -478,17 +405,17 @@
 
   .job-title {
     font-family: var(--serif);
-    font-size: 1.24rem;
+    font-size: 1.22rem;
     line-height: 1.25;
     margin: 0 0 6px;
   }
   .job-title a { color: var(--ink); text-decoration: none; }
   .job-title a:hover { color: var(--cedar); text-decoration: underline; }
   .job-why {
-    font-size: 0.94rem;
+    font-size: 0.93rem;
     font-weight: 500;
     color: var(--ink);
-    margin: 0 0 8px;
+    margin: 0 0 7px;
   }
   .job-desc {
     font-size: 0.9rem;
@@ -505,19 +432,60 @@
     gap: 10px;
   }
   .money-row span { display: block; font-size: 0.77rem; color: var(--ink-soft); }
-  .money-row strong { font-family: var(--mono); font-size: 1.08rem; color: var(--ink); }
+  .money-row strong { font-family: var(--mono); font-size: 1.06rem; color: var(--ink); }
+
+  /* Shielded / Blurred Contact Strip (ExploreDrop style) */
+  .shield-bar {
+    margin-top: 14px;
+    padding: 12px 14px;
+    background: var(--paper);
+    border: 1px dashed var(--rule-strong);
+    border-radius: 9px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .shield-items {
+    display: flex;
+    gap: 10px 14px;
+    flex-wrap: wrap;
+    align-items: center;
+    font-size: 0.84rem;
+    color: var(--ink-soft);
+  }
+  .shield-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--card);
+    border: 1px solid var(--rule);
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 0.82rem;
+    color: var(--ink-soft);
+  }
+  .blur-mask {
+    display: inline-block;
+    filter: blur(4px);
+    user-select: none;
+    pointer-events: none;
+    color: var(--ink);
+    font-family: var(--mono);
+  }
 
   .job-actions {
-    margin-top: 16px;
+    margin-top: 15px;
     padding-top: 14px;
     border-top: 1px solid var(--rule);
     display: flex;
-    gap: 10px;
+    gap: 9px;
     flex-wrap: wrap;
     align-items: center;
   }
 
-  /* Expandable Full Details Drawer (preserves 100% of county/city fields!) */
+  /* Expandable Full Details Drawer */
   details.more-details {
     margin-top: 12px;
     font-size: 0.87rem;
@@ -543,26 +511,88 @@
   .detail-item span { display: block; font-size: 0.75rem; color: var(--ink-soft); }
   .detail-item strong { font-size: 0.86rem; color: var(--ink); word-break: break-word; }
 
-  /* Bottom Free Weekly Email Callout */
-  .email-banner {
-    margin-top: 40px;
+  /* Access Tiers Section */
+  .compare-section { margin-top: 44px; }
+  .compare-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 16px;
+  }
+  @media (max-width: 780px) { .compare-grid { grid-template-columns: 1fr; } }
+  .plan-card {
+    background: var(--card);
+    border: 1px solid var(--rule);
+    border-radius: 12px;
+    padding: 24px 26px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .plan-card.pro {
+    border: 2px solid var(--pine);
+    background: #FFFDF9;
+  }
+  .plan-price {
+    font-family: var(--mono);
+    font-size: 1.42rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 6px 0 12px;
+  }
+  .plan-price span { font-size: 0.86rem; font-weight: 500; color: var(--ink-soft); font-family: var(--sans); }
+  .plan-list {
+    margin: 0 0 20px;
+    padding-left: 18px;
+    color: var(--ink);
+    font-size: 0.92rem;
+    line-height: 1.6;
+  }
+  .plan-list li { margin-bottom: 6px; }
+
+  /* Dialog Modals (Newsletter Unlock + 4x6 Postcard) */
+  dialog.pc-dialog {
+    border: 1px solid var(--rule-strong);
+    border-radius: 14px;
+    padding: 0;
+    max-width: 680px;
+    width: calc(100% - 28px);
+    background: var(--paper);
+    color: var(--ink);
+    box-shadow: 0 24px 60px rgba(16,42,35,0.35);
+  }
+  dialog.pc-dialog.narrow { max-width: 470px; }
+  dialog.pc-dialog::backdrop { background: rgba(16,42,35,0.58); }
+  .pc-head {
     background: var(--pine);
     color: #FFFDF9;
-    border-radius: 14px;
-    padding: 28px 30px;
+    padding: 16px 20px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 22px;
-    flex-wrap: wrap;
+    gap: 12px;
   }
-  .email-banner h2 {
-    font-family: var(--serif);
-    font-size: 1.5rem;
-    margin: 0 0 6px;
-    color: #FFFDF9;
+  .pc-body { padding: 20px 22px 24px; }
+  .pc-inputs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 14px;
   }
-  .email-banner p { margin: 0; color: rgba(255,253,249,0.82); max-width: 54ch; font-size: 0.94rem; }
+  @media (max-width: 600px) { .pc-inputs { grid-template-columns: 1fr; } }
+  .pc-card-preview {
+    background: #FFFDF9;
+    border: 1px solid var(--rule-strong);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 12px;
+  }
+  @media print {
+    body > *:not(#postcard-modal) { display: none !important; }
+    dialog.pc-dialog { position: static; border: 0; box-shadow: none; max-width: 100%; width: 100%; background: #fff; }
+    .pc-head, .pc-inputs, .pc-actions-bar { display: none !important; }
+    .pc-card-preview { page-break-inside: avoid; margin-bottom: 16px; border: 1px solid #ccc; }
+  }
 
   .browse-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
   .browse-chip {
@@ -607,12 +637,10 @@
   <path d="M12.5 21V16.5H15.5V21" stroke="#FFFDF9" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
 </svg><span>BuildFilings</span></a>
       <nav class="nav-links" aria-label="Main navigation">
-        <a href="index.html#jobs">Browse Jobs</a>
-        <a href="index.html#how">How It Works</a>
-        <a href="index.html#plans">Free vs. Pro</a>
-        <a href="buildfilings_puget_sound.csv" download>Download Excel/CSV</a>
+        <a href="index.html#jobs">Live permits</a>
+        <a href="index.html#plans">Access</a>
         <a href="terms.html">Terms</a>
-        <a class="nav-cta" href="mailto:wongtyler1@gmail.com?subject=BuildFilings%20Free%20Weekly%20Sheet&amp;body=Hi%2C%20send%20me%20the%20free%20weekly%20Puget%20Sound%20permit%20list.%0A%0AMy%20trade%3A%0AMy%20cities%20or%20ZIP%20codes%3A%0A">Get Free Weekly List</a>
+        <a class="nav-cta" href="index.html#unlock"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Unlock full access</a>
       </nav>
     </div>
   </div>
@@ -620,12 +648,12 @@
 <main>
   <div class="wrap">
     <h1 class="section-title" style="font-size:2rem;margin-bottom:18px;">Privacy Policy</h1>
-    <div class="legal-panel"><p><strong>1. No ad trackers.</strong> This site sets no advertising cookies or third-party tracking scripts. If you email us asking for the free weekly list, we keep only your email address and the city/trade filters you requested.</p><p><strong>2. How we use your email.</strong> Strictly to send you the weekly permit spreadsheet you asked for and answer your emails. We never sell or rent your contact info.</p><p><strong>3. Where the job listings come from.</strong> Every permit, property value, and contractor phone number displayed here comes directly from official public City of Seattle, City of Bellevue, City of Kirkland, City of Tacoma, City of Kent, Pierce County, King County Assessor, Pierce County Assessor, and Washington State L&amp;I open-data portals.</p><p><strong>4. Opt out anytime.</strong> Email <a href="mailto:wongtyler1@gmail.com">wongtyler1@gmail.com</a> to stop receiving lists or delete your email immediately.</p></div>
+    <div class="legal-panel"><p><strong>1. What we collect.</strong> We do not run ad trackers or sell visitor data. When you enter your email to unlock full permit records, we store your email address and selected trade.</p><p><strong>2. How we use it.</strong> We send permit updates and answer support replies. We never sell or rent subscriber emails.</p><p><strong>3. Public data sources.</strong> Permit filings, property assessments, and contractor license records come from public City of Seattle, City of Bellevue, City of Kirkland, City of Tacoma, City of Kent, Pierce County, King County Assessor, Pierce County Assessor, and Washington State L&amp;I portals.</p><p><strong>4. Removal.</strong> Email <a href="mailto:wongtyler1@gmail.com">wongtyler1@gmail.com</a> anytime to unsubscribe or have your email deleted.</p></div>
   </div>
 </main>
 <footer class="site-footer">
   <div class="wrap footer-inner">
-    <div><strong>BuildFilings</strong> &mdash; Free Puget Sound building permits, county property values, and WA L&amp;I contractor phone numbers. Public records only; always double-check details with the city before bidding.</div>
+    <div><strong>BuildFilings</strong> Puget Sound building permits paired with county tax records and Washington L&amp;I contractor data. Verify public records with the issuing city before bidding.</div>
     <div style="display:flex;gap:16px;flex-wrap:wrap;">
       <span><a href="mailto:wongtyler1@gmail.com">wongtyler1@gmail.com</a></span>
       <a href="terms.html">Terms</a>

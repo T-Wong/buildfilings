@@ -110,23 +110,23 @@ def score_lead(p: dict) -> tuple[int, list[str], str]:
 
     score = max(0, min(100, score))
 
-    # Synthesize a plain, direct estimator note (no hype or sales clichés)
+    # Synthesize a plain, direct estimator note (humanized, no hype or em-dashes)
     city = p.get("city") or "local"
     if "pre_construction" in tags:
-        pitch = f"Early {city} land-use filing; construction bids are usually not locked yet."
+        pitch = f"Early {city} land-use review. Construction permits have not been issued yet."
     elif p.get("owner_builder") and assessed >= 900_000:
-        pitch = f"Owner-builder on a ${assessed:,.0f} {city} parcel with no general contractor listed."
+        pitch = f"Owner-builder filing on a ${assessed:,.0f} {city} parcel with no general contractor listed."
     elif p.get("owner_builder"):
         pitch = f"Owner-builder filing in {city} with no general contractor listed."
     elif p.get("gc_phone") and p.get("contractor"):
-        who = f" (ask for {p['gc_principal']})" if p.get("gc_principal") else ""
-        pitch = f"Listed GC: {p['contractor']}{who}, WA L&I phone {p['gc_phone']}."
+        who = f" (contact: {p['gc_principal']})" if p.get("gc_principal") else ""
+        pitch = f"Listed builder: {p['contractor']}{who}. WA L&I phone {p['gc_phone']}."
     elif p.get("absentee_owner"):
-        pitch = f"Off-site property owner in {city}; tax mailing address differs from the job site."
+        pitch = f"Off-site property owner in {city}. County tax mailing address differs from the job site."
     elif val >= 200_000:
-        pitch = f"${val:,.0f} {city} project currently in plan review."
+        pitch = f"${val:,.0f} {city} project currently in city plan review."
     else:
-        pitch = f"Early {city} filing ahead of permit issuance."
+        pitch = f"Active {city} building permit filing."
 
     return score, reasons, pitch
 
@@ -170,18 +170,18 @@ def synthesize_outreach_script(p) -> str:
         greeting = f"Hi {first}, " if first else "Hi, "
         co = _short_company(contractor) or contractor
         return (
-            f"{greeting}saw {co} is listed on the permit at {loc}. "
-            "We're a licensed local crew with openings coming up — mind if I send over a quick quote for our scope?"
+            f"{greeting}I saw {co} listed on the permit at {loc}. "
+            "We have a licensed crew nearby with room on the schedule. Mind if I send a quick quote for our scope?"
         )
     if owner_builder:
         return (
-            f"Hi, saw the recent building permit filed for {loc}. "
-            "We're a licensed local contractor working nearby — happy to give you a straightforward quote "
-            "if you're still lining up builders or trades."
+            f"Hi, I saw the permit filed for {loc}. "
+            "We are a licensed local contractor nearby and would be happy to give you a straightforward quote "
+            "if you are still lining up builders or trades."
         )
     return (
-        f"Hi, saw the recent project filing at {loc}. "
-        "We're a licensed Puget Sound crew and would love to get on your bid list before construction starts."
+        f"Hi, I saw the recent project filing at {loc}. "
+        "We are a licensed Puget Sound crew and would like to get on your bid list before work starts."
     )
 
 
