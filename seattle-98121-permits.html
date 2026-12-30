@@ -3,148 +3,619 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Seattle WA 98121 Building Permits | BuildFilings</title>
-<meta name="description" content="Recent Seattle ZIP 98121 building permits pulled from official municipal open data and matched with county assessor records.">
+<title>Seattle 98121 Building Jobs &amp; Permits | BuildFilings</title>
+<meta name="description" content="Recent Active building jobs in Seattle (98121) pulled from official city permit filings with county property values and WA L&amp;I contractor phone numbers.">
 <link rel="canonical" href="https://t-wong.github.io/buildfilings/seattle-98121-permits.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "Seattle WA 98121 Building Permits | BuildFilings", "description": "Recent Seattle ZIP 98121 building permits pulled from official municipal open data and matched with county assessor records.", "dateModified": "2026-12-30", "url": "https://t-wong.github.io/buildfilings/seattle-98121-permits.html", "creator": {"@type": "Organization", "name": "BuildFilings"}}</script>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "Seattle 98121 Building Jobs & Permits | BuildFilings", "description": "Recent Active building jobs in Seattle (98121) pulled from official city permit filings with county property values and WA L&I contractor phone numbers.", "dateModified": "2026-12-30", "url": "https://t-wong.github.io/buildfilings/seattle-98121-permits.html", "creator": {"@type": "Organization", "name": "BuildFilings"}}</script>
 <style>
   :root {
-    --sheet:#F6F7F4; --surface:#FFFFFF; --surface-alt:#EFF2F6; --rule:#D6DCE4; --rule-strong:#94A3B8;
-    --ink:#111827; --muted:#4B5563; --blue:#154B82; --blue-hover:#0F3A66; --blue-tint:#EAF2FA;
-    --ok:#14532D; --ok-bg:#DCFCE7; --amber:#92400E; --amber-bg:#FEF3C7;
-    --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-    --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Consolas,monospace;
+    --pine: #102A23;
+    --pine-mid: #194035;
+    --pine-soft: #225446;
+    --cedar: #C84B1F;
+    --cedar-hover: #A83B15;
+    --cedar-tint: #FDF1EC;
+    --paper: #F5F2EB;
+    --card: #FFFFFF;
+    --tint: #EFECE3;
+    --rule: #DDD7CB;
+    --rule-strong: #B9B0A0;
+    --ink: #1A1F1D;
+    --ink-soft: #4A5551;
+    --call-bg: #1B5E43;
+    --call-hover: #134732;
+    --slate-bg: #EBF1F6;
+    --slate-ink: #1F4568;
+    --serif: "Fraunces", Georgia, "Times New Roman", serif;
+    --sans: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
   }
-  *, *::before, *::after { box-sizing:border-box; }
-  body { margin:0; font-family:var(--sans); background:var(--sheet); color:var(--ink); line-height:1.55; -webkit-font-smoothing:antialiased; }
-  a { color:var(--blue); text-underline-offset:3px; }
-  a:hover { color:var(--blue-hover); }
-  :focus-visible { outline:2px solid var(--blue); outline-offset:2px; border-radius:3px; }
-  .wrap { max-width:1020px; margin:0 auto; padding:0 20px; }
-  header { background:var(--surface); border-bottom:1px solid var(--rule); position:sticky; top:0; z-index:20; }
-  .nav-bar { display:flex; align-items:center; gap:6px; min-height:60px; flex-wrap:wrap; padding:8px 0; }
-  .brand { display:inline-flex; align-items:center; gap:10px; font-weight:700; font-size:1.05rem; letter-spacing:-0.02em; color:var(--ink); text-decoration:none; margin-right:auto; }
-  .brand-mark { width:22px; height:22px; border:2px solid var(--blue); display:inline-grid; place-items:center; border-radius:3px; background:var(--blue-tint); }
-  .brand-mark::after { content:""; width:8px; height:8px; background:var(--blue); display:block; }
-  .nav-links { display:flex; gap:4px; flex-wrap:wrap; }
-  .nav-links a { color:var(--muted); text-decoration:none; font-size:0.9rem; font-weight:500; padding:10px 12px; border-radius:6px; min-height:44px; display:inline-flex; align-items:center; }
-  .nav-links a:hover { background:var(--surface-alt); color:var(--ink); }
-  main { padding:34px 0 64px; }
-  h1 { margin:0 0 10px; font-size:clamp(1.6rem,3vw,2.15rem); letter-spacing:-0.025em; line-height:1.18; max-width:30ch; }
-  h2 { font-size:1.18rem; font-weight:600; letter-spacing:-0.015em; margin:32px 0 12px; }
-  p { max-width:68ch; }
-  .muted { color:var(--muted); }
-  .mono { font-family:var(--mono); font-variant-numeric:tabular-nums; }
-  .panel { background:var(--surface); border:1px solid var(--rule); border-radius:6px; padding:18px 20px; margin:14px 0; }
-  .cta { background:var(--blue-tint); border:1px solid #B7CFE8; border-left:4px solid var(--blue); border-radius:6px; padding:16px 20px; display:flex; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap; margin:18px 0 22px; }
-  .btn { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:9px 16px; border-radius:6px; border:1px solid transparent; background:var(--blue); color:#fff; font-family:var(--sans); font-size:0.92rem; font-weight:600; text-decoration:none; cursor:pointer; }
-  .btn:hover { background:var(--blue-hover); color:#fff; }
-  .btn.secondary { background:var(--surface); color:var(--ink); border-color:var(--rule-strong); }
-  .btn.secondary:hover { background:var(--surface-alt); color:var(--ink); }
-  .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:10px; margin:18px 0; }
-  .stat { background:var(--surface); border:1px solid var(--rule); border-radius:6px; padding:12px 14px; }
-  .stat strong { display:block; font-family:var(--mono); font-variant-numeric:tabular-nums; font-size:1.3rem; }
-  .stat span { font-size:0.82rem; color:var(--muted); }
-  label.field-label { display:block; font-size:0.82rem; font-weight:600; margin-bottom:4px; }
-  select, input[type=text] { min-height:44px; padding:8px 11px; border:1px solid var(--rule-strong); border-radius:6px; font-size:0.92rem; font-family:var(--sans); background:var(--surface); color:var(--ink); }
-  .chip { display:inline-flex; align-items:center; gap:6px; background:var(--sheet); border:1px solid var(--rule); border-radius:5px; padding:8px 12px; font-size:0.86rem; cursor:pointer; min-height:44px; }
-  .chip input { accent-color:var(--blue); }
-  .ledger { background:var(--surface); border:1px solid var(--rule); border-radius:6px; overflow:hidden; }
-  .card { padding:16px 20px; border-bottom:1px solid var(--rule); border-left:3px solid transparent; }
-  .card:last-child { border-bottom:0; }
-  .card.is-ob { border-left-color:var(--amber); background:#FFFCF5; }
-  .meta { display:flex; gap:8px; font-size:0.82rem; color:var(--muted); margin-bottom:5px; flex-wrap:wrap; align-items:center; }
-  .city { font-family:var(--mono); color:var(--blue); background:var(--blue-tint); font-weight:600; padding:2px 7px; border-radius:4px; }
-  .val { font-family:var(--mono); font-variant-numeric:tabular-nums; color:var(--ink); font-weight:600; }
-  .score { background:var(--ok-bg); color:var(--ok); padding:2px 7px; border-radius:4px; font-weight:600; font-family:var(--mono); font-size:0.78rem; }
-  .ob-badge { background:var(--amber-bg); color:var(--amber); padding:2px 7px; border-radius:4px; font-weight:600; font-family:var(--mono); font-size:0.78rem; }
-  .card h3 { margin:0 0 4px; font-size:1.02rem; }
-  .card h3 a { color:var(--ink); text-decoration:none; }
-  .card h3 a:hover { color:var(--blue); text-decoration:underline; }
-  .pitch { color:var(--ink); font-size:0.9rem; margin:3px 0 7px; }
-  .prop { display:flex; flex-wrap:wrap; gap:8px 18px; background:var(--sheet); border:1px solid var(--rule); border-radius:5px; padding:8px 12px; font-size:0.83rem; margin:7px 0; }
-  .prop-cell strong { color:var(--muted); font-weight:500; margin-right:4px; }
-  .prop-cell span, .prop-cell a.tel { font-family:var(--mono); font-variant-numeric:tabular-nums; }
-  .card p { margin:4px 0 0; color:var(--muted); font-size:0.89rem; max-width:78ch; }
-  .pills { display:flex; flex-wrap:wrap; gap:6px; margin:10px 0; }
-  .pill { background:var(--surface); border:1px solid var(--rule); color:var(--blue); text-decoration:none; font-size:0.84rem; padding:7px 11px; border-radius:5px; }
-  .pill:hover { background:var(--blue-tint); }
-  footer { border-top:1px solid var(--rule); background:var(--surface); color:var(--muted); font-size:0.84rem; padding:22px 0; }
-  .footer-inner { display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; font-size: 16px; }
+  body {
+    margin: 0;
+    font-family: var(--sans);
+    color: var(--ink);
+    background: var(--paper);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--pine-soft); text-underline-offset: 3px; }
+  a:hover { color: var(--cedar); }
+  :focus-visible { outline: 2px solid var(--cedar); outline-offset: 2px; border-radius: 4px; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 22px; }
+
+  /* Header */
+  .site-header {
+    background: var(--pine);
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 30;
+  }
+  .nav-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 64px;
+    flex-wrap: wrap;
+    padding: 8px 0;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: #FFFDF9;
+    font-family: var(--serif);
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-right: auto;
+  }
+  .brand:hover { color: #FFFDF9; }
+  .nav-links { display: flex; gap: 4px; align-items: center; flex-wrap: wrap; }
+  .nav-links a {
+    color: rgba(255,253,249,0.82);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    padding: 9px 13px;
+    border-radius: 7px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    transition: background 140ms ease, color 140ms ease;
+  }
+  .nav-links a:hover { background: rgba(255,255,255,0.1); color: #FFFDF9; }
+  .nav-links a.nav-cta {
+    background: var(--cedar);
+    color: #FFFDF9;
+    font-weight: 600;
+    margin-left: 4px;
+  }
+  .nav-links a.nav-cta:hover { background: var(--cedar-hover); }
+
+  /* Full-bleed PNW Evergreen Hero */
+  .hero-band {
+    background-color: var(--pine);
+    background-image:
+      linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+    background-size: 36px 36px;
+    color: #FFFDF9;
+    padding: 48px 0 54px;
+    border-bottom: 4px solid var(--cedar);
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.18fr) minmax(300px, 0.92fr);
+    gap: 36px;
+    align-items: center;
+  }
+  @media (max-width: 860px) { .hero-grid { grid-template-columns: 1fr; gap: 26px; } }
+  .hero-kicker {
+    display: inline-block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #F4C4A8;
+    margin-bottom: 10px;
+  }
+  .hero-band h1 {
+    font-family: var(--serif);
+    font-size: clamp(2rem, 4.1vw, 3.05rem);
+    font-weight: 700;
+    line-height: 1.09;
+    letter-spacing: -0.025em;
+    margin: 0 0 16px;
+    color: #FFFDF9;
+  }
+  .hero-sub {
+    font-size: 1.06rem;
+    line-height: 1.6;
+    color: rgba(255,253,249,0.84);
+    margin: 0 0 24px;
+    max-width: 54ch;
+  }
+  .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+  .hero-proof {
+    margin-top: 22px;
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    font-size: 0.88rem;
+    color: rgba(255,253,249,0.76);
+  }
+  .hero-proof strong { color: #FFFDF9; font-family: var(--mono); }
+
+  /* Live Featured Job Preview inside Hero */
+  .hero-sample {
+    background: #FFFDF9;
+    color: var(--ink);
+    border-radius: 12px;
+    padding: 20px 22px;
+    box-shadow: 0 22px 48px rgba(0,0,0,0.32);
+    border: 1px solid rgba(255,255,255,0.2);
+  }
+  .hero-sample-label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--cedar);
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .hero-sample h3 {
+    font-family: var(--serif);
+    font-size: 1.2rem;
+    line-height: 1.25;
+    margin: 0 0 8px;
+  }
+  .hero-sample-note {
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+    margin: 0 0 14px;
+  }
+  .hero-money {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    padding: 10px 12px;
+    margin-bottom: 14px;
+  }
+  .hero-money span { display: block; font-size: 0.76rem; color: var(--ink-soft); }
+  .hero-money strong { font-family: var(--mono); font-size: 1.05rem; color: var(--ink); }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 46px;
+    padding: 10px 18px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    background: var(--cedar);
+    color: #FFFDF9;
+    font-family: var(--sans);
+    font-size: 0.94rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 140ms ease, transform 120ms ease;
+  }
+  .btn:hover { background: var(--cedar-hover); color: #FFFDF9; }
+  .btn:active { transform: translateY(1px); }
+  .btn.ghost-light {
+    background: rgba(255,255,255,0.1);
+    color: #FFFDF9;
+    border-color: rgba(255,255,255,0.28);
+  }
+  .btn.ghost-light:hover { background: rgba(255,255,255,0.18); color: #FFFDF9; }
+  .btn.secondary {
+    background: var(--card);
+    color: var(--ink);
+    border-color: var(--rule-strong);
+  }
+  .btn.secondary:hover { background: var(--tint); color: var(--ink); }
+  .btn.call {
+    background: var(--call-bg);
+    color: #FFFDF9;
+    font-family: var(--mono);
+    font-size: 0.88rem;
+  }
+  .btn.call:hover { background: var(--call-hover); color: #FFFDF9; }
+  .btn.sm { min-height: 40px; padding: 7px 13px; font-size: 0.86rem; }
+
+  /* Plain-English 3-Step Walkthrough Strip */
+  .how-band {
+    background: var(--card);
+    border-bottom: 1px solid var(--rule);
+    padding: 36px 0;
+  }
+  .section-title {
+    font-family: var(--serif);
+    font-size: clamp(1.45rem, 2.5vw, 1.9rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin: 0 0 6px;
+  }
+  .section-sub { color: var(--ink-soft); margin: 0 0 22px; max-width: 62ch; font-size: 0.96rem; }
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+  @media (max-width: 780px) { .steps-grid { grid-template-columns: 1fr; } }
+  .step-card {
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    padding: 18px 20px;
+  }
+  .step-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--pine);
+    color: #FFFDF9;
+    font-family: var(--mono);
+    font-size: 0.84rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+  .step-card h3 { margin: 0 0 6px; font-size: 1.02rem; }
+  .step-card p { margin: 0; font-size: 0.9rem; color: var(--ink-soft); }
+
+  /* Interactive Filter Dock */
+  main { padding: 36px 0 72px; }
+  .filter-dock {
+    background: var(--card);
+    border: 1px solid var(--rule);
+    border-radius: 12px;
+    padding: 20px 22px;
+    margin-bottom: 22px;
+    box-shadow: 0 4px 16px rgba(16,42,35,0.04);
+  }
+  .filter-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-bottom: 14px;
+  }
+  .filter-row:last-child { margin-bottom: 0; }
+  .filter-label {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--ink-soft);
+    min-width: 58px;
+  }
+  .pill-btn {
+    min-height: 40px;
+    padding: 7px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--rule-strong);
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 0.86rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 130ms ease;
+  }
+  .pill-btn:hover { border-color: var(--pine); background: var(--tint); }
+  .pill-btn.active {
+    background: var(--pine);
+    border-color: var(--pine);
+    color: #FFFDF9;
+  }
+  .pill-btn.special-ob.active { background: var(--cedar); border-color: var(--cedar); color: #FFFDF9; }
+  .pill-btn.special-gc.active { background: var(--call-bg); border-color: var(--call-bg); color: #FFFDF9; }
+  .search-input {
+    min-height: 42px;
+    padding: 8px 13px;
+    border: 1px solid var(--rule-strong);
+    border-radius: 8px;
+    font-family: var(--sans);
+    font-size: 0.92rem;
+    background: #FFFDF9;
+    color: var(--ink);
+    flex: 1 1 220px;
+    max-width: 340px;
+  }
+  .results-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 0 0 14px;
+  }
+  .results-count { font-size: 0.94rem; font-weight: 600; color: var(--ink-soft); }
+
+  /* Job Sheet Cards */
+  .jobs-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .job-card {
+    background: var(--card);
+    border: 1px solid var(--rule);
+    border-radius: 12px;
+    padding: 20px 22px;
+    transition: border-color 140ms ease, box-shadow 140ms ease;
+  }
+  .job-card:hover { border-color: var(--rule-strong); box-shadow: 0 6px 20px rgba(16,42,35,0.06); }
+  .job-card.type-ob { border-left: 5px solid var(--cedar); }
+  .job-card.type-gc { border-left: 5px solid var(--call-bg); }
+  .job-card.type-plan { border-left: 5px solid var(--slate-ink); }
+  .job-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .job-badges { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
+  .tag-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 0.79rem;
+    font-weight: 700;
+  }
+  .tag-ob { background: var(--cedar-tint); color: var(--cedar); }
+  .tag-gc { background: #E3F3EC; color: var(--call-bg); }
+  .tag-inv { background: var(--slate-bg); color: var(--slate-ink); }
+  .tag-city { background: var(--tint); color: var(--ink); font-family: var(--mono); font-size: 0.78rem; }
+  .job-date { font-size: 0.82rem; color: var(--ink-soft); font-family: var(--mono); }
+
+  .job-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(210px, 250px);
+    gap: 20px;
+    align-items: start;
+  }
+  @media (max-width: 760px) { .job-body { grid-template-columns: 1fr; gap: 12px; } }
+
+  .job-title {
+    font-family: var(--serif);
+    font-size: 1.24rem;
+    line-height: 1.25;
+    margin: 0 0 6px;
+  }
+  .job-title a { color: var(--ink); text-decoration: none; }
+  .job-title a:hover { color: var(--cedar); text-decoration: underline; }
+  .job-why {
+    font-size: 0.94rem;
+    font-weight: 500;
+    color: var(--ink);
+    margin: 0 0 8px;
+  }
+  .job-desc {
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+    margin: 0;
+    max-width: 68ch;
+  }
+  .money-box {
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    padding: 12px 14px;
+    display: grid;
+    gap: 10px;
+  }
+  .money-row span { display: block; font-size: 0.77rem; color: var(--ink-soft); }
+  .money-row strong { font-family: var(--mono); font-size: 1.08rem; color: var(--ink); }
+
+  .job-actions {
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid var(--rule);
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  /* Expandable Full Details Drawer (preserves 100% of county/city fields!) */
+  details.more-details {
+    margin-top: 12px;
+    font-size: 0.87rem;
+  }
+  details.more-details summary {
+    cursor: pointer;
+    color: var(--pine-soft);
+    font-weight: 600;
+    padding: 4px 0;
+    user-select: none;
+  }
+  details.more-details summary:hover { color: var(--cedar); }
+  .detail-grid {
+    margin-top: 10px;
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    padding: 12px 14px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+    gap: 10px 16px;
+  }
+  .detail-item span { display: block; font-size: 0.75rem; color: var(--ink-soft); }
+  .detail-item strong { font-size: 0.86rem; color: var(--ink); word-break: break-word; }
+
+  /* Bottom Free Weekly Email Callout */
+  .email-banner {
+    margin-top: 40px;
+    background: var(--pine);
+    color: #FFFDF9;
+    border-radius: 14px;
+    padding: 28px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 22px;
+    flex-wrap: wrap;
+  }
+  .email-banner h2 {
+    font-family: var(--serif);
+    font-size: 1.5rem;
+    margin: 0 0 6px;
+    color: #FFFDF9;
+  }
+  .email-banner p { margin: 0; color: rgba(255,253,249,0.82); max-width: 54ch; font-size: 0.94rem; }
+
+  .browse-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .browse-chip {
+    background: var(--card);
+    border: 1px solid var(--rule);
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    padding: 8px 13px;
+    border-radius: 8px;
+  }
+  .browse-chip:hover { border-color: var(--pine); color: var(--pine); background: var(--tint); }
+
+  .site-footer {
+    background: var(--card);
+    border-top: 1px solid var(--rule);
+    padding: 28px 0;
+    color: var(--ink-soft);
+    font-size: 0.86rem;
+  }
+  .footer-inner { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .legal-panel {
+    background: var(--card);
+    border: 1px solid var(--rule);
+    border-radius: 12px;
+    padding: 26px 28px;
+    max-width: 760px;
+  }
+  .legal-panel p { margin: 0 0 14px; }
+  .legal-panel p:last-child { margin-bottom: 0; }
 </style>
 </head>
 <body>
-<header>
+<header class="site-header">
   <div class="wrap">
     <div class="nav-bar">
-      <a class="brand" href="index.html">
-        <span class="brand-mark" aria-hidden="true"></span>
-        <span>BuildFilings</span>
-      </a>
+      <a class="brand" href="index.html"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+  <rect width="28" height="28" rx="6" fill="#C84B1F"/>
+  <path d="M5.5 14.5L14 7L22.5 14.5" stroke="#FFFDF9" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M8.5 13V21H19.5V13" stroke="#FFFDF9" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M12.5 21V16.5H15.5V21" stroke="#FFFDF9" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+</svg><span>BuildFilings</span></a>
       <nav class="nav-links" aria-label="Main navigation">
-        <a href="index.html">Live permits</a>
-        <a href="buildfilings_puget_sound.csv" download>Download CSV</a>
+        <a href="index.html#jobs">Browse Jobs</a>
+        <a href="index.html#how">How It Works</a>
+        <a href="buildfilings_puget_sound.csv" download>Download Excel/CSV</a>
         <a href="terms.html">Terms</a>
-        <a href="privacy.html">Privacy</a>
+        <a class="nav-cta" href="mailto:wongtyler1@gmail.com?subject=BuildFilings%20Free%20Weekly%20Sheet&amp;body=Hi%2C%20send%20me%20the%20free%20weekly%20Puget%20Sound%20permit%20list.%0A%0AMy%20trade%3A%0AMy%20cities%20or%20ZIP%20codes%3A%0A">Get Free Weekly List</a>
       </nav>
     </div>
   </div>
 </header>
+<section class="hero-band" style="padding:32px 0 36px;">
+  <div class="wrap">
+    <div class="hero-kicker"><a href="index.html" style="color:#F4C4A8;">All Puget Sound Jobs</a> &middot; Updated December 30, 2026</div>
+    <h1 style="font-size:clamp(1.7rem,3.4vw,2.45rem);">Active building jobs in Seattle (98121)</h1>
+    <p class="hero-sub" style="margin-bottom:18px;">Recent building permits matched with county property values and WA L&amp;I contractor phone numbers. Showing 2 active jobs totaling $780,000 in estimated budgets.</p>
+    <div class="hero-actions">
+      <a class="btn" href="index.html#jobs">Open Interactive Filter</a>
+      <a class="btn ghost-light" href="buildfilings_puget_sound.csv" download><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download Full CSV (Free)</a>
+    </div>
+  </div>
+</section>
 <main>
   <div class="wrap">
-    <div class="muted" style="font-size:0.86rem;margin-bottom:6px;"><a href="index.html">All Puget Sound permits</a> (updated 2026-12-30)</div>
-    <h1>Seattle ZIP 98121 building permits</h1>
-    <p class="muted">Early-stage building permits matched with King and Pierce County Assessor records and WA L&amp;I contractor phone numbers. Showing 2 active permits ($780,000 combined est. value).</p>
-
-    <div class="cta">
-      <div>
-        <strong>Free Puget Sound beta for local trades</strong>
-        <div class="muted" style="font-size:0.88rem;">Download this week's parcel-matched CSV free, or request Monday email delivery filtered to your trade and ZIP codes.</div>
-      </div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <a class="btn secondary" href="buildfilings_puget_sound.csv" download>Download full CSV</a>
-        <a class="btn" href="mailto:wongtyler1@gmail.com?subject=BuildFilings%20Free%20Weekly%20CSV%20Request&amp;body=Hi%2C%20please%20add%20me%20to%20the%20free%20Monday%20Puget%20Sound%20permit%20CSV.%0A%0AMy%20trade%3A%0ATarget%20cities/ZIPs%3A%0A">Request free weekly email</a>
-      </div>
+    <div class="jobs-grid">
+      <article class="job-card ">
+  <div class="job-top">
+    <div class="job-badges">
+      <span class="tag-pill tag-city">Active City Filing</span>
+      <span class="tag-pill tag-city">Seattle 98121</span>
     </div>
-
-    <div class="ledger">
-      <article class="card">
-  <div class="meta">
-    <span class="city">Seattle</span>
-    <span class=score>Score 76</span>
-    
-    <span class="val">Est. $600,000</span>
-    <span>2026-12-21</span>
+    <span class="job-date">Filed 2026-12-21</span>
   </div>
-  <h3><a href="https://services.seattle.gov/portal/customize/LinkToRecord.aspx?altId=7160556-CN" target="_blank" rel="noopener">Addition/Alteration — 2121 3RD AVE</a></h3>
-  <div class="pitch">$600,000 Seattle project currently in plan review.</div>
-  <div class="prop"><div class="prop-cell"><strong>Assessed</strong><span>$3,100,500</span></div><div class="prop-cell"><strong>Lot</strong><span>4,770 sq ft</span></div><div class="prop-cell"><strong>Zone</strong><span>DMR/R 145/65</span></div><div class="prop-cell"><a href="https://www.google.com/maps/search/?api=1&amp;query=2121+3RD+AVE%2C+Seattle%2C+WA+98121" target="_blank" rel="noopener">Google Maps</a></div><div class="prop-cell"><a href="https://blue.kingcounty.com/Assessor/eRealProperty/Detail.aspx?ParcelNbr=1977201170" target="_blank" rel="noopener">County assessor</a></div></div>
-  <p>Est. $600,000 | Multifamily | Status: Reviews In Process | Filed: 2026-12-21. Construct interior alterations and exterior repairs to existing mixed-use building per plan. Mechanical is included.</p>
-</article><article class="card">
-  <div class="meta">
-    <span class="city">Seattle</span>
-    <span class=score>Score 76</span>
-    
-    <span class="val">Est. $180,000</span>
-    <span>2026-12-17</span>
+  <div class="job-body">
+    <div>
+      <h3 class="job-title"><a href="https://services.seattle.gov/portal/customize/LinkToRecord.aspx?altId=7160556-CN" target="_blank" rel="noopener">Remodel / Addition at 2121 3RD AVE</a></h3>
+      <p class="job-why">Major $600,000 project currently in city plan review before construction starts.</p>
+      <p class="job-desc">Est. $600,000 | Multifamily | Status: Reviews In Process | Filed: 2026-12-21. Construct interior alterations and exterior repairs to existing mixed-use building per plan. Mechanical is included.</p>
+    </div>
+    <div class="money-box">
+      <div class="money-row"><span>Estimated Job Budget</span><strong>$600,000</strong></div>
+      <div class="money-row"><span>Property Value (County Tax)</span><strong>$3,100,500</strong></div>
+    </div>
   </div>
-  <h3><a href="https://services.seattle.gov/portal/customize/LinkToRecord.aspx?altId=7176763-CN" target="_blank" rel="noopener">Addition/Alteration — 2015 WESTERN AVE</a></h3>
-  <div class="pitch">Early Seattle filing ahead of permit issuance.</div>
-  <div class="prop"><div class="prop-cell"><strong>Assessed</strong><span>$45,034,000</span></div><div class="prop-cell"><strong>Lot</strong><span>61,212 sq ft</span></div><div class="prop-cell"><strong>Zone</strong><span>PMM-85</span></div><div class="prop-cell"><a href="https://www.google.com/maps/search/?api=1&amp;query=2015+WESTERN+AVE%2C+Seattle%2C+WA" target="_blank" rel="noopener">Google Maps</a></div><div class="prop-cell"><a href="https://blue.kingcounty.com/Assessor/eRealProperty/Detail.aspx?ParcelNbr=1977200280" target="_blank" rel="noopener">County assessor</a></div></div>
-  <p>Est. $180,000 | Commercial | Status: Issued | Filed: 2026-12-17. Construct tenant improvement to existing office space subject to field inspection STFI.</p>
+  <div class="job-actions">
+    <a class="btn secondary sm" href="https://www.google.com/maps/search/?api=1&amp;query=2121+3RD+AVE%2C+Seattle%2C+WA+98121" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> Street View / Map</a><a class="btn secondary sm" href="https://services.seattle.gov/portal/customize/LinkToRecord.aspx?altId=7160556-CN" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg> Official City Permit</a>
+  </div>
+  <details class="more-details">
+    <summary>See all property, owner &amp; city permit details</summary>
+    <div class="detail-grid"><div class="detail-item"><span>Permit Number</span><strong>7160556-CN</strong></div><div class="detail-item"><span>City Status</span><strong>Reviews In Process</strong></div><div class="detail-item"><span>Job Site Address</span><strong>2121 3RD AVE, Seattle 98121</strong></div><div class="detail-item"><span>Owner Tax Mailing Address</span><strong>2121 3RD AVE, Seattle, WA 98121</strong></div><div class="detail-item"><span>Lot Size</span><strong>4,770 sq ft</strong></div><div class="detail-item"><span>Zoning Code</span><strong>DMR/R 145/65</strong></div><div class="detail-item"><span>Property Type</span><strong>Apartment</strong></div><div class="detail-item"><span>Matched Trades</span><strong>HVAC &amp; Mechanical, Home Remodels &amp; Additions, $100k+ Job</strong></div><div class="detail-item"><span>County Tax Record</span><strong><a href="https://blue.kingcounty.com/Assessor/eRealProperty/Detail.aspx?ParcelNbr=1977201170" target="_blank" rel="noopener">Open County Assessor Page</a></strong></div></div>
+  </details>
+</article><article class="job-card ">
+  <div class="job-top">
+    <div class="job-badges">
+      <span class="tag-pill tag-city">Active City Filing</span>
+      <span class="tag-pill tag-city">Seattle 98121</span>
+    </div>
+    <span class="job-date">Filed 2026-12-17</span>
+  </div>
+  <div class="job-body">
+    <div>
+      <h3 class="job-title"><a href="https://services.seattle.gov/portal/customize/LinkToRecord.aspx?altId=7176763-CN" target="_blank" rel="noopener">Remodel / Addition at 2015 WESTERN AVE</a></h3>
+      <p class="job-why">Freshly filed with the city — reach out early before crews are fully booked.</p>
+      <p class="job-desc">Est. $180,000 | Commercial | Status: Issued | Filed: 2026-12-17. Construct tenant improvement to existing office space subject to field inspection STFI.</p>
+    </div>
+    <div class="money-box">
+      <div class="money-row"><span>Estimated Job Budget</span><strong>$180,000</strong></div>
+      <div class="money-row"><span>Property Value (County Tax)</span><strong>$45,034,000</strong></div>
+    </div>
+  </div>
+  <div class="job-actions">
+    <a class="btn secondary sm" href="https://www.google.com/maps/search/?api=1&amp;query=2015+WESTERN+AVE%2C+Seattle%2C+WA" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> Street View / Map</a><a class="btn secondary sm" href="https://services.seattle.gov/portal/customize/LinkToRecord.aspx?altId=7176763-CN" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg> Official City Permit</a>
+  </div>
+  <details class="more-details">
+    <summary>See all property, owner &amp; city permit details</summary>
+    <div class="detail-grid"><div class="detail-item"><span>Permit Number</span><strong>7176763-CN</strong></div><div class="detail-item"><span>City Status</span><strong>Issued</strong></div><div class="detail-item"><span>Job Site Address</span><strong>2015 WESTERN AVE, Seattle 98121</strong></div><div class="detail-item"><span>Owner Tax Mailing Address</span><strong>2015 WESTERN AVE, Seattle, WA</strong></div><div class="detail-item"><span>Lot Size</span><strong>61,212 sq ft</strong></div><div class="detail-item"><span>Zoning Code</span><strong>PMM-85</strong></div><div class="detail-item"><span>Property Type</span><strong>Office Building</strong></div><div class="detail-item"><span>Matched Trades</span><strong>Commercial Build-Outs, Home Remodels &amp; Additions, $100k+ Job</strong></div><div class="detail-item"><span>County Tax Record</span><strong><a href="https://blue.kingcounty.com/Assessor/eRealProperty/Detail.aspx?ParcelNbr=1977200280" target="_blank" rel="noopener">Open County Assessor Page</a></strong></div></div>
+  </details>
 </article>
     </div>
-
-    <h2>Other Puget Sound trade and ZIP feeds</h2>
-    <div class="pills"><a class="pill" href="bellevue-building-permits.html">Bellevue building permits</a><a class="pill" href="bellevue-adu-permits.html">Bellevue: ADU &amp; Backyard Cottage</a><a class="pill" href="bellevue-remodel-permits.html">Bellevue: Residential Remodel &amp; Addition</a><a class="pill" href="bellevue-commercial-ti-permits.html">Bellevue: Commercial Tenant Improvement</a><a class="pill" href="bellevue-electrical-permits.html">Bellevue: Electrical &amp; Panel Upgrade</a><a class="pill" href="bellevue-owner-builder-permits.html">Bellevue: Owner-Builder (No GC Listed)</a><a class="pill" href="seattle-building-permits.html">Seattle building permits</a><a class="pill" href="seattle-remodel-permits.html">Seattle: Residential Remodel &amp; Addition</a><a class="pill" href="seattle-foundation-permits.html">Seattle: Foundation, Shoring &amp; Structural</a><a class="pill" href="seattle-hvac-permits.html">Seattle: HVAC &amp; Mechanical</a><a class="pill" href="seattle-commercial-ti-permits.html">Seattle: Commercial Tenant Improvement</a><a class="pill" href="seattle-pre-construction-permits.html">Seattle: Pre-Construction Land Use</a><a class="pill" href="tacoma-building-permits.html">Tacoma building permits</a><a class="pill" href="tacoma-adu-permits.html">Tacoma: ADU &amp; Backyard Cottage</a><a class="pill" href="tacoma-remodel-permits.html">Tacoma: Residential Remodel &amp; Addition</a><a class="pill" href="tacoma-foundation-permits.html">Tacoma: Foundation, Shoring &amp; Structural</a><a class="pill" href="tacoma-hvac-permits.html">Tacoma: HVAC &amp; Mechanical</a><a class="pill" href="tacoma-commercial-ti-permits.html">Tacoma: Commercial Tenant Improvement</a></div>
+    <section class="email-banner">
+      <div>
+        <h2>Want fresh jobs like these emailed every Monday?</h2>
+        <p>Free during our Puget Sound beta. Tell us your trade and target ZIP codes.</p>
+      </div>
+      <a class="btn" href="mailto:wongtyler1@gmail.com?subject=Send%20me%20the%20free%20BuildFilings%20weekly%20sheet&amp;body=Hi%20Tyler%2C%0A%0APlease%20send%20me%20the%20free%20Monday%20Puget%20Sound%20permit%20spreadsheet.%0A%0AMy%20trade%20%28e.g.%20ADU%2C%20remodel%2C%20HVAC%2C%20electrical%2C%20commercial%29%3A%0ACities%20or%20ZIP%20codes%20I%20work%20in%3A%0A">Email Me This List Every Monday (Free)</a>
+    </section>
+    <h2 class="section-title" style="margin-top:40px;">Other Puget Sound areas &amp; trades</h2>
+    <div class="browse-links"><a class="browse-chip" href="bellevue-building-permits.html">Fresh building jobs in Bellevue</a><a class="browse-chip" href="bellevue-adu-permits.html">Bellevue: ADUs &amp; Backyard Cottages</a><a class="browse-chip" href="bellevue-remodel-permits.html">Bellevue: Home Remodels &amp; Additions</a><a class="browse-chip" href="bellevue-commercial-ti-permits.html">Bellevue: Commercial Build-Outs</a><a class="browse-chip" href="bellevue-electrical-permits.html">Bellevue: Electrical &amp; Panels</a><a class="browse-chip" href="bellevue-owner-builder-permits.html">Bellevue: Homeowner (No GC Hired)</a><a class="browse-chip" href="seattle-building-permits.html">Fresh building jobs in Seattle</a><a class="browse-chip" href="seattle-remodel-permits.html">Seattle: Home Remodels &amp; Additions</a><a class="browse-chip" href="seattle-commercial-ti-permits.html">Seattle: Commercial Build-Outs</a><a class="browse-chip" href="seattle-hvac-permits.html">Seattle: HVAC &amp; Mechanical</a><a class="browse-chip" href="seattle-foundation-permits.html">Seattle: Foundation &amp; Structural</a><a class="browse-chip" href="seattle-pre-construction-permits.html">Seattle: Early Planning (Pre-Build)</a><a class="browse-chip" href="tacoma-building-permits.html">Fresh building jobs in Tacoma</a><a class="browse-chip" href="tacoma-adu-permits.html">Tacoma: ADUs &amp; Backyard Cottages</a><a class="browse-chip" href="tacoma-remodel-permits.html">Tacoma: Home Remodels &amp; Additions</a><a class="browse-chip" href="tacoma-commercial-ti-permits.html">Tacoma: Commercial Build-Outs</a><a class="browse-chip" href="tacoma-hvac-permits.html">Tacoma: HVAC &amp; Mechanical</a><a class="browse-chip" href="tacoma-electrical-permits.html">Tacoma: Electrical &amp; Panels</a></div>
   </div>
 </main>
-<footer>
+<footer class="site-footer">
   <div class="wrap footer-inner">
-    <div>BuildFilings &middot; Public municipal permits and county assessor records for Puget Sound trades. Verify details independently before bidding.</div>
+    <div><strong>BuildFilings</strong> &mdash; Free Puget Sound building permits, county property values, and WA L&amp;I contractor phone numbers. Public records only; always double-check details with the city before bidding.</div>
     <div style="display:flex;gap:16px;flex-wrap:wrap;">
       <span><a href="mailto:wongtyler1@gmail.com">wongtyler1@gmail.com</a></span>
       <a href="terms.html">Terms</a>
