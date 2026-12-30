@@ -21,7 +21,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from .config import get_settings
-from .scoring import format_sms_href, synthesize_outreach_script
+from .live_sources import filter_business_entity_name
+from .scoring import bidscore_factors, format_sms_href, synthesize_outreach_script
 
 SEO_TRADES = [
     ("adu", "ADUs & Backyard Cottages"),
@@ -457,6 +458,55 @@ SHARED_CSS = """
   .tag-watch { background: #E3F3EC; color: var(--call-bg); border: 1px solid #9FD3BC; }
   .tag-flip { background: #FEF3C7; color: #92400E; }
   .tag-sample { background: #E8F1EE; color: var(--pine); border: 1px solid #BDD6CC; }
+  .tag-score { font-family: var(--mono); font-size: 0.78rem; font-weight: 700; }
+  .tag-score.tier-top { background: var(--pine); color: #FFFDF9; }
+  .tag-score.tier-strong { background: #E3F3EC; color: var(--call-bg); }
+  .tag-score.tier-std { background: var(--tint); color: var(--ink-soft); }
+  .score-factors {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin: 0 0 8px;
+  }
+  .factor-chip {
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--pine-soft);
+    background: #F1F6F3;
+    border: 1px solid #D3E3DA;
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+  .bidscore-band {
+    margin-top: 40px;
+    background: var(--card);
+    border: 1px solid var(--rule);
+    border-radius: 12px;
+    padding: 24px 26px;
+  }
+  .bidscore-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 16px;
+  }
+  @media (max-width: 860px) { .bidscore-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 520px) { .bidscore-grid { grid-template-columns: 1fr; } }
+  .bs-pillar {
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: 9px;
+    padding: 14px 15px;
+  }
+  .bs-pts {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--cedar);
+    margin-bottom: 5px;
+  }
+  .bs-pillar h3 { margin: 0 0 5px; font-size: 0.96rem; }
+  .bs-pillar p { margin: 0; font-size: 0.85rem; color: var(--ink-soft); line-height: 1.48; }
   .job-stage { font-size: 0.81rem; color: var(--ink-soft); font-weight: 600; }
 
   .job-body {
@@ -549,6 +599,11 @@ SHARED_CSS = """
     align-items: center;
   }
 
+  .dnc-note {
+    margin-top: 8px;
+    font-size: 0.78rem;
+    color: var(--ink-soft);
+  }
   /* Expandable Full Details Drawer */
   details.more-details {
     margin-top: 12px;
@@ -773,9 +828,8 @@ def _plain_why_unlocked(p: dict) -> str:
         worth = f" on a ${assessed:,.0f} parcel" if assessed >= 500_000 else ""
         return f"Owner-builder filing{worth}. No general contractor is listed."
     if p.get("gc_phone"):
-        who = f" (contact: {p['gc_principal']})" if p.get("gc_principal") else ""
         gc = p.get("contractor") or "General contractor"
-        return f"Listed builder: {gc}{who}. Direct WA L&I phone on file."
+        return f"Listed builder: {gc}. Active WA L&I registry phone on file."
     if "pre_construction" in tags:
         return "In early city land-use review. Building permits have not been issued yet."
     if p.get("absentee_owner"):
@@ -791,7 +845,7 @@ def _plain_why_locked(p: dict) -> str:
     val = float(p.get("valuation") or 0)
     if p.get("owner_builder"):
         worth = f" on a ${assessed:,.0f} parcel" if assessed >= 500_000 else ""
-        return f"Owner-builder filing{worth} with no general contractor listed. Unlock to view the property owner and mailing address."
+        return f"Owner-builder filing{worth} with no general contractor listed. Unlock to view the parcel and mailing address."
     if p.get("gc_phone"):
         return "Listed general contractor matched with a direct WA L&I phone number. Unlock to call or text."
     if "pre_construction" in tags:
@@ -856,6 +910,7 @@ def _header_html(is_index: bool = False) -> str:
       <a class="brand" href="index.html">{LOGO_SVG}<span>BuildFilings</span></a>
       <nav class="nav-links" aria-label="Main navigation">
         <a href="index.html#jobs">Live permits</a>
+        <a href="index.html#bidscore">BidScore</a>
         <a href="index.html#plans">Access</a>
         <a href="terms.html">Terms</a>
         {cta_el}
@@ -871,11 +926,18 @@ def _footer_html(contact_email: str) -> str:
         if contact_email
         else "Email support"
     )
+    removal_href = (
+        f"mailto:{urllib.parse.quote(contact_email)}?subject={urllib.parse.quote('BuildFilings Listing Removal Request')}"
+        f"&body={urllib.parse.quote('Please remove the following permit or business contact from BuildFilings:\\n\\nPermit or address:\\nReason:\\n')}"
+        if contact_email
+        else "privacy.html"
+    )
     return f"""<footer class="site-footer">
   <div class="wrap footer-inner">
-    <div><strong>BuildFilings</strong> Puget Sound building permits paired with county tax records and Washington L&amp;I contractor data. Verify public records with the issuing city before bidding.</div>
+    <div><strong>BuildFilings</strong> Puget Sound building permits paired with county tax records and active Washington L&amp;I business registrations. Public records only; verify with the issuing city and confirm TCPA/DNC compliance before contacting any business.</div>
     <div style="display:flex;gap:16px;flex-wrap:wrap;">
       <span>{mail}</span>
+      <a href="{html.escape(removal_href)}">Request listing removal</a>
       <a href="terms.html">Terms</a>
       <a href="privacy.html">Privacy</a>
     </div>
@@ -895,6 +957,15 @@ def _job_card_html(p: dict, *, locked: bool = False, is_sample: bool = False, un
     stage = html.escape(str(p.get("status") or "Active"))
 
     sample_pill = '<span class="tag-pill tag-sample">Open sample</span>' if is_sample else ""
+    score_val = int(p.get("lead_score") or 0)
+    score_tier = "tier-top" if score_val >= 75 else ("tier-strong" if score_val >= 55 else "tier-std")
+    score_pill = f'<span class="tag-pill tag-score {score_tier}">BidScore {score_val}</span>' if score_val > 0 else ""
+    factors = list(p.get("score_factors") or bidscore_factors(p))
+    factors_html = (
+        '<div class="score-factors">' + "".join(f'<span class="factor-chip">{html.escape(f)}</span>' for f in factors) + "</div>"
+        if factors
+        else ""
+    )
     flip_pill = (
         f'<span class="tag-pill tag-flip">{stage}</span>'
         if _is_greenlit_status(p) and p.get("status")
@@ -923,6 +994,7 @@ def _job_card_html(p: dict, *, locked: bool = False, is_sample: bool = False, un
         return f"""<article class="job-card {card_cls} is-shielded">
   <div class="job-top">
     <div class="job-badges">
+      {score_pill}
       <span class="tag-pill {badge_cls}">{badge_label}</span>
       {flip_pill}
       <span class="tag-pill tag-city">{loc_label}</span>
@@ -932,6 +1004,7 @@ def _job_card_html(p: dict, *, locked: bool = False, is_sample: bool = False, un
   <div class="job-body">
     <div>
       <h3 class="job-title">{masked_title}</h3>
+      {factors_html}
       <p class="job-why">{why}</p>
       <p class="job-desc">{summary}</p>
       {meta_line}
@@ -960,8 +1033,7 @@ def _job_card_html(p: dict, *, locked: bool = False, is_sample: bool = False, un
     actions = []
     if p.get("gc_phone"):
         ph = html.escape(str(p["gc_phone"]))
-        who = f" ({html.escape(str(p['gc_principal']))})" if p.get("gc_principal") else ""
-        actions.append(f'<a class="btn call sm" href="tel:{ph}">{PHONE_SVG} Call {ph}{who}</a>')
+        actions.append(f'<a class="btn call sm" href="tel:{ph}">{PHONE_SVG} Call {ph}</a>')
     if sms_raw:
         actions.append(f'<a class="btn secondary sm" href="{html.escape(sms_raw)}">{SMS_SVG} Text GC</a>')
     actions.append(
@@ -972,6 +1044,7 @@ def _job_card_html(p: dict, *, locked: bool = False, is_sample: bool = False, un
         actions.append(f'<a class="btn secondary sm" href="{maps_url}" target="_blank" rel="noopener">{MAP_SVG} Street View</a>')
     actions.append(f'<a class="btn secondary sm" href="{url}" target="_blank" rel="noopener">{DOC_SVG} City Permit</a>')
 
+    entity_owner = filter_business_entity_name(str(p.get("owner_name") or ""))
     details = []
     if p.get("id"):
         details.append(("Permit Number", html.escape(str(p["id"]))))
@@ -979,14 +1052,14 @@ def _job_card_html(p: dict, *, locked: bool = False, is_sample: bool = False, un
         details.append(("City Status", stage))
     if p.get("address"):
         details.append(("Job Site Address", html.escape(f"{p['address']}, {city} {zipcode}".strip(", "))))
-    if p.get("owner_name"):
-        details.append(("Property Owner", html.escape(str(p["owner_name"]))))
+    if entity_owner:
+        details.append(("Entity / Business Owner", html.escape(entity_owner)))
     if p.get("contractor"):
         details.append(("Listed Contractor / Applicant", html.escape(str(p["contractor"]))))
     if p.get("gc_license"):
         details.append(("WA L&I License #", html.escape(str(p["gc_license"]))))
     if p.get("mailing_address"):
-        details.append(("Owner Tax Mailing Address", html.escape(str(p["mailing_address"]))))
+        details.append(("Tax Mailing Address", html.escape(str(p["mailing_address"]))))
     if p.get("lot_sqft"):
         details.append(("Lot Size", f"{int(p['lot_sqft']):,} sq ft"))
     if p.get("zoning"):
@@ -1001,10 +1074,17 @@ def _job_card_html(p: dict, *, locked: bool = False, is_sample: bool = False, un
 
     detail_items = "".join(f'<div class="detail-item"><span>{k}</span><strong>{v}</strong></div>' for k, v in details)
 
+    dnc_line = (
+        '<div class="dnc-note">Phone from active WA L&amp;I public business registry. Not DNC-scrubbed; manual B2B inquiries only.</div>'
+        if p.get("gc_phone")
+        else ""
+    )
+
     return f"""<article class="job-card {card_cls}">
   <div class="job-top">
     <div class="job-badges">
       {sample_pill}
+      {score_pill}
       <span class="tag-pill {badge_cls}">{badge_label}</span>
       {flip_pill}
       <span class="tag-pill tag-city">{loc_label}</span>
@@ -1014,6 +1094,7 @@ def _job_card_html(p: dict, *, locked: bool = False, is_sample: bool = False, un
   <div class="job-body">
     <div>
       <h3 class="job-title"><a href="{url}" target="_blank" rel="noopener">{title}</a></h3>
+      {factors_html}
       <p class="job-why">{why}</p>
       <p class="job-desc">{summary}</p>
     </div>
@@ -1025,6 +1106,7 @@ def _job_card_html(p: dict, *, locked: bool = False, is_sample: bool = False, un
   <div class="job-actions">
     {"".join(actions)}
   </div>
+  {dnc_line}
   <details class="more-details">
     <summary>Permit &amp; property details</summary>
     <div class="detail-grid">{detail_items}</div>
@@ -1090,15 +1172,15 @@ def _render_interactive_index(
         is_sample = pid in sample_ids
         script_txt = str(p.get("outreach_script") or synthesize_outreach_script(p))
         sms_txt = str(p.get("sms_url") or format_sms_href(str(p.get("gc_phone") or ""), script_txt))
+        entity_owner = filter_business_entity_name(str(p.get("owner_name") or ""))
         priv_payload = {
             "id": pid,
             "filed": str(p.get("filed") or ""),
             "title": _plain_title(p),
             "why": _plain_why_unlocked(p),
-            "owner_name": str(p.get("owner_name") or ""),
+            "owner_name": entity_owner,
             "contractor": str(p.get("contractor") or ""),
             "gc_phone": str(p.get("gc_phone") or ""),
-            "gc_principal": str(p.get("gc_principal") or ""),
             "gc_license": str(p.get("gc_license") or ""),
             "address": str(p.get("address") or ""),
             "mailing_address": str(p.get("mailing_address") or ""),
@@ -1113,6 +1195,7 @@ def _render_interactive_index(
             "key": f"r{idx}",
             "sample": is_sample,
             "lead_score": int(p.get("lead_score") or 0),
+            "score_factors": list(p.get("score_factors") or bidscore_factors(p)),
             "city": str(p.get("city") or ""),
             "zip": str(p.get("zip") or ""),
             "status": str(p.get("status") or "Active"),
@@ -1173,7 +1256,7 @@ def _render_interactive_index(
       <div class="live-pill"><span class="live-dot" aria-hidden="true"></span>Live Puget Sound permit index</div>
       <h1>Active building permits across Seattle, the Eastside, and South Sound.</h1>
       <p class="hero-sub">
-        Filter current residential and commercial filings by city, trade, or ZIP code. Each listing pairs the city permit with county property values and Washington L&amp;I contractor contacts.
+        Filter current residential and commercial filings by city, trade, or ZIP code. Every permit is ranked by <strong>BidScore (0–100)</strong> using county property equity, direct buyer access, project stage, and budget fit.
       </p>
       <div class="hero-proof">
         <span><strong>{len(permits)}</strong> active filings</span>
@@ -1187,7 +1270,7 @@ def _render_interactive_index(
     <div class="unlock-card" id="hero-unlock-box">
       <div id="hero-locked-view">
         <h2>Unlock all {len(permits)} full records</h2>
-        <p>Two listings below are open samples. Join our free newsletter to unblur exact house numbers, property owners, WA L&amp;I phone numbers, intro texts, and CSV exports.</p>
+        <p>Two listings below are open samples. Join our free newsletter to unblur exact street addresses, county tax mailing addresses, WA L&amp;I business phone numbers, intro texts, and CSV exports.</p>
         <form id="hero-unlock-form">
           <div class="field-group">
             <label for="hero-email">Work email</label>
@@ -1257,8 +1340,10 @@ def _render_interactive_index(
       <div class="filter-row" style="margin-top:12px;padding-top:12px;border-top:1px solid var(--rule);">
         <input class="search-input" id="f-search" type="text" placeholder="Search ZIP code, street name, trade, or keyword..." aria-label="Search permits by ZIP code, street, or keyword">
         <select class="sort-select" id="f-sort" aria-label="Sort permits">
-          <option value="score">Sort: Best match</option>
-          <option value="budget">Sort: Highest budget</option>
+          <option value="bidscore">Sort: BidScore (BuildFilings rank)</option>
+          <option value="call_first">Sort: Fastest to call (GC phone first)</option>
+          <option value="owner_equity">Sort: Owner-builder &amp; parcel equity</option>
+          <option value="budget">Sort: Highest job budget</option>
           <option value="property">Sort: Highest property value</option>
         </select>
         <button class="btn secondary sm" id="f-reset" type="button">Reset</button>
@@ -1274,6 +1359,33 @@ def _render_interactive_index(
     <div class="jobs-grid" id="permit-ledger">
       {fallback_cards if fallback_cards else '<div class="job-card">No active permits loaded.</div>'}
     </div>
+
+    <section class="bidscore-band" id="bidscore">
+      <h2 class="section-title">How BidScore (0–100) ranks jobs</h2>
+      <p class="section-sub" style="margin-bottom:0;">City portals dump small outlet swaps, public agency projects, and multi-million dollar custom builds in the same raw list. BidScore filters out government projects and ranks every biddable permit across four practical signals.</p>
+      <div class="bidscore-grid">
+        <div class="bs-pillar">
+          <div class="bs-pts">Up to 30 pts</div>
+          <h3>Direct decision-maker</h3>
+          <p>Owner-builders without a general contractor and listings matched to an active WA L&amp;I business phone rank ahead of blind filings.</p>
+        </div>
+        <div class="bs-pillar">
+          <div class="bs-pts">Up to 36 pts</div>
+          <h3>Pre-lock timing</h3>
+          <p>Early land-use applications, plan-review filings, and permits that just changed stage outrank work that is already staffed up.</p>
+        </div>
+        <div class="bs-pillar">
+          <div class="bs-pts">Up to 20 pts</div>
+          <h3>Sweet-spot budget</h3>
+          <p>Local crew budgets ($75k to $1.8M) score highest so minor $500 repairs and giant institutional towers do not crowd your feed.</p>
+        </div>
+        <div class="bs-pillar">
+          <div class="bs-pts">Up to 14 pts</div>
+          <h3>County parcel equity</h3>
+          <p>King and Pierce County tax assessments lift $1M+ properties even when a city portal leaves the job valuation blank.</p>
+        </div>
+      </div>
+    </section>
 
     <section class="compare-section" id="plans">
       <h2 class="section-title">How access works</h2>
@@ -1417,7 +1529,7 @@ function getPriv(p) {{
   return privCache.get(p.key);
 }}
 
-const state = {{ city: "", trade: "", ob: false, gc: false, greenlit: false, savedOnly: false, sort: "score", q: "" }};
+const state = {{ city: "", trade: "", ob: false, gc: false, greenlit: false, savedOnly: false, sort: "bidscore", q: "" }};
 let CURRENT = RAW_PERMITS.slice();
 let activePostcardPermit = null;
 
@@ -1523,9 +1635,15 @@ function render(rows) {{
     const sva = savedJobs.has(a.key) ? 1 : 0;
     const svb = savedJobs.has(b.key) ? 1 : 0;
     if (sva !== svb) return svb - sva;
+    if (state.sort === "call_first") {{
+      return ((b.has_gc_phone ? 1 : 0) - (a.has_gc_phone ? 1 : 0)) || (b.lead_score - a.lead_score) || (b.valuation - a.valuation);
+    }}
+    if (state.sort === "owner_equity") {{
+      return ((b.owner_builder ? 1 : 0) - (a.owner_builder ? 1 : 0)) || (b.assessed_value - a.assessed_value) || (b.lead_score - a.lead_score);
+    }}
     if (state.sort === "budget") return (b.valuation - a.valuation) || (b.assessed_value - a.assessed_value);
     if (state.sort === "property") return (b.assessed_value - a.assessed_value) || (b.valuation - a.valuation);
-    return (b.lead_score - a.lead_score) || (b.valuation - a.valuation);
+    return (b.lead_score - a.lead_score) || (b.valuation - a.valuation) || (b.assessed_value - a.assessed_value);
   }});
   CURRENT = rows;
   updateSavedPillCount();
@@ -1553,6 +1671,11 @@ function render(rows) {{
     const isOpen = Boolean(priv);
     const saved = savedJobs.has(p.key);
     const stagePill = (p.greenlit && p.status) ? '<span class="tag-pill tag-flip">' + esc(p.status) + '</span>' : '';
+    const scoreTier = p.lead_score >= 75 ? 'tier-top' : (p.lead_score >= 55 ? 'tier-strong' : 'tier-std');
+    const scorePill = p.lead_score > 0 ? '<span class="tag-pill tag-score ' + scoreTier + '">BidScore ' + Number(p.lead_score) + '</span>' : '';
+    const factorsHtml = (p.score_factors && p.score_factors.length)
+      ? '<div class="score-factors">' + p.score_factors.map(f => '<span class="factor-chip">' + esc(f) + '</span>').join("") + '</div>'
+      : '';
 
     if (!isOpen) {{
       const chips = ['<span class="shield-chip">' + LOCK_ICON + ' Address: <span class="blur-mask">14208</span> ' + esc(p.masked_address) + '</span>'];
@@ -1571,6 +1694,7 @@ function render(rows) {{
       return '<article class="job-card ' + cardCls + ' is-shielded">'
         + '<div class="job-top">'
         +   '<div class="job-badges">'
+        +     scorePill
         +     '<span class="tag-pill ' + badgeCls + '">' + badgeLabel + '</span>'
         +     stagePill
         +     '<span class="tag-pill tag-city">' + esc(loc) + '</span>'
@@ -1580,6 +1704,7 @@ function render(rows) {{
         + '<div class="job-body">'
         +   '<div>'
         +     '<h3 class="job-title">' + esc(p.masked_title) + '</h3>'
+        +     factorsHtml
         +     '<p class="job-why">' + esc(p.masked_why) + '</p>'
         +     '<p class="job-desc">' + esc(p.masked_summary) + '</p>'
         +     metaLine
@@ -1602,8 +1727,7 @@ function render(rows) {{
     const watched = isWatchedContractor(p);
     const actions = [];
     if (priv.gc_phone) {{
-      const who = priv.gc_principal ? " (" + esc(priv.gc_principal) + ")" : "";
-      actions.push('<a class="btn call sm" href="tel:' + esc(priv.gc_phone) + '">' + PHONE_ICON + ' Call ' + esc(priv.gc_phone) + who + '</a>');
+      actions.push('<a class="btn call sm" href="tel:' + esc(priv.gc_phone) + '">' + PHONE_ICON + ' Call ' + esc(priv.gc_phone) + '</a>');
     }}
     if (priv.sms_url) {{
       actions.push('<a class="btn secondary sm" href="' + esc(priv.sms_url) + '">' + SMS_ICON + ' Text GC</a>');
@@ -1625,10 +1749,10 @@ function render(rows) {{
     if (priv.id) details.push(["Permit Number", esc(priv.id)]);
     if (p.status) details.push(["City Status", esc(p.status)]);
     if (priv.address) details.push(["Job Site Address", esc((priv.address + ", " + p.city + " " + p.zip).trim())]);
-    if (priv.owner_name) details.push(["Property Owner", esc(priv.owner_name)]);
+    if (priv.owner_name) details.push(["Entity / Business Owner", esc(priv.owner_name)]);
     if (priv.contractor) details.push(["Listed Contractor / Applicant", esc(priv.contractor)]);
     if (priv.gc_license) details.push(["WA L&I License #", esc(priv.gc_license)]);
-    if (priv.mailing_address) details.push(["Owner Tax Mailing Address", esc(priv.mailing_address)]);
+    if (priv.mailing_address) details.push(["Tax Mailing Address", esc(priv.mailing_address)]);
     if (p.lot_sqft > 0) details.push(["Lot Size", Number(p.lot_sqft).toLocaleString("en-US") + " sq ft"]);
     if (p.zoning) details.push(["Zoning Code", esc(p.zoning)]);
     if (p.present_use) details.push(["Property Type", esc(p.present_use)]);
@@ -1637,11 +1761,13 @@ function render(rows) {{
 
     const sampleBadge = (!unlocked && p.sample) ? '<span class="tag-pill tag-sample">Open sample</span>' : '';
     const watchBadge = watched ? '<span class="tag-pill tag-watch">Watched Builder</span>' : '';
+    const dncNote = priv.gc_phone ? '<div class="dnc-note">Phone from active WA L&amp;I public business registry. Not DNC-scrubbed; manual B2B inquiries only.</div>' : '';
 
     return '<article class="job-card ' + cardCls + '">'
       + '<div class="job-top">'
       +   '<div class="job-badges">'
       +     sampleBadge
+      +     scorePill
       +     '<span class="tag-pill ' + badgeCls + '">' + badgeLabel + '</span>'
       +     watchBadge
       +     stagePill
@@ -1652,6 +1778,7 @@ function render(rows) {{
       + '<div class="job-body">'
       +   '<div>'
       +     '<h3 class="job-title"><a href="' + esc(priv.url || "#") + '" target="_blank" rel="noopener">' + esc(priv.title) + '</a></h3>'
+      +     factorsHtml
       +     '<p class="job-why">' + esc(priv.why) + '</p>'
       +     '<p class="job-desc">' + esc(priv.summary) + '</p>'
       +   '</div>'
@@ -1661,6 +1788,7 @@ function render(rows) {{
       +   '</div>'
       + '</div>'
       + '<div class="job-actions">' + actions.join("") + '</div>'
+      + dncNote
       + '<details class="more-details">'
       +   '<summary>Permit &amp; property details</summary>'
       +   '<div class="detail-grid">' + details.map(([k,v]) => '<div class="detail-item"><span>' + k + '</span><strong>' + v + '</strong></div>').join("") + '</div>'
@@ -1754,7 +1882,7 @@ function exportFilteredCsv() {{
     openUnlockModal();
     return;
   }}
-  const cols = ["city","zip","status","title","owner_builder","owner_name","contractor","gc_phone","gc_principal","gc_license","address","mailing_address","valuation","assessed_value","lot_sqft","zoning","nice_tags","outreach_script","url","assessor_url","maps_url"];
+  const cols = ["city","zip","status","title","owner_builder","owner_name","contractor","gc_phone","gc_license","address","mailing_address","valuation","assessed_value","lot_sqft","zoning","nice_tags","outreach_script","url","assessor_url","maps_url"];
   const csvCell = v => {{
     const s = String(v == null ? "" : v);
     return /[",\\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
@@ -1784,7 +1912,7 @@ function applyFilters() {{
     if (q) {{
       const priv = getPriv(p);
       const hayParts = [p.city, p.zip, p.masked_address, p.masked_title, p.masked_summary, p.nice_tags, p.status];
-      if (priv) hayParts.push(priv.address, priv.title, priv.owner_name, priv.contractor, priv.gc_principal, priv.summary);
+      if (priv) hayParts.push(priv.address, priv.title, priv.owner_name, priv.contractor, priv.summary);
       if (!hayParts.join(" ").toLowerCase().includes(q)) return false;
     }}
     return true;
@@ -1868,7 +1996,7 @@ document.getElementById("f-sort").addEventListener("change", e => {{
   applyFilters();
 }});
 document.getElementById("f-reset").addEventListener("click", () => {{
-  state.city = ""; state.trade = ""; state.ob = false; state.gc = false; state.greenlit = false; state.savedOnly = false; state.sort = "score"; state.q = "";
+  state.city = ""; state.trade = ""; state.ob = false; state.gc = false; state.greenlit = false; state.savedOnly = false; state.sort = "bidscore"; state.q = "";
   document.querySelectorAll("[data-city]").forEach(b => b.classList.toggle("active", b.dataset.city === ""));
   document.querySelectorAll("[data-trade]").forEach(b => b.classList.toggle("active", b.dataset.trade === ""));
   document.getElementById("btn-ob").classList.remove("active");
@@ -1876,7 +2004,7 @@ document.getElementById("f-reset").addEventListener("click", () => {{
   document.getElementById("btn-greenlit").classList.remove("active");
   document.getElementById("btn-saved").classList.remove("active");
   document.getElementById("f-search").value = "";
-  document.getElementById("f-sort").value = "score";
+  document.getElementById("f-sort").value = "bidscore";
   applyFilters();
 }});
 
@@ -2129,10 +2257,11 @@ def build_seo_site(
         _render_legal_page(
             "Terms of Service",
             "Terms of Service",
-            "<p><strong>1. Verify public records before bidding.</strong> BuildFilings compiles public building permits, land-use filings, county tax assessments, and Washington State L&amp;I contractor records. Municipal portals can lag or change at any time, so confirm permit status, ownership, and licenses with the issuing jurisdiction before relying on them.</p>"
-            "<p><strong>2. Accounts and paid plans.</strong> Newsletter access unlocks full listings on the live board. Paid territory alert plans are billed month to month and can be canceled in one click, with a 7-day refund window on unintended renewals.</p>"
-            f"<p><strong>3. Email support.</strong> Write to {contact_line}. We answer by email within 72 hours and do not offer phone support.</p>"
-            "<p><strong>4. As-is service.</strong> BuildFilings is provided for informational use without uptime guarantees.</p>",
+            "<p><strong>1. Verify public records before bidding.</strong> BuildFilings compiles public building permits, land-use filings, county tax assessments, and active business records from the Washington State L&amp;I contractor registry. Private homeowner names and individual contractor principal names are omitted. Municipal portals can lag or change at any time, so confirm permit status, ownership, and licenses with the issuing jurisdiction before relying on them.</p>"
+            "<p><strong>2. TCPA, Do Not Call (DNC), and commercial-use compliance.</strong> Business phone numbers shown come directly from the public Washington State L&amp;I contractor registry and are <em>not</em> scrubbed against the National or state Do Not Call registries. BuildFilings does not place calls or send texts on your behalf. You are solely responsible for complying with the federal Telephone Consumer Protection Act (TCPA), FTC Telemarketing Sales Rule, Do Not Call rules, and Washington public-records commercial-use restrictions (including RCW 42.56.070) before calling, texting, or mailing any party. Do not use automated dialers or bulk SMS on registry numbers.</p>"
+            "<p><strong>3. Accounts and paid plans.</strong> Newsletter access unlocks full listings on the live board. Paid territory alert plans are billed month to month and can be canceled in one click, with a 7-day refund window on unintended renewals.</p>"
+            f"<p><strong>4. Listing removal &amp; email support.</strong> Any business or property owner may request removal of a listing or phone number by emailing {contact_line}. We process removal requests and support replies within 72 hours (no phone support).</p>"
+            "<p><strong>5. As-is service.</strong> BuildFilings is provided for informational use without uptime guarantees.</p>",
             contact,
         ),
         encoding="utf-8",
@@ -2146,8 +2275,8 @@ def build_seo_site(
             "Privacy Policy",
             "<p><strong>1. What we collect.</strong> We do not run ad trackers or sell visitor data. When you enter your email to unlock full permit records, we store your email address and selected trade.</p>"
             "<p><strong>2. How we use it.</strong> We send permit updates and answer support replies. We never sell or rent subscriber emails.</p>"
-            "<p><strong>3. Public data sources.</strong> Permit filings, property assessments, and contractor license records come from public City of Seattle, City of Bellevue, City of Kirkland, City of Tacoma, City of Kent, Pierce County, King County Assessor, Pierce County Assessor, and Washington State L&amp;I portals.</p>"
-            f"<p><strong>4. Removal.</strong> Email {contact_line} anytime to unsubscribe or have your email deleted.</p>",
+            "<p><strong>3. Public data &amp; personal privacy hygiene.</strong> Permit filings, property assessments, and active business contractor registrations come from public City of Seattle, City of Bellevue, City of Kirkland, City of Tacoma, City of Kent, Pierce County, King County Assessor, Pierce County Assessor, and Washington State L&amp;I open-data portals. We filter out private homeowner personal names and individual principal names so only business entity records and property addresses are displayed.</p>"
+            f"<p><strong>4. Opt-out &amp; listing removal.</strong> Email {contact_line} anytime to unsubscribe, delete your email, or request prompt removal of a specific listing or phone number.</p>",
             contact,
         ),
         encoding="utf-8",

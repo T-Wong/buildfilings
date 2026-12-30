@@ -396,6 +396,55 @@
   .tag-watch { background: #E3F3EC; color: var(--call-bg); border: 1px solid #9FD3BC; }
   .tag-flip { background: #FEF3C7; color: #92400E; }
   .tag-sample { background: #E8F1EE; color: var(--pine); border: 1px solid #BDD6CC; }
+  .tag-score { font-family: var(--mono); font-size: 0.78rem; font-weight: 700; }
+  .tag-score.tier-top { background: var(--pine); color: #FFFDF9; }
+  .tag-score.tier-strong { background: #E3F3EC; color: var(--call-bg); }
+  .tag-score.tier-std { background: var(--tint); color: var(--ink-soft); }
+  .score-factors {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin: 0 0 8px;
+  }
+  .factor-chip {
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--pine-soft);
+    background: #F1F6F3;
+    border: 1px solid #D3E3DA;
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+  .bidscore-band {
+    margin-top: 40px;
+    background: var(--card);
+    border: 1px solid var(--rule);
+    border-radius: 12px;
+    padding: 24px 26px;
+  }
+  .bidscore-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 16px;
+  }
+  @media (max-width: 860px) { .bidscore-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 520px) { .bidscore-grid { grid-template-columns: 1fr; } }
+  .bs-pillar {
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: 9px;
+    padding: 14px 15px;
+  }
+  .bs-pts {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--cedar);
+    margin-bottom: 5px;
+  }
+  .bs-pillar h3 { margin: 0 0 5px; font-size: 0.96rem; }
+  .bs-pillar p { margin: 0; font-size: 0.85rem; color: var(--ink-soft); line-height: 1.48; }
   .job-stage { font-size: 0.81rem; color: var(--ink-soft); font-weight: 600; }
 
   .job-body {
@@ -488,6 +537,11 @@
     align-items: center;
   }
 
+  .dnc-note {
+    margin-top: 8px;
+    font-size: 0.78rem;
+    color: var(--ink-soft);
+  }
   /* Expandable Full Details Drawer */
   details.more-details {
     margin-top: 12px;
@@ -641,6 +695,7 @@
 </svg><span>BuildFilings</span></a>
       <nav class="nav-links" aria-label="Main navigation">
         <a href="index.html#jobs">Live permits</a>
+        <a href="index.html#bidscore">BidScore</a>
         <a href="index.html#plans">Access</a>
         <a href="terms.html">Terms</a>
         <a class="nav-cta" href="index.html#unlock"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Unlock full access</a>
@@ -666,6 +721,7 @@
   <div class="job-top">
     <div class="job-badges">
       <span class="tag-pill tag-sample">Open sample</span>
+      <span class="tag-pill tag-score tier-top">BidScore 86</span>
       <span class="tag-pill tag-ob">Owner-builder (no GC)</span>
       
       <span class="tag-pill tag-city">Bellevue 98004</span>
@@ -675,6 +731,7 @@
   <div class="job-body">
     <div>
       <h3 class="job-title"><a href="https://permitsearch.mybuildingpermit.com/PermitDetails/26%20129513%20BZ/BELLEVUE" target="_blank" rel="noopener">Commercial Build-Out at 11235 SE 6th St</a></h3>
+      <div class="score-factors"><span class="factor-chip">Owner-builder</span><span class="factor-chip">$39.1M parcel</span></div>
       <p class="job-why">Owner-builder filing on a $39,125,000 parcel. No general contractor is listed.</p>
       <p class="job-desc">OWNER-BUILDER | Owner: LINCOLN PLAZA OFFICE OWNER | Nonresidential | Status: Pending | Filed: 2026-12-29. INTERIOR ONLY TENANT IMPROVEMENT WORK. DEMOLITION OF NON-STRUCTURAL WALLS. PROVIDING NEW DEMISING WALL AND SUITE ENTRY TO CREATE TWO SUITES. EXISTING LIGHT FIXTURES TO REMAIN AND BE RELOCATED AS NECESSARY. EXISTING CEILINGS TO REMAIN. NO STRUCTURAL WORK OR CHANGES IN OCCUPANCY.</p>
     </div>
@@ -686,14 +743,16 @@
   <div class="job-actions">
     <button class="btn secondary sm copy-script-btn" type="button" data-script="Hi, I saw the permit filed for 11235 SE 6th St in Bellevue. We are a licensed local contractor nearby and would be happy to give you a straightforward quote if you are still lining up builders or trades."><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copy Intro Script</button><a class="btn secondary sm" href="https://www.google.com/maps/search/?api=1&amp;query=11235+SE+6th+St%2C+Bellevue%2C+WA+98004" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> Street View</a><a class="btn secondary sm" href="https://permitsearch.mybuildingpermit.com/PermitDetails/26%20129513%20BZ/BELLEVUE" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg> City Permit</a>
   </div>
+  
   <details class="more-details">
     <summary>Permit &amp; property details</summary>
-    <div class="detail-grid"><div class="detail-item"><span>Permit Number</span><strong>26 129513 BZ</strong></div><div class="detail-item"><span>City Status</span><strong>Pending</strong></div><div class="detail-item"><span>Job Site Address</span><strong>11235 SE 6th St, Bellevue 98004</strong></div><div class="detail-item"><span>Property Owner</span><strong>LINCOLN PLAZA OFFICE OWNER</strong></div><div class="detail-item"><span>Listed Contractor / Applicant</span><strong>OWNER</strong></div><div class="detail-item"><span>Owner Tax Mailing Address</span><strong>11235 SE 6th St, Bellevue, WA 98004</strong></div><div class="detail-item"><span>Lot Size</span><strong>397,337 sq ft</strong></div><div class="detail-item"><span>Zoning Code</span><strong>EM-TOD-L</strong></div><div class="detail-item"><span>Property Type</span><strong>Office Building</strong></div><div class="detail-item"><span>Trades</span><strong>Commercial Build-Outs, Owner-Builder (No GC Listed)</strong></div><div class="detail-item"><span>County Tax Record</span><strong><a href="https://blue.kingcounty.com/Assessor/eRealProperty/Detail.aspx?ParcelNbr=3225059134" target="_blank" rel="noopener">Open County Assessor</a></strong></div></div>
+    <div class="detail-grid"><div class="detail-item"><span>Permit Number</span><strong>26 129513 BZ</strong></div><div class="detail-item"><span>City Status</span><strong>Pending</strong></div><div class="detail-item"><span>Job Site Address</span><strong>11235 SE 6th St, Bellevue 98004</strong></div><div class="detail-item"><span>Entity / Business Owner</span><strong>LINCOLN PLAZA OFFICE OWNER</strong></div><div class="detail-item"><span>Tax Mailing Address</span><strong>11235 SE 6th St, Bellevue, WA 98004</strong></div><div class="detail-item"><span>Lot Size</span><strong>397,337 sq ft</strong></div><div class="detail-item"><span>Zoning Code</span><strong>EM-TOD-L</strong></div><div class="detail-item"><span>Property Type</span><strong>Office Building</strong></div><div class="detail-item"><span>Trades</span><strong>Commercial Build-Outs, Owner-Builder (No GC Listed)</strong></div><div class="detail-item"><span>County Tax Record</span><strong><a href="https://blue.kingcounty.com/Assessor/eRealProperty/Detail.aspx?ParcelNbr=3225059134" target="_blank" rel="noopener">Open County Assessor</a></strong></div></div>
   </details>
 </article><article class="job-card type-ob">
   <div class="job-top">
     <div class="job-badges">
       <span class="tag-pill tag-sample">Open sample</span>
+      <span class="tag-pill tag-score tier-top">BidScore 86</span>
       <span class="tag-pill tag-ob">Owner-builder (no GC)</span>
       
       <span class="tag-pill tag-city">Bellevue 98005</span>
@@ -703,6 +762,7 @@
   <div class="job-body">
     <div>
       <h3 class="job-title"><a href="https://permitsearch.mybuildingpermit.com/PermitDetails/26%20129420%20BZ/BELLEVUE" target="_blank" rel="noopener">Commercial Build-Out at 2237 140th Ave NE</a></h3>
+      <div class="score-factors"><span class="factor-chip">Owner-builder</span><span class="factor-chip">$13.2M parcel</span></div>
       <p class="job-why">Owner-builder filing on a $13,184,900 parcel. No general contractor is listed.</p>
       <p class="job-desc">OWNER-BUILDER | Owner: THE EVANS CO | Nonresidential | Status: Open | Filed: 2026-12-24. The site is GENERAL COMMERCIAL. The project development objective is to interior remodel the existing approx. 1,092 sq. ft. area to HOST LOW RISK EQUIPMENT FOR FOUR Manicure and FOUR pedicure service stations . Two existing non-ADA compliant bathrooms exist and shall be replaced with one new ADA bathroom. No OTHER WALLS EXIST FOR REMOVAL. NON-BEARING PARTITIONS SHALL BE ADDED…</p>
     </div>
@@ -714,13 +774,15 @@
   <div class="job-actions">
     <button class="btn secondary sm copy-script-btn" type="button" data-script="Hi, I saw the permit filed for 2237 140th Ave NE in Bellevue. We are a licensed local contractor nearby and would be happy to give you a straightforward quote if you are still lining up builders or trades."><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copy Intro Script</button><a class="btn secondary sm" href="https://www.google.com/maps/search/?api=1&amp;query=2237+140th+Ave+NE%2C+Bellevue%2C+WA+98005" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> Street View</a><a class="btn secondary sm" href="https://permitsearch.mybuildingpermit.com/PermitDetails/26%20129420%20BZ/BELLEVUE" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg> City Permit</a>
   </div>
+  
   <details class="more-details">
     <summary>Permit &amp; property details</summary>
-    <div class="detail-grid"><div class="detail-item"><span>Permit Number</span><strong>26 129420 BZ</strong></div><div class="detail-item"><span>City Status</span><strong>Open</strong></div><div class="detail-item"><span>Job Site Address</span><strong>2237 140th Ave NE, Bellevue 98005</strong></div><div class="detail-item"><span>Property Owner</span><strong>THE EVANS CO</strong></div><div class="detail-item"><span>Listed Contractor / Applicant</span><strong>OWNER</strong></div><div class="detail-item"><span>Owner Tax Mailing Address</span><strong>2237 140th Ave NE, Bellevue, WA 98005</strong></div><div class="detail-item"><span>Lot Size</span><strong>88,746 sq ft</strong></div><div class="detail-item"><span>Zoning Code</span><strong>GC</strong></div><div class="detail-item"><span>Property Type</span><strong>Shopping Ctr(Nghbrhood)</strong></div><div class="detail-item"><span>Trades</span><strong>Commercial Build-Outs, Home Remodels &amp; Additions, Owner-Builder (No GC Listed)</strong></div><div class="detail-item"><span>County Tax Record</span><strong><a href="https://blue.kingcounty.com/Assessor/eRealProperty/Detail.aspx?ParcelNbr=2725059181" target="_blank" rel="noopener">Open County Assessor</a></strong></div></div>
+    <div class="detail-grid"><div class="detail-item"><span>Permit Number</span><strong>26 129420 BZ</strong></div><div class="detail-item"><span>City Status</span><strong>Open</strong></div><div class="detail-item"><span>Job Site Address</span><strong>2237 140th Ave NE, Bellevue 98005</strong></div><div class="detail-item"><span>Entity / Business Owner</span><strong>THE EVANS CO</strong></div><div class="detail-item"><span>Tax Mailing Address</span><strong>2237 140th Ave NE, Bellevue, WA 98005</strong></div><div class="detail-item"><span>Lot Size</span><strong>88,746 sq ft</strong></div><div class="detail-item"><span>Zoning Code</span><strong>GC</strong></div><div class="detail-item"><span>Property Type</span><strong>Shopping Ctr(Nghbrhood)</strong></div><div class="detail-item"><span>Trades</span><strong>Commercial Build-Outs, Home Remodels &amp; Additions, Owner-Builder (No GC Listed)</strong></div><div class="detail-item"><span>County Tax Record</span><strong><a href="https://blue.kingcounty.com/Assessor/eRealProperty/Detail.aspx?ParcelNbr=2725059181" target="_blank" rel="noopener">Open County Assessor</a></strong></div></div>
   </details>
 </article><article class="job-card type-ob is-shielded">
   <div class="job-top">
     <div class="job-badges">
+      <span class="tag-pill tag-score tier-top">BidScore 86</span>
       <span class="tag-pill tag-ob">Owner-builder (no GC)</span>
       
       <span class="tag-pill tag-city">Bellevue 98004</span>
@@ -730,7 +792,8 @@
   <div class="job-body">
     <div>
       <h3 class="job-title">Major Commercial Project at •••• 116th Ave NE (+1 related permit on site)</h3>
-      <p class="job-why">Owner-builder filing on a $3,847,900 parcel with no general contractor listed. Unlock to view the property owner and mailing address.</p>
+      <div class="score-factors"><span class="factor-chip">Owner-builder</span><span class="factor-chip">$3.8M parcel</span></div>
+      <p class="job-why">Owner-builder filing on a $3,847,900 parcel with no general contractor listed. Unlock to view the parcel and mailing address.</p>
       <p class="job-desc">Our development objective is to design a new hotel that provides an active and compelling presence for the new Wilburton neighborhood. The welcoming site, and dynamic design will provide a unique experience in the City that will connect with the transit-oriented nature of the overall neighborhood development. The building has 3 parking levels, 2 below-grade and 1 above level 1…</p>
       <div style="font-size:0.83rem;color:var(--ink-soft);margin-top:8px;">Lot: 26,531 sq ft &middot; Zone: MU-H</div>
     </div>
@@ -746,6 +809,7 @@
 </article><article class="job-card type-ob is-shielded">
   <div class="job-top">
     <div class="job-badges">
+      <span class="tag-pill tag-score tier-top">BidScore 86</span>
       <span class="tag-pill tag-ob">Owner-builder (no GC)</span>
       
       <span class="tag-pill tag-city">Bellevue 98004</span>
@@ -755,7 +819,8 @@
   <div class="job-body">
     <div>
       <h3 class="job-title">Commercial Build-Out at •••• 116th Ave NE</h3>
-      <p class="job-why">Owner-builder filing on a $3,195,700 parcel with no general contractor listed. Unlock to view the property owner and mailing address.</p>
+      <div class="score-factors"><span class="factor-chip">Owner-builder</span><span class="factor-chip">$3.2M parcel</span></div>
+      <p class="job-why">Owner-builder filing on a $3,195,700 parcel with no general contractor listed. Unlock to view the parcel and mailing address.</p>
       <p class="job-desc">Interior tenant improvement. Existing office space tenant improvement to include non-bearing interior partition walls, restrooms, build-outs, casework, lighting, and furniture.</p>
       <div style="font-size:0.83rem;color:var(--ink-soft);margin-top:8px;">Lot: 21,404 sq ft &middot; Zone: MU-H</div>
     </div>
@@ -771,6 +836,7 @@
 </article><article class="job-card type-ob is-shielded">
   <div class="job-top">
     <div class="job-badges">
+      <span class="tag-pill tag-score tier-strong">BidScore 72</span>
       <span class="tag-pill tag-ob">Owner-builder (no GC)</span>
       
       <span class="tag-pill tag-city">Bellevue 98004</span>
@@ -780,7 +846,8 @@
   <div class="job-body">
     <div>
       <h3 class="job-title">Electrical Plan Review at •••• Avenue Sq NE - Unit Suite 24</h3>
-      <p class="job-why">Owner-builder filing with no general contractor listed. Unlock to view the property owner and mailing address.</p>
+      <div class="score-factors"><span class="factor-chip">Owner-builder</span></div>
+      <p class="job-why">Owner-builder filing with no general contractor listed. Unlock to view the parcel and mailing address.</p>
       <p class="job-desc">Electrical distribution for new restaurant, kitchen and bar initial buildout., 26-128262-BY</p>
       
     </div>
@@ -801,9 +868,10 @@
 </main>
 <footer class="site-footer">
   <div class="wrap footer-inner">
-    <div><strong>BuildFilings</strong> Puget Sound building permits paired with county tax records and Washington L&amp;I contractor data. Verify public records with the issuing city before bidding.</div>
+    <div><strong>BuildFilings</strong> Puget Sound building permits paired with county tax records and active Washington L&amp;I business registrations. Public records only; verify with the issuing city and confirm TCPA/DNC compliance before contacting any business.</div>
     <div style="display:flex;gap:16px;flex-wrap:wrap;">
       <span><a href="mailto:wongtyler1@gmail.com">wongtyler1@gmail.com</a></span>
+      <a href="mailto:wongtyler1%40gmail.com?subject=BuildFilings%20Listing%20Removal%20Request&amp;body=Please%20remove%20the%20following%20permit%20or%20business%20contact%20from%20BuildFilings%3A%5Cn%5CnPermit%20or%20address%3A%5CnReason%3A%5Cn">Request listing removal</a>
       <a href="terms.html">Terms</a>
       <a href="privacy.html">Privacy</a>
     </div>

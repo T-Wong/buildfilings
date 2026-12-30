@@ -396,6 +396,55 @@
   .tag-watch { background: #E3F3EC; color: var(--call-bg); border: 1px solid #9FD3BC; }
   .tag-flip { background: #FEF3C7; color: #92400E; }
   .tag-sample { background: #E8F1EE; color: var(--pine); border: 1px solid #BDD6CC; }
+  .tag-score { font-family: var(--mono); font-size: 0.78rem; font-weight: 700; }
+  .tag-score.tier-top { background: var(--pine); color: #FFFDF9; }
+  .tag-score.tier-strong { background: #E3F3EC; color: var(--call-bg); }
+  .tag-score.tier-std { background: var(--tint); color: var(--ink-soft); }
+  .score-factors {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin: 0 0 8px;
+  }
+  .factor-chip {
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--pine-soft);
+    background: #F1F6F3;
+    border: 1px solid #D3E3DA;
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+  .bidscore-band {
+    margin-top: 40px;
+    background: var(--card);
+    border: 1px solid var(--rule);
+    border-radius: 12px;
+    padding: 24px 26px;
+  }
+  .bidscore-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 16px;
+  }
+  @media (max-width: 860px) { .bidscore-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 520px) { .bidscore-grid { grid-template-columns: 1fr; } }
+  .bs-pillar {
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: 9px;
+    padding: 14px 15px;
+  }
+  .bs-pts {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--cedar);
+    margin-bottom: 5px;
+  }
+  .bs-pillar h3 { margin: 0 0 5px; font-size: 0.96rem; }
+  .bs-pillar p { margin: 0; font-size: 0.85rem; color: var(--ink-soft); line-height: 1.48; }
   .job-stage { font-size: 0.81rem; color: var(--ink-soft); font-weight: 600; }
 
   .job-body {
@@ -488,6 +537,11 @@
     align-items: center;
   }
 
+  .dnc-note {
+    margin-top: 8px;
+    font-size: 0.78rem;
+    color: var(--ink-soft);
+  }
   /* Expandable Full Details Drawer */
   details.more-details {
     margin-top: 12px;
@@ -641,6 +695,7 @@
 </svg><span>BuildFilings</span></a>
       <nav class="nav-links" aria-label="Main navigation">
         <a href="index.html#jobs">Live permits</a>
+        <a href="index.html#bidscore">BidScore</a>
         <a href="index.html#plans">Access</a>
         <a href="terms.html">Terms</a>
         <a class="nav-cta" href="index.html#unlock"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Unlock full access</a>
@@ -666,6 +721,7 @@
   <div class="job-top">
     <div class="job-badges">
       <span class="tag-pill tag-sample">Open sample</span>
+      <span class="tag-pill tag-score tier-top">BidScore 84</span>
       <span class="tag-pill tag-inv">Off-site owner</span>
       
       <span class="tag-pill tag-city">Pierce County</span>
@@ -675,8 +731,9 @@
   <div class="job-body">
     <div>
       <h3 class="job-title"><a href="https://pals.piercecountywa.gov/palsonline/permitSearch/permit/departmentStatus?applPermitId=1078334" target="_blank" rel="noopener">Construction Commercial / Remodel at 11315 PACIFIC AVE S</a></h3>
+      <div class="score-factors"><span class="factor-chip">Off-site owner</span><span class="factor-chip">$182k sweet-spot budget</span><span class="factor-chip">$1.0M parcel</span></div>
       <p class="job-why">Property owner lives off-site. County tax mailing address is in the record below.</p>
-      <p class="job-desc">Est. $181,503 | Applicant/Owner: Bank of America | Bank | Status: Accepted | Filed: 2026-12-16. Roofing removal and replacement</p>
+      <p class="job-desc">Est. $181,503 | Bank | Status: Accepted | Filed: 2026-12-16. Roofing removal and replacement</p>
     </div>
     <div class="money-box">
       <div class="money-row"><span>Estimated Job Budget</span><strong>$181,503</strong></div>
@@ -686,14 +743,16 @@
   <div class="job-actions">
     <button class="btn secondary sm copy-script-btn" type="button" data-script="Hi, I saw the recent project filing at 11315 PACIFIC AVE S in Pierce County. We are a licensed Puget Sound crew and would like to get on your bid list before work starts."><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copy Intro Script</button><a class="btn secondary sm" href="https://www.google.com/maps/search/?api=1&amp;query=11315+PACIFIC+AVE+S%2C+Pierce+County%2C+WA" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> Street View</a><a class="btn secondary sm" href="https://pals.piercecountywa.gov/palsonline/permitSearch/permit/departmentStatus?applPermitId=1078334" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg> City Permit</a>
   </div>
+  
   <details class="more-details">
     <summary>Permit &amp; property details</summary>
-    <div class="detail-grid"><div class="detail-item"><span>Permit Number</span><strong>PC-1078334</strong></div><div class="detail-item"><span>City Status</span><strong>Accepted</strong></div><div class="detail-item"><span>Job Site Address</span><strong>11315 PACIFIC AVE S, Pierce County</strong></div><div class="detail-item"><span>Property Owner</span><strong>Bank of America</strong></div><div class="detail-item"><span>Owner Tax Mailing Address</span><strong>PO BOX 32547, CHARLOTTE, NC, 28232-2547</strong></div><div class="detail-item"><span>Lot Size</span><strong>12,998 sq ft</strong></div><div class="detail-item"><span>Property Type</span><strong>BANKS</strong></div><div class="detail-item"><span>Trades</span><strong>Commercial Build-Outs, Home Remodels &amp; Additions, $100k+ Job, Off-Site Property Owner</strong></div><div class="detail-item"><span>County Tax Record</span><strong><a href="https://atip.piercecountywa.gov/app/v2/parcelDetail/2240004571/summary" target="_blank" rel="noopener">Open County Assessor</a></strong></div></div>
+    <div class="detail-grid"><div class="detail-item"><span>Permit Number</span><strong>PC-1078334</strong></div><div class="detail-item"><span>City Status</span><strong>Accepted</strong></div><div class="detail-item"><span>Job Site Address</span><strong>11315 PACIFIC AVE S, Pierce County</strong></div><div class="detail-item"><span>Tax Mailing Address</span><strong>PO BOX 32547, CHARLOTTE, NC, 28232-2547</strong></div><div class="detail-item"><span>Lot Size</span><strong>12,998 sq ft</strong></div><div class="detail-item"><span>Property Type</span><strong>BANKS</strong></div><div class="detail-item"><span>Trades</span><strong>Commercial Build-Outs, Home Remodels &amp; Additions, $100k+ Job, Off-Site Property Owner</strong></div><div class="detail-item"><span>County Tax Record</span><strong><a href="https://atip.piercecountywa.gov/app/v2/parcelDetail/2240004571/summary" target="_blank" rel="noopener">Open County Assessor</a></strong></div></div>
   </details>
 </article><article class="job-card type-plan">
   <div class="job-top">
     <div class="job-badges">
       <span class="tag-pill tag-sample">Open sample</span>
+      <span class="tag-pill tag-score tier-strong">BidScore 70</span>
       <span class="tag-pill tag-inv">Off-site owner</span>
       
       <span class="tag-pill tag-city">Pierce County</span>
@@ -703,8 +762,9 @@
   <div class="job-body">
     <div>
       <h3 class="job-title"><a href="https://pals.piercecountywa.gov/palsonline/permitSearch/permit/departmentStatus?applPermitId=1076525" target="_blank" rel="noopener">Construction Residential / New Structure at 16016 72ND ST SW</a></h3>
+      <div class="score-factors"><span class="factor-chip">Off-site owner</span><span class="factor-chip">$889k sweet-spot budget</span></div>
       <p class="job-why">Property owner lives off-site. County tax mailing address is in the record below.</p>
-      <p class="job-desc">Est. $889,336 | Applicant/Owner: Ullman, Paul W and Rebecca B | House/plex | Status: Accepted | Filed: 2026-12-16. Construct 1-story 7-bedroom single family residence</p>
+      <p class="job-desc">Est. $889,336 | House/plex | Status: Accepted | Filed: 2026-12-16. Construct 1-story 7-bedroom single family residence</p>
     </div>
     <div class="money-box">
       <div class="money-row"><span>Estimated Job Budget</span><strong>$889,336</strong></div>
@@ -714,13 +774,15 @@
   <div class="job-actions">
     <button class="btn secondary sm copy-script-btn" type="button" data-script="Hi, I saw the recent project filing at 16016 72ND ST SW in Pierce County. We are a licensed Puget Sound crew and would like to get on your bid list before work starts."><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copy Intro Script</button><a class="btn secondary sm" href="https://www.google.com/maps/search/?api=1&amp;query=16016+72ND+ST+SW%2C+Pierce+County%2C+WA" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> Street View</a><a class="btn secondary sm" href="https://pals.piercecountywa.gov/palsonline/permitSearch/permit/departmentStatus?applPermitId=1076525" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg> City Permit</a>
   </div>
+  
   <details class="more-details">
     <summary>Permit &amp; property details</summary>
-    <div class="detail-grid"><div class="detail-item"><span>Permit Number</span><strong>PC-1076525</strong></div><div class="detail-item"><span>City Status</span><strong>Accepted</strong></div><div class="detail-item"><span>Job Site Address</span><strong>16016 72ND ST SW, Pierce County</strong></div><div class="detail-item"><span>Property Owner</span><strong>Ullman, Paul W and Rebecca B</strong></div><div class="detail-item"><span>Owner Tax Mailing Address</span><strong>411 CALLERY PEAR CT, CONROE, TX, 77304</strong></div><div class="detail-item"><span>Lot Size</span><strong>385,449 sq ft</strong></div><div class="detail-item"><span>Property Type</span><strong>VACANT LAND UNDEVELOPED</strong></div><div class="detail-item"><span>Trades</span><strong>New Construction, $100k+ Job, Off-Site Property Owner</strong></div><div class="detail-item"><span>County Tax Record</span><strong><a href="https://atip.piercecountywa.gov/app/v2/parcelDetail/0020253010/summary" target="_blank" rel="noopener">Open County Assessor</a></strong></div></div>
+    <div class="detail-grid"><div class="detail-item"><span>Permit Number</span><strong>PC-1076525</strong></div><div class="detail-item"><span>City Status</span><strong>Accepted</strong></div><div class="detail-item"><span>Job Site Address</span><strong>16016 72ND ST SW, Pierce County</strong></div><div class="detail-item"><span>Tax Mailing Address</span><strong>411 CALLERY PEAR CT, CONROE, TX, 77304</strong></div><div class="detail-item"><span>Lot Size</span><strong>385,449 sq ft</strong></div><div class="detail-item"><span>Property Type</span><strong>VACANT LAND UNDEVELOPED</strong></div><div class="detail-item"><span>Trades</span><strong>New Construction, $100k+ Job, Off-Site Property Owner</strong></div><div class="detail-item"><span>County Tax Record</span><strong><a href="https://atip.piercecountywa.gov/app/v2/parcelDetail/0020253010/summary" target="_blank" rel="noopener">Open County Assessor</a></strong></div></div>
   </details>
 </article><article class="job-card type-plan is-shielded">
   <div class="job-top">
     <div class="job-badges">
+      <span class="tag-pill tag-score tier-strong">BidScore 70</span>
       <span class="tag-pill tag-inv">Off-site owner</span>
       
       <span class="tag-pill tag-city">Pierce County</span>
@@ -730,6 +792,7 @@
   <div class="job-body">
     <div>
       <h3 class="job-title">Construction Residential / New Structure at •••• 36th AV E</h3>
+      <div class="score-factors"><span class="factor-chip">Off-site owner</span><span class="factor-chip">$501k sweet-spot budget</span></div>
       <p class="job-why">Off-site property owner detected. Unlock to view their county tax mailing address.</p>
       <p class="job-desc">$500,785 | House/plex | Status: Accepted | . Construct 1-story 3-bedroom single family residence</p>
       <div style="font-size:0.83rem;color:var(--ink-soft);margin-top:8px;">Lot: 914,760 sq ft</div>
@@ -746,6 +809,7 @@
 </article><article class="job-card type-plan is-shielded">
   <div class="job-top">
     <div class="job-badges">
+      <span class="tag-pill tag-score tier-strong">BidScore 70</span>
       <span class="tag-pill tag-inv">Off-site owner</span>
       
       <span class="tag-pill tag-city">Pierce County</span>
@@ -755,6 +819,7 @@
   <div class="job-body">
     <div>
       <h3 class="job-title">Construction Residential / New Structure at •••• 178TH ST E</h3>
+      <div class="score-factors"><span class="factor-chip">Off-site owner</span><span class="factor-chip">$475k sweet-spot budget</span></div>
       <p class="job-why">Off-site property owner detected. Unlock to view their county tax mailing address.</p>
       <p class="job-desc">$474,839 | House/plex | Status: Accepted | . Construct 2-story 6-bedroom single family residence Base Plan #1074985</p>
       <div style="font-size:0.83rem;color:var(--ink-soft);margin-top:8px;">Lot: 3,798 sq ft</div>
@@ -771,6 +836,7 @@
 </article><article class="job-card type-plan is-shielded">
   <div class="job-top">
     <div class="job-badges">
+      <span class="tag-pill tag-score tier-strong">BidScore 70</span>
       <span class="tag-pill tag-inv">Off-site owner</span>
       
       <span class="tag-pill tag-city">Pierce County</span>
@@ -780,6 +846,7 @@
   <div class="job-body">
     <div>
       <h3 class="job-title">Construction Residential / New Structure at •••• 161ST ST E</h3>
+      <div class="score-factors"><span class="factor-chip">Off-site owner</span><span class="factor-chip">$466k sweet-spot budget</span></div>
       <p class="job-why">Off-site property owner detected. Unlock to view their county tax mailing address.</p>
       <p class="job-desc">$466,475 | House/plex | Status: Accepted | . Construct 2-story 5-bedroom Single Family Residence Base Plan # 1063670</p>
       <div style="font-size:0.83rem;color:var(--ink-soft);margin-top:8px;">Lot: 3,929 sq ft</div>
@@ -796,6 +863,7 @@
 </article><article class="job-card type-plan is-shielded">
   <div class="job-top">
     <div class="job-badges">
+      <span class="tag-pill tag-score tier-strong">BidScore 70</span>
       <span class="tag-pill tag-inv">Off-site owner</span>
       
       <span class="tag-pill tag-city">Pierce County</span>
@@ -805,6 +873,7 @@
   <div class="job-body">
     <div>
       <h3 class="job-title">Construction Residential / New Structure at •••• 179TH ST E</h3>
+      <div class="score-factors"><span class="factor-chip">Off-site owner</span><span class="factor-chip">$448k sweet-spot budget</span></div>
       <p class="job-why">Off-site property owner detected. Unlock to view their county tax mailing address.</p>
       <p class="job-desc">$447,999 | House/plex | Status: Accepted | . Construct 2-story 5-bedroom Single Family Residence Base Plan #1074983</p>
       <div style="font-size:0.83rem;color:var(--ink-soft);margin-top:8px;">Lot: 4,382 sq ft</div>
@@ -821,6 +890,7 @@
 </article><article class="job-card type-plan is-shielded">
   <div class="job-top">
     <div class="job-badges">
+      <span class="tag-pill tag-score tier-strong">BidScore 70</span>
       <span class="tag-pill tag-inv">Off-site owner</span>
       
       <span class="tag-pill tag-city">Pierce County</span>
@@ -830,6 +900,7 @@
   <div class="job-body">
     <div>
       <h3 class="job-title">Construction Residential / New Structure at •••• 178TH STCT E</h3>
+      <div class="score-factors"><span class="factor-chip">Off-site owner</span><span class="factor-chip">$448k sweet-spot budget</span></div>
       <p class="job-why">Off-site property owner detected. Unlock to view their county tax mailing address.</p>
       <p class="job-desc">$447,999 | House/plex | Status: Accepted | . Construct 2-story 5-bdrm single family residence Base Plan #1074983</p>
       <div style="font-size:0.83rem;color:var(--ink-soft);margin-top:8px;">Lot: 3,798 sq ft</div>
@@ -846,6 +917,7 @@
 </article><article class="job-card type-plan is-shielded">
   <div class="job-top">
     <div class="job-badges">
+      <span class="tag-pill tag-score tier-strong">BidScore 70</span>
       <span class="tag-pill tag-inv">Off-site owner</span>
       
       <span class="tag-pill tag-city">Pierce County</span>
@@ -855,6 +927,7 @@
   <div class="job-body">
     <div>
       <h3 class="job-title">Construction Residential / New Structure at •••• 178TH STREET CT E</h3>
+      <div class="score-factors"><span class="factor-chip">Off-site owner</span><span class="factor-chip">$448k sweet-spot budget</span></div>
       <p class="job-why">Off-site property owner detected. Unlock to view their county tax mailing address.</p>
       <p class="job-desc">$447,999 | House/plex | Status: Accepted | . Construct 2-story 5-bedroom single family residence Base Plan#1074983</p>
       <div style="font-size:0.83rem;color:var(--ink-soft);margin-top:8px;">Lot: 3,798 sq ft</div>
@@ -871,6 +944,7 @@
 </article><article class="job-card type-plan is-shielded">
   <div class="job-top">
     <div class="job-badges">
+      <span class="tag-pill tag-score tier-strong">BidScore 70</span>
       <span class="tag-pill tag-inv">Off-site owner</span>
       
       <span class="tag-pill tag-city">Pierce County</span>
@@ -880,6 +954,7 @@
   <div class="job-body">
     <div>
       <h3 class="job-title">Construction Residential / New Structure at •••• 178TH STREET CT E</h3>
+      <div class="score-factors"><span class="factor-chip">Off-site owner</span><span class="factor-chip">$448k sweet-spot budget</span></div>
       <p class="job-why">Off-site property owner detected. Unlock to view their county tax mailing address.</p>
       <p class="job-desc">$447,999 | House/plex | Status: Accepted | . Construct 2-story 5-bedroom Single Family Residence Base Plan #1074983</p>
       <div style="font-size:0.83rem;color:var(--ink-soft);margin-top:8px;">Lot: 3,798 sq ft</div>
@@ -896,6 +971,7 @@
 </article><article class="job-card type-plan is-shielded">
   <div class="job-top">
     <div class="job-badges">
+      <span class="tag-pill tag-score tier-strong">BidScore 70</span>
       <span class="tag-pill tag-inv">Off-site owner</span>
       
       <span class="tag-pill tag-city">Pierce County</span>
@@ -905,6 +981,7 @@
   <div class="job-body">
     <div>
       <h3 class="job-title">Construction Residential / New Structure at •••• 162ND ST E</h3>
+      <div class="score-factors"><span class="factor-chip">Off-site owner</span><span class="factor-chip">$431k sweet-spot budget</span></div>
       <p class="job-why">Off-site property owner detected. Unlock to view their county tax mailing address.</p>
       <p class="job-desc">$431,270 | House/plex | Status: Accepted | . Construct 2-story 5-bedroom Single Family Residence Base Plan #1063669</p>
       <div style="font-size:0.83rem;color:var(--ink-soft);margin-top:8px;">Lot: 4,491 sq ft</div>
@@ -921,6 +998,7 @@
 </article><article class="job-card type-plan is-shielded">
   <div class="job-top">
     <div class="job-badges">
+      <span class="tag-pill tag-score tier-strong">BidScore 70</span>
       <span class="tag-pill tag-inv">Off-site owner</span>
       
       <span class="tag-pill tag-city">Pierce County</span>
@@ -930,6 +1008,7 @@
   <div class="job-body">
     <div>
       <h3 class="job-title">Construction Residential / New Structure at •••• 161ST ST E</h3>
+      <div class="score-factors"><span class="factor-chip">Off-site owner</span><span class="factor-chip">$385k sweet-spot budget</span></div>
       <p class="job-why">Off-site property owner detected. Unlock to view their county tax mailing address.</p>
       <p class="job-desc">$385,030 | House/plex | Status: Accepted | . Construct 2-story 4-bedroom Single Family Residence Base Plan #1063671</p>
       <div style="font-size:0.83rem;color:var(--ink-soft);margin-top:8px;">Lot: 3,729 sq ft</div>
@@ -946,6 +1025,7 @@
 </article><article class="job-card type-plan is-shielded">
   <div class="job-top">
     <div class="job-badges">
+      <span class="tag-pill tag-score tier-strong">BidScore 70</span>
       <span class="tag-pill tag-inv">Off-site owner</span>
       
       <span class="tag-pill tag-city">Pierce County</span>
@@ -955,6 +1035,7 @@
   <div class="job-body">
     <div>
       <h3 class="job-title">Construction Residential / New Structure at •••• 207TH STREET CT E</h3>
+      <div class="score-factors"><span class="factor-chip">Off-site owner</span><span class="factor-chip">$352k sweet-spot budget</span></div>
       <p class="job-why">Off-site property owner detected. Unlock to view their county tax mailing address.</p>
       <p class="job-desc">$351,759 | House/plex | Status: Accepted | . Construct 2-story 3-bedroom Single Family Residence Base Plan #1040253</p>
       <div style="font-size:0.83rem;color:var(--ink-soft);margin-top:8px;">Lot: 5,502 sq ft</div>
@@ -971,6 +1052,7 @@
 </article><article class="job-card type-plan is-shielded">
   <div class="job-top">
     <div class="job-badges">
+      <span class="tag-pill tag-score tier-strong">BidScore 70</span>
       <span class="tag-pill tag-inv">Off-site owner</span>
       
       <span class="tag-pill tag-city">Pierce County</span>
@@ -980,6 +1062,7 @@
   <div class="job-body">
     <div>
       <h3 class="job-title">Construction Residential / New Structure at •••• 204TH AVE E</h3>
+      <div class="score-factors"><span class="factor-chip">Off-site owner</span><span class="factor-chip">$273k sweet-spot budget</span></div>
       <p class="job-why">Off-site property owner detected. Unlock to view their county tax mailing address.</p>
       <p class="job-desc">$273,016 | House/plex | Status: Accepted | . Construct 2-story 3-bedroom Single Family Residence Base Plan #-1063311</p>
       <div style="font-size:0.83rem;color:var(--ink-soft);margin-top:8px;">Lot: 2,836 sq ft</div>
@@ -996,6 +1079,7 @@
 </article><article class="job-card type-plan is-shielded">
   <div class="job-top">
     <div class="job-badges">
+      <span class="tag-pill tag-score tier-strong">BidScore 70</span>
       <span class="tag-pill tag-inv">Off-site owner</span>
       
       <span class="tag-pill tag-city">Pierce County</span>
@@ -1005,6 +1089,7 @@
   <div class="job-body">
     <div>
       <h3 class="job-title">Construction Residential / New Structure at •••• 204TH AVE E</h3>
+      <div class="score-factors"><span class="factor-chip">Off-site owner</span><span class="factor-chip">$272k sweet-spot budget</span></div>
       <p class="job-why">Off-site property owner detected. Unlock to view their county tax mailing address.</p>
       <p class="job-desc">$271,633 | House/plex | Status: Accepted | . Construct 2-story 3-bedroom Single Family Residence Base Plan #1063309</p>
       <div style="font-size:0.83rem;color:var(--ink-soft);margin-top:8px;">Lot: 2,836 sq ft</div>
@@ -1021,6 +1106,7 @@
 </article><article class="job-card type-plan is-shielded">
   <div class="job-top">
     <div class="job-badges">
+      <span class="tag-pill tag-score tier-strong">BidScore 64</span>
       <span class="tag-pill tag-inv">Off-site owner</span>
       
       <span class="tag-pill tag-city">Pierce County</span>
@@ -1030,8 +1116,9 @@
   <div class="job-body">
     <div>
       <h3 class="job-title">Construction Residential / Addition at •••• 9TH AV FI</h3>
+      <div class="score-factors"><span class="factor-chip">Off-site owner</span><span class="factor-chip">$1.3M parcel</span></div>
       <p class="job-why">Off-site property owner detected. Unlock to view their county tax mailing address.</p>
-      <p class="job-desc">$21,728 | Applicant/Owner: listed party | Deck/Dock/Shed | Status: Accepted | . Construct 1-story 624 sq ft deck addition to existing single-family residence</p>
+      <p class="job-desc">$21,728 | Deck/Dock/Shed | Status: Accepted | . Construct 1-story 624 sq ft deck addition to existing single-family residence</p>
       <div style="font-size:0.83rem;color:var(--ink-soft);margin-top:8px;">Lot: 54,886 sq ft</div>
     </div>
     <div class="money-box">
@@ -1040,12 +1127,13 @@
     </div>
   </div>
   <div class="shield-bar">
-    <div class="shield-items"><span class="shield-chip"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Address: <span class="blur-mask">14208</span> •••• 9TH AV FI</span><span class="shield-chip"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Owner &amp; mailing address hidden</span></div>
+    <div class="shield-items"><span class="shield-chip"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Address: <span class="blur-mask">14208</span> •••• 9TH AV FI</span><span class="shield-chip"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Permit link &amp; contacts hidden</span></div>
     <a class="btn sm" href="index.html#unlock"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Unlock full record</a>
   </div>
 </article><article class="job-card type-plan is-shielded">
   <div class="job-top">
     <div class="job-badges">
+      <span class="tag-pill tag-score tier-strong">BidScore 62</span>
       <span class="tag-pill tag-inv">Off-site owner</span>
       
       <span class="tag-pill tag-city">Pierce County</span>
@@ -1055,8 +1143,9 @@
   <div class="job-body">
     <div>
       <h3 class="job-title">Construction Residential / Addition at •••• 32ND AV E</h3>
+      <div class="score-factors"><span class="factor-chip">Off-site owner</span></div>
       <p class="job-why">Off-site property owner detected. Unlock to view their county tax mailing address.</p>
-      <p class="job-desc">$68,807 | Applicant/Owner: listed party | House/plex | Status: Accepted | . Remodel 420 sq ft of existing single family residence &amp; add 576 sq ft of new garage</p>
+      <p class="job-desc">$68,807 | House/plex | Status: Accepted | . Remodel 420 sq ft of existing single family residence &amp; add 576 sq ft of new garage</p>
       <div style="font-size:0.83rem;color:var(--ink-soft);margin-top:8px;">Lot: 52,995 sq ft</div>
     </div>
     <div class="money-box">
@@ -1065,7 +1154,7 @@
     </div>
   </div>
   <div class="shield-bar">
-    <div class="shield-items"><span class="shield-chip"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Address: <span class="blur-mask">14208</span> •••• 32ND AV E</span><span class="shield-chip"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Owner &amp; mailing address hidden</span></div>
+    <div class="shield-items"><span class="shield-chip"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Address: <span class="blur-mask">14208</span> •••• 32ND AV E</span><span class="shield-chip"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Permit link &amp; contacts hidden</span></div>
     <a class="btn sm" href="index.html#unlock"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Unlock full record</a>
   </div>
 </article>
@@ -1076,9 +1165,10 @@
 </main>
 <footer class="site-footer">
   <div class="wrap footer-inner">
-    <div><strong>BuildFilings</strong> Puget Sound building permits paired with county tax records and Washington L&amp;I contractor data. Verify public records with the issuing city before bidding.</div>
+    <div><strong>BuildFilings</strong> Puget Sound building permits paired with county tax records and active Washington L&amp;I business registrations. Public records only; verify with the issuing city and confirm TCPA/DNC compliance before contacting any business.</div>
     <div style="display:flex;gap:16px;flex-wrap:wrap;">
       <span><a href="mailto:wongtyler1@gmail.com">wongtyler1@gmail.com</a></span>
+      <a href="mailto:wongtyler1%40gmail.com?subject=BuildFilings%20Listing%20Removal%20Request&amp;body=Please%20remove%20the%20following%20permit%20or%20business%20contact%20from%20BuildFilings%3A%5Cn%5CnPermit%20or%20address%3A%5CnReason%3A%5Cn">Request listing removal</a>
       <a href="terms.html">Terms</a>
       <a href="privacy.html">Privacy</a>
     </div>

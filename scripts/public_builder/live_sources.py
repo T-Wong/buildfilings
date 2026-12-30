@@ -64,6 +64,32 @@ LEGAL_SUFFIX_RE = re.compile(
     r"\b(LLC|L\.L\.C\.|INC|INCORPORATED|CORP|CORPORATION|CO|COMPANY|LTD|LIMITED|LP|LLP|PLLC|PC|THE)\b",
     re.IGNORECASE,
 )
+BUSINESS_ENTITY_RE = re.compile(
+    r"\b(LLC|L\.L\.C\.|INC|INCORPORATED|CORP|CORPORATION|CO|COMPANY|LTD|LIMITED|LP|LLP|PLLC|PC|"
+    r"PROPERTIES|HOLDINGS|DEVELOPMENT|DEVELOPMENTS|BUILDERS|CONSTRUCTION|HOMES|GROUP|PARTNERS|"
+    r"ENTERPRISES|ASSOCIATES|INVESTMENTS|VENTURES|CAPITAL|MANAGEMENT|REALTY|SERVICES|SYSTEMS|"
+    r"ELECTRIC|ELECTRICAL|PLUMBING|MECHANICAL|HVAC|HEATING|COOLING|ROOFING|CONCRETE|PAVING|"
+    r"PROTECTION|FIRE|SOLAR|CONTRACTING|REMODELING|RESTORATION|DESIGN|ARCHITECTS|ENGINEERING|"
+    r"STUDIOS|SOLUTIONS|CLINIC|CENTER|PLAZA|APARTMENTS|CONDO|HOA|ASSOCIATION|CHURCH)\b",
+    re.IGNORECASE,
+)
+
+
+def is_business_entity(name: str) -> bool:
+    """Return True when a name clearly identifies a business/corporate entity rather than an individual."""
+    s = (name or "").strip()
+    if len(s) < 3 or s.upper() in GENERIC_CONTRACTOR_VALUES:
+        return False
+    # Exclude personal family trusts that contain individual homeowner names (e.g. 'Smith, John TTEE ... Trust')
+    if re.search(r"\b(TTEE|TRUSTEE|REVOCABLE|LIVING TRUST|FAMILY TRUST)\b", s, re.IGNORECASE):
+        return False
+    return bool(BUSINESS_ENTITY_RE.search(s))
+
+
+def filter_business_entity_name(name: str) -> str:
+    """Keep business/corporate entity names and strip private individual names for public-records hygiene."""
+    cleaned = _clean_text(str(name or ""), 90)
+    return cleaned if is_business_entity(cleaned) else ""
 KC_OUT_FIELDS = "PIN,ADDR_FULL,ZIP5,POSTALCTYNAME,LOTSQFT,APPRLNDVAL,APPR_IMPR,KCA_ZONING,PREUSE_DESC"
 PIERCE_OUT_FIELDS = (
     "TaxParcelNumber,Delivery_Address,City_State,Zipcode,Site_Address,"
@@ -300,8 +326,9 @@ def normalize_bellevue_record(attrs: dict) -> dict | None:
     raw_zip = re.sub(r"\D", "", str(attrs.get("ZIPCODE") or ""))
     zipcode = raw_zip[:5] if len(raw_zip) >= 5 else _clean_text(str(attrs.get("ZIPCODE") or ""), 12)
     parcel = re.sub(r"\D", "", str(attrs.get("PARCELNUMBER") or ""))
-    owner = re.sub(r"\d{10}$", "", _clean_text(str(attrs.get("OWNER") or ""), 90)).strip()
-    applicant = _clean_text(str(attrs.get("APPLICANT") or ""), 90)
+    raw_owner = re.sub(r"\d{10}$", "", _clean_text(str(attrs.get("OWNER") or ""), 90)).strip()
+    owner = filter_business_entity_name(raw_owner)
+    applicant = filter_business_entity_name(str(attrs.get("APPLICANT") or ""))
     lot_sqft = int(_parse_float(attrs.get("LOTSIZE")))
     pdesc = _clean_text(str(attrs.get("PERMITTYPEDESCRIPTION") or attrs.get("PERMITTYPE") or "Permit"), 80)
     subtype = _clean_text(str(attrs.get("SUBTYPE") or ""), 60)
@@ -309,8 +336,9 @@ def normalize_bellevue_record(attrs: dict) -> dict | None:
     val = _parse_float(attrs.get("VALUATION"))
     applied = _epoch_ms_to_iso(attrs.get("APPLIEDDATE") or attrs.get("ISSUEDDATE"))
     status = _clean_text(str(attrs.get("PERMITSTATUS") or ""), 60)
-    contractor = _clean_text(str(attrs.get("CONTRACTOR") or ""), 80)
-    owner_builder = contractor.upper() in ("", "OWNER", "SELF", "HOMEOWNER", "TBD", "N/A")
+    raw_contractor = _clean_text(str(attrs.get("CONTRACTOR") or ""), 80)
+    owner_builder = raw_contractor.upper() in ("", "OWNER", "SELF", "HOMEOWNER", "TBD", "N/A")
+    contractor = "" if owner_builder else filter_business_entity_name(raw_contractor)
     is_adu = (
         _is_truthy(attrs.get("ADU"))
         or _parse_float(attrs.get("SQFOOTAGEADU")) > 0
@@ -376,6 +404,8 @@ def normalize_tacoma_record(attrs: dict) -> dict | None:
     applicant = _clean_text(str(attrs.get("applicant_name") or ""), 80)
     if applicant.upper() in GENERIC_CONTRACTOR_VALUES:
         applicant = ""
+    else:
+        applicant = filter_business_entity_name(applicant)
     is_adu = str(attrs.get("adu_indicator") or "").strip().lower() in ("y", "yes", "true", "1")
     url = html.unescape(str(attrs.get("link") or "").strip())
     assessor_url = f"https://atip.piercecountywa.gov/app/v2/parcelDetail/{parcel}/summary" if parcel else ""
@@ -439,6 +469,8 @@ def normalize_kirkland_record(attrs: dict) -> dict | None:
     raw_app = _clean_text(str(attrs.get("Applicant_Owner") or ""), 90)
     if raw_app.upper() in GENERIC_CONTRACTOR_VALUES or raw_app.upper().startswith("MBP "):
         raw_app = ""
+    else:
+        raw_app = filter_business_entity_name(raw_app)
     owner_builder = str(attrs.get("Applicant_Owner") or "").strip().upper() in ("OWNER", "HOMEOWNER", "SELF")
     prefix = str(attrs.get("Prefix") or "").strip().upper()
     is_adu = prefix == "ADU" or "accessory dwelling" in ctype.lower() or "adu" in desc.lower()
@@ -522,7 +554,7 @@ def normalize_pierce_county_record(attrs: dict) -> dict | None:
 
     owner_hint = ""
     if proj_name and not any(tok in proj_name.upper() for tok in ("LOT ", "SP ", "ROS ", "PLAT", "PHASE")):
-        owner_hint = proj_name
+        owner_hint = filter_business_entity_name(proj_name)
 
     parts = []
     if val > 0:
@@ -564,10 +596,12 @@ def normalize_kent_record(attrs: dict) -> dict | None:
     status = _clean_text(str(attrs.get("ProjectStatus") or "Under Review"), 60)
     val = _parse_float(attrs.get("EstProjCost"))
     applied = _epoch_ms_to_iso(attrs.get("CreationDate") or attrs.get("EditDate"))
-    owner = _clean_text(str(attrs.get("Owner") or ""), 90)
+    owner = filter_business_entity_name(str(attrs.get("Owner") or ""))
     contact = _clean_text(str(attrs.get("ContactName") or ""), 90)
     if contact.lower().startswith("planner"):
         contact = ""
+    else:
+        contact = filter_business_entity_name(contact)
     url = str(attrs.get("Website") or attrs.get("Document1") or "").strip()
     if not url:
         url = "https://www.kentwa.gov/departments/economic-and-community-development/permit-center"
@@ -773,9 +807,9 @@ def _format_li_principal(raw: str) -> str:
 
 
 def lookup_wa_li_contractor(company_name: str, timeout: int = 8) -> dict | None:
-    """Match a permit contractor/applicant name against WA State L&I for direct phone & owner name."""
+    """Match an active business contractor against WA State L&I for direct registry business phone."""
     raw = (company_name or "").strip()
-    if raw.upper() in GENERIC_CONTRACTOR_VALUES or len(raw) < 4:
+    if not is_business_entity(raw) or len(raw) < 4:
         return None
     core = _clean_contractor_core(raw)
     tokens = [t for t in core.split() if len(t) >= 2]
@@ -788,8 +822,8 @@ def lookup_wa_li_contractor(company_name: str, timeout: int = 8) -> dict | None:
     rows = _http_get_json(
         WA_LI_CONTRACTOR_LOOKUP_ENDPOINT,
         {
-            "$where": f"upper(businessname) LIKE '%{safe_prefix}%' AND phonenumber IS NOT NULL",
-            "$order": "statuscode ASC, licenseexpirationdate DESC",
+            "$where": f"upper(businessname) LIKE '%{safe_prefix}%' AND phonenumber IS NOT NULL AND statuscode = 'A'",
+            "$order": "licenseexpirationdate DESC",
             "$limit": "8",
         },
         timeout=timeout,
@@ -797,11 +831,16 @@ def lookup_wa_li_contractor(company_name: str, timeout: int = 8) -> dict | None:
     if not rows:
         return None
 
-    # Require exact core match or >=2 matching leading tokens (prevents bogus partial matches)
+    # Require active business entity + exact core match or >=2 matching tokens
     best = None
     best_rank = (-1, -1)
     for r in rows:
-        cand_core = _clean_contractor_core(str(r.get("businessname") or ""))
+        if str(r.get("statuscode") or "").upper() != "A":
+            continue
+        bname = str(r.get("businessname") or "")
+        if not is_business_entity(bname):
+            continue
+        cand_core = _clean_contractor_core(bname)
         if not cand_core:
             continue
         exact = cand_core == core
@@ -813,8 +852,7 @@ def lookup_wa_li_contractor(company_name: str, timeout: int = 8) -> dict | None:
                     continue
             elif overlap < 2:
                 continue
-        is_active = 1 if str(r.get("statuscode") or "").upper() == "A" else 0
-        rank = (1 if exact else 0, is_active)
+        rank = (1 if exact else 0, 1)
         if rank > best_rank and _format_li_phone(r.get("phonenumber")):
             best_rank = rank
             best = r
@@ -822,7 +860,7 @@ def lookup_wa_li_contractor(company_name: str, timeout: int = 8) -> dict | None:
         return None
     return {
         "gc_phone": _format_li_phone(best.get("phonenumber")),
-        "gc_principal": _format_li_principal(str(best.get("primaryprincipalname") or "")),
+        "gc_principal": "",  # Omitted for individual privacy; show registered business details only
         "gc_license": str(best.get("contractorlicensenumber") or "").strip(),
         "gc_license_status": str(best.get("contractorlicensestatus") or "").strip(),
     }

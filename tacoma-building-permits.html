@@ -396,6 +396,55 @@
   .tag-watch { background: #E3F3EC; color: var(--call-bg); border: 1px solid #9FD3BC; }
   .tag-flip { background: #FEF3C7; color: #92400E; }
   .tag-sample { background: #E8F1EE; color: var(--pine); border: 1px solid #BDD6CC; }
+  .tag-score { font-family: var(--mono); font-size: 0.78rem; font-weight: 700; }
+  .tag-score.tier-top { background: var(--pine); color: #FFFDF9; }
+  .tag-score.tier-strong { background: #E3F3EC; color: var(--call-bg); }
+  .tag-score.tier-std { background: var(--tint); color: var(--ink-soft); }
+  .score-factors {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin: 0 0 8px;
+  }
+  .factor-chip {
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--pine-soft);
+    background: #F1F6F3;
+    border: 1px solid #D3E3DA;
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+  .bidscore-band {
+    margin-top: 40px;
+    background: var(--card);
+    border: 1px solid var(--rule);
+    border-radius: 12px;
+    padding: 24px 26px;
+  }
+  .bidscore-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 16px;
+  }
+  @media (max-width: 860px) { .bidscore-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 520px) { .bidscore-grid { grid-template-columns: 1fr; } }
+  .bs-pillar {
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: 9px;
+    padding: 14px 15px;
+  }
+  .bs-pts {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--cedar);
+    margin-bottom: 5px;
+  }
+  .bs-pillar h3 { margin: 0 0 5px; font-size: 0.96rem; }
+  .bs-pillar p { margin: 0; font-size: 0.85rem; color: var(--ink-soft); line-height: 1.48; }
   .job-stage { font-size: 0.81rem; color: var(--ink-soft); font-weight: 600; }
 
   .job-body {
@@ -488,6 +537,11 @@
     align-items: center;
   }
 
+  .dnc-note {
+    margin-top: 8px;
+    font-size: 0.78rem;
+    color: var(--ink-soft);
+  }
   /* Expandable Full Details Drawer */
   details.more-details {
     margin-top: 12px;
@@ -641,6 +695,7 @@
 </svg><span>BuildFilings</span></a>
       <nav class="nav-links" aria-label="Main navigation">
         <a href="index.html#jobs">Live permits</a>
+        <a href="index.html#bidscore">BidScore</a>
         <a href="index.html#plans">Access</a>
         <a href="terms.html">Terms</a>
         <a class="nav-cta" href="index.html#unlock"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Unlock full access</a>
@@ -652,7 +707,7 @@
   <div class="wrap">
     <div class="live-pill"><span class="live-dot" aria-hidden="true"></span><a href="index.html" style="color:#D1F0E0;text-decoration:none;">All Puget Sound permits</a></div>
     <h1 style="font-size:clamp(1.7rem,3.4vw,2.4rem);">Active building permits in Tacoma</h1>
-    <p class="hero-sub" style="margin-bottom:18px;">Current building permits paired with county tax values and Washington L&amp;I contractor contacts. 19 active filings totaling $1,789,783 in listed project value.</p>
+    <p class="hero-sub" style="margin-bottom:18px;">Current building permits paired with county tax values and Washington L&amp;I contractor contacts. 19 active filings totaling $1,749,528 in listed project value.</p>
     <div style="display:flex;gap:10px;flex-wrap:wrap;">
       <a class="btn" href="index.html#unlock"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Unlock full addresses &amp; phones</a>
       <a class="btn ghost-light" href="index.html#jobs">Open live filter</a>
@@ -662,11 +717,12 @@
 <main>
   <div class="wrap">
     <div class="jobs-grid">
-      <article class="job-card type-gc">
+      <article class="job-card type-plan">
   <div class="job-top">
     <div class="job-badges">
       <span class="tag-pill tag-sample">Open sample</span>
-      <span class="tag-pill tag-gc">GC phone on file</span>
+      <span class="tag-pill tag-score tier-top">BidScore 90</span>
+      <span class="tag-pill tag-inv">Off-site owner</span>
       
       <span class="tag-pill tag-city">Tacoma 98409</span>
     </div>
@@ -675,8 +731,9 @@
   <div class="job-body">
     <div>
       <h3 class="job-title"><a href="https://aca-prod.accela.com/TACOMA/urlrouting.ashx?type=1000&amp;Module=Permits&amp;capID1=DUB26&amp;capID2=00000&amp;capID3=00QX4&amp;agencyCode=TACOMA" target="_blank" rel="noopener">Mechanical / HVAC Job at 3303 S 35TH ST # B1</a></h3>
-      <p class="job-why">Listed builder: GREAT SUN (contact: Kevin Ta). Direct WA L&amp;I phone on file.</p>
-      <p class="job-desc">Est. $100,000 | Applicant: GREAT SUN | Status: Pending Intake Screening | Filed: 2026-12-24. Installing one walk-in cooler and freezer combo unit</p>
+      <div class="score-factors"><span class="factor-chip">Off-site owner</span><span class="factor-chip">$100k sweet-spot budget</span><span class="factor-chip">$39.5M parcel</span></div>
+      <p class="job-why">Property owner lives off-site. County tax mailing address is in the record below.</p>
+      <p class="job-desc">Est. $100,000 | Status: Pending Intake Screening | Filed: 2026-12-24. Installing one walk-in cooler and freezer combo unit</p>
     </div>
     <div class="money-box">
       <div class="money-row"><span>Estimated Job Budget</span><strong>$100,000</strong></div>
@@ -684,16 +741,48 @@
     </div>
   </div>
   <div class="job-actions">
-    <a class="btn call sm" href="tel:(206) 329-8027"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg> Call (206) 329-8027 (Kevin Ta)</a><a class="btn secondary sm" href="sms:+12063298027?&amp;body=Hi%20Kevin%2C%20I%20saw%20Great%20Sun%20listed%20on%20the%20permit%20at%203303%20S%2035TH%20ST%20%23%20B1%20in%20Tacoma.%20We%20have%20a%20licensed%20crew%20nearby%20with%20room%20on%20the%20schedule.%20Mind%20if%20I%20send%20a%20quick%20quote%20for%20our%20scope%3F"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> Text GC</a><button class="btn secondary sm copy-script-btn" type="button" data-script="Hi Kevin, I saw Great Sun listed on the permit at 3303 S 35TH ST # B1 in Tacoma. We have a licensed crew nearby with room on the schedule. Mind if I send a quick quote for our scope?"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copy Intro Script</button><a class="btn secondary sm" href="https://www.google.com/maps/search/?api=1&amp;query=3303+S+35TH+ST+%23+B1%2C+Tacoma%2C+WA+98409" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> Street View</a><a class="btn secondary sm" href="https://aca-prod.accela.com/TACOMA/urlrouting.ashx?type=1000&amp;Module=Permits&amp;capID1=DUB26&amp;capID2=00000&amp;capID3=00QX4&amp;agencyCode=TACOMA" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg> City Permit</a>
+    <button class="btn secondary sm copy-script-btn" type="button" data-script="Hi, I saw the recent project filing at 3303 S 35TH ST # B1 in Tacoma. We are a licensed Puget Sound crew and would like to get on your bid list before work starts."><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copy Intro Script</button><a class="btn secondary sm" href="https://www.google.com/maps/search/?api=1&amp;query=3303+S+35TH+ST+%23+B1%2C+Tacoma%2C+WA+98409" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> Street View</a><a class="btn secondary sm" href="https://aca-prod.accela.com/TACOMA/urlrouting.ashx?type=1000&amp;Module=Permits&amp;capID1=DUB26&amp;capID2=00000&amp;capID3=00QX4&amp;agencyCode=TACOMA" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg> City Permit</a>
   </div>
+  
   <details class="more-details">
     <summary>Permit &amp; property details</summary>
-    <div class="detail-grid"><div class="detail-item"><span>Permit Number</span><strong>MECH26-0350</strong></div><div class="detail-item"><span>City Status</span><strong>Pending Intake Screening</strong></div><div class="detail-item"><span>Job Site Address</span><strong>3303 S 35TH ST # B1, Tacoma 98409</strong></div><div class="detail-item"><span>Listed Contractor / Applicant</span><strong>GREAT SUN</strong></div><div class="detail-item"><span>WA L&I License #</span><strong>GREATSC951D1</strong></div><div class="detail-item"><span>Owner Tax Mailing Address</span><strong>8149 SANTA MONICA BLVD UNIT 298, LOS ANGELES, CA, 90024</strong></div><div class="detail-item"><span>Lot Size</span><strong>693,623 sq ft</strong></div><div class="detail-item"><span>Zoning Code</span><strong>M2-STGPD-STMIC</strong></div><div class="detail-item"><span>Property Type</span><strong>MARIJUANA GROW OPERATIONS</strong></div><div class="detail-item"><span>Trades</span><strong>HVAC &amp; Mechanical, $100k+ Job, Off-Site Property Owner</strong></div><div class="detail-item"><span>County Tax Record</span><strong><a href="https://atip.piercecountywa.gov/app/v2/parcelDetail/0320073071/summary" target="_blank" rel="noopener">Open County Assessor</a></strong></div></div>
+    <div class="detail-grid"><div class="detail-item"><span>Permit Number</span><strong>MECH26-0350</strong></div><div class="detail-item"><span>City Status</span><strong>Pending Intake Screening</strong></div><div class="detail-item"><span>Job Site Address</span><strong>3303 S 35TH ST # B1, Tacoma 98409</strong></div><div class="detail-item"><span>Tax Mailing Address</span><strong>8149 SANTA MONICA BLVD UNIT 298, LOS ANGELES, CA, 90024</strong></div><div class="detail-item"><span>Lot Size</span><strong>693,623 sq ft</strong></div><div class="detail-item"><span>Zoning Code</span><strong>M2-STGPD-STMIC</strong></div><div class="detail-item"><span>Property Type</span><strong>MARIJUANA GROW OPERATIONS</strong></div><div class="detail-item"><span>Trades</span><strong>HVAC &amp; Mechanical, $100k+ Job, Off-Site Property Owner</strong></div><div class="detail-item"><span>County Tax Record</span><strong><a href="https://atip.piercecountywa.gov/app/v2/parcelDetail/0320073071/summary" target="_blank" rel="noopener">Open County Assessor</a></strong></div></div>
   </details>
-</article><article class="job-card type-plan">
+</article><article class="job-card type-gc">
   <div class="job-top">
     <div class="job-badges">
       <span class="tag-pill tag-sample">Open sample</span>
+      <span class="tag-pill tag-score tier-strong">BidScore 72</span>
+      <span class="tag-pill tag-gc">GC phone on file</span>
+      
+      <span class="tag-pill tag-city">Tacoma 98444</span>
+    </div>
+    <span class="job-stage">Plan Review in Process</span>
+  </div>
+  <div class="job-body">
+    <div>
+      <h3 class="job-title"><a href="https://aca-prod.accela.com/TACOMA/urlrouting.ashx?type=1000&amp;Module=Permits&amp;capID1=DUB26&amp;capID2=00000&amp;capID3=00R51&amp;agencyCode=TACOMA" target="_blank" rel="noopener">Utility Connection/Wastewater at 8431 PACIFIC AVE</a></h3>
+      <div class="score-factors"><span class="factor-chip">Active WA L&amp;I phone</span><span class="factor-chip">Off-site owner</span><span class="factor-chip">$752k parcel</span></div>
+      <p class="job-why">Listed builder: BEAR CREEK ASPHALT PAVING LLC. Active WA L&amp;I registry phone on file.</p>
+      <p class="job-desc">Est. $73,800 | Applicant: BEAR CREEK ASPHALT PAVING LLC | Status: Plan Review in Process | Filed: 2026-12-28. Re - alignment</p>
+    </div>
+    <div class="money-box">
+      <div class="money-row"><span>Estimated Job Budget</span><strong>$73,800</strong></div>
+      <div class="money-row"><span>Property Value (County Tax)</span><strong>$752,200</strong></div>
+    </div>
+  </div>
+  <div class="job-actions">
+    <a class="btn call sm" href="tel:(360) 801-1638"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg> Call (360) 801-1638</a><a class="btn secondary sm" href="sms:+13608011638?&amp;body=Hi%2C%20I%20saw%20Bear%20Creek%20Asphalt%20Paving%20listed%20on%20the%20permit%20at%208431%20PACIFIC%20AVE%20in%20Tacoma.%20We%20have%20a%20licensed%20crew%20nearby%20with%20room%20on%20the%20schedule.%20Mind%20if%20I%20send%20a%20quick%20quote%20for%20our%20scope%3F"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> Text GC</a><button class="btn secondary sm copy-script-btn" type="button" data-script="Hi, I saw Bear Creek Asphalt Paving listed on the permit at 8431 PACIFIC AVE in Tacoma. We have a licensed crew nearby with room on the schedule. Mind if I send a quick quote for our scope?"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copy Intro Script</button><a class="btn secondary sm" href="https://www.google.com/maps/search/?api=1&amp;query=8431+PACIFIC+AVE%2C+Tacoma%2C+WA+98444" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> Street View</a><a class="btn secondary sm" href="https://aca-prod.accela.com/TACOMA/urlrouting.ashx?type=1000&amp;Module=Permits&amp;capID1=DUB26&amp;capID2=00000&amp;capID3=00R51&amp;agencyCode=TACOMA" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg> City Permit</a>
+  </div>
+  <div class="dnc-note">Phone from active WA L&amp;I public business registry. Not DNC-scrubbed; manual B2B inquiries only.</div>
+  <details class="more-details">
+    <summary>Permit &amp; property details</summary>
+    <div class="detail-grid"><div class="detail-item"><span>Permit Number</span><strong>SEWER26-0918</strong></div><div class="detail-item"><span>City Status</span><strong>Plan Review in Process</strong></div><div class="detail-item"><span>Job Site Address</span><strong>8431 PACIFIC AVE, Tacoma 98444</strong></div><div class="detail-item"><span>Listed Contractor / Applicant</span><strong>BEAR CREEK ASPHALT PAVING LLC</strong></div><div class="detail-item"><span>WA L&I License #</span><strong>BEARCCA786OR</strong></div><div class="detail-item"><span>Tax Mailing Address</span><strong>3537 S ASH ST, TACOMA, WA, 98418-1818</strong></div><div class="detail-item"><span>Lot Size</span><strong>14,353 sq ft</strong></div><div class="detail-item"><span>Zoning Code</span><strong>C2</strong></div><div class="detail-item"><span>Property Type</span><strong>GEN MERCHANDISE RETAIL TRADE</strong></div><div class="detail-item"><span>Trades</span><strong>$25k+ Job, Off-Site Property Owner</strong></div><div class="detail-item"><span>County Tax Record</span><strong><a href="https://atip.piercecountywa.gov/app/v2/parcelDetail/0320332081/summary" target="_blank" rel="noopener">Open County Assessor</a></strong></div></div>
+  </details>
+</article><article class="job-card type-plan is-shielded">
+  <div class="job-top">
+    <div class="job-badges">
+      <span class="tag-pill tag-score tier-top">BidScore 84</span>
       <span class="tag-pill tag-inv">Off-site owner</span>
       
       <span class="tag-pill tag-city">Tacoma 98409</span>
@@ -702,25 +791,25 @@
   </div>
   <div class="job-body">
     <div>
-      <h3 class="job-title"><a href="https://aca-prod.accela.com/TACOMA/urlrouting.ashx?type=1000&amp;Module=Permits&amp;capID1=DUB26&amp;capID2=00000&amp;capID3=00QO6&amp;agencyCode=TACOMA" target="_blank" rel="noopener">Commercial Project at 2214 S 48TH ST</a></h3>
-      <p class="job-why">Property owner lives off-site. County tax mailing address is in the record below.</p>
-      <p class="job-desc">Est. $350,000 | Applicant: PULLEY STUDIOS | Status: Plan Review in Process | Filed: 2026-12-21. Interior alteration of the existing Best Buy store (#0830), with a 20,480 SF area of work limited to the existing sales floor. Work includes a reflow of existing sales floor fixtures, new display fixtures, new flooring, fixture anchoring, electrical and low voltage disconnects/reconnects, additional circuits, and updated hanging wayfinding signage. Existing lighting, fire prot…</p>
+      <h3 class="job-title">Commercial Project at •••• S 48TH ST</h3>
+      <div class="score-factors"><span class="factor-chip">Off-site owner</span><span class="factor-chip">$350k sweet-spot budget</span><span class="factor-chip">$6.7M parcel</span></div>
+      <p class="job-why">Off-site property owner detected. Unlock to view their county tax mailing address.</p>
+      <p class="job-desc">$350,000 | Applicant: listed party | Status: Plan Review in Process | . Interior alteration of the existing listed party store (#0830), with a 20,480 SF area of work limited to the existing sales floor. Work includes a reflow of existing sales floor fixtures, new display fixtures, new flooring, fixture anchoring, electrical and low voltage disconnects/reconnects, additional circuits, and updated hanging wayfinding signage. Existing lighting, fire prot…</p>
+      <div style="font-size:0.83rem;color:var(--ink-soft);margin-top:8px;">Lot: 82,956 sq ft &middot; Zone: UCX-STGPD</div>
     </div>
     <div class="money-box">
       <div class="money-row"><span>Estimated Job Budget</span><strong>$350,000</strong></div>
       <div class="money-row"><span>Property Value (County Tax)</span><strong>$6,654,300</strong></div>
     </div>
   </div>
-  <div class="job-actions">
-    <button class="btn secondary sm copy-script-btn" type="button" data-script="Hi, I saw Pulley Studios listed on the permit at 2214 S 48TH ST in Tacoma. We have a licensed crew nearby with room on the schedule. Mind if I send a quick quote for our scope?"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copy Intro Script</button><a class="btn secondary sm" href="https://www.google.com/maps/search/?api=1&amp;query=2214+S+48TH+ST%2C+Tacoma%2C+WA+98409" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> Street View</a><a class="btn secondary sm" href="https://aca-prod.accela.com/TACOMA/urlrouting.ashx?type=1000&amp;Module=Permits&amp;capID1=DUB26&amp;capID2=00000&amp;capID3=00QO6&amp;agencyCode=TACOMA" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg> City Permit</a>
+  <div class="shield-bar">
+    <div class="shield-items"><span class="shield-chip"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Address: <span class="blur-mask">14208</span> •••• S 48TH ST</span><span class="shield-chip"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Owner &amp; mailing address hidden</span></div>
+    <a class="btn sm" href="index.html#unlock"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Unlock full record</a>
   </div>
-  <details class="more-details">
-    <summary>Permit &amp; property details</summary>
-    <div class="detail-grid"><div class="detail-item"><span>Permit Number</span><strong>BLDCA26-0398</strong></div><div class="detail-item"><span>City Status</span><strong>Plan Review in Process</strong></div><div class="detail-item"><span>Job Site Address</span><strong>2214 S 48TH ST, Tacoma 98409</strong></div><div class="detail-item"><span>Property Owner</span><strong>BEST BUY</strong></div><div class="detail-item"><span>Listed Contractor / Applicant</span><strong>PULLEY STUDIOS</strong></div><div class="detail-item"><span>Owner Tax Mailing Address</span><strong>1570 LINDA VISTA DR, SAN MARCOS, CA, 92078</strong></div><div class="detail-item"><span>Lot Size</span><strong>82,956 sq ft</strong></div><div class="detail-item"><span>Zoning Code</span><strong>UCX-STGPD</strong></div><div class="detail-item"><span>Property Type</span><strong>BIG BOX POWER CTR</strong></div><div class="detail-item"><span>Trades</span><strong>Electrical &amp; Panels, Commercial Build-Outs, Home Remodels &amp; Additions, $100k+ Job, Off-Site Property Owner</strong></div><div class="detail-item"><span>County Tax Record</span><strong><a href="https://atip.piercecountywa.gov/app/v2/parcelDetail/2320000082/summary" target="_blank" rel="noopener">Open County Assessor</a></strong></div></div>
-  </details>
 </article><article class="job-card type-plan is-shielded">
   <div class="job-top">
     <div class="job-badges">
+      <span class="tag-pill tag-score tier-top">BidScore 76</span>
       <span class="tag-pill tag-inv">Off-site owner</span>
       
       <span class="tag-pill tag-city">Tacoma 98409</span>
@@ -730,8 +819,9 @@
   <div class="job-body">
     <div>
       <h3 class="job-title">Residential Build at •••• S OAKES ST</h3>
+      <div class="score-factors"><span class="factor-chip">Off-site owner</span><span class="factor-chip">$270k sweet-spot budget</span></div>
       <p class="job-why">Off-site property owner detected. Unlock to view their county tax mailing address.</p>
-      <p class="job-desc">$270,000 | Applicant: listed party | Status: Pending Intake Screening | . NEW FULL 2ND STORY ADDITION (3 BED / 2 BATH + LAUNDRY) OVER EXISTING 1ST FLOOR. INTERIOR REMODEL OF 1ST FLOOR (1 BED / 1 BATH), NEW ROOF FRAMING.</p>
+      <p class="job-desc">$270,000 | Status: Pending Intake Screening | . NEW FULL 2ND STORY ADDITION (3 BED / 2 BATH + LAUNDRY) OVER EXISTING 1ST FLOOR. INTERIOR REMODEL OF 1ST FLOOR (1 BED / 1 BATH), NEW ROOF FRAMING.</p>
       <div style="font-size:0.83rem;color:var(--ink-soft);margin-top:8px;">Lot: 5,998 sq ft &middot; Zone: UR3-STGPD</div>
     </div>
     <div class="money-box">
@@ -743,34 +833,10 @@
     <div class="shield-items"><span class="shield-chip"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Address: <span class="blur-mask">14208</span> •••• S OAKES ST</span><span class="shield-chip"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Permit link &amp; contacts hidden</span></div>
     <a class="btn sm" href="index.html#unlock"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Unlock full record</a>
   </div>
-</article><article class="job-card type-gc is-shielded">
-  <div class="job-top">
-    <div class="job-badges">
-      <span class="tag-pill tag-gc">GC phone on file</span>
-      
-      <span class="tag-pill tag-city">Tacoma 98444</span>
-    </div>
-    <span class="job-stage">Plan Review in Process</span>
-  </div>
-  <div class="job-body">
-    <div>
-      <h3 class="job-title">Utility Connection/Wastewater at •••• PACIFIC AVE</h3>
-      <p class="job-why">Listed general contractor matched with a direct WA L&amp;I phone number. Unlock to call or text.</p>
-      <p class="job-desc">$73,800 | Applicant: listed party | Status: Plan Review in Process | . Re - alignment</p>
-      <div style="font-size:0.83rem;color:var(--ink-soft);margin-top:8px;">Lot: 14,353 sq ft &middot; Zone: C2</div>
-    </div>
-    <div class="money-box">
-      <div class="money-row"><span>Estimated Job Budget</span><strong>$73,800</strong></div>
-      <div class="money-row"><span>Property Value (County Tax)</span><strong>$752,200</strong></div>
-    </div>
-  </div>
-  <div class="shield-bar">
-    <div class="shield-items"><span class="shield-chip"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Address: <span class="blur-mask">14208</span> •••• PACIFIC AVE</span><span class="shield-chip"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg> (360) •••-••••</span></div>
-    <a class="btn sm" href="index.html#unlock"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Unlock full record</a>
-  </div>
 </article><article class="job-card type-plan is-shielded">
   <div class="job-top">
     <div class="job-badges">
+      <span class="tag-pill tag-score tier-strong">BidScore 70</span>
       <span class="tag-pill tag-inv">Off-site owner</span>
       <span class="tag-pill tag-flip">Permit Fees Due</span>
       <span class="tag-pill tag-city">Tacoma 98405</span>
@@ -780,6 +846,7 @@
   <div class="job-body">
     <div>
       <h3 class="job-title">Residential Build at •••• S I ST (+7 related permits on site)</h3>
+      <div class="score-factors"><span class="factor-chip">Off-site owner</span><span class="factor-chip">$235k sweet-spot budget</span></div>
       <p class="job-why">Off-site property owner detected. Unlock to view their county tax mailing address.</p>
       <p class="job-desc">$235,255 | Applicant: listed party | Status: Permit Fees Due | . Construction of a 1389 sq ft, 3- level duplex. **Plumbing and Mechanical included**</p>
       <div style="font-size:0.83rem;color:var(--ink-soft);margin-top:8px;">Lot: 6,499 sq ft &middot; Zone: RCX</div>
@@ -796,6 +863,7 @@
 </article><article class="job-card  is-shielded">
   <div class="job-top">
     <div class="job-badges">
+      <span class="tag-pill tag-score tier-strong">BidScore 70</span>
       <span class="tag-pill tag-city">Active permit</span>
       <span class="tag-pill tag-flip">Permit Fees Due</span>
       <span class="tag-pill tag-city">Tacoma 98407</span>
@@ -805,6 +873,7 @@
   <div class="job-body">
     <div>
       <h3 class="job-title">Residential Build at •••• N 32ND ST</h3>
+      <div class="score-factors"><span class="factor-chip">$128k sweet-spot budget</span><span class="factor-chip">$699k parcel</span></div>
       <p class="job-why">Active permit filing. Unlock to see the exact address, owner record, and permit link.</p>
       <p class="job-desc">$127,575 | Status: Permit Fees Due | . Construct a 739sqft 1bed/1.25ba DADU. Includes plumbing and mechanical scopes per plans.</p>
       <div style="font-size:0.83rem;color:var(--ink-soft);margin-top:8px;">Lot: 9,405 sq ft &middot; Zone: UR1</div>
@@ -821,6 +890,7 @@
 </article><article class="job-card  is-shielded">
   <div class="job-top">
     <div class="job-badges">
+      <span class="tag-pill tag-score tier-strong">BidScore 70</span>
       <span class="tag-pill tag-city">Active permit</span>
       <span class="tag-pill tag-flip">Permit Fees Due</span>
       <span class="tag-pill tag-city">Tacoma 98422</span>
@@ -830,6 +900,7 @@
   <div class="job-body">
     <div>
       <h3 class="job-title">Residential Build at •••• BROAD VIEW AVE NE</h3>
+      <div class="score-factors"><span class="factor-chip">$80k sweet-spot budget</span><span class="factor-chip">$949k parcel</span></div>
       <p class="job-why">Active permit filing. Unlock to see the exact address, owner record, and permit link.</p>
       <p class="job-desc">$80,000 | Applicant: listed party | Status: Permit Fees Due | . Removal and replacement of a structural beam in-like-kind and attachment of beam to existing posts at SFD. *No Plumbing or mechanical*</p>
       <div style="font-size:0.83rem;color:var(--ink-soft);margin-top:8px;">Lot: 10,520 sq ft &middot; Zone: UR1-VSD 20</div>
@@ -846,6 +917,7 @@
 </article><article class="job-card type-gc is-shielded">
   <div class="job-top">
     <div class="job-badges">
+      <span class="tag-pill tag-score tier-strong">BidScore 68</span>
       <span class="tag-pill tag-gc">GC phone on file</span>
       <span class="tag-pill tag-flip">Permit Fees Due</span>
       <span class="tag-pill tag-city">Tacoma</span>
@@ -855,6 +927,7 @@
   <div class="job-body">
     <div>
       <h3 class="job-title">Building/Commercial (FIREC26-••••)</h3>
+      <div class="score-factors"><span class="factor-chip">Active WA L&amp;I phone</span><span class="factor-chip">Off-site owner</span></div>
       <p class="job-why">Listed general contractor matched with a direct WA L&amp;I phone number. Unlock to call or text.</p>
       <p class="job-desc">$50,000 | Applicant: listed party | Status: Permit Fees Due | . 13R fire sprinkler in an apartment</p>
       <div style="font-size:0.83rem;color:var(--ink-soft);margin-top:8px;">Lot: 6,499 sq ft &middot; Zone: URX-STGPD</div>
@@ -871,6 +944,7 @@
 </article><article class="job-card type-plan is-shielded">
   <div class="job-top">
     <div class="job-badges">
+      <span class="tag-pill tag-score tier-strong">BidScore 68</span>
       <span class="tag-pill tag-inv">Off-site owner</span>
       <span class="tag-pill tag-flip">Permit Fees Due</span>
       <span class="tag-pill tag-city">Tacoma 98404</span>
@@ -880,8 +954,9 @@
   <div class="job-body">
     <div>
       <h3 class="job-title">Residential Build at •••• E SONIA ST</h3>
+      <div class="score-factors"><span class="factor-chip">Off-site owner</span></div>
       <p class="job-why">Off-site property owner detected. Unlock to view their county tax mailing address.</p>
-      <p class="job-desc">$26,000 | Applicant: listed party | Status: Permit Fees Due | . 1. CONVERT GARAGE TO LIVING ROOM, (1) BEDROOM, (1) BATHROOM &amp; LAUNDRY AREA AT SFD. AFH CONVERSION</p>
+      <p class="job-desc">$26,000 | Status: Permit Fees Due | . 1. CONVERT GARAGE TO LIVING ROOM, (1) BEDROOM, (1) BATHROOM &amp; LAUNDRY AREA AT SFD. AFH CONVERSION</p>
       <div style="font-size:0.83rem;color:var(--ink-soft);margin-top:8px;">Lot: 8,921 sq ft &middot; Zone: UR3</div>
     </div>
     <div class="money-box">
@@ -896,6 +971,7 @@
 </article><article class="job-card  is-shielded">
   <div class="job-top">
     <div class="job-badges">
+      <span class="tag-pill tag-score tier-strong">BidScore 62</span>
       <span class="tag-pill tag-city">Active permit</span>
       
       <span class="tag-pill tag-city">Tacoma 98405</span>
@@ -905,6 +981,7 @@
   <div class="job-body">
     <div>
       <h3 class="job-title">Residential Build at •••• S HUSON ST</h3>
+      <div class="score-factors"><span class="factor-chip">$141k sweet-spot budget</span></div>
       <p class="job-why">Active permit filing. Unlock to see the exact address, owner record, and permit link.</p>
       <p class="job-desc">$141,080 | Applicant: listed party | Status: Plan Review in Process | . Construction/Addition of 1009 square feet (593sqft heated and 416sqft attached garage) to 520 square foot existing SFD.</p>
       <div style="font-size:0.83rem;color:var(--ink-soft);margin-top:8px;">Lot: 9,169 sq ft &middot; Zone: UR2</div>
@@ -921,6 +998,7 @@
 </article><article class="job-card  is-shielded">
   <div class="job-top">
     <div class="job-badges">
+      <span class="tag-pill tag-score tier-strong">BidScore 62</span>
       <span class="tag-pill tag-city">Active permit</span>
       
       <span class="tag-pill tag-city">Tacoma 98406</span>
@@ -930,6 +1008,7 @@
   <div class="job-body">
     <div>
       <h3 class="job-title">Residential Build at •••• N PUGET SOUND AVE</h3>
+      <div class="score-factors"><span class="factor-chip">$694k parcel</span></div>
       <p class="job-why">Active permit filing. Unlock to see the exact address, owner record, and permit link.</p>
       <p class="job-desc">$37,271 | Applicant: listed party | Status: Plan Review in Process | . Construct 80 SF sunroom addition to rear of existing SFD. **No Plumbing or Mechanical**</p>
       <div style="font-size:0.83rem;color:var(--ink-soft);margin-top:8px;">Lot: 6,247 sq ft &middot; Zone: UR2</div>
@@ -946,31 +1025,7 @@
 </article><article class="job-card type-gc is-shielded">
   <div class="job-top">
     <div class="job-badges">
-      <span class="tag-pill tag-gc">GC phone on file</span>
-      
-      <span class="tag-pill tag-city">Tacoma 98407</span>
-    </div>
-    <span class="job-stage">Missing Required Documents</span>
-  </div>
-  <div class="job-body">
-    <div>
-      <h3 class="job-title">Mechanical / HVAC Job at •••• N VISSCHER ST</h3>
-      <p class="job-why">Listed general contractor matched with a direct WA L&amp;I phone number. Unlock to call or text.</p>
-      <p class="job-desc">$23,530 | Applicant: listed party | Status: Missing Required Documents | . Installing a Ductless Heat Pump System at SFD</p>
-      <div style="font-size:0.83rem;color:var(--ink-soft);margin-top:8px;">Lot: 13,861 sq ft &middot; Zone: UR2</div>
-    </div>
-    <div class="money-box">
-      <div class="money-row"><span>Estimated Job Budget</span><strong>$23,530</strong></div>
-      <div class="money-row"><span>Property Value (County Tax)</span><strong>$679,700</strong></div>
-    </div>
-  </div>
-  <div class="shield-bar">
-    <div class="shield-items"><span class="shield-chip"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Address: <span class="blur-mask">14208</span> •••• N VISSCHER ST</span><span class="shield-chip"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg> (253) •••-••••</span></div>
-    <a class="btn sm" href="index.html#unlock"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Unlock full record</a>
-  </div>
-</article><article class="job-card type-gc is-shielded">
-  <div class="job-top">
-    <div class="job-badges">
+      <span class="tag-pill tag-score tier-strong">BidScore 60</span>
       <span class="tag-pill tag-gc">GC phone on file</span>
       <span class="tag-pill tag-flip">Permit Fees Due</span>
       <span class="tag-pill tag-city">Tacoma 98407</span>
@@ -980,6 +1035,7 @@
   <div class="job-body">
     <div>
       <h3 class="job-title">Residential Build at •••• N CEDAR ST</h3>
+      <div class="score-factors"><span class="factor-chip">Active WA L&amp;I phone</span></div>
       <p class="job-why">Listed general contractor matched with a direct WA L&amp;I phone number. Unlock to call or text.</p>
       <p class="job-desc">$60,469 | Applicant: listed party | Status: Permit Fees Due | . Re-pipe interior crawlspace drain system &amp; water system 2.5 bath at SFD. *Plumbing Included*</p>
       <div style="font-size:0.83rem;color:var(--ink-soft);margin-top:8px;">Lot: 3,014 sq ft &middot; Zone: UR1</div>
@@ -996,31 +1052,7 @@
 </article><article class="job-card type-gc is-shielded">
   <div class="job-top">
     <div class="job-badges">
-      <span class="tag-pill tag-gc">GC phone on file</span>
-      
-      <span class="tag-pill tag-city">Tacoma 98404</span>
-    </div>
-    <span class="job-stage">Missing Required Documents</span>
-  </div>
-  <div class="job-body">
-    <div>
-      <h3 class="job-title">Residential Build at •••• E 60TH ST</h3>
-      <p class="job-why">Listed general contractor matched with a direct WA L&amp;I phone number. Unlock to call or text.</p>
-      <p class="job-desc">$100,000 | Applicant: listed party | Status: Missing Required Documents | . Fire damage repair Replace floor joist in living room and dining room and beam .There was some water lines cut due to fire and drains that will be replaced , Up grade electrical panel and rewire some areas&#x27; Drywall and patch up after electrical</p>
-      <div style="font-size:0.83rem;color:var(--ink-soft);margin-top:8px;">Lot: 11,996 sq ft &middot; Zone: UR1</div>
-    </div>
-    <div class="money-box">
-      <div class="money-row"><span>Estimated Job Budget</span><strong>$100,000</strong></div>
-      <div class="money-row"><span>Property Value (County Tax)</span><strong>$528,500</strong></div>
-    </div>
-  </div>
-  <div class="shield-bar">
-    <div class="shield-items"><span class="shield-chip"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Address: <span class="blur-mask">14208</span> •••• E 60TH ST</span><span class="shield-chip"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg> (425) •••-••••</span></div>
-    <a class="btn sm" href="index.html#unlock"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Unlock full record</a>
-  </div>
-</article><article class="job-card type-gc is-shielded">
-  <div class="job-top">
-    <div class="job-badges">
+      <span class="tag-pill tag-score tier-strong">BidScore 58</span>
       <span class="tag-pill tag-gc">GC phone on file</span>
       
       <span class="tag-pill tag-city">Tacoma 98444</span>
@@ -1030,6 +1062,7 @@
   <div class="job-body">
     <div>
       <h3 class="job-title">Right-of-Way/Construction at •••• PACIFIC AVE (+1 related permit on site)</h3>
+      <div class="score-factors"><span class="factor-chip">Active WA L&amp;I phone</span><span class="factor-chip">$17.5M parcel</span></div>
       <p class="job-why">Listed general contractor matched with a direct WA L&amp;I phone number. Unlock to call or text.</p>
       <p class="job-desc">$21,000 | Applicant: listed party | Status: Plan Review in Process | . Replace sidewalk and add curb and gutter</p>
       <div style="font-size:0.83rem;color:var(--ink-soft);margin-top:8px;">Lot: 80,569 sq ft &middot; Zone: C2</div>
@@ -1043,34 +1076,37 @@
     <div class="shield-items"><span class="shield-chip"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Address: <span class="blur-mask">14208</span> •••• PACIFIC AVE</span><span class="shield-chip"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg> (360) •••-••••</span></div>
     <a class="btn sm" href="index.html#unlock"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Unlock full record</a>
   </div>
-</article><article class="job-card type-gc is-shielded">
+</article><article class="job-card  is-shielded">
   <div class="job-top">
     <div class="job-badges">
-      <span class="tag-pill tag-gc">GC phone on file</span>
+      <span class="tag-pill tag-score tier-strong">BidScore 56</span>
+      <span class="tag-pill tag-city">Active permit</span>
       
-      <span class="tag-pill tag-city">Tacoma 98408</span>
+      <span class="tag-pill tag-city">Tacoma 98407</span>
     </div>
-    <span class="job-stage">Pending Intake Screening</span>
+    <span class="job-stage">Missing Required Documents</span>
   </div>
   <div class="job-body">
     <div>
-      <h3 class="job-title">Residential Build at •••• S WAPATO LAKE DR</h3>
-      <p class="job-why">Listed general contractor matched with a direct WA L&amp;I phone number. Unlock to call or text.</p>
-      <p class="job-desc">$28,851 | Applicant: listed party | Status: Pending Intake Screening | . Crew will install 10 helical piles to stabilize the home and prevent further settlement. Work will aim for the maximum practical recovery lift, though full restoration to original elevation cannot be guaranteed. Crew will remove and re-pour concrete for 2 access holes. Crew will install 5 new posts systems with code compliant brackets. Elevations taken from floor at 00 point.…</p>
-      <div style="font-size:0.83rem;color:var(--ink-soft);margin-top:8px;">Lot: 10,398 sq ft &middot; Zone: S14-STGPD-Wapato Lake-SH</div>
+      <h3 class="job-title">Mechanical / HVAC Job at •••• N VISSCHER ST</h3>
+      <div class="score-factors"><span class="factor-chip">$680k parcel</span></div>
+      <p class="job-why">Active permit filing. Unlock to see the exact address, owner record, and permit link.</p>
+      <p class="job-desc">$23,530 | Status: Missing Required Documents | . Installing a Ductless Heat Pump System at SFD</p>
+      <div style="font-size:0.83rem;color:var(--ink-soft);margin-top:8px;">Lot: 13,861 sq ft &middot; Zone: UR2</div>
     </div>
     <div class="money-box">
-      <div class="money-row"><span>Estimated Job Budget</span><strong>$28,851</strong></div>
-      <div class="money-row"><span>Property Value (County Tax)</span><strong>$471,700</strong></div>
+      <div class="money-row"><span>Estimated Job Budget</span><strong>$23,530</strong></div>
+      <div class="money-row"><span>Property Value (County Tax)</span><strong>$679,700</strong></div>
     </div>
   </div>
   <div class="shield-bar">
-    <div class="shield-items"><span class="shield-chip"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Address: <span class="blur-mask">14208</span> •••• S WAPATO LAKE DR</span><span class="shield-chip"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg> (425) •••-••••</span></div>
+    <div class="shield-items"><span class="shield-chip"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Address: <span class="blur-mask">14208</span> •••• N VISSCHER ST</span><span class="shield-chip"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Permit link &amp; contacts hidden</span></div>
     <a class="btn sm" href="index.html#unlock"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Unlock full record</a>
   </div>
 </article><article class="job-card type-gc is-shielded">
   <div class="job-top">
     <div class="job-badges">
+      <span class="tag-pill tag-score tier-strong">BidScore 56</span>
       <span class="tag-pill tag-gc">GC phone on file</span>
       <span class="tag-pill tag-flip">Permit Issued</span>
       <span class="tag-pill tag-city">Tacoma 98407</span>
@@ -1080,6 +1116,7 @@
   <div class="job-body">
     <div>
       <h3 class="job-title">Mechanical / HVAC Job at •••• N VASSAULT ST</h3>
+      <div class="score-factors"><span class="factor-chip">Active WA L&amp;I phone</span><span class="factor-chip">$657k parcel</span></div>
       <p class="job-why">Listed general contractor matched with a direct WA L&amp;I phone number. Unlock to call or text.</p>
       <p class="job-desc">$22,969 | Applicant: listed party | Status: Permit Issued | . air handler and heat pump replacement at SFD</p>
       <div style="font-size:0.83rem;color:var(--ink-soft);margin-top:8px;">Lot: 8,625 sq ft &middot; Zone: UR1</div>
@@ -1096,6 +1133,7 @@
 </article><article class="job-card type-gc is-shielded">
   <div class="job-top">
     <div class="job-badges">
+      <span class="tag-pill tag-score tier-strong">BidScore 56</span>
       <span class="tag-pill tag-gc">GC phone on file</span>
       <span class="tag-pill tag-flip">Permit Issued</span>
       <span class="tag-pill tag-city">Tacoma 98444</span>
@@ -1105,6 +1143,7 @@
   <div class="job-body">
     <div>
       <h3 class="job-title">Mechanical / HVAC Job at •••• S 90TH ST CT</h3>
+      <div class="score-factors"><span class="factor-chip">Active WA L&amp;I phone</span><span class="factor-chip">Off-site owner</span></div>
       <p class="job-why">Listed general contractor matched with a direct WA L&amp;I phone number. Unlock to call or text.</p>
       <p class="job-desc">$21,044 | Applicant: listed party | Status: Permit Issued | . Replace one (1) Gas Furnace &amp; install one (1) Heat Pump at SFD.</p>
       <div style="font-size:0.83rem;color:var(--ink-soft);margin-top:8px;">Lot: 6,142 sq ft &middot; Zone: UR1-STGPD</div>
@@ -1121,6 +1160,7 @@
 </article><article class="job-card type-gc is-shielded">
   <div class="job-top">
     <div class="job-badges">
+      <span class="tag-pill tag-score tier-strong">BidScore 56</span>
       <span class="tag-pill tag-gc">GC phone on file</span>
       <span class="tag-pill tag-flip">Permit Issued</span>
       <span class="tag-pill tag-city">Tacoma 98406</span>
@@ -1130,6 +1170,7 @@
   <div class="job-body">
     <div>
       <h3 class="job-title">Mechanical / HVAC Job at •••• N 10TH ST</h3>
+      <div class="score-factors"><span class="factor-chip">Active WA L&amp;I phone</span><span class="factor-chip">$800k parcel</span></div>
       <p class="job-why">Listed general contractor matched with a direct WA L&amp;I phone number. Unlock to call or text.</p>
       <p class="job-desc">$20,939 | Applicant: listed party | Status: Permit Issued | . air handler and heat pump replacement at SFD</p>
       <div style="font-size:0.83rem;color:var(--ink-soft);margin-top:8px;">Lot: 5,998 sq ft &middot; Zone: UR2</div>
@@ -1143,6 +1184,60 @@
     <div class="shield-items"><span class="shield-chip"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Address: <span class="blur-mask">14208</span> •••• N 10TH ST</span><span class="shield-chip"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg> (253) •••-••••</span></div>
     <a class="btn sm" href="index.html#unlock"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Unlock full record</a>
   </div>
+</article><article class="job-card  is-shielded">
+  <div class="job-top">
+    <div class="job-badges">
+      <span class="tag-pill tag-score tier-std">BidScore 54</span>
+      <span class="tag-pill tag-city">Active permit</span>
+      
+      <span class="tag-pill tag-city">Tacoma 98405</span>
+    </div>
+    <span class="job-stage">Plan Review in Process</span>
+  </div>
+  <div class="job-body">
+    <div>
+      <h3 class="job-title">Residential Build at •••• S M ST</h3>
+      <div class="score-factors"><span class="factor-chip">Early stage</span></div>
+      <p class="job-why">Active permit filing. Unlock to see the exact address, owner record, and permit link.</p>
+      <p class="job-desc">$68,596 | Status: Plan Review in Process | . New construction two car garage with workshop to be constructed in rear yard of existing lot with existing primary residence. Main access for garage will be off existing adjacent alley.</p>
+      <div style="font-size:0.83rem;color:var(--ink-soft);margin-top:8px;">Lot: 6,499 sq ft &middot; Zone: UR2-STGPD</div>
+    </div>
+    <div class="money-box">
+      <div class="money-row"><span>Estimated Job Budget</span><strong>$68,596</strong></div>
+      <div class="money-row"><span>Property Value (County Tax)</span><strong>$470,900</strong></div>
+    </div>
+  </div>
+  <div class="shield-bar">
+    <div class="shield-items"><span class="shield-chip"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Address: <span class="blur-mask">14208</span> •••• S M ST</span><span class="shield-chip"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Permit link &amp; contacts hidden</span></div>
+    <a class="btn sm" href="index.html#unlock"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Unlock full record</a>
+  </div>
+</article><article class="job-card type-gc is-shielded">
+  <div class="job-top">
+    <div class="job-badges">
+      <span class="tag-pill tag-score tier-std">BidScore 54</span>
+      <span class="tag-pill tag-gc">GC phone on file</span>
+      
+      <span class="tag-pill tag-city">Tacoma 98405</span>
+    </div>
+    <span class="job-stage">Plan Review in Process</span>
+  </div>
+  <div class="job-body">
+    <div>
+      <h3 class="job-title">Mechanical / HVAC Job at •••• S 9TH ST</h3>
+      <div class="score-factors"><span class="factor-chip">Active WA L&amp;I phone</span></div>
+      <p class="job-why">Listed general contractor matched with a direct WA L&amp;I phone number. Unlock to call or text.</p>
+      <p class="job-desc">$20,000 | Applicant: listed party | Status: Plan Review in Process | . Install air handler and heat pump system at SFD</p>
+      <div style="font-size:0.83rem;color:var(--ink-soft);margin-top:8px;">Lot: 5,497 sq ft &middot; Zone: UR1</div>
+    </div>
+    <div class="money-box">
+      <div class="money-row"><span>Estimated Job Budget</span><strong>$20,000</strong></div>
+      <div class="money-row"><span>Property Value (County Tax)</span><strong>$388,800</strong></div>
+    </div>
+  </div>
+  <div class="shield-bar">
+    <div class="shield-items"><span class="shield-chip"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Address: <span class="blur-mask">14208</span> •••• S 9TH ST</span><span class="shield-chip"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg> (253) •••-••••</span></div>
+    <a class="btn sm" href="index.html#unlock"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Unlock full record</a>
+  </div>
 </article>
     </div>
     <h2 class="section-title" style="margin-top:40px;">Other Puget Sound areas &amp; trades</h2>
@@ -1151,9 +1246,10 @@
 </main>
 <footer class="site-footer">
   <div class="wrap footer-inner">
-    <div><strong>BuildFilings</strong> Puget Sound building permits paired with county tax records and Washington L&amp;I contractor data. Verify public records with the issuing city before bidding.</div>
+    <div><strong>BuildFilings</strong> Puget Sound building permits paired with county tax records and active Washington L&amp;I business registrations. Public records only; verify with the issuing city and confirm TCPA/DNC compliance before contacting any business.</div>
     <div style="display:flex;gap:16px;flex-wrap:wrap;">
       <span><a href="mailto:wongtyler1@gmail.com">wongtyler1@gmail.com</a></span>
+      <a href="mailto:wongtyler1%40gmail.com?subject=BuildFilings%20Listing%20Removal%20Request&amp;body=Please%20remove%20the%20following%20permit%20or%20business%20contact%20from%20BuildFilings%3A%5Cn%5CnPermit%20or%20address%3A%5CnReason%3A%5Cn">Request listing removal</a>
       <a href="terms.html">Terms</a>
       <a href="privacy.html">Privacy</a>
     </div>

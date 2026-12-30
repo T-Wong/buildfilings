@@ -119,8 +119,7 @@ def score_lead(p: dict) -> tuple[int, list[str], str]:
     elif p.get("owner_builder"):
         pitch = f"Owner-builder filing in {city} with no general contractor listed."
     elif p.get("gc_phone") and p.get("contractor"):
-        who = f" (contact: {p['gc_principal']})" if p.get("gc_principal") else ""
-        pitch = f"Listed builder: {p['contractor']}{who}. WA L&I phone {p['gc_phone']}."
+        pitch = f"Listed builder: {p['contractor']}. Active WA L&I registry phone {p['gc_phone']}."
     elif p.get("absentee_owner"):
         pitch = f"Off-site property owner in {city}. County tax mailing address differs from the job site."
     elif val >= 200_000:
@@ -163,14 +162,11 @@ def synthesize_outreach_script(p) -> str:
 
     owner_builder = bool(_field(p, "owner_builder", False))
     contractor = str(_field(p, "contractor", "")).strip()
-    principal = str(_field(p, "gc_principal", "")).strip()
 
     if contractor and not owner_builder and contractor.upper() not in ("OWNER", "SELF", "HOMEOWNER", "TBD", "N/A"):
-        first = principal.split()[0] if principal else ""
-        greeting = f"Hi {first}, " if first else "Hi, "
         co = _short_company(contractor) or contractor
         return (
-            f"{greeting}I saw {co} listed on the permit at {loc}. "
+            f"Hi, I saw {co} listed on the permit at {loc}. "
             "We have a licensed crew nearby with room on the schedule. Mind if I send a quick quote for our scope?"
         )
     if owner_builder:
@@ -197,11 +193,53 @@ def format_sms_href(phone: str, script: str = "") -> str:
     return f"sms:+1{digits}"
 
 
+def _short_money(amount: float) -> str:
+    if amount >= 1_000_000:
+        return f"${amount / 1_000_000:.1f}M"
+    if amount >= 1_000:
+        return f"${amount / 1_000:.0f}k"
+    return f"${amount:,.0f}"
+
+
+def bidscore_factors(p) -> list[str]:
+    """Return up to 3 concise, plain-English badges explaining why a permit earned its BidScore."""
+    factors: list[str] = []
+    raw_tags = _field(p, "tags", None)
+    if raw_tags is None:
+        raw_tags = [t.strip() for t in str(_field(p, "tags_csv", "")).split(",") if t.strip()]
+    tags = set(raw_tags or [])
+    val = float(_field(p, "valuation", 0) or 0)
+    assessed = float(_field(p, "assessed_value", 0) or 0)
+
+    if _field(p, "status_changed", False):
+        factors.append("Status just changed")
+    if _field(p, "owner_builder", False):
+        factors.append("Owner-builder")
+    elif _field(p, "gc_phone", ""):
+        factors.append("Active WA L&I phone")
+    if "pre_construction" in tags:
+        factors.append("Early land use")
+    elif _field(p, "absentee_owner", False):
+        factors.append("Off-site owner")
+    if 75_000 <= val <= 1_800_000:
+        factors.append(f"{_short_money(val)} sweet-spot budget")
+    elif val > 1_800_000:
+        factors.append(f"{_short_money(val)} major project")
+    if assessed >= 1_000_000:
+        factors.append(f"{_short_money(assessed)} parcel")
+    elif assessed >= 600_000 and len(factors) < 3:
+        factors.append(f"{_short_money(assessed)} parcel")
+    if not factors and _field(p, "early_stage", True):
+        factors.append("Early stage")
+    return factors[:3]
+
+
 def annotate_leads(permits: list[dict]) -> list[dict]:
     for p in permits:
         sc, _reasons, pitch = score_lead(p)
         p["lead_score"] = sc
         p["pitch_angle"] = pitch
+        p["score_factors"] = bidscore_factors(p)
         script = synthesize_outreach_script(p)
         p["outreach_script"] = script
         p["sms_url"] = format_sms_href(str(p.get("gc_phone") or ""), script)

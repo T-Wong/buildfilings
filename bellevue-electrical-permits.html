@@ -396,6 +396,55 @@
   .tag-watch { background: #E3F3EC; color: var(--call-bg); border: 1px solid #9FD3BC; }
   .tag-flip { background: #FEF3C7; color: #92400E; }
   .tag-sample { background: #E8F1EE; color: var(--pine); border: 1px solid #BDD6CC; }
+  .tag-score { font-family: var(--mono); font-size: 0.78rem; font-weight: 700; }
+  .tag-score.tier-top { background: var(--pine); color: #FFFDF9; }
+  .tag-score.tier-strong { background: #E3F3EC; color: var(--call-bg); }
+  .tag-score.tier-std { background: var(--tint); color: var(--ink-soft); }
+  .score-factors {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin: 0 0 8px;
+  }
+  .factor-chip {
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--pine-soft);
+    background: #F1F6F3;
+    border: 1px solid #D3E3DA;
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+  .bidscore-band {
+    margin-top: 40px;
+    background: var(--card);
+    border: 1px solid var(--rule);
+    border-radius: 12px;
+    padding: 24px 26px;
+  }
+  .bidscore-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 16px;
+  }
+  @media (max-width: 860px) { .bidscore-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 520px) { .bidscore-grid { grid-template-columns: 1fr; } }
+  .bs-pillar {
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: 9px;
+    padding: 14px 15px;
+  }
+  .bs-pts {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--cedar);
+    margin-bottom: 5px;
+  }
+  .bs-pillar h3 { margin: 0 0 5px; font-size: 0.96rem; }
+  .bs-pillar p { margin: 0; font-size: 0.85rem; color: var(--ink-soft); line-height: 1.48; }
   .job-stage { font-size: 0.81rem; color: var(--ink-soft); font-weight: 600; }
 
   .job-body {
@@ -488,6 +537,11 @@
     align-items: center;
   }
 
+  .dnc-note {
+    margin-top: 8px;
+    font-size: 0.78rem;
+    color: var(--ink-soft);
+  }
   /* Expandable Full Details Drawer */
   details.more-details {
     margin-top: 12px;
@@ -641,6 +695,7 @@
 </svg><span>BuildFilings</span></a>
       <nav class="nav-links" aria-label="Main navigation">
         <a href="index.html#jobs">Live permits</a>
+        <a href="index.html#bidscore">BidScore</a>
         <a href="index.html#plans">Access</a>
         <a href="terms.html">Terms</a>
         <a class="nav-cta" href="index.html#unlock"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Unlock full access</a>
@@ -666,6 +721,7 @@
   <div class="job-top">
     <div class="job-badges">
       <span class="tag-pill tag-sample">Open sample</span>
+      <span class="tag-pill tag-score tier-strong">BidScore 72</span>
       <span class="tag-pill tag-ob">Owner-builder (no GC)</span>
       
       <span class="tag-pill tag-city">Bellevue 98004</span>
@@ -675,8 +731,9 @@
   <div class="job-body">
     <div>
       <h3 class="job-title"><a href="https://permitsearch.mybuildingpermit.com/PermitDetails/26%20129410%20BG/BELLEVUE" target="_blank" rel="noopener">Electrical Plan Review at 890 Avenue Sq NE - Unit Suite 24</a></h3>
+      <div class="score-factors"><span class="factor-chip">Owner-builder</span></div>
       <p class="job-why">Owner-builder filing. No general contractor is listed.</p>
-      <p class="job-desc">OWNER-BUILDER | Owner: Unknown Unknown | Nonresidential | Status: Open | Filed: 2026-12-24. Electrical distribution for new restaurant, kitchen and bar initial buildout., 26-128262-BY</p>
+      <p class="job-desc">OWNER-BUILDER | Nonresidential | Status: Open | Filed: 2026-12-24. Electrical distribution for new restaurant, kitchen and bar initial buildout., 26-128262-BY</p>
     </div>
     <div class="money-box">
       <div class="money-row"><span>Estimated Job Budget</span><strong>Unlisted</strong></div>
@@ -686,9 +743,10 @@
   <div class="job-actions">
     <button class="btn secondary sm copy-script-btn" type="button" data-script="Hi, I saw the permit filed for 890 Avenue Sq NE - Unit Suite 24 in Bellevue. We are a licensed local contractor nearby and would be happy to give you a straightforward quote if you are still lining up builders or trades."><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copy Intro Script</button><a class="btn secondary sm" href="https://www.google.com/maps/search/?api=1&amp;query=890+Avenue+Sq+NE+-+Unit+Suite+24%2C+Bellevue%2C+WA+98004" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> Street View</a><a class="btn secondary sm" href="https://permitsearch.mybuildingpermit.com/PermitDetails/26%20129410%20BG/BELLEVUE" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg> City Permit</a>
   </div>
+  
   <details class="more-details">
     <summary>Permit &amp; property details</summary>
-    <div class="detail-grid"><div class="detail-item"><span>Permit Number</span><strong>26 129410 BG</strong></div><div class="detail-item"><span>City Status</span><strong>Open</strong></div><div class="detail-item"><span>Job Site Address</span><strong>890 Avenue Sq NE - Unit Suite 24, Bellevue 98004</strong></div><div class="detail-item"><span>Property Owner</span><strong>Unknown Unknown</strong></div><div class="detail-item"><span>Listed Contractor / Applicant</span><strong>OWNER</strong></div><div class="detail-item"><span>Owner Tax Mailing Address</span><strong>890 Avenue Sq NE - Unit Suite 24, Bellevue, WA 98004</strong></div><div class="detail-item"><span>Property Type</span><strong>Nonresidential</strong></div><div class="detail-item"><span>Trades</span><strong>Electrical &amp; Panels, Commercial Build-Outs, Home Remodels &amp; Additions, Owner-Builder (No GC Listed)</strong></div><div class="detail-item"><span>County Tax Record</span><strong><a href="https://blue.kingcounty.com/Assessor/eRealProperty/Detail.aspx?ParcelNbr=5709000134" target="_blank" rel="noopener">Open County Assessor</a></strong></div></div>
+    <div class="detail-grid"><div class="detail-item"><span>Permit Number</span><strong>26 129410 BG</strong></div><div class="detail-item"><span>City Status</span><strong>Open</strong></div><div class="detail-item"><span>Job Site Address</span><strong>890 Avenue Sq NE - Unit Suite 24, Bellevue 98004</strong></div><div class="detail-item"><span>Tax Mailing Address</span><strong>890 Avenue Sq NE - Unit Suite 24, Bellevue, WA 98004</strong></div><div class="detail-item"><span>Property Type</span><strong>Nonresidential</strong></div><div class="detail-item"><span>Trades</span><strong>Electrical &amp; Panels, Commercial Build-Outs, Home Remodels &amp; Additions, Owner-Builder (No GC Listed)</strong></div><div class="detail-item"><span>County Tax Record</span><strong><a href="https://blue.kingcounty.com/Assessor/eRealProperty/Detail.aspx?ParcelNbr=5709000134" target="_blank" rel="noopener">Open County Assessor</a></strong></div></div>
   </details>
 </article>
     </div>
@@ -698,9 +756,10 @@
 </main>
 <footer class="site-footer">
   <div class="wrap footer-inner">
-    <div><strong>BuildFilings</strong> Puget Sound building permits paired with county tax records and Washington L&amp;I contractor data. Verify public records with the issuing city before bidding.</div>
+    <div><strong>BuildFilings</strong> Puget Sound building permits paired with county tax records and active Washington L&amp;I business registrations. Public records only; verify with the issuing city and confirm TCPA/DNC compliance before contacting any business.</div>
     <div style="display:flex;gap:16px;flex-wrap:wrap;">
       <span><a href="mailto:wongtyler1@gmail.com">wongtyler1@gmail.com</a></span>
+      <a href="mailto:wongtyler1%40gmail.com?subject=BuildFilings%20Listing%20Removal%20Request&amp;body=Please%20remove%20the%20following%20permit%20or%20business%20contact%20from%20BuildFilings%3A%5Cn%5CnPermit%20or%20address%3A%5CnReason%3A%5Cn">Request listing removal</a>
       <a href="terms.html">Terms</a>
       <a href="privacy.html">Privacy</a>
     </div>
