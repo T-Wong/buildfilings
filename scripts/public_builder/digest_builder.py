@@ -363,8 +363,7 @@ def render_html_preview(
 
         prop_bits = []
         if p.get("gc_phone"):
-            who = f" ({html.escape(str(p['gc_principal']))})" if p.get("gc_principal") else ""
-            prop_bits.append(f'<b>GC Phone:</b> <a href="tel:{html.escape(str(p["gc_phone"]))}">{html.escape(str(p["gc_phone"]))}</a>{who}')
+            prop_bits.append(f'<b>GC Phone:</b> <a href="tel:{html.escape(str(p["gc_phone"]))}">{html.escape(str(p["gc_phone"]))}</a>')
         if p.get("owner_name"):
             prop_bits.append(f"<b>Owner:</b> {html.escape(str(p['owner_name']))}")
         if assessed > 0:
@@ -377,19 +376,19 @@ def render_html_preview(
             prop_bits.append(f'<a href="{html.escape(str(p["maps_url"]))}" target="_blank" rel="noopener">Google Maps</a>')
         if assessor_url:
             prop_bits.append(f'<a href="{assessor_url}" target="_blank" rel="noopener">County Assessor</a>')
-        prop_html = f'<div class="prop">{" · ".join(prop_bits)}</div>' if prop_bits else ""
+        prop_html = f'<div class="prop">{" &middot; ".join(prop_bits)}</div>' if prop_bits else ""
 
-        badges = "".join(
-            f'<span class="tag{" ob" if t == "owner_builder" else ""}">{html.escape(t)}</span>'
-            for t in (p.get("tags") or [])[:6]
-        )
-        score_badge = f'<span class="score">Score {int(p["lead_score"])}</span>' if p.get("lead_score") else ""
+        score_val = int(p.get("lead_score") or 0)
+        score_cls = "score top" if score_val >= 75 else ("score strong" if score_val >= 55 else "score")
+        score_badge = f'<span class="{score_cls}">BidScore {score_val}</span>' if score_val else ""
+        ob_label = '<span class="ob-note">Owner-builder</span>' if p.get("owner_builder") else ""
         pitch_html = f'<div class="pitch">{html.escape(str(p["pitch_angle"]))}</div>' if p.get("pitch_angle") else ""
         rows_html.append(
             f"""<article class="lead">
   <div class="lead-top">
-    <span class="city">{city}</span>
     {score_badge}
+    <span class="city">{city}</span>
+    {ob_label}
     <span class="val">{val_str}</span>
     <span class="date">{filed}</span>
   </div>
@@ -397,7 +396,6 @@ def render_html_preview(
   {pitch_html}
   {prop_html}
   <p>{summary}</p>
-  <div class="tags">{badges}</div>
 </article>"""
         )
 
@@ -407,9 +405,9 @@ def render_html_preview(
         else ""
     )
     cta_btn = (
-        f'<a class="cta-btn" href="{html.escape(resolved_cta)}" target="_blank" rel="noopener">Subscribe — {html.escape(price_lbl)}</a>'
+        f'<a class="cta-btn" href="{html.escape(resolved_cta)}" target="_blank" rel="noopener">Subscribe ({html.escape(price_lbl)})</a>'
         if resolved_cta
-        else f'<a class="cta-btn" href="#subscribe-setup" onclick="event.preventDefault();alert(\'Set QUIET_CTA_URL to your live Stripe Payment Link and re-run live-digest.\');">Subscribe — {html.escape(price_lbl)}</a>'
+        else f'<a class="cta-btn" href="#subscribe-setup" onclick="event.preventDefault();alert(\'Set QUIET_CTA_URL to your live Stripe Payment Link and re-run live-digest.\');">Subscribe ({html.escape(price_lbl)})</a>'
     )
 
     return f"""<!doctype html>
@@ -420,48 +418,59 @@ def render_html_preview(
 <title>BuildFilings | Puget Sound Enriched Trade Leads ({today})</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  :root {{ --sheet:#F6F7F4; --surface:#FFFFFF; --rule:#D6DCE4; --ink:#111827; --muted:#4B5563; --blue:#154B82; --blue-tint:#EAF2FA; --ok:#14532D; --ok-bg:#DCFCE7; --amber:#92400E; --amber-bg:#FEF3C7; }}
-  * {{ box-sizing:border-box; }}
-  body {{ margin:0; font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--sheet); color:var(--ink); line-height:1.55; }}
+  :root {{
+    --surface:#F5F2EB; --surface-card:#FFFFFF; --surface-subtle:#EFECE3;
+    --outline:#DDD7CB; --outline-strong:#8A8172;
+    --primary:#102A23; --on-primary:#FFFDF9; --primary-soft:#1D4B3E;
+    --secondary:#B8421A; --secondary-hover:#9A3512; --secondary-container:#FDF1EC; --on-secondary-container:#9A3512;
+    --on-surface:#1A1F1D; --on-surface-muted:#47524E;
+    --call-container:#E3F3EC; --on-call-container:#124832;
+    --serif:"Fraunces",Georgia,"Times New Roman",serif;
+    --sans:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  }}
+  *, *::before, *::after {{ box-sizing:border-box; }}
+  body {{ margin:0; font-family:var(--sans); font-size:1rem; background:var(--surface); color:var(--on-surface); line-height:1.55; }}
   .wrap {{ max-width:960px; margin:0 auto; padding:2rem 1.25rem 4rem; }}
-  .hero {{ border-bottom:1px solid var(--rule); padding-bottom:1.5rem; margin-bottom:1.5rem; }}
-  h1 {{ margin:0 0 .45rem; font-size:clamp(1.6rem,3vw,2.1rem); letter-spacing:-.025em; line-height:1.2; }}
-  .sub {{ color:var(--muted); margin:0 0 1.2rem; max-width:68ch; }}
-  .stats {{ display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:.75rem; margin:1.1rem 0 0; }}
-  .stat {{ background:var(--surface); border:1px solid var(--rule); border-radius:6px; padding:.85rem 1rem; }}
-  .stat strong {{ display:block; font-family:"IBM Plex Mono",monospace; font-variant-numeric:tabular-nums; font-size:1.3rem; color:var(--ink); }}
-  .stat span {{ font-size:.82rem; color:var(--muted); }}
-  .cta-box {{ background:var(--blue-tint); border:1px solid #B7CFE8; border-left:4px solid var(--blue); border-radius:6px; padding:1rem 1.25rem; display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap; margin-bottom:1.5rem; }}
+  .hero {{ border-bottom:1px solid var(--outline); padding-bottom:1.25rem; margin-bottom:1.5rem; }}
+  h1 {{ margin:0 0 .45rem; font-family:var(--serif); font-size:clamp(1.65rem,3vw,2.15rem); letter-spacing:-.025em; line-height:1.15; text-wrap:balance; }}
+  .sub {{ color:var(--on-surface-muted); margin:0 0 1rem; max-width:65ch; }}
+  .stats {{ display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:.75rem; margin:1rem 0 0; }}
+  .stat {{ background:var(--surface-card); border:1px solid var(--outline); border-radius:8px; padding:.85rem 1rem; }}
+  .stat strong {{ display:block; font-variant-numeric:tabular-nums; font-feature-settings:"tnum" 1; font-size:1.25rem; color:var(--on-surface); }}
+  .stat span {{ font-size:.875rem; color:var(--on-surface-muted); }}
+  .cta-box {{ background:var(--secondary-container); border:1px solid var(--outline); border-left:5px solid var(--secondary); border-radius:12px; padding:1rem 1.25rem; display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap; margin-bottom:1.5rem; }}
   .cta-actions {{ display:flex; gap:.6rem; flex-wrap:wrap; }}
-  .cta-btn {{ background:var(--blue); color:#fff; font-weight:600; text-decoration:none; padding:.7rem 1.2rem; border-radius:6px; min-height:44px; display:inline-flex; align-items:center; }}
-  .csv-btn {{ background:var(--surface); color:var(--ink); border:1px solid #94A3B8; font-weight:600; text-decoration:none; padding:.7rem 1.1rem; border-radius:6px; min-height:44px; display:inline-flex; align-items:center; }}
-  .ledger {{ background:var(--surface); border:1px solid var(--rule); border-radius:6px; overflow:hidden; }}
-  .lead {{ padding:1rem 1.2rem; border-bottom:1px solid var(--rule); }}
+  .cta-btn {{ background:var(--secondary); color:var(--on-primary); font-weight:600; text-decoration:none; padding:.7rem 1.2rem; border-radius:8px; min-height:48px; display:inline-flex; align-items:center; }}
+  .cta-btn:hover {{ background:var(--secondary-hover); }}
+  .csv-btn {{ background:var(--surface-card); color:var(--on-surface); border:1px solid var(--outline-strong); font-weight:600; text-decoration:none; padding:.7rem 1.1rem; border-radius:8px; min-height:48px; display:inline-flex; align-items:center; }}
+  .ledger {{ background:var(--surface-card); border:1px solid var(--outline); border-radius:12px; overflow:hidden; }}
+  .lead {{ padding:1.15rem 1.25rem; border-bottom:1px solid var(--outline); }}
+  .lead:nth-child(n+4) {{ content-visibility:auto; contain-intrinsic-size:auto none auto 220px; }}
   .lead:last-child {{ border-bottom:0; }}
-  .lead-top {{ display:flex; align-items:center; gap:.65rem; font-size:.82rem; color:var(--muted); margin-bottom:.35rem; flex-wrap:wrap; }}
-  .city {{ font-family:"IBM Plex Mono",monospace; font-weight:600; color:var(--blue); background:var(--blue-tint); padding:.1rem .45rem; border-radius:4px; }}
-  .val {{ font-family:"IBM Plex Mono",monospace; font-variant-numeric:tabular-nums; font-weight:600; color:var(--ink); }}
-  .score {{ background:var(--ok-bg); color:var(--ok); padding:.1rem .45rem; border-radius:4px; font-weight:600; font-family:"IBM Plex Mono",monospace; font-size:.76rem; }}
-  .pitch {{ font-size:.9rem; color:var(--ink); margin:.25rem 0 .45rem; }}
-  .lead h3 {{ margin:0 0 .3rem; font-size:1.02rem; }}
-  .lead h3 a {{ color:var(--ink); text-decoration:none; }}
-  .lead h3 a:hover {{ color:var(--blue); text-decoration:underline; }}
-  .prop {{ font-size:.83rem; color:var(--ink); background:var(--sheet); border:1px solid var(--rule); border-radius:5px; padding:.45rem .7rem; margin:.4rem 0 .55rem; }}
-  .prop a {{ color:var(--blue); font-weight:600; }}
-  .lead p {{ margin:0 0 .6rem; color:var(--muted); font-size:.9rem; }}
-  .tags {{ display:flex; gap:.4rem; flex-wrap:wrap; }}
-  .tag {{ font-size:.74rem; background:#EFF2F6; color:var(--muted); padding:.15rem .5rem; border-radius:4px; font-family:"IBM Plex Mono",monospace; }}
-  .tag.ob {{ background:var(--amber-bg); color:var(--amber); font-weight:600; }}
-  footer {{ margin-top:2rem; padding-top:1rem; border-top:1px solid var(--rule); color:var(--muted); font-size:.84rem; }}
+  .lead-top {{ display:flex; align-items:center; gap:.65rem; font-size:.875rem; color:var(--on-surface-muted); margin-bottom:.4rem; flex-wrap:wrap; font-variant-numeric:tabular-nums; }}
+  .city {{ font-weight:700; color:var(--on-surface); }}
+  .ob-note {{ color:var(--on-secondary-container); font-weight:700; }}
+  .val {{ font-variant-numeric:tabular-nums; font-feature-settings:"tnum" 1; font-weight:700; color:var(--on-surface); }}
+  .score {{ background:var(--surface-subtle); color:var(--on-surface-muted); padding:2px 8px; border-radius:6px; font-weight:700; font-size:.875rem; font-variant-numeric:tabular-nums; }}
+  .score.top {{ background:var(--primary); color:var(--on-primary); }}
+  .score.strong {{ background:var(--call-container); color:var(--on-call-container); }}
+  .pitch {{ font-size:1rem; color:var(--on-surface); margin:.25rem 0 .45rem; font-weight:500; }}
+  .lead h3 {{ margin:0 0 .35rem; font-family:var(--serif); font-size:1.25rem; line-height:1.25; }}
+  .lead h3 a {{ color:var(--on-surface); text-decoration:none; }}
+  .lead h3 a:hover {{ color:var(--secondary-hover); text-decoration:underline; }}
+  .prop {{ font-size:.875rem; color:var(--on-surface); border-top:1px solid var(--outline); padding:.55rem 0; margin:.5rem 0; font-variant-numeric:tabular-nums; }}
+  .prop a {{ color:var(--primary-soft); font-weight:600; }}
+  .lead p {{ margin:0; color:var(--on-surface-muted); font-size:.875rem; }}
+  footer {{ margin-top:2rem; padding-top:1rem; border-top:1px solid var(--outline); color:var(--on-surface-muted); font-size:.875rem; }}
 </style>
 </head>
 <body>
 <div class="wrap">
   <section class="hero">
     <h1>BuildFilings: Puget Sound Enriched Trade Leads</h1>
-    <p class="sub">Updated {today}. Early-stage building and land-use permits from {", ".join(cities)}, joined to King and Pierce County Assessor records (appraised value, lot size, zoning, and public owner or tax mailing details).</p>
+    <p class="sub">Prepared {today}. Early-stage building and land-use permits from {", ".join(cities)}, joined to King and Pierce County Assessor records (appraised value, lot size, zoning, and business owner or tax mailing details).</p>
     <div class="stats">
       <div class="stat"><strong>{len(permits)}</strong><span>Active permits</span></div>
       <div class="stat"><strong>{enriched_count}</strong><span>Matched to county parcels</span></div>
@@ -472,8 +481,8 @@ def render_html_preview(
 
   <div class="cta-box">
     <div>
-      <strong>Get this filtered to your trade and ZIP codes every Monday</strong>
-      <div style="color:var(--muted);font-size:.88rem;">Weekly email digest with CSV attached ({html.escape(price_lbl)}, cancel anytime).</div>
+      <strong>Get new permits filtered to your trades and ZIP codes</strong>
+      <div style="color:var(--on-surface-muted);font-size:.875rem;">Email digest with CSV attached ({html.escape(price_lbl)}, cancel anytime).</div>
     </div>
     <div class="cta-actions">
       {csv_btn}
@@ -482,11 +491,11 @@ def render_html_preview(
   </div>
 
   <div class="ledger">
-    {"".join(rows_html) if rows_html else '<p style="padding:1rem;color:var(--muted)">No permits matched this filter.</p>'}
+    {"".join(rows_html) if rows_html else '<p style="padding:1rem;color:var(--on-surface-muted)">No permits matched this filter.</p>'}
   </div>
 
   <footer>
-    Sourced from official City of Seattle, City of Bellevue, City of Tacoma, King County Assessor, and Pierce County Assessor open-data APIs. Informational only; verify permit details independently before bidding.
+    Sourced from official City of Seattle, City of Bellevue, City of Kirkland, City of Tacoma, City of Kent, Pierce County, King County Assessor, Pierce County Assessor, and WA L&amp;I open-data APIs. Informational only; verify permit details and TCPA/DNC compliance independently before contacting any business.
   </footer>
 </div>
 </body>

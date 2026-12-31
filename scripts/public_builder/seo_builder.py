@@ -1,12 +1,15 @@
 """BuildFilings Public Permit Explorer & SEO Site Generator.
 
-PNW Craftsman Editorial design paired with an ExploreDrop-style newsletter gate:
-  - Plain, direct contractor copy (humanizer-checked; zero static batch/schedule tells)
-  - Live-app layout: immediate filterable permit index, city/trade/stage pills, sort selector
-  - First 2 listings open as live samples; remaining listings shield exact house numbers,
-    owner names, mailing addresses, WA L&I phone numbers, scripts, postcards, and CSV export
-    until the visitor unlocks with their email
-  - Encoded private payloads decoded client-side on newsletter unlock + async email capture
+Daylight PNW Architectural Blueprint directory-index UI paired with an
+ExploreDrop-style newsletter gate:
+  - Canonical tokens from DESIGN.md (Fraunces + Plus Jakarta Sans + tabular-nums,
+    strict 3-size body scale, WCAG AA contrast across every component pair)
+  - Directory-index utility layout opening directly into live filterable permits
+    with connected radio/checkbox segmented controls and BidScore (0-100) ranking
+  - Modern native web patterns: <dialog closedby="any"> with Safari fallback and
+    pure-CSS overscroll-behavior scroll-lock, content-visibility: auto on off-screen
+    cards, container queries, :user-invalid post-interaction validation, and
+    assistive-tech-safe shielding on locked records
 """
 from __future__ import annotations
 
@@ -50,7 +53,7 @@ TRADE_PLAIN_LABELS.update({
 })
 
 LOGO_SVG = """<svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-  <rect width="28" height="28" rx="6" fill="#C84B1F"/>
+  <rect width="28" height="28" rx="6" fill="#B8421A"/>
   <path d="M5.5 14.5L14 7L22.5 14.5" stroke="#FFFDF9" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
   <path d="M8.5 13V21H19.5V13" stroke="#FFFDF9" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
   <path d="M12.5 21V16.5H15.5V21" stroke="#FFFDF9" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
@@ -62,7 +65,7 @@ MAP_SVG = """<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke=
 
 DOC_SVG = """<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>"""
 
-DOWNLOAD_SVG = """<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>"""
+DOWNLOAD_SVG = """<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>"""
 
 SMS_SVG = """<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>"""
 
@@ -74,46 +77,132 @@ LOCK_SVG = """<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke
 
 SHARED_CSS = """
   :root {
-    --pine: #102A23;
-    --pine-mid: #194035;
-    --pine-soft: #225446;
-    --cedar: #C84B1F;
-    --cedar-hover: #A83B15;
-    --cedar-tint: #FDF1EC;
-    --paper: #F5F2EB;
-    --card: #FFFFFF;
-    --tint: #EFECE3;
-    --rule: #DDD7CB;
-    --rule-strong: #B9B0A0;
-    --ink: #1A1F1D;
-    --ink-soft: #4A5551;
-    --call-bg: #1B5E43;
-    --call-hover: #134732;
-    --slate-bg: #EBF1F6;
-    --slate-ink: #1F4568;
-    --serif: "Fraunces", Georgia, "Times New Roman", serif;
-    --sans: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+    /* Canonical tokens synced with DESIGN.md */
+    --surface: #F5F2EB;
+    --surface-card: #FFFFFF;
+    --surface-subtle: #EFECE3;
+    --outline: #DDD7CB;
+    --outline-strong: #8A8172;
+    --primary: #102A23;
+    --on-primary: #FFFDF9;
+    --primary-soft: #1D4B3E;
+    --secondary: #B8421A;
+    --secondary-hover: #9A3512;
+    --secondary-container: #FDF1EC;
+    --on-secondary: #FFFDF9;
+    --on-secondary-container: #9A3512;
+    --on-surface: #1A1F1D;
+    --on-surface-muted: #47524E;
+    --call: #16573D;
+    --call-hover: #10412D;
+    --call-container: #E3F3EC;
+    --on-call-container: #124832;
+    --info-container: #EBF1F6;
+    --on-info-container: #1D4263;
+    --warning-container: #FEF3C7;
+    --on-warning-container: #7C360A;
+    --danger-container: #FEE2E2;
+    --on-danger-container: #991B1B;
+
+    /* Strict 2-font system + 3-size body scale */
+    --serif: "Fraunces", "Fraunces Fallback", Georgia, "Times New Roman", serif;
+    --sans: "Plus Jakarta Sans", "Jakarta Fallback", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --text-heading: 1.25rem;
+    --text-body: 1rem;
+    --text-meta: 0.875rem;
+    --radius-sm: 6px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --dur-state: 150ms;
+    --target-min: 44px;
   }
+
+  @font-face {
+    font-family: "Fraunces Fallback";
+    src: local("Georgia"), local("Times New Roman");
+    size-adjust: 105%;
+    ascent-override: 96%;
+    descent-override: 24%;
+    line-gap-override: 0%;
+  }
+  @font-face {
+    font-family: "Jakarta Fallback";
+    src: local("Segoe UI"), local("Arial");
+    size-adjust: 102%;
+    ascent-override: 97%;
+    descent-override: 25%;
+    line-gap-override: 0%;
+  }
+
+  @media (max-width: 760px), (pointer: coarse) {
+    :root { --target-min: 48px; }
+    .site-header { position: static; }
+    .job-title a, .detail-item a { display: inline-flex; align-items: center; min-height: 48px; min-width: 48px; }
+  }
+
   *, *::before, *::after { box-sizing: border-box; }
-  html { scroll-behavior: smooth; font-size: 16px; }
+  html {
+    font-size: 16px;
+    scroll-padding-top: 80px;
+  }
   body {
     margin: 0;
     font-family: var(--sans);
-    color: var(--ink);
-    background: var(--paper);
+    font-size: var(--text-body);
+    color: var(--on-surface);
+    background: var(--surface);
     line-height: 1.55;
+    overflow-wrap: break-word;
     -webkit-font-smoothing: antialiased;
   }
-  a { color: var(--pine-soft); text-underline-offset: 3px; }
-  a:hover { color: var(--cedar); }
-  :focus-visible { outline: 2px solid var(--cedar); outline-offset: 2px; border-radius: 4px; }
-  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 22px; }
+  a {
+    color: var(--primary-soft);
+    text-underline-offset: 3px;
+    transition: color var(--dur-state) var(--ease-out);
+  }
+  a:hover { color: var(--secondary-hover); }
+  :where(a, code) { overflow-wrap: anywhere; }
+  :focus-visible {
+    outline: 3px solid var(--secondary);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
 
-  /* Header */
+  .visually-hidden:where(:not(:focus-within, :active)) {
+    position: absolute !important;
+    clip-path: inset(50%) !important;
+    overflow: hidden !important;
+    width: 1px !important;
+    height: 1px !important;
+    margin: -1px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    white-space: nowrap !important;
+  }
+  .skip-link:focus-visible {
+    position: fixed;
+    top: 10px;
+    left: 12px;
+    z-index: 100;
+    background: var(--secondary);
+    color: var(--on-secondary);
+    padding: 10px 16px;
+    border-radius: var(--radius-md);
+    font-weight: 600;
+    text-decoration: none;
+    min-height: var(--target-min);
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+  .tabular { font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; }
+
+  /* Sticky Single-Line Architectural Header */
   .site-header {
-    background: var(--pine);
-    border-bottom: 1px solid rgba(255,255,255,0.1);
+    background: var(--primary);
+    border-bottom: 3px solid var(--secondary);
     position: sticky;
     top: 0;
     z-index: 30;
@@ -131,161 +220,185 @@ SHARED_CSS = """
     align-items: center;
     gap: 10px;
     text-decoration: none;
-    color: #FFFDF9;
+    color: var(--on-primary);
     font-family: var(--serif);
     font-size: 1.25rem;
     font-weight: 700;
     letter-spacing: -0.02em;
     margin-right: auto;
+    min-height: var(--target-min);
   }
-  .brand:hover { color: #FFFDF9; }
+  .brand:hover { color: var(--on-primary); }
   .nav-links { display: flex; gap: 4px; align-items: center; flex-wrap: wrap; }
   .nav-links a, .nav-links button.nav-btn {
-    color: rgba(255,253,249,0.84);
+    color: rgba(255, 253, 249, 0.88);
     text-decoration: none;
     font-family: var(--sans);
-    font-size: 0.9rem;
+    font-size: var(--text-meta);
     font-weight: 500;
     padding: 9px 13px;
-    border-radius: 7px;
-    min-height: 44px;
+    border-radius: var(--radius-md);
+    min-height: var(--target-min);
+    min-width: var(--target-min);
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 6px;
     border: 0;
     background: transparent;
     cursor: pointer;
-    transition: background 140ms ease, color 140ms ease;
+    white-space: nowrap;
+    transition: background-color var(--dur-state) var(--ease-out), color var(--dur-state) var(--ease-out);
   }
-  .nav-links a:hover, .nav-links button.nav-btn:hover { background: rgba(255,255,255,0.1); color: #FFFDF9; }
-  .nav-links .nav-cta {
-    background: var(--cedar) !important;
-    color: #FFFDF9 !important;
-    font-weight: 600 !important;
+  .nav-links a:hover, .nav-links button.nav-btn:hover {
+    background: rgba(255, 255, 255, 0.12);
+    color: var(--on-primary);
+  }
+  .nav-links button.nav-btn.nav-cta,
+  .nav-links a.nav-cta {
+    background: var(--secondary);
+    color: var(--on-secondary);
+    font-weight: 600;
     margin-left: 4px;
   }
-  .nav-links .nav-cta:hover { background: var(--cedar-hover) !important; }
-  .nav-links .nav-cta.is-unlocked { background: var(--call-bg) !important; }
+  .nav-links button.nav-btn.nav-cta:hover,
+  .nav-links a.nav-cta:hover { background: var(--secondary-hover); color: var(--on-secondary); }
+  .nav-links button.nav-btn.nav-cta.is-unlocked,
+  .nav-links a.nav-cta.is-unlocked { background: var(--call); color: var(--on-primary); }
+  .nav-links button.nav-btn.nav-cta.is-unlocked:hover,
+  .nav-links a.nav-cta.is-unlocked:hover { background: var(--call-hover); }
 
-  /* Full-bleed PNW Evergreen Hero */
-  .hero-band {
-    background-color: var(--pine);
-    background-image:
-      linear-gradient(rgba(255,255,255,0.032) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255,255,255,0.032) 1px, transparent 1px);
-    background-size: 36px 36px;
-    color: #FFFDF9;
-    padding: 40px 0 44px;
-    border-bottom: 4px solid var(--cedar);
-  }
-  .hero-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.95fr);
-    gap: 34px;
-    align-items: center;
-  }
-  @media (max-width: 860px) { .hero-grid { grid-template-columns: 1fr; gap: 24px; } }
-  .live-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 0.84rem;
-    font-weight: 600;
-    color: #D1F0E0;
-    background: rgba(27, 94, 67, 0.45);
-    border: 1px solid rgba(159, 211, 188, 0.3);
-    padding: 5px 12px;
-    border-radius: 999px;
-    margin-bottom: 14px;
-  }
-  .live-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: #4ADE80;
-    box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.22);
-  }
-  .hero-band h1 {
+  /* Directory-Index Utility Masthead (opens directly into live permits) */
+  main { padding: 24px 0 64px; }
+  h1 {
     font-family: var(--serif);
-    font-size: clamp(1.95rem, 3.8vw, 2.85rem);
+    font-size: clamp(1.65rem, 2.8vw, 2.2rem);
     font-weight: 700;
-    line-height: 1.1;
+    line-height: 1.14;
     letter-spacing: -0.025em;
-    margin: 0 0 14px;
-    color: #FFFDF9;
-  }
-  .hero-sub {
-    font-size: 1.03rem;
-    line-height: 1.6;
-    color: rgba(255,253,249,0.84);
-    margin: 0 0 22px;
-    max-width: 54ch;
-  }
-  .hero-proof {
-    display: flex;
-    gap: 18px 22px;
-    flex-wrap: wrap;
-    font-size: 0.88rem;
-    color: rgba(255,253,249,0.78);
-  }
-  .hero-proof strong { color: #FFFDF9; font-family: var(--mono); }
-
-  /* Hero Unlock Card */
-  .unlock-card {
-    background: #FFFDF9;
-    color: var(--ink);
-    border-radius: 12px;
-    padding: 22px 24px;
-    box-shadow: 0 20px 44px rgba(0,0,0,0.28);
-    border: 1px solid rgba(255,255,255,0.2);
-  }
-  .unlock-card h2 {
-    font-family: var(--serif);
-    font-size: 1.28rem;
-    line-height: 1.22;
     margin: 0 0 8px;
-    color: var(--ink);
+    color: var(--on-surface);
+    text-wrap: balance;
   }
-  .unlock-card p {
-    font-size: 0.9rem;
-    color: var(--ink-soft);
-    margin: 0 0 14px;
+  h2.section-title {
+    font-family: var(--serif);
+    font-size: var(--text-heading);
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    line-height: 1.25;
+    margin: 0 0 6px;
+    color: var(--on-surface);
+    text-wrap: balance;
   }
-  .field-group { margin-bottom: 11px; }
+  h3 {
+    font-family: var(--serif);
+    font-size: var(--text-heading);
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    line-height: 1.25;
+    margin: 0 0 6px;
+    color: var(--on-surface);
+    text-wrap: balance;
+  }
+  p, li { text-wrap: pretty; }
+
+  .masthead {
+    padding-bottom: 18px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid var(--outline);
+  }
+  .masthead-sub {
+    font-size: var(--text-body);
+    color: var(--on-surface-muted);
+    margin: 0 0 16px;
+    max-width: 65ch;
+  }
+
+  /* Compact Inline ExploreDrop-Style Unlock Strip */
+  .unlock-strip {
+    background: var(--surface-card);
+    border: 1px solid var(--outline);
+    border-left: 5px solid var(--secondary);
+    border-radius: var(--radius-lg);
+    padding: 16px 20px;
+  }
+  .unlock-strip.is-open {
+    border-left-color: var(--call);
+    background: var(--call-container);
+  }
+  .unlock-strip-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .unlock-strip-head h2 {
+    font-family: var(--serif);
+    font-size: var(--text-heading);
+    line-height: 1.25;
+    margin: 0;
+    color: var(--on-surface);
+  }
+  .unlock-strip-copy {
+    font-size: var(--text-meta);
+    color: var(--on-surface-muted);
+    margin: 4px 0 0;
+    max-width: 65ch;
+  }
+  .unlock-inline-form {
+    display: grid;
+    grid-template-columns: minmax(220px, 1.3fr) minmax(180px, 0.9fr) auto;
+    gap: 10px 12px;
+    align-items: start;
+  }
+  @media (max-width: 780px) {
+    .unlock-inline-form { grid-template-columns: 1fr; }
+  }
   .field-group label {
     display: block;
-    font-size: 0.81rem;
+    font-size: var(--text-meta);
     font-weight: 600;
-    color: var(--ink);
+    color: var(--on-surface);
     margin-bottom: 4px;
   }
   .text-input, .select-input {
     width: 100%;
-    min-height: 44px;
+    min-height: var(--target-min);
     padding: 9px 12px;
-    border: 1px solid var(--rule-strong);
-    border-radius: 8px;
+    border: 1px solid var(--outline-strong);
+    border-radius: var(--radius-md);
     font-family: var(--sans);
-    font-size: 0.93rem;
-    background: #FFFFFF;
-    color: var(--ink);
+    font-size: var(--text-body);
+    background: var(--surface-card);
+    color: var(--on-surface);
+    transition: border-color var(--dur-state) var(--ease-out), background-color var(--dur-state) var(--ease-out);
   }
+  :is(.text-input, .select-input, .search-input):is(:user-invalid, .user-invalid-fallback) {
+    border-color: var(--on-danger-container);
+    background-color: var(--danger-container);
+  }
+  :is(.text-input, .select-input):is(:user-invalid, .user-invalid-fallback) + .field-error {
+    display: block;
+  }
+  .text-input:user-valid { border-color: var(--call); }
+  .field-error {
+    display: none;
+    margin-top: 6px;
+    padding: 6px 10px;
+    border-radius: var(--radius-sm);
+    background: var(--danger-container);
+    color: var(--on-danger-container);
+    font-size: var(--text-meta);
+    font-weight: 500;
+  }
+  .unlock-submit-col { padding-top: 25px; }
+  @media (max-width: 780px) { .unlock-submit-col { padding-top: 2px; } }
   .unlock-fine {
-    font-size: 0.8rem;
-    color: var(--ink-soft);
+    font-size: var(--text-meta);
+    color: var(--on-surface-muted);
     margin: 10px 0 0;
-  }
-  .unlocked-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 4px 10px;
-    border-radius: 6px;
-    background: #E3F3EC;
-    color: var(--call-bg);
-    font-size: 0.8rem;
-    font-weight: 700;
-    margin-bottom: 10px;
   }
 
   /* Buttons */
@@ -294,267 +407,326 @@ SHARED_CSS = """
     align-items: center;
     justify-content: center;
     gap: 7px;
-    min-height: 46px;
-    padding: 10px 18px;
-    border-radius: 8px;
+    min-height: var(--target-min);
+    min-width: var(--target-min);
+    padding: 10px 16px;
+    border-radius: var(--radius-md);
     border: 1px solid transparent;
-    background: var(--cedar);
-    color: #FFFDF9;
+    background: var(--secondary);
+    color: var(--on-secondary);
     font-family: var(--sans);
-    font-size: 0.93rem;
+    font-size: var(--text-body);
     font-weight: 600;
     text-decoration: none;
     cursor: pointer;
-    transition: background 140ms ease, transform 120ms ease;
+    transition: background-color var(--dur-state) var(--ease-out), border-color var(--dur-state) var(--ease-out), color var(--dur-state) var(--ease-out), transform 120ms var(--ease-out);
   }
-  .btn:hover { background: var(--cedar-hover); color: #FFFDF9; }
+  .btn:hover { background: var(--secondary-hover); color: var(--on-secondary); }
   .btn:active { transform: translateY(1px); }
   .btn.ghost-light {
-    background: rgba(255,255,255,0.1);
-    color: #FFFDF9;
-    border-color: rgba(255,255,255,0.28);
+    background: rgba(255, 255, 255, 0.12);
+    color: var(--on-primary);
+    border-color: rgba(255, 255, 255, 0.36);
+    font-size: var(--text-meta);
   }
-  .btn.ghost-light:hover { background: rgba(255,255,255,0.18); color: #FFFDF9; }
+  .btn.ghost-light:hover { background: rgba(255, 255, 255, 0.22); color: var(--on-primary); }
   .btn.secondary {
-    background: var(--card);
-    color: var(--ink);
-    border-color: var(--rule-strong);
+    background: var(--surface-card);
+    color: var(--on-surface);
+    border-color: var(--outline-strong);
+    font-size: var(--text-meta);
   }
-  .btn.secondary:hover { background: var(--tint); color: var(--ink); }
+  .btn.secondary:hover { background: var(--surface-subtle); color: var(--on-surface); border-color: var(--primary); }
   .btn.call {
-    background: var(--call-bg);
-    color: #FFFDF9;
-    font-family: var(--mono);
-    font-size: 0.87rem;
+    background: var(--call);
+    color: var(--on-primary);
+    font-size: var(--text-meta);
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1;
   }
-  .btn.call:hover { background: var(--call-hover); color: #FFFDF9; }
-  .btn.sm { min-height: 40px; padding: 7px 13px; font-size: 0.85rem; }
+  .btn.call:hover { background: var(--call-hover); color: var(--on-primary); }
+  .btn.sm {
+    min-height: var(--target-min);
+    padding: 8px 13px;
+    font-size: var(--text-meta);
+  }
+  .btn.text-action {
+    background: transparent;
+    border-color: transparent;
+    color: var(--primary-soft);
+    font-size: var(--text-meta);
+    padding: 8px 10px;
+  }
+  .btn.text-action:hover {
+    background: var(--surface-subtle);
+    color: var(--on-surface);
+  }
+  .btn.text-action[aria-pressed="true"] {
+    background: var(--call-container);
+    color: var(--on-call-container);
+  }
 
-  /* Interactive Filter Dock */
-  main { padding: 30px 0 72px; }
-  .section-title {
-    font-family: var(--serif);
-    font-size: clamp(1.4rem, 2.4vw, 1.85rem);
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    margin: 0 0 6px;
+  /* Filter Workbench with Non-Button Segmented Controls */
+  .section-sub {
+    color: var(--on-surface-muted);
+    margin: 0 0 18px;
+    max-width: 65ch;
+    font-size: var(--text-body);
   }
-  .section-sub { color: var(--ink-soft); margin: 0 0 20px; max-width: 62ch; font-size: 0.95rem; }
   .filter-dock {
-    background: var(--card);
-    border: 1px solid var(--rule);
-    border-radius: 12px;
-    padding: 18px 20px;
-    margin-bottom: 18px;
-    box-shadow: 0 4px 16px rgba(16,42,35,0.04);
+    background: var(--surface-card);
+    border: 1px solid var(--outline);
+    border-radius: var(--radius-lg);
+    padding: 16px 18px;
+    margin-bottom: 16px;
+    display: grid;
+    gap: 12px;
   }
-  .filter-row {
+  .seg-fieldset {
+    border: 0;
+    margin: 0;
+    padding: 0;
     display: flex;
-    gap: 8px;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+    min-inline-size: 0;
+  }
+  .seg-legend {
+    font-size: var(--text-meta);
+    font-weight: 700;
+    color: var(--on-surface-muted);
+    padding: 0;
+    float: left;
+    min-width: 56px;
+  }
+  .seg-track {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    background: var(--surface-subtle);
+    border: 1px solid var(--outline);
+    border-radius: var(--radius-md);
+    padding: 4px;
+    max-width: 100%;
+  }
+  .seg-option {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--target-min);
+    min-width: var(--target-min);
+    padding: 6px 12px;
+    border-radius: var(--radius-sm);
+    font-size: var(--text-meta);
+    font-weight: 600;
+    color: var(--on-surface);
+    cursor: pointer;
+    user-select: none;
+    transition: background-color var(--dur-state) var(--ease-out), color var(--dur-state) var(--ease-out);
+  }
+  .seg-option:hover { background: var(--surface-card); }
+  .seg-option:has(input:checked) {
+    background: var(--primary);
+    color: var(--on-primary);
+  }
+  .seg-option.seg-ob:has(input:checked) {
+    background: var(--secondary);
+    color: var(--on-secondary);
+  }
+  .seg-option.seg-gc:has(input:checked) {
+    background: var(--call);
+    color: var(--on-primary);
+  }
+  .seg-option.seg-watch:has(input:checked) {
+    background: var(--on-info-container);
+    color: var(--on-primary);
+  }
+  .seg-option:has(input:focus-visible) {
+    outline: 3px solid var(--secondary);
+    outline-offset: 2px;
+  }
+
+  .utility-row {
+    display: flex;
+    gap: 10px;
     flex-wrap: wrap;
     align-items: center;
-    margin-bottom: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--outline);
   }
-  .filter-row:last-child { margin-bottom: 0; }
-  .filter-label {
-    font-size: 0.82rem;
-    font-weight: 700;
-    color: var(--ink-soft);
-    min-width: 54px;
-  }
-  .pill-btn {
-    min-height: 38px;
-    padding: 6px 13px;
-    border-radius: 999px;
-    border: 1px solid var(--rule-strong);
-    background: var(--paper);
-    color: var(--ink);
-    font-family: var(--sans);
-    font-size: 0.85rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 130ms ease;
-  }
-  .pill-btn:hover { border-color: var(--pine); background: var(--tint); }
-  .pill-btn.active {
-    background: var(--pine);
-    border-color: var(--pine);
-    color: #FFFDF9;
-  }
-  .pill-btn.special-ob.active { background: var(--cedar); border-color: var(--cedar); color: #FFFDF9; }
-  .pill-btn.special-gc.active { background: var(--call-bg); border-color: var(--call-bg); color: #FFFDF9; }
-  .pill-btn.special-watch.active { background: var(--slate-ink); border-color: var(--slate-ink); color: #FFFDF9; }
   .search-input {
-    min-height: 42px;
-    padding: 8px 13px;
-    border: 1px solid var(--rule-strong);
-    border-radius: 8px;
+    min-height: var(--target-min);
+    padding: 8px 12px;
+    border: 1px solid var(--outline-strong);
+    border-radius: var(--radius-md);
     font-family: var(--sans);
-    font-size: 0.91rem;
-    background: #FFFDF9;
-    color: var(--ink);
+    font-size: var(--text-body);
+    background: var(--surface-card);
+    color: var(--on-surface);
     flex: 1 1 220px;
-    max-width: 340px;
+    max-width: 320px;
   }
   .sort-select {
-    min-height: 42px;
-    padding: 8px 11px;
-    border: 1px solid var(--rule-strong);
-    border-radius: 8px;
+    min-height: var(--target-min);
+    padding: 8px 12px;
+    border: 1px solid var(--outline-strong);
+    border-radius: var(--radius-md);
     font-family: var(--sans);
-    font-size: 0.87rem;
+    font-size: var(--text-meta);
     font-weight: 600;
-    background: #FFFDF9;
-    color: var(--ink);
+    background: var(--surface-card);
+    color: var(--on-surface);
+    max-width: 100%;
   }
+  @media (max-width: 640px) {
+    .search-input, .sort-select { max-width: none; width: 100%; flex: 1 1 100%; }
+  }
+
   .results-bar {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 12px;
+    gap: 8px 16px;
     flex-wrap: wrap;
     margin: 0 0 14px;
+    font-size: var(--text-meta);
+    color: var(--on-surface-muted);
   }
-  .results-count { font-size: 0.93rem; font-weight: 600; color: var(--ink-soft); }
+  .results-count { font-weight: 700; color: var(--on-surface); }
 
-  /* Job Sheet Cards */
+  /* Permit Job Sheet Cards (container-driven + content-visibility: auto) */
   .jobs-grid {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 15px;
+    gap: 16px;
+    container: jobs / inline-size;
   }
   .job-card {
-    background: var(--card);
-    border: 1px solid var(--rule);
-    border-radius: 12px;
+    background: var(--surface-card);
+    border: 1px solid var(--outline);
+    border-left: 5px solid var(--primary);
+    border-radius: var(--radius-lg);
     padding: 20px 22px;
   }
-  .job-card.type-ob { border-left: 5px solid var(--cedar); }
-  .job-card.type-gc { border-left: 5px solid var(--call-bg); }
-  .job-card.type-plan { border-left: 5px solid var(--slate-ink); }
-  .job-card.is-shielded { background: #FDFCFA; }
+  .job-card:nth-child(n+4) {
+    content-visibility: auto;
+    contain-intrinsic-size: auto none auto 300px;
+  }
+  .job-card.type-ob { border-left-color: var(--secondary); }
+  .job-card.type-gc { border-left-color: var(--call); }
+  .job-card.type-plan { border-left-color: var(--on-info-container); }
+
   .job-top {
     display: flex;
     justify-content: space-between;
-    align-items: flex-start;
-    gap: 14px;
+    align-items: center;
+    gap: 8px 14px;
     flex-wrap: wrap;
     margin-bottom: 10px;
+    font-size: var(--text-meta);
+    color: var(--on-surface-muted);
   }
-  .job-badges { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
-  .tag-pill {
+  .job-meta-line {
+    display: flex;
+    gap: 8px 10px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .meta-sep { color: var(--outline-strong); }
+  .meta-loc { font-weight: 700; color: var(--on-surface); }
+  .signal-ob { color: var(--on-secondary-container); font-weight: 700; }
+  .signal-gc { color: var(--on-call-container); font-weight: 700; }
+  .signal-inv { color: var(--on-info-container); font-weight: 700; }
+  .signal-stage { color: var(--on-warning-container); font-weight: 700; }
+  .signal-sample { color: var(--primary-soft); font-weight: 700; }
+
+  .score-badge {
     display: inline-flex;
     align-items: center;
-    gap: 5px;
-    padding: 4px 10px;
-    border-radius: 6px;
-    font-size: 0.79rem;
+    padding: 3px 9px;
+    border-radius: var(--radius-sm);
+    font-size: var(--text-meta);
     font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1;
+    white-space: nowrap;
   }
-  .tag-ob { background: var(--cedar-tint); color: var(--cedar); }
-  .tag-gc { background: #E3F3EC; color: var(--call-bg); }
-  .tag-inv { background: var(--slate-bg); color: var(--slate-ink); }
-  .tag-city { background: var(--tint); color: var(--ink); font-family: var(--mono); font-size: 0.78rem; }
-  .tag-watch { background: #E3F3EC; color: var(--call-bg); border: 1px solid #9FD3BC; }
-  .tag-flip { background: #FEF3C7; color: #92400E; }
-  .tag-sample { background: #E8F1EE; color: var(--pine); border: 1px solid #BDD6CC; }
-  .tag-score { font-family: var(--mono); font-size: 0.78rem; font-weight: 700; }
-  .tag-score.tier-top { background: var(--pine); color: #FFFDF9; }
-  .tag-score.tier-strong { background: #E3F3EC; color: var(--call-bg); }
-  .tag-score.tier-std { background: var(--tint); color: var(--ink-soft); }
-  .score-factors {
-    display: flex;
-    gap: 6px;
-    flex-wrap: wrap;
-    margin: 0 0 8px;
-  }
-  .factor-chip {
-    font-size: 0.76rem;
-    font-weight: 600;
-    color: var(--pine-soft);
-    background: #F1F6F3;
-    border: 1px solid #D3E3DA;
-    padding: 2px 8px;
-    border-radius: 999px;
-  }
-  .bidscore-band {
-    margin-top: 40px;
-    background: var(--card);
-    border: 1px solid var(--rule);
-    border-radius: 12px;
-    padding: 24px 26px;
-  }
-  .bidscore-grid {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 14px;
-    margin-top: 16px;
-  }
-  @media (max-width: 860px) { .bidscore-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 520px) { .bidscore-grid { grid-template-columns: 1fr; } }
-  .bs-pillar {
-    background: var(--paper);
-    border: 1px solid var(--rule);
-    border-radius: 9px;
-    padding: 14px 15px;
-  }
-  .bs-pts {
-    font-family: var(--mono);
-    font-size: 0.78rem;
-    font-weight: 700;
-    color: var(--cedar);
-    margin-bottom: 5px;
-  }
-  .bs-pillar h3 { margin: 0 0 5px; font-size: 0.96rem; }
-  .bs-pillar p { margin: 0; font-size: 0.85rem; color: var(--ink-soft); line-height: 1.48; }
-  .job-stage { font-size: 0.81rem; color: var(--ink-soft); font-weight: 600; }
+  .score-badge.tier-top { background: var(--primary); color: var(--on-primary); }
+  .score-badge.tier-strong { background: var(--call-container); color: var(--on-call-container); }
+  .score-badge.tier-std { background: var(--surface-subtle); color: var(--on-surface-muted); }
 
   .job-body {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(210px, 245px);
-    gap: 20px;
-    align-items: start;
+    grid-template-columns: 1fr;
+    gap: 14px;
   }
-  @media (max-width: 760px) { .job-body { grid-template-columns: 1fr; gap: 12px; } }
+  .money-col {
+    border-top: 1px solid var(--outline);
+    padding-top: 12px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px 18px;
+  }
+  @container jobs (inline-size > 42rem) {
+    .job-body {
+      grid-template-columns: minmax(0, 1fr) 220px;
+      gap: 22px;
+      align-items: start;
+    }
+    .money-col {
+      border-top: 0;
+      padding-top: 0;
+      border-left: 1px solid var(--outline);
+      padding-left: 20px;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+  }
 
   .job-title {
     font-family: var(--serif);
-    font-size: 1.22rem;
+    font-size: var(--text-heading);
     line-height: 1.25;
     margin: 0 0 6px;
   }
-  .job-title a { color: var(--ink); text-decoration: none; }
-  .job-title a:hover { color: var(--cedar); text-decoration: underline; }
+  .job-title a { color: var(--on-surface); text-decoration: none; }
+  .job-title a:hover { color: var(--secondary-hover); text-decoration: underline; }
+  .score-reasons {
+    font-size: var(--text-meta);
+    font-weight: 600;
+    color: var(--primary-soft);
+    margin: 0 0 8px;
+  }
   .job-why {
-    font-size: 0.93rem;
+    font-size: var(--text-body);
     font-weight: 500;
-    color: var(--ink);
-    margin: 0 0 7px;
+    color: var(--on-surface);
+    margin: 0 0 6px;
+    max-width: 65ch;
   }
   .job-desc {
-    font-size: 0.9rem;
-    color: var(--ink-soft);
+    font-size: var(--text-meta);
+    color: var(--on-surface-muted);
     margin: 0;
-    max-width: 68ch;
+    max-width: 65ch;
   }
-  .money-box {
-    background: var(--paper);
-    border: 1px solid var(--rule);
-    border-radius: 10px;
-    padding: 12px 14px;
-    display: grid;
-    gap: 10px;
+  .money-row { font-size: var(--text-meta); color: var(--on-surface-muted); }
+  .money-row strong {
+    display: block;
+    font-size: var(--text-body);
+    font-weight: 700;
+    color: var(--on-surface);
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1;
   }
-  .money-row span { display: block; font-size: 0.77rem; color: var(--ink-soft); }
-  .money-row strong { font-family: var(--mono); font-size: 1.06rem; color: var(--ink); }
 
-  /* Shielded / Blurred Contact Strip (ExploreDrop style) */
+  /* Shielded Contact Strip (hairline divider, no nested boxes, a11y-safe blur) */
   .shield-bar {
     margin-top: 14px;
-    padding: 12px 14px;
-    background: var(--paper);
-    border: 1px dashed var(--rule-strong);
-    border-radius: 9px;
+    padding-top: 14px;
+    border-top: 1px solid var(--outline);
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -563,75 +735,108 @@ SHARED_CSS = """
   }
   .shield-items {
     display: flex;
-    gap: 10px 14px;
+    gap: 8px 18px;
     flex-wrap: wrap;
     align-items: center;
-    font-size: 0.84rem;
-    color: var(--ink-soft);
+    font-size: var(--text-meta);
+    color: var(--on-surface-muted);
   }
-  .shield-chip {
+  .shield-item {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    background: var(--card);
-    border: 1px solid var(--rule);
-    padding: 4px 10px;
-    border-radius: 6px;
-    font-size: 0.82rem;
-    color: var(--ink-soft);
   }
   .blur-mask {
     display: inline-block;
     filter: blur(4px);
     user-select: none;
     pointer-events: none;
-    color: var(--ink);
-    font-family: var(--mono);
+    color: var(--on-surface);
+    font-variant-numeric: tabular-nums;
   }
 
   .job-actions {
-    margin-top: 15px;
+    margin-top: 14px;
     padding-top: 14px;
-    border-top: 1px solid var(--rule);
+    border-top: 1px solid var(--outline);
     display: flex;
-    gap: 9px;
+    gap: 8px;
     flex-wrap: wrap;
     align-items: center;
   }
-
   .dnc-note {
     margin-top: 8px;
-    font-size: 0.78rem;
-    color: var(--ink-soft);
+    font-size: var(--text-meta);
+    color: var(--on-surface-muted);
   }
-  /* Expandable Full Details Drawer */
+
+  /* Expandable Details Drawer with Semantic <dl> */
   details.more-details {
-    margin-top: 12px;
-    font-size: 0.87rem;
+    margin-top: 10px;
+    font-size: var(--text-meta);
   }
   details.more-details summary {
     cursor: pointer;
-    color: var(--pine-soft);
+    color: var(--primary-soft);
     font-weight: 600;
-    padding: 4px 0;
+    min-height: var(--target-min);
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 4px;
     user-select: none;
   }
-  details.more-details summary:hover { color: var(--cedar); }
-  .detail-grid {
-    margin-top: 10px;
-    background: var(--paper);
-    border: 1px solid var(--rule);
-    border-radius: 8px;
-    padding: 12px 14px;
+  details.more-details summary:hover { color: var(--secondary-hover); }
+  dl.detail-grid {
+    margin: 8px 0 0;
+    padding: 14px 0 0;
+    border-top: 1px solid var(--outline);
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
-    gap: 10px 16px;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 12px 18px;
   }
-  .detail-item span { display: block; font-size: 0.75rem; color: var(--ink-soft); }
-  .detail-item strong { font-size: 0.86rem; color: var(--ink); word-break: break-word; }
+  .detail-item dt {
+    font-size: var(--text-meta);
+    color: var(--on-surface-muted);
+    margin: 0 0 2px;
+  }
+  .detail-item dd {
+    margin: 0;
+    font-size: var(--text-meta);
+    font-weight: 600;
+    color: var(--on-surface);
+    word-break: break-word;
+  }
+
+  /* BidScore Explainer Band */
+  .bidscore-band {
+    margin-top: 40px;
+    background: var(--surface-card);
+    border: 1px solid var(--outline);
+    border-radius: var(--radius-lg);
+    padding: 24px 26px;
+  }
+  .bidscore-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 18px;
+    padding-top: 18px;
+    border-top: 1px solid var(--outline);
+  }
+  @media (max-width: 860px) { .bidscore-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 520px) { .bidscore-grid { grid-template-columns: 1fr; } }
+  .bs-pts {
+    font-size: var(--text-meta);
+    font-weight: 700;
+    color: var(--on-secondary-container);
+    margin-bottom: 4px;
+    font-variant-numeric: tabular-nums;
+  }
+  .bs-pillar h3 { margin: 0 0 6px; font-size: var(--text-body); font-family: var(--sans); font-weight: 700; }
+  .bs-pillar p { margin: 0; font-size: var(--text-meta); color: var(--on-surface-muted); line-height: 1.5; }
 
   /* Access Tiers Section */
-  .compare-section { margin-top: 44px; }
+  .compare-section { margin-top: 40px; }
   .compare-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -640,69 +845,81 @@ SHARED_CSS = """
   }
   @media (max-width: 780px) { .compare-grid { grid-template-columns: 1fr; } }
   .plan-card {
-    background: var(--card);
-    border: 1px solid var(--rule);
-    border-radius: 12px;
+    background: var(--surface-card);
+    border: 1px solid var(--outline);
+    border-radius: var(--radius-lg);
     padding: 24px 26px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
   }
   .plan-card.pro {
-    border: 2px solid var(--pine);
-    background: #FFFDF9;
+    border: 2px solid var(--primary);
   }
   .plan-price {
-    font-family: var(--mono);
-    font-size: 1.42rem;
+    font-size: var(--text-heading);
     font-weight: 700;
-    color: var(--ink);
+    color: var(--on-surface);
     margin: 6px 0 12px;
+    font-variant-numeric: tabular-nums;
   }
-  .plan-price span { font-size: 0.86rem; font-weight: 500; color: var(--ink-soft); font-family: var(--sans); }
+  .plan-price span { font-size: var(--text-meta); font-weight: 500; color: var(--on-surface-muted); }
   .plan-list {
     margin: 0 0 20px;
-    padding-left: 18px;
-    color: var(--ink);
-    font-size: 0.92rem;
-    line-height: 1.6;
+    padding-left: 20px;
+    color: var(--on-surface);
+    font-size: var(--text-body);
+    line-height: 1.55;
   }
   .plan-list li { margin-bottom: 6px; }
 
-  /* Dialog Modals (Newsletter Unlock + 4x6 Postcard) */
+  /* Native <dialog> Modals with Pure-CSS Scroll Containment */
   dialog.pc-dialog {
-    border: 1px solid var(--rule-strong);
-    border-radius: 14px;
+    border: 1px solid var(--outline-strong);
+    border-radius: var(--radius-lg);
     padding: 0;
     max-width: 680px;
     width: calc(100% - 28px);
-    background: var(--paper);
-    color: var(--ink);
-    box-shadow: 0 24px 60px rgba(16,42,35,0.35);
+    background: var(--surface);
+    color: var(--on-surface);
+    box-shadow: 0 24px 60px rgba(16, 42, 35, 0.28);
   }
   dialog.pc-dialog.narrow { max-width: 470px; }
-  dialog.pc-dialog::backdrop { background: rgba(16,42,35,0.58); }
+  dialog.pc-dialog:modal {
+    overscroll-behavior: contain;
+  }
+  dialog.pc-dialog::backdrop {
+    background: rgba(16, 42, 35, 0.58);
+    overflow: hidden;
+    overscroll-behavior: contain;
+  }
   .pc-head {
-    background: var(--pine);
-    color: #FFFDF9;
-    padding: 16px 20px;
+    background: var(--primary);
+    color: var(--on-primary);
+    padding: 14px 20px;
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 12px;
   }
+  .pc-head h2 {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: var(--text-heading);
+    color: var(--on-primary);
+  }
   .pc-body { padding: 20px 22px 24px; }
   .pc-inputs {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 10px;
+    gap: 12px;
     margin-bottom: 14px;
   }
   @media (max-width: 600px) { .pc-inputs { grid-template-columns: 1fr; } }
   .pc-card-preview {
-    background: #FFFDF9;
-    border: 1px solid var(--rule-strong);
-    border-radius: 10px;
+    background: var(--surface-card);
+    border: 1px solid var(--outline-strong);
+    border-radius: var(--radius-md);
     overflow: hidden;
     margin-bottom: 12px;
   }
@@ -715,39 +932,55 @@ SHARED_CSS = """
 
   .browse-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
   .browse-chip {
-    background: var(--card);
-    border: 1px solid var(--rule);
-    color: var(--ink);
+    background: var(--surface-card);
+    border: 1px solid var(--outline);
+    color: var(--on-surface);
     text-decoration: none;
-    font-size: 0.85rem;
+    font-size: var(--text-meta);
     font-weight: 500;
-    padding: 8px 13px;
-    border-radius: 8px;
+    padding: 10px 14px;
+    border-radius: var(--radius-md);
+    min-height: var(--target-min);
+    display: inline-flex;
+    align-items: center;
+    transition: border-color var(--dur-state) var(--ease-out), background-color var(--dur-state) var(--ease-out), color var(--dur-state) var(--ease-out);
   }
-  .browse-chip:hover { border-color: var(--pine); color: var(--pine); background: var(--tint); }
+  .browse-chip:hover { border-color: var(--primary); color: var(--primary); background: var(--surface-subtle); }
 
   .site-footer {
-    background: var(--card);
-    border-top: 1px solid var(--rule);
-    padding: 28px 0;
-    color: var(--ink-soft);
-    font-size: 0.86rem;
+    background: var(--surface-card);
+    border-top: 1px solid var(--outline);
+    padding: 24px 0;
+    color: var(--on-surface-muted);
+    font-size: var(--text-meta);
   }
-  .footer-inner { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .footer-inner { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: center; }
+  .footer-links { display: flex; gap: 12px 18px; flex-wrap: wrap; align-items: center; }
+  .footer-links a { min-height: var(--target-min); min-width: var(--target-min); display: inline-flex; align-items: center; justify-content: center; }
+
   .legal-panel {
-    background: var(--card);
-    border: 1px solid var(--rule);
-    border-radius: 12px;
+    background: var(--surface-card);
+    border: 1px solid var(--outline);
+    border-radius: var(--radius-lg);
     padding: 26px 28px;
     max-width: 760px;
   }
-  .legal-panel p { margin: 0 0 14px; }
+  .legal-panel p { margin: 0 0 14px; font-size: var(--text-body); }
   .legal-panel p:last-child { margin-bottom: 0; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
 """
 
-FONT_HEAD = """<link rel="preconnect" href="https://fonts.googleapis.com">
+FONT_HEAD = """<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' rx='6' fill='%23B8421A'/%3E%3Cpath d='M5.5 14.5L14 7L22.5 14.5M8.5 13V21H19.5V13' fill='none' stroke='%23FFFDF9' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">"""
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=optional" rel="stylesheet">"""
 
 
 def _slug(s: str) -> str:
@@ -756,37 +989,37 @@ def _slug(s: str) -> str:
 
 def _plain_title(p: dict) -> str:
     t = str(p.get("title") or "").strip()
-    t = re.sub(r"^Building/Residential\s*[—-]\s*", "Residential Build at ", t)
-    t = re.sub(r"^Building/Commercial\s*[—-]\s*", "Commercial Project at ", t)
-    t = re.sub(r"^Building/Mechanical\s*[—-]\s*", "Mechanical / HVAC Job at ", t)
-    t = re.sub(r"^Addition/Alteration\s*[—-]\s*", "Remodel / Addition at ", t)
-    t = re.sub(r"^Master Use Permit\s*[—-]\s*", "Land-Use Filing at ", t)
-    t = re.sub(r"^Single Family New\s*[—-]\s*", "New Custom Home at ", t)
-    t = re.sub(r"^Tenant Improv(?:e)?ment\s*[—-]\s*", "Commercial Build-Out at ", t)
-    t = t.replace(" — ", " at ")
+    t = re.sub(r"^Building/Residential\s*[\u2014-]\s*", "Residential Build at ", t)
+    t = re.sub(r"^Building/Commercial\s*[\u2014-]\s*", "Commercial Project at ", t)
+    t = re.sub(r"^Building/Mechanical\s*[\u2014-]\s*", "Mechanical / HVAC Job at ", t)
+    t = re.sub(r"^Addition/Alteration\s*[\u2014-]\s*", "Remodel / Addition at ", t)
+    t = re.sub(r"^Master Use Permit\s*[\u2014-]\s*", "Land-Use Filing at ", t)
+    t = re.sub(r"^Single Family New\s*[\u2014-]\s*", "New Custom Home at ", t)
+    t = re.sub(r"^Tenant Improv(?:e)?ment\s*[\u2014-]\s*", "Commercial Build-Out at ", t)
+    t = re.sub(r"\s*[\u2014\u2013]\s*", " at ", t)
+    t = t.replace("\u2014", "-")
     return t
 
 
-def _mask_address(addr: str) -> str:
+def _street_name_only(addr: str) -> str:
     s = str(addr or "").strip()
     if not s:
-        return "Street address locked"
+        return "local street"
     street_only = re.sub(r"^\s*\d+[A-Za-z\-]*\s+", "", s).strip()
-    if street_only and street_only != s:
-        return f"•••• {street_only}"
-    return "Street address locked"
+    return street_only if street_only and street_only != s else "local street"
 
 
 def _mask_title(p: dict) -> str:
     raw = _plain_title(p)
     addr = str(p.get("address") or "").strip()
     if addr and addr in raw:
-        masked = raw.replace(addr, _mask_address(addr))
+        street = _street_name_only(addr)
+        masked = raw.replace(f" at {addr}", f" on {street}").replace(addr, street)
     else:
-        masked = re.sub(r"\b\d{3,6}\b", "••••", raw)
-    # Strip trailing permit numbers in parentheses
-    masked = re.sub(r"\([A-Za-z0-9\-\s]{4,}\)$", "", masked).strip()
-    return masked
+        masked = re.sub(r"\b\d{3,6}[A-Za-z]?\s+", "", raw)
+        masked = re.sub(r"\b\d{3,6}\b", "", masked)
+    masked = re.sub(r"\([A-Za-z0-9\-\s]{4,}\)$", "", masked)
+    return re.sub(r"\s{2,}", " ", masked).strip()
 
 
 def _mask_phone(phone: str) -> str:
@@ -794,10 +1027,15 @@ def _mask_phone(phone: str) -> str:
     return f"({m.group(1)}) •••-••••" if m else "(•••) •••-••••"
 
 
+def _phone_area_code(phone: str) -> str:
+    m = re.match(r"^\((\d{3})\)", str(phone or "").strip())
+    return m.group(1) if m else ""
+
+
 def _mask_permit_id(pid: str) -> str:
     s = str(pid or "").strip()
     if len(s) <= 4:
-        return "••••"
+        return "hidden"
     return s[:3] + "•••••"
 
 
@@ -806,7 +1044,6 @@ def _clean_summary_for_locked(p: dict) -> str:
     raw = str(p.get("summary") or "").strip()
     if not raw:
         return ""
-    # Strip leading metadata header ("Est. $X | Contractor: Y | Owner: Z | Filed: YYYY-MM-DD. ")
     if ". " in raw and any(k in raw[:180] for k in ("Contractor:", "Owner:", "Applicant:", "Status:", "Filed:")):
         body = raw.split(". ", 1)[1].strip()
     else:
@@ -817,6 +1054,8 @@ def _clean_summary_for_locked(p: dict) -> str:
         s = str(sensitive or "").strip()
         if len(s) >= 4:
             body = re.sub(re.escape(s), "listed party", body, flags=re.IGNORECASE)
+    body = body.replace("\u2014", ", ")
+    body = re.sub(r"\|\s*\.", ".", body)
     return re.sub(r"\s+", " ", body).strip()
 
 
@@ -867,14 +1106,14 @@ def _is_greenlit_status(p: dict) -> bool:
 def _opportunity_badge(p: dict) -> tuple[str, str, str]:
     tags = set(p.get("tags") or [])
     if p.get("owner_builder"):
-        return "type-ob", "tag-ob", "Owner-builder (no GC)"
+        return "type-ob", "signal-ob", "Owner-builder (no GC)"
     if p.get("gc_phone"):
-        return "type-gc", "tag-gc", "GC phone on file"
+        return "type-gc", "signal-gc", "GC phone on file"
     if "pre_construction" in tags:
-        return "type-plan", "tag-inv", "Early land use"
+        return "type-plan", "signal-inv", "Early land use"
     if p.get("absentee_owner"):
-        return "type-plan", "tag-inv", "Off-site owner"
-    return "", "tag-city", "Active permit"
+        return "type-plan", "signal-inv", "Off-site owner"
+    return "", "", "Active permit"
 
 
 def _pick_sample_ids(permits: list[dict], count: int = 2) -> set[str]:
@@ -904,11 +1143,12 @@ def _header_html(is_index: bool = False) -> str:
         cta_el = '<button class="nav-btn nav-cta" id="nav-unlock-btn" type="button">' + LOCK_SVG + ' Unlock full access</button>'
     else:
         cta_el = '<a class="nav-cta" href="index.html#unlock">' + LOCK_SVG + ' Unlock full access</a>'
-    return f"""<header class="site-header">
+    return f"""<a class="skip-link visually-hidden" href="#main-content">Skip to permits</a>
+<header class="site-header">
   <div class="wrap">
     <div class="nav-bar">
       <a class="brand" href="index.html">{LOGO_SVG}<span>BuildFilings</span></a>
-      <nav class="nav-links" aria-label="Main navigation">
+      <nav class="nav-links" aria-label="Primary">
         <a href="index.html#jobs">Live permits</a>
         <a href="index.html#bidscore">BidScore</a>
         <a href="index.html#plans">Access</a>
@@ -924,7 +1164,7 @@ def _footer_html(contact_email: str) -> str:
     mail = (
         f'<a href="mailto:{html.escape(contact_email)}">{html.escape(contact_email)}</a>'
         if contact_email
-        else "Email support"
+        else "<span>Email support</span>"
     )
     removal_href = (
         f"mailto:{urllib.parse.quote(contact_email)}?subject={urllib.parse.quote('BuildFilings Listing Removal Request')}"
@@ -934,9 +1174,9 @@ def _footer_html(contact_email: str) -> str:
     )
     return f"""<footer class="site-footer">
   <div class="wrap footer-inner">
-    <div><strong>BuildFilings</strong> Puget Sound building permits paired with county tax records and active Washington L&amp;I business registrations. Public records only; verify with the issuing city and confirm TCPA/DNC compliance before contacting any business.</div>
-    <div style="display:flex;gap:16px;flex-wrap:wrap;">
-      <span>{mail}</span>
+    <div><strong>BuildFilings</strong>: Puget Sound building permits paired with county tax records and active Washington L&amp;I business registrations. Public records only; verify with the issuing city and confirm TCPA/DNC compliance before contacting any business.</div>
+    <div class="footer-links">
+      {mail}
       <a href="{html.escape(removal_href)}">Request listing removal</a>
       <a href="terms.html">Terms</a>
       <a href="privacy.html">Privacy</a>
@@ -946,7 +1186,7 @@ def _footer_html(contact_email: str) -> str:
 
 
 def _job_card_html(p: dict, *, locked: bool = False, is_sample: bool = False, unlock_href: str = "index.html#unlock") -> str:
-    card_cls, badge_cls, badge_label = _opportunity_badge(p)
+    card_cls, sig_cls, sig_label = _opportunity_badge(p)
     val = float(p.get("valuation") or 0)
     assessed = float(p.get("assessed_value") or 0)
     val_str = f"${val:,.0f}" if val > 0 else "Unlisted"
@@ -956,49 +1196,61 @@ def _job_card_html(p: dict, *, locked: bool = False, is_sample: bool = False, un
     loc_label = f"{city} {zipcode}".strip()
     stage = html.escape(str(p.get("status") or "Active"))
 
-    sample_pill = '<span class="tag-pill tag-sample">Open sample</span>' if is_sample else ""
     score_val = int(p.get("lead_score") or 0)
     score_tier = "tier-top" if score_val >= 75 else ("tier-strong" if score_val >= 55 else "tier-std")
-    score_pill = f'<span class="tag-pill tag-score {score_tier}">BidScore {score_val}</span>' if score_val > 0 else ""
+    score_pill = f'<span class="score-badge {score_tier}">BidScore {score_val}</span>' if score_val > 0 else ""
+
+    meta_parts = []
+    if loc_label:
+        meta_parts.append(f'<span class="meta-loc tabular">{loc_label}</span>')
+    if sig_label:
+        meta_parts.append(f'<span class="{sig_cls}">{sig_label}</span>' if sig_cls else f"<span>{sig_label}</span>")
+    if is_sample:
+        meta_parts.append('<span class="signal-sample">Open sample</span>')
+    if _is_greenlit_status(p) and p.get("status"):
+        meta_parts.append(f'<span class="signal-stage">{stage}</span>')
+    meta_joined = ' <span class="meta-sep" aria-hidden="true">&middot;</span> '.join(meta_parts)
+
     factors = list(p.get("score_factors") or bidscore_factors(p))
     factors_html = (
-        '<div class="score-factors">' + "".join(f'<span class="factor-chip">{html.escape(f)}</span>' for f in factors) + "</div>"
+        f'<p class="score-reasons">Ranked for: {" &middot; ".join(html.escape(f) for f in factors)}</p>'
         if factors
         else ""
     )
-    flip_pill = (
-        f'<span class="tag-pill tag-flip">{stage}</span>'
-        if _is_greenlit_status(p) and p.get("status")
-        else ""
-    )
+
+    lot_zone = []
+    if p.get("lot_sqft"):
+        lot_zone.append(f"{int(p['lot_sqft']):,} sq ft")
+    if p.get("zoning"):
+        lot_zone.append(f"Zone {html.escape(str(p['zoning']))}")
+    lot_row = f'<div class="money-row tabular">{" &middot; ".join(lot_zone)}</div>' if lot_zone else ""
 
     if locked:
         masked_title = html.escape(_mask_title(p))
+        street = html.escape(_street_name_only(str(p.get("address") or "")))
         why = html.escape(_plain_why_locked(p))
         summary = html.escape(_clean_summary_for_locked(p))
-        chips = [f'<span class="shield-chip">{LOCK_SVG} Address: <span class="blur-mask">14208</span> {html.escape(_mask_address(str(p.get("address") or "")))}</span>']
+        shield_bits = [
+            f'<span class="shield-item">{LOCK_SVG} '
+            f'<span>Address: <span class="blur-mask" aria-hidden="true">14208</span> {street}'
+            f'<span class="visually-hidden"> (house number hidden until email unlock)</span></span></span>'
+        ]
         if p.get("gc_phone"):
-            chips.append(f'<span class="shield-chip">{PHONE_SVG} {html.escape(_mask_phone(str(p["gc_phone"])))}</span>')
+            area = html.escape(_phone_area_code(str(p["gc_phone"])))
+            area_sr = f"Area code {area} " if area else ""
+            shield_bits.append(
+                f'<span class="shield-item">{PHONE_SVG} '
+                f'<span aria-hidden="true">{html.escape(_mask_phone(str(p["gc_phone"])))}</span>'
+                f'<span class="visually-hidden">{area_sr}WA L&amp;I business phone hidden until email unlock</span></span>'
+            )
         elif p.get("owner_builder") or p.get("owner_name"):
-            chips.append(f'<span class="shield-chip">{LOCK_SVG} Owner &amp; mailing address hidden</span>')
+            shield_bits.append(f'<span class="shield-item">{LOCK_SVG} <span>Business owner &amp; mailing address hidden</span></span>')
         else:
-            chips.append(f'<span class="shield-chip">{LOCK_SVG} Permit link &amp; contacts hidden</span>')
-
-        meta_bits = []
-        if p.get("lot_sqft"):
-            meta_bits.append(f"Lot: {int(p['lot_sqft']):,} sq ft")
-        if p.get("zoning"):
-            meta_bits.append(f"Zone: {html.escape(str(p['zoning']))}")
-        meta_line = f'<div style="font-size:0.83rem;color:var(--ink-soft);margin-top:8px;">{" &middot; ".join(meta_bits)}</div>' if meta_bits else ""
+            shield_bits.append(f'<span class="shield-item">{LOCK_SVG} <span>Permit link &amp; contacts hidden</span></span>')
 
         return f"""<article class="job-card {card_cls} is-shielded">
   <div class="job-top">
-    <div class="job-badges">
-      {score_pill}
-      <span class="tag-pill {badge_cls}">{badge_label}</span>
-      {flip_pill}
-      <span class="tag-pill tag-city">{loc_label}</span>
-    </div>
+    <div class="job-meta-line">{score_pill}{meta_joined}</div>
     <span class="job-stage">{stage}</span>
   </div>
   <div class="job-body">
@@ -1007,23 +1259,22 @@ def _job_card_html(p: dict, *, locked: bool = False, is_sample: bool = False, un
       {factors_html}
       <p class="job-why">{why}</p>
       <p class="job-desc">{summary}</p>
-      {meta_line}
     </div>
-    <div class="money-box">
-      <div class="money-row"><span>Estimated Job Budget</span><strong>{val_str}</strong></div>
-      <div class="money-row"><span>Property Value (County Tax)</span><strong>{assessed_str}</strong></div>
+    <div class="money-col">
+      <div class="money-row">Estimated budget<strong>{val_str}</strong></div>
+      <div class="money-row">County parcel value<strong>{assessed_str}</strong></div>
+      {lot_row}
     </div>
   </div>
   <div class="shield-bar">
-    <div class="shield-items">{"".join(chips)}</div>
+    <div class="shield-items">{"".join(shield_bits)}</div>
     <a class="btn sm" href="{html.escape(unlock_href)}">{LOCK_SVG} Unlock full record</a>
   </div>
 </article>"""
 
-    # Open / unlocked card view
     title = html.escape(_plain_title(p))
     why = html.escape(_plain_why_unlocked(p))
-    summary = html.escape(str(p.get("summary") or ""))
+    summary = html.escape(str(p.get("summary") or "").replace("\u2014", ", "))
     url = html.escape(str(p.get("url") or "#"))
     maps_url = html.escape(str(p.get("maps_url") or ""))
     assessor_url = html.escape(str(p.get("assessor_url") or ""))
@@ -1041,8 +1292,8 @@ def _job_card_html(p: dict, *, locked: bool = False, is_sample: bool = False, un
         f'{COPY_SVG} Copy Intro Script</button>'
     )
     if maps_url:
-        actions.append(f'<a class="btn secondary sm" href="{maps_url}" target="_blank" rel="noopener">{MAP_SVG} Street View</a>')
-    actions.append(f'<a class="btn secondary sm" href="{url}" target="_blank" rel="noopener">{DOC_SVG} City Permit</a>')
+        actions.append(f'<a class="btn text-action sm" href="{maps_url}" target="_blank" rel="noopener">{MAP_SVG} Street View</a>')
+    actions.append(f'<a class="btn text-action sm" href="{url}" target="_blank" rel="noopener">{DOC_SVG} City Permit</a>')
 
     entity_owner = filter_business_entity_name(str(p.get("owner_name") or ""))
     details = []
@@ -1072,8 +1323,7 @@ def _job_card_html(p: dict, *, locked: bool = False, is_sample: bool = False, un
     if assessor_url:
         details.append(("County Tax Record", f'<a href="{assessor_url}" target="_blank" rel="noopener">Open County Assessor</a>'))
 
-    detail_items = "".join(f'<div class="detail-item"><span>{k}</span><strong>{v}</strong></div>' for k, v in details)
-
+    detail_items = "".join(f'<div class="detail-item"><dt>{k}</dt><dd class="tabular">{v}</dd></div>' for k, v in details)
     dnc_line = (
         '<div class="dnc-note">Phone from active WA L&amp;I public business registry. Not DNC-scrubbed; manual B2B inquiries only.</div>'
         if p.get("gc_phone")
@@ -1082,13 +1332,7 @@ def _job_card_html(p: dict, *, locked: bool = False, is_sample: bool = False, un
 
     return f"""<article class="job-card {card_cls}">
   <div class="job-top">
-    <div class="job-badges">
-      {sample_pill}
-      {score_pill}
-      <span class="tag-pill {badge_cls}">{badge_label}</span>
-      {flip_pill}
-      <span class="tag-pill tag-city">{loc_label}</span>
-    </div>
+    <div class="job-meta-line">{score_pill}{meta_joined}</div>
     <span class="job-stage">{stage}</span>
   </div>
   <div class="job-body">
@@ -1098,9 +1342,10 @@ def _job_card_html(p: dict, *, locked: bool = False, is_sample: bool = False, un
       <p class="job-why">{why}</p>
       <p class="job-desc">{summary}</p>
     </div>
-    <div class="money-box">
-      <div class="money-row"><span>Estimated Job Budget</span><strong>{val_str}</strong></div>
-      <div class="money-row"><span>Property Value (County Tax)</span><strong>{assessed_str}</strong></div>
+    <div class="money-col">
+      <div class="money-row">Estimated budget<strong>{val_str}</strong></div>
+      <div class="money-row">County parcel value<strong>{assessed_str}</strong></div>
+      {lot_row}
     </div>
   </div>
   <div class="job-actions">
@@ -1109,7 +1354,7 @@ def _job_card_html(p: dict, *, locked: bool = False, is_sample: bool = False, un
   {dnc_line}
   <details class="more-details">
     <summary>Permit &amp; property details</summary>
-    <div class="detail-grid">{detail_items}</div>
+    <dl class="detail-grid">{detail_items}</dl>
   </details>
 </article>"""
 
@@ -1136,7 +1381,6 @@ def _render_interactive_index(
         "applicationCategory": "BusinessApplication",
     })
 
-    total_val = sum(float(p.get("valuation") or 0) for p in permits)
     ob_count = sum(1 for p in permits if p.get("owner_builder"))
     gc_phone_count = sum(1 for p in permits if p.get("gc_phone"))
     greenlit_count = sum(1 for p in permits if _is_greenlit_status(p))
@@ -1146,14 +1390,23 @@ def _render_interactive_index(
         {str(p.get("city") or "").strip() for p in permits if str(p.get("city") or "").strip()},
         key=lambda c: (priority_cities.index(c) if c in priority_cities else 99, c),
     )
-    city_pills_html = "".join(
-        f'<button class="pill-btn" data-city="{html.escape(c)}" type="button">{html.escape(c)}</button>'
+    city_radios_html = "".join(
+        f'<label class="seg-option">'
+        f'<input class="visually-hidden" type="radio" name="area-filter" value="{html.escape(c)}">'
+        f'{html.escape(c)}</label>'
         for c in present_cities
     )
 
     sample_ids = _pick_sample_ids(permits, count=2)
-    # Place the 2 open sample records first so visitors immediately inspect real unlocked data
-    ordered_permits = sorted(permits, key=lambda p: 0 if str(p.get("id") or "") in sample_ids else 1)
+    ordered_permits = sorted(
+        permits,
+        key=lambda p: (
+            0 if str(p.get("id") or "") in sample_ids else 1,
+            -int(p.get("lead_score") or 0),
+            -float(p.get("valuation") or 0),
+            -float(p.get("assessed_value") or 0),
+        ),
+    )
 
     resolved_pro_cta = (cta_url or get_settings().cta_url or "").strip()
     if not resolved_pro_cta:
@@ -1186,7 +1439,7 @@ def _render_interactive_index(
             "mailing_address": str(p.get("mailing_address") or ""),
             "outreach_script": script_txt,
             "sms_url": sms_txt,
-            "summary": str(p.get("summary") or ""),
+            "summary": str(p.get("summary") or "").replace("\u2014", ", "),
             "url": str(p.get("url") or ""),
             "assessor_url": str(p.get("assessor_url") or ""),
             "maps_url": str(p.get("maps_url") or ""),
@@ -1213,14 +1466,14 @@ def _render_interactive_index(
             "nice_tags": ", ".join(TRADE_PLAIN_LABELS.get(t, t) for t in (p.get("tags") or [])),
             "masked_id": _mask_permit_id(pid),
             "masked_title": _mask_title(p),
-            "masked_address": _mask_address(str(p.get("address") or "")),
+            "masked_street": _street_name_only(str(p.get("address") or "")),
             "masked_phone": _mask_phone(str(p.get("gc_phone") or "")) if p.get("gc_phone") else "",
+            "phone_area": _phone_area_code(str(p.get("gc_phone") or "")) if p.get("gc_phone") else "",
             "masked_why": _plain_why_locked(p),
             "masked_summary": _clean_summary_for_locked(p),
             "priv": _encode_priv(priv_payload),
         }
         if is_sample:
-            # Open sample records expose their preview fields right away
             rec["open"] = priv_payload
         js_records.append(rec)
 
@@ -1250,119 +1503,128 @@ def _render_interactive_index(
 <body>
 {_header_html(is_index=True)}
 
-<section class="hero-band" id="unlock">
-  <div class="wrap hero-grid">
-    <div>
-      <div class="live-pill"><span class="live-dot" aria-hidden="true"></span>Live Puget Sound permit index</div>
-      <h1>Active building permits across Seattle, the Eastside, and South Sound.</h1>
-      <p class="hero-sub">
-        Filter current residential and commercial filings by city, trade, or ZIP code. Every permit is ranked by <strong>BidScore (0–100)</strong> using county property equity, direct buyer access, project stage, and budget fit.
+<main id="main-content" tabindex="-1">
+  <div class="wrap">
+    <div class="masthead" id="unlock">
+      <h1>Puget Sound building permits</h1>
+      <p class="masthead-sub">
+        Active filings across Seattle, the Eastside, and South Sound, ranked by <strong>BidScore (0–100)</strong> with county property equity and WA L&amp;I business phones.
       </p>
-      <div class="hero-proof">
-        <span><strong>{len(permits)}</strong> active filings</span>
-        <span><strong>{len(present_cities) or 3}</strong> cities &amp; counties</span>
-        <span><strong>${total_val:,.0f}</strong> listed project value</span>
-        <span><strong>{ob_count}</strong> owner-builder</span>
-        <span><strong>{gc_phone_count}</strong> GC phones on file</span>
-      </div>
-    </div>
 
-    <div class="unlock-card" id="hero-unlock-box">
-      <div id="hero-locked-view">
-        <h2>Unlock all {len(permits)} full records</h2>
-        <p>Two listings below are open samples. Join our free newsletter to unblur exact street addresses, county tax mailing addresses, WA L&amp;I business phone numbers, intro texts, and CSV exports.</p>
-        <form id="hero-unlock-form">
-          <div class="field-group">
-            <label for="hero-email">Work email</label>
-            <input class="text-input" id="hero-email" type="email" required placeholder="you@company.com" autocomplete="email">
+      <div class="unlock-strip" id="hero-unlock-box">
+        <div id="hero-locked-view">
+          <div class="unlock-strip-head">
+            <div>
+              <h2>Unlock all {len(permits)} full records free</h2>
+              <p class="unlock-strip-copy">Two open samples sit below. Join our free newsletter to reveal exact street numbers, business owners, WA L&amp;I phones, intro scripts, 4&times;6 postcards, and CSV exports.</p>
+            </div>
           </div>
-          <div class="field-group">
-            <label for="hero-trade">Primary trade</label>
-            <select class="select-input" id="hero-trade">
-              <option value="all">All building trades</option>
-              <option value="adu">ADUs &amp; cottages</option>
-              <option value="remodel">Remodels &amp; additions</option>
-              <option value="commercial_ti">Commercial build-outs</option>
-              <option value="hvac">HVAC &amp; mechanical</option>
-              <option value="electrical">Electrical &amp; panels</option>
-              <option value="foundation">Foundation &amp; concrete</option>
-              <option value="roof">Roofing</option>
-              <option value="plumbing">Plumbing</option>
-            </select>
+          <form class="unlock-inline-form" id="hero-unlock-form">
+            <div class="field-group">
+              <label for="hero-email">Work email</label>
+              <input class="text-input" id="hero-email" name="email" type="email" required autocomplete="email" spellcheck="false" enterkeyhint="done" placeholder="you@company.com" data-error="hero-email-error">
+              <div id="hero-email-error" class="field-error">Enter a valid work email like name@company.com.</div>
+            </div>
+            <div class="field-group">
+              <label for="hero-trade">Primary trade</label>
+              <select class="select-input" id="hero-trade" name="trade">
+                <option value="all">All building trades</option>
+                <option value="adu">ADUs &amp; cottages</option>
+                <option value="remodel">Remodels &amp; additions</option>
+                <option value="commercial_ti">Commercial build-outs</option>
+                <option value="hvac">HVAC &amp; mechanical</option>
+                <option value="electrical">Electrical &amp; panels</option>
+                <option value="foundation">Foundation &amp; concrete</option>
+                <option value="roof">Roofing</option>
+                <option value="plumbing">Plumbing</option>
+              </select>
+            </div>
+            <div class="unlock-submit-col">
+              <button class="btn" type="submit">Unlock full access</button>
+            </div>
+          </form>
+        </div>
+
+        <div id="hero-unlocked-view" hidden>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+            <div>
+              <strong style="color:var(--on-call-container);">Full access active for <span id="hero-member-email"></span></strong>
+              <p class="unlock-strip-copy" style="margin-top:2px;">Exact addresses, business owners, WA L&amp;I phones, intro scripts, and 4&times;6 postcards are unlocked below.</p>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn sm" id="hero-dl-btn" type="button">{DOWNLOAD_SVG} Export filtered CSV</button>
+              <button class="btn secondary sm" id="hero-switch-btn" type="button">Lock / switch email</button>
+            </div>
           </div>
-          <button class="btn" type="submit" style="width:100%;">Unlock full access free</button>
-          <p class="unlock-fine">Free newsletter access. Opt out anytime in one click.</p>
-        </form>
-      </div>
-      <div id="hero-unlocked-view" style="display:none;">
-        <div class="unlocked-badge">Full access active</div>
-        <h2>All {len(permits)} permits unlocked</h2>
-        <p>Signed in as <strong id="hero-member-email"></strong>. Exact addresses, owner records, WA L&amp;I phones, intro scripts, and 4&times;6 postcards are open below.</p>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
-          <button class="btn sm" id="hero-dl-btn" type="button">{DOWNLOAD_SVG} Export filtered CSV</button>
-          <button class="btn secondary sm" id="hero-switch-btn" type="button">Lock / switch email</button>
         </div>
       </div>
     </div>
-  </div>
-</section>
 
-<main id="jobs">
-  <div class="wrap">
-    <div class="filter-dock" role="region" aria-label="Filter building permits">
-      <div class="filter-row">
-        <span class="filter-label">Area</span>
-        <button class="pill-btn active" data-city="" type="button">All Puget Sound</button>
-        {city_pills_html}
+    <section id="jobs" aria-label="Permit directory">
+      <div class="filter-dock" role="search" aria-label="Filter building permits">
+        <fieldset class="seg-fieldset">
+          <legend class="seg-legend">Area</legend>
+          <div class="seg-track">
+            <label class="seg-option"><input class="visually-hidden" type="radio" name="area-filter" value="" checked>All</label>
+            {city_radios_html}
+          </div>
+        </fieldset>
+
+        <fieldset class="seg-fieldset">
+          <legend class="seg-legend">Signal</legend>
+          <div class="seg-track">
+            <label class="seg-option seg-ob"><input class="visually-hidden" type="checkbox" id="chk-ob">Owner-builder ({ob_count})</label>
+            <label class="seg-option seg-gc"><input class="visually-hidden" type="checkbox" id="chk-gc">GC phone on file ({gc_phone_count})</label>
+            <label class="seg-option"><input class="visually-hidden" type="checkbox" id="chk-greenlit">Approved / Issued ({greenlit_count})</label>
+            <label class="seg-option seg-watch"><input class="visually-hidden" type="checkbox" id="chk-saved"><span id="saved-count-label">Saved &amp; Watched (0)</span></label>
+          </div>
+        </fieldset>
+
+        <div class="utility-row">
+          <label class="visually-hidden" for="f-search">Search permits by ZIP, street, or keyword</label>
+          <input class="search-input" id="f-search" type="search" enterkeyhint="search" placeholder="Search ZIP, street, or keyword...">
+
+          <label class="visually-hidden" for="f-trade">Filter by trade</label>
+          <select class="sort-select" id="f-trade">
+            <option value="">Trade: All trades</option>
+            <option value="adu">Trade: ADUs &amp; Cottages</option>
+            <option value="remodel">Trade: Remodels</option>
+            <option value="commercial_ti">Trade: Commercial Build-Outs</option>
+            <option value="hvac">Trade: HVAC</option>
+            <option value="electrical">Trade: Electrical</option>
+            <option value="foundation">Trade: Foundation</option>
+            <option value="roof">Trade: Roofing</option>
+            <option value="pre_construction">Trade: Early Land Use</option>
+          </select>
+
+          <label class="visually-hidden" for="f-sort">Sort permits</label>
+          <select class="sort-select" id="f-sort">
+            <option value="bidscore">Sort: BidScore (BuildFilings rank)</option>
+            <option value="call_first">Sort: Fastest to call (GC phone first)</option>
+            <option value="owner_equity">Sort: Owner-builder &amp; parcel equity</option>
+            <option value="budget">Sort: Highest job budget</option>
+            <option value="property">Sort: Highest property value</option>
+          </select>
+
+          <button class="btn secondary sm" id="f-reset" type="button">Reset</button>
+          <button class="btn sm" id="dl-filtered" type="button" style="margin-left:auto;">{LOCK_SVG} Export CSV ({len(permits)})</button>
+        </div>
       </div>
 
-      <div class="filter-row">
-        <span class="filter-label">Signal</span>
-        <button class="pill-btn special-ob" id="btn-ob" type="button">Owner-builder ({ob_count})</button>
-        <button class="pill-btn special-gc" id="btn-gc" type="button">GC phone on file ({gc_phone_count})</button>
-        <button class="pill-btn" id="btn-greenlit" type="button">Approved / Issued ({greenlit_count})</button>
-        <button class="pill-btn special-watch" id="btn-saved" type="button">Saved &amp; Watched (0)</button>
+      <div class="results-bar">
+        <div class="results-count tabular" id="match-count" role="status">Showing {len(permits)} active permits</div>
+        <div id="access-hint">Two sample records are open. Sign up above to reveal exact addresses, business owners, and WA L&amp;I phones.</div>
       </div>
 
-      <div class="filter-row">
-        <span class="filter-label">Trade</span>
-        <button class="pill-btn active" data-trade="" type="button">All Trades</button>
-        <button class="pill-btn" data-trade="adu" type="button">ADUs &amp; Cottages</button>
-        <button class="pill-btn" data-trade="remodel" type="button">Remodels</button>
-        <button class="pill-btn" data-trade="commercial_ti" type="button">Commercial Build-Outs</button>
-        <button class="pill-btn" data-trade="hvac" type="button">HVAC</button>
-        <button class="pill-btn" data-trade="electrical" type="button">Electrical</button>
-        <button class="pill-btn" data-trade="foundation" type="button">Foundation</button>
-        <button class="pill-btn" data-trade="roof" type="button">Roofing</button>
-        <button class="pill-btn" data-trade="pre_construction" type="button">Early Land Use</button>
+      <h2 class="visually-hidden">Active permits</h2>
+      <div class="jobs-grid" id="permit-ledger">
+        {fallback_cards if fallback_cards else '<div class="job-card">No active permits loaded.</div>'}
       </div>
-
-      <div class="filter-row" style="margin-top:12px;padding-top:12px;border-top:1px solid var(--rule);">
-        <input class="search-input" id="f-search" type="text" placeholder="Search ZIP code, street name, trade, or keyword..." aria-label="Search permits by ZIP code, street, or keyword">
-        <select class="sort-select" id="f-sort" aria-label="Sort permits">
-          <option value="bidscore">Sort: BidScore (BuildFilings rank)</option>
-          <option value="call_first">Sort: Fastest to call (GC phone first)</option>
-          <option value="owner_equity">Sort: Owner-builder &amp; parcel equity</option>
-          <option value="budget">Sort: Highest job budget</option>
-          <option value="property">Sort: Highest property value</option>
-        </select>
-        <button class="btn secondary sm" id="f-reset" type="button">Reset</button>
-        <button class="btn sm" id="dl-filtered" type="button" style="margin-left:auto;">{LOCK_SVG} Export CSV ({len(permits)})</button>
-      </div>
-    </div>
-
-    <div class="results-bar">
-      <div class="results-count" id="match-count">Showing {len(permits)} active permits</div>
-      <div id="access-hint" style="font-size:0.84rem;color:var(--ink-soft);">Two sample records are open. Sign up above to unblur all addresses, owners, and phone numbers.</div>
-    </div>
-
-    <div class="jobs-grid" id="permit-ledger">
-      {fallback_cards if fallback_cards else '<div class="job-card">No active permits loaded.</div>'}
-    </div>
+    </section>
 
     <section class="bidscore-band" id="bidscore">
       <h2 class="section-title">How BidScore (0–100) ranks jobs</h2>
-      <p class="section-sub" style="margin-bottom:0;">City portals dump small outlet swaps, public agency projects, and multi-million dollar custom builds in the same raw list. BidScore filters out government projects and ranks every biddable permit across four practical signals.</p>
+      <p class="section-sub" style="margin-bottom:0;">City portals mix minor outlet swaps, public agency projects, and multi-million dollar custom builds in one raw feed. BidScore filters out government projects and ranks every biddable permit across four practical signals.</p>
       <div class="bidscore-grid">
         <div class="bs-pillar">
           <div class="bs-pts">Up to 30 pts</div>
@@ -1393,8 +1655,8 @@ def _render_interactive_index(
       <div class="compare-grid">
         <div class="plan-card">
           <div>
-            <span class="tag-pill tag-city">Newsletter access</span>
-            <h3 style="font-family:var(--serif);font-size:1.28rem;margin:10px 0 4px;">Full board access</h3>
+            <p class="bs-pts" style="color:var(--on-surface-muted);margin-bottom:4px;">Newsletter access</p>
+            <h3>Full board access</h3>
             <div class="plan-price">$0 <span>with email signup</span></div>
             <ul class="plan-list">
               <li>Unlocks exact street addresses, county property records, and owner mailing info across all {len(present_cities) or 3} areas</li>
@@ -1407,8 +1669,8 @@ def _render_interactive_index(
         </div>
         <div class="plan-card pro">
           <div>
-            <span class="tag-pill tag-ob">Pro monitoring</span>
-            <h3 style="font-family:var(--serif);font-size:1.28rem;margin:10px 0 4px;">Territory &amp; builder alerts</h3>
+            <p class="bs-pts" style="margin-bottom:4px;">Pro monitoring</p>
+            <h3>Territory &amp; builder alerts</h3>
             <div class="plan-price">$99 <span>/ month, cancel anytime</span></div>
             <ul class="plan-list">
               <li><strong>Territory alerts:</strong> get notified when new permits hit your exact trades and ZIP codes</li>
@@ -1422,29 +1684,32 @@ def _render_interactive_index(
       </div>
     </section>
 
-    <h2 class="section-title" style="margin-top:44px;">Browse by city, trade, or ZIP code</h2>
-    <p class="section-sub" style="margin-bottom:14px;">Direct views for individual Puget Sound areas and building trades.</p>
-    <div class="browse-links">{related}</div>
+    <section aria-labelledby="browse-areas-heading" style="margin-top:40px;">
+      <h2 class="section-title" id="browse-areas-heading">Browse by city, trade, or ZIP code</h2>
+      <p class="section-sub" style="margin-bottom:14px;">Direct views for individual Puget Sound areas and building trades.</p>
+      <div class="browse-links">{related}</div>
+    </section>
   </div>
 </main>
 
 {_footer_html(contact_email)}
 
-<dialog class="pc-dialog narrow" id="unlock-modal" aria-labelledby="unlock-modal-title">
+<dialog class="pc-dialog narrow" id="unlock-modal" closedby="any" aria-labelledby="unlock-modal-title">
   <div class="pc-head">
-    <strong id="unlock-modal-title">Unlock all {len(permits)} permit records</strong>
+    <h2 id="unlock-modal-title">Unlock all {len(permits)} permit records</h2>
     <button class="btn ghost-light sm" id="unlock-close" type="button">Close</button>
   </div>
   <div class="pc-body">
-    <p style="margin:0 0 14px;font-size:0.92rem;color:var(--ink-soft);">Enter your email to reveal exact street numbers, property owners, WA L&amp;I phone numbers, intro scripts, 4&times;6 postcards, and CSV exports.</p>
+    <p style="margin:0 0 14px;font-size:var(--text-meta);color:var(--on-surface-muted);">Enter your email to reveal exact street numbers, business owners, WA L&amp;I phone numbers, intro scripts, 4&times;6 postcards, and CSV exports.</p>
     <form id="modal-unlock-form">
-      <div class="field-group">
+      <div class="field-group" style="margin-bottom:12px;">
         <label for="modal-email">Work email</label>
-        <input class="text-input" id="modal-email" type="email" required placeholder="you@company.com" autocomplete="email">
+        <input class="text-input" id="modal-email" name="email" type="email" required autocomplete="email" spellcheck="false" enterkeyhint="done" placeholder="you@company.com" data-error="modal-email-error">
+        <div id="modal-email-error" class="field-error">Enter a valid work email like name@company.com.</div>
       </div>
-      <div class="field-group">
+      <div class="field-group" style="margin-bottom:14px;">
         <label for="modal-trade">Primary trade</label>
-        <select class="select-input" id="modal-trade">
+        <select class="select-input" id="modal-trade" name="trade">
           <option value="all">All building trades</option>
           <option value="adu">ADUs &amp; cottages</option>
           <option value="remodel">Remodels &amp; additions</option>
@@ -1462,29 +1727,31 @@ def _render_interactive_index(
   </div>
 </dialog>
 
-<dialog class="pc-dialog" id="postcard-modal" aria-labelledby="pc-modal-title">
+<dialog class="pc-dialog" id="postcard-modal" closedby="any" aria-labelledby="pc-modal-title">
   <div class="pc-head">
-    <strong id="pc-modal-title">4&times;6 property owner postcard</strong>
+    <h2 id="pc-modal-title">4&times;6 property owner postcard</h2>
     <button class="btn ghost-light sm" id="pc-close" type="button">Close</button>
   </div>
   <div class="pc-body">
     <div class="pc-inputs">
-      <div>
-        <label style="display:block;font-size:0.8rem;font-weight:700;margin-bottom:4px;" for="pc-sender-name">Your company name</label>
-        <input class="search-input" id="pc-sender-name" type="text" placeholder="e.g. Soundview Remodeling LLC" style="width:100%;max-width:none;">
+      <div class="field-group">
+        <label for="pc-sender-name">Your company name</label>
+        <input class="text-input" id="pc-sender-name" name="organization" type="text" autocomplete="organization" placeholder="Soundview Remodeling LLC">
       </div>
-      <div>
-        <label style="display:block;font-size:0.8rem;font-weight:700;margin-bottom:4px;" for="pc-sender-contact">Your phone or email</label>
-        <input class="search-input" id="pc-sender-contact" type="text" placeholder="e.g. (206) 555-0199" style="width:100%;max-width:none;">
+      <div class="field-group">
+        <label for="pc-sender-contact">Your phone or email</label>
+        <input class="text-input" id="pc-sender-contact" name="tel" type="text" autocomplete="tel" placeholder="(206) 555-0199">
       </div>
     </div>
     <div id="pc-preview-mount"></div>
-    <div class="pc-actions-bar" style="display:flex;justify-content:flex-end;gap:10px;margin-top:14px;">
+    <div class="pc-actions-bar" style="display:flex;justify-content:flex-end;gap:10px;margin-top:14px;flex-wrap:wrap;">
       <button class="btn secondary sm" id="pc-cancel" type="button">Cancel</button>
       <button class="btn sm" id="pc-print" type="button">Print / Save 4&times;6 PDF</button>
     </div>
   </div>
 </dialog>
+
+<div id="bf-announcer" class="visually-hidden" aria-live="polite"></div>
 
 <script>
 const RAW_PERMITS = {data_json};
@@ -1497,6 +1764,67 @@ const MAP_ICON = {json.dumps(MAP_SVG)};
 const DOC_ICON = {json.dumps(DOC_SVG)};
 const DL_ICON = {json.dumps(DOWNLOAD_SVG)};
 const LOCK_ICON = {json.dumps(LOCK_SVG)};
+
+const announcerEl = document.getElementById("bf-announcer");
+let announceTimer;
+function announce(msg) {{
+  if (!announcerEl) return;
+  clearTimeout(announceTimer);
+  announcerEl.textContent = "";
+  announceTimer = setTimeout(() => {{ announcerEl.textContent = msg; }}, 120);
+}}
+
+/* Safari fallback for <dialog closedby="any"> light-dismiss */
+if (!("closedBy" in HTMLDialogElement.prototype)) {{
+  document.querySelectorAll("dialog[closedby='any']").forEach(dlg => {{
+    dlg.addEventListener("click", event => {{
+      if (event.target !== dlg) return;
+      const rect = dlg.getBoundingClientRect();
+      const inside = (
+        rect.top <= event.clientY &&
+        event.clientY <= rect.top + rect.height &&
+        rect.left <= event.clientX &&
+        event.clientX <= rect.left + rect.width
+      );
+      if (!inside) dlg.close();
+    }});
+  }});
+}}
+
+/* Post-interaction :user-invalid ARIA sync */
+(() => {{
+  const supportsUI = typeof CSS !== "undefined" && CSS.supports && CSS.supports("selector(:user-invalid)");
+  const dirty = new WeakSet();
+  const linkErr = (el, shown) => {{
+    const errId = el.dataset && el.dataset.error;
+    if (!errId) return;
+    const ids = (el.getAttribute("aria-describedby") || "").split(/\\s+/).filter(id => id && id !== errId);
+    if (shown) ids.push(errId);
+    if (ids.length) el.setAttribute("aria-describedby", ids.join(" "));
+    else el.removeAttribute("aria-describedby");
+  }};
+  const syncField = (el, speak) => {{
+    if (!el || !el.matches || !el.matches("input, select, textarea")) return;
+    let invalid = false;
+    if (supportsUI) invalid = el.matches(":user-invalid");
+    else if (dirty.has(el) && el.validity) {{
+      invalid = !el.validity.valid;
+      el.classList.toggle("user-invalid-fallback", invalid);
+    }}
+    el.setAttribute("aria-invalid", invalid ? "true" : "false");
+    linkErr(el, invalid);
+    if (invalid && speak && el.dataset && el.dataset.error) {{
+      const errNode = document.getElementById(el.dataset.error);
+      if (errNode) announce(errNode.textContent.trim());
+    }}
+  }};
+  document.querySelectorAll("input, select, textarea").forEach(el => {{
+    if (!el.hasAttribute("aria-invalid")) el.setAttribute("aria-invalid", "false");
+  }});
+  document.addEventListener("blur", e => {{ dirty.add(e.target); syncField(e.target, true); }}, true);
+  document.addEventListener("input", e => {{ if (e.target && e.target.hasAttribute && e.target.hasAttribute("aria-invalid")) syncField(e.target, false); }});
+  document.addEventListener("invalid", e => {{ dirty.add(e.target); syncField(e.target, false); }}, true);
+}})();
 
 function loadSet(key) {{
   try {{ return new Set(JSON.parse(localStorage.getItem(key) || "[]")); }}
@@ -1552,21 +1880,25 @@ function isSavedOrWatched(p) {{
   return savedJobs.has(p.key) || isWatchedContractor(p);
 }}
 function updateSavedPillCount() {{
-  const btn = document.getElementById("btn-saved");
-  if (btn) btn.textContent = "Saved & Watched (" + RAW_PERMITS.filter(isSavedOrWatched).length + ")";
+  const lbl = document.getElementById("saved-count-label");
+  if (lbl) lbl.textContent = "Saved & Watched (" + RAW_PERMITS.filter(isSavedOrWatched).length + ")";
 }}
-function badgeFor(p) {{
-  if (p.owner_builder) return ["type-ob", "tag-ob", "Owner-builder (no GC)"];
-  if (p.has_gc_phone) return ["type-gc", "tag-gc", "GC phone on file"];
-  if ((p.tags || []).includes("pre_construction")) return ["type-plan", "tag-inv", "Early land use"];
-  if (p.absentee_owner) return ["type-plan", "tag-inv", "Off-site owner"];
-  return ["", "tag-city", "Active permit"];
+function signalFor(p) {{
+  if (p.owner_builder) return ["type-ob", "signal-ob", "Owner-builder (no GC)"];
+  if (p.has_gc_phone) return ["type-gc", "signal-gc", "GC phone on file"];
+  if ((p.tags || []).includes("pre_construction")) return ["type-plan", "signal-inv", "Early land use"];
+  if (p.absentee_owner) return ["type-plan", "signal-inv", "Off-site owner"];
+  return ["", "", "Active permit"];
 }}
 
 function syncUnlockUI() {{
   const unlocked = Boolean(memberEmail);
-  document.getElementById("hero-locked-view").style.display = unlocked ? "none" : "block";
-  document.getElementById("hero-unlocked-view").style.display = unlocked ? "block" : "none";
+  const strip = document.getElementById("hero-unlock-box");
+  if (strip) strip.classList.toggle("is-open", unlocked);
+  const lockedView = document.getElementById("hero-locked-view");
+  const unlockedView = document.getElementById("hero-unlocked-view");
+  if (lockedView) lockedView.hidden = unlocked;
+  if (unlockedView) unlockedView.hidden = !unlocked;
   const emEl = document.getElementById("hero-member-email");
   if (emEl) emEl.textContent = memberEmail;
   const navBtn = document.getElementById("nav-unlock-btn");
@@ -1577,8 +1909,8 @@ function syncUnlockUI() {{
   const hint = document.getElementById("access-hint");
   if (hint) {{
     hint.textContent = unlocked
-      ? "Full access unlocked. Click Permit & property details on any listing for zoning, lot size, and county tax links."
-      : "Two sample records are open. Sign up with your email to unblur exact addresses, owners, and WA L&I phones.";
+      ? "Full access unlocked. Open Permit & property details on any listing for zoning, lot size, and county tax links."
+      : "Two sample records are open. Sign up above to reveal exact addresses, business owners, and WA L&I phones.";
   }}
 }}
 
@@ -1618,6 +1950,7 @@ function handleNewsletterUnlock(emailVal, tradeVal) {{
   if (dlg && dlg.open) dlg.close();
   syncUnlockUI();
   applyFilters();
+  announce("Full permit access unlocked for " + clean + ".");
   return true;
 }}
 
@@ -1660,45 +1993,56 @@ function render(rows) {{
     dl.innerHTML = LOCK_ICON + " Unlock CSV (" + rows.length + ")";
   }}
   if (!rows.length) {{
-    el.innerHTML = '<div class="job-card"><strong>No permits matched those filters.</strong><p class="job-desc" style="margin-top:6px;">Click Reset above or broaden your ZIP or trade filter.</p></div>';
+    el.innerHTML = '<div class="job-card"><strong>No permits matched those filters.</strong><p class="job-desc" style="margin-top:6px;">Select Reset above or broaden your ZIP or trade filter.</p></div>';
     return;
   }}
 
   el.innerHTML = rows.map((p, idx) => {{
-    const [cardCls, badgeCls, badgeLabel] = badgeFor(p);
+    const [cardCls, sigCls, sigLabel] = signalFor(p);
     const loc = (p.city + " " + p.zip).trim();
     const priv = getPriv(p);
     const isOpen = Boolean(priv);
     const saved = savedJobs.has(p.key);
-    const stagePill = (p.greenlit && p.status) ? '<span class="tag-pill tag-flip">' + esc(p.status) + '</span>' : '';
-    const scoreTier = p.lead_score >= 75 ? 'tier-top' : (p.lead_score >= 55 ? 'tier-strong' : 'tier-std');
-    const scorePill = p.lead_score > 0 ? '<span class="tag-pill tag-score ' + scoreTier + '">BidScore ' + Number(p.lead_score) + '</span>' : '';
+    const scoreTier = p.lead_score >= 75 ? "tier-top" : (p.lead_score >= 55 ? "tier-strong" : "tier-std");
+    const scorePill = p.lead_score > 0 ? '<span class="score-badge ' + scoreTier + '">BidScore ' + Number(p.lead_score) + '</span>' : "";
     const factorsHtml = (p.score_factors && p.score_factors.length)
-      ? '<div class="score-factors">' + p.score_factors.map(f => '<span class="factor-chip">' + esc(f) + '</span>').join("") + '</div>'
-      : '';
+      ? '<p class="score-reasons">Ranked for: ' + p.score_factors.map(f => esc(f)).join(" &middot; ") + '</p>'
+      : "";
+
+    const lotBits = [];
+    if (p.lot_sqft > 0) lotBits.push(Number(p.lot_sqft).toLocaleString("en-US") + " sq ft");
+    if (p.zoning) lotBits.push("Zone " + esc(p.zoning));
+    const lotRow = lotBits.length ? '<div class="money-row tabular">' + lotBits.join(" &middot; ") + '</div>' : "";
+
+    const metaParts = [];
+    if (loc) metaParts.push('<span class="meta-loc tabular">' + esc(loc) + '</span>');
+    if (sigLabel) metaParts.push(sigCls ? ('<span class="' + sigCls + '">' + sigLabel + '</span>') : ('<span>' + sigLabel + '</span>'));
+    if (!unlocked && p.sample) metaParts.push('<span class="signal-sample">Open sample</span>');
 
     if (!isOpen) {{
-      const chips = ['<span class="shield-chip">' + LOCK_ICON + ' Address: <span class="blur-mask">14208</span> ' + esc(p.masked_address) + '</span>'];
+      if (p.greenlit && p.status) metaParts.push('<span class="signal-stage">' + esc(p.status) + '</span>');
+      const metaJoined = metaParts.join(' <span class="meta-sep" aria-hidden="true">&middot;</span> ');
+      const shieldBits = [
+        '<span class="shield-item">' + LOCK_ICON
+        + ' <span>Address: <span class="blur-mask" aria-hidden="true">14208</span> ' + esc(p.masked_street)
+        + '<span class="visually-hidden"> (house number hidden until email unlock)</span></span></span>'
+      ];
       if (p.has_gc_phone) {{
-        chips.push('<span class="shield-chip">' + PHONE_ICON + ' ' + esc(p.masked_phone) + '</span>');
+        const areaSr = p.phone_area ? ("Area code " + esc(p.phone_area) + " ") : "";
+        shieldBits.push(
+          '<span class="shield-item">' + PHONE_ICON
+          + ' <span aria-hidden="true">' + esc(p.masked_phone) + '</span>'
+          + '<span class="visually-hidden">' + areaSr + 'WA L&amp;I business phone hidden until email unlock</span></span>'
+        );
       }} else if (p.owner_builder) {{
-        chips.push('<span class="shield-chip">' + LOCK_ICON + ' Owner &amp; mailing address hidden</span>');
+        shieldBits.push('<span class="shield-item">' + LOCK_ICON + ' <span>Business owner &amp; mailing address hidden</span></span>');
       }} else {{
-        chips.push('<span class="shield-chip">' + LOCK_ICON + ' Permit link &amp; contacts hidden</span>');
+        shieldBits.push('<span class="shield-item">' + LOCK_ICON + ' <span>Permit link &amp; contacts hidden</span></span>');
       }}
-      const metaBits = [];
-      if (p.lot_sqft > 0) metaBits.push("Lot: " + Number(p.lot_sqft).toLocaleString("en-US") + " sq ft");
-      if (p.zoning) metaBits.push("Zone: " + esc(p.zoning));
-      const metaLine = metaBits.length ? '<div style="font-size:0.83rem;color:var(--ink-soft);margin-top:8px;">' + metaBits.join(" &middot; ") + '</div>' : '';
 
       return '<article class="job-card ' + cardCls + ' is-shielded">'
         + '<div class="job-top">'
-        +   '<div class="job-badges">'
-        +     scorePill
-        +     '<span class="tag-pill ' + badgeCls + '">' + badgeLabel + '</span>'
-        +     stagePill
-        +     '<span class="tag-pill tag-city">' + esc(loc) + '</span>'
-        +   '</div>'
+        +   '<div class="job-meta-line">' + scorePill + metaJoined + '</div>'
         +   '<span class="job-stage">' + esc(p.status) + '</span>'
         + '</div>'
         + '<div class="job-body">'
@@ -1707,17 +2051,17 @@ function render(rows) {{
         +     factorsHtml
         +     '<p class="job-why">' + esc(p.masked_why) + '</p>'
         +     '<p class="job-desc">' + esc(p.masked_summary) + '</p>'
-        +     metaLine
         +   '</div>'
-        +   '<div class="money-box">'
-        +     '<div class="money-row"><span>Estimated Job Budget</span><strong>' + fmtMoney(p.valuation) + '</strong></div>'
-        +     '<div class="money-row"><span>Property Value (County Tax)</span><strong>' + fmtMoney(p.assessed_value) + '</strong></div>'
+        +   '<div class="money-col">'
+        +     '<div class="money-row">Estimated budget<strong>' + fmtMoney(p.valuation) + '</strong></div>'
+        +     '<div class="money-row">County parcel value<strong>' + fmtMoney(p.assessed_value) + '</strong></div>'
+        +     lotRow
         +   '</div>'
         + '</div>'
         + '<div class="shield-bar">'
-        +   '<div class="shield-items">' + chips.join("") + '</div>'
+        +   '<div class="shield-items">' + shieldBits.join("") + '</div>'
         +   '<div style="display:flex;gap:8px;flex-wrap:wrap;">'
-        +     '<button class="btn secondary sm js-save-job" type="button" data-key="' + esc(p.key) + '">' + (saved ? 'Saved &#10003;' : 'Save') + '</button>'
+        +     '<button class="btn text-action sm js-save-job" type="button" aria-pressed="' + (saved ? "true" : "false") + '" data-key="' + esc(p.key) + '">' + (saved ? 'Saved &#10003;' : 'Save') + '</button>'
         +     '<button class="btn sm js-open-unlock" type="button">' + LOCK_ICON + ' Unlock full record</button>'
         +   '</div>'
         + '</div>'
@@ -1725,6 +2069,10 @@ function render(rows) {{
     }}
 
     const watched = isWatchedContractor(p);
+    if (watched) metaParts.push('<span class="signal-gc">Watched Builder</span>');
+    if (p.greenlit && p.status) metaParts.push('<span class="signal-stage">' + esc(p.status) + '</span>');
+    const metaJoined = metaParts.join(' <span class="meta-sep" aria-hidden="true">&middot;</span> ');
+
     const actions = [];
     if (priv.gc_phone) {{
       actions.push('<a class="btn call sm" href="tel:' + esc(priv.gc_phone) + '">' + PHONE_ICON + ' Call ' + esc(priv.gc_phone) + '</a>');
@@ -1734,16 +2082,16 @@ function render(rows) {{
     }}
     actions.push('<button class="btn secondary sm js-copy-script" type="button" data-idx="' + idx + '">' + COPY_ICON + ' Copy Intro Script</button>');
     if (priv.address || priv.mailing_address) {{
-      actions.push('<button class="btn secondary sm js-open-postcard" type="button" data-idx="' + idx + '">' + MAIL_ICON + ' Preview 4&times;6 Postcard</button>');
+      actions.push('<button class="btn text-action sm js-open-postcard" type="button" data-idx="' + idx + '">' + MAIL_ICON + ' Preview 4&times;6 Postcard</button>');
     }}
     if (priv.contractor && !p.owner_builder) {{
-      actions.push('<button class="btn secondary sm js-watch-gc" type="button" data-gc="' + esc(priv.contractor) + '">' + (watched ? 'Watching Builder &#10003;' : '+ Watch Builder') + '</button>');
+      actions.push('<button class="btn text-action sm js-watch-gc" type="button" aria-pressed="' + (watched ? "true" : "false") + '" data-gc="' + esc(priv.contractor) + '">' + (watched ? 'Watching Builder &#10003;' : '+ Watch Builder') + '</button>');
     }}
-    actions.push('<button class="btn secondary sm js-save-job" type="button" data-key="' + esc(p.key) + '">' + (saved ? 'Saved &#10003;' : 'Save Job') + '</button>');
+    actions.push('<button class="btn text-action sm js-save-job" type="button" aria-pressed="' + (saved ? "true" : "false") + '" data-key="' + esc(p.key) + '">' + (saved ? 'Saved &#10003;' : 'Save Job') + '</button>');
     if (priv.maps_url) {{
-      actions.push('<a class="btn secondary sm" href="' + esc(priv.maps_url) + '" target="_blank" rel="noopener">' + MAP_ICON + ' Street View</a>');
+      actions.push('<a class="btn text-action sm" href="' + esc(priv.maps_url) + '" target="_blank" rel="noopener">' + MAP_ICON + ' Street View</a>');
     }}
-    actions.push('<a class="btn secondary sm" href="' + esc(priv.url || "#") + '" target="_blank" rel="noopener">' + DOC_ICON + ' City Permit</a>');
+    actions.push('<a class="btn text-action sm" href="' + esc(priv.url || "#") + '" target="_blank" rel="noopener">' + DOC_ICON + ' City Permit</a>');
 
     const details = [];
     if (priv.id) details.push(["Permit Number", esc(priv.id)]);
@@ -1759,20 +2107,11 @@ function render(rows) {{
     if (p.nice_tags) details.push(["Trades", esc(p.nice_tags)]);
     if (priv.assessor_url) details.push(["County Tax Record", '<a href="' + esc(priv.assessor_url) + '" target="_blank" rel="noopener">Open County Assessor</a>']);
 
-    const sampleBadge = (!unlocked && p.sample) ? '<span class="tag-pill tag-sample">Open sample</span>' : '';
-    const watchBadge = watched ? '<span class="tag-pill tag-watch">Watched Builder</span>' : '';
-    const dncNote = priv.gc_phone ? '<div class="dnc-note">Phone from active WA L&amp;I public business registry. Not DNC-scrubbed; manual B2B inquiries only.</div>' : '';
+    const dncNote = priv.gc_phone ? '<div class="dnc-note">Phone from active WA L&amp;I public business registry. Not DNC-scrubbed; manual B2B inquiries only.</div>' : "";
 
     return '<article class="job-card ' + cardCls + '">'
       + '<div class="job-top">'
-      +   '<div class="job-badges">'
-      +     sampleBadge
-      +     scorePill
-      +     '<span class="tag-pill ' + badgeCls + '">' + badgeLabel + '</span>'
-      +     watchBadge
-      +     stagePill
-      +     '<span class="tag-pill tag-city">' + esc(loc) + '</span>'
-      +   '</div>'
+      +   '<div class="job-meta-line">' + scorePill + metaJoined + '</div>'
       +   '<span class="job-stage">' + esc(p.status) + '</span>'
       + '</div>'
       + '<div class="job-body">'
@@ -1782,16 +2121,17 @@ function render(rows) {{
       +     '<p class="job-why">' + esc(priv.why) + '</p>'
       +     '<p class="job-desc">' + esc(priv.summary) + '</p>'
       +   '</div>'
-      +   '<div class="money-box">'
-      +     '<div class="money-row"><span>Estimated Job Budget</span><strong>' + fmtMoney(p.valuation) + '</strong></div>'
-      +     '<div class="money-row"><span>Property Value (County Tax)</span><strong>' + fmtMoney(p.assessed_value) + '</strong></div>'
+      +   '<div class="money-col">'
+      +     '<div class="money-row">Estimated budget<strong>' + fmtMoney(p.valuation) + '</strong></div>'
+      +     '<div class="money-row">County parcel value<strong>' + fmtMoney(p.assessed_value) + '</strong></div>'
+      +     lotRow
       +   '</div>'
       + '</div>'
       + '<div class="job-actions">' + actions.join("") + '</div>'
       + dncNote
       + '<details class="more-details">'
       +   '<summary>Permit &amp; property details</summary>'
-      +   '<div class="detail-grid">' + details.map(([k,v]) => '<div class="detail-item"><span>' + k + '</span><strong>' + v + '</strong></div>').join("") + '</div>'
+      +   '<dl class="detail-grid">' + details.map(([k, v]) => '<div class="detail-item"><dt>' + k + '</dt><dd class="tabular">' + v + '</dd></div>').join("") + '</dl>'
       + '</details>'
       + '</article>';
   }}).join("");
@@ -1802,6 +2142,7 @@ function render(rows) {{
       const priv = getPriv(rows[Number(btn.dataset.idx)]);
       if (priv && navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(priv.outreach_script || "");
       btn.textContent = "Copied Intro Script";
+      announce("Intro script copied to clipboard.");
       setTimeout(() => {{ btn.innerHTML = COPY_ICON + " Copy Intro Script"; }}, 1800);
     }});
   }});
@@ -1846,20 +2187,20 @@ function renderPostcardPreview() {{
   const mailTo = priv.mailing_address || (priv.address + ", " + p.city + ", WA " + p.zip).trim();
   document.getElementById("pc-preview-mount").innerHTML =
     '<div class="pc-card-preview" style="background:#102A23;color:#FFFDF9;padding:22px;">'
-    + '<div style="color:#F4C4A8;font-size:12px;font-weight:700;">Local ' + esc(p.city || "Puget Sound") + ' builder</div>'
-    + '<div style="font-family:var(--serif);font-size:1.3rem;font-weight:700;margin:8px 0 10px;">Planning work at ' + esc(site) + '?</div>'
-    + '<p style="margin:0 0 14px;font-size:0.88rem;color:rgba(255,253,249,0.86);">We saw the permit filing for your property. We are a licensed crew working nearby and can give you a clear second quote or take on a phase you have not booked yet.</p>'
-    + '<div style="background:#C84B1F;display:inline-block;padding:7px 12px;border-radius:6px;font-size:0.84rem;font-weight:700;">' + esc(co) + ' | ' + esc(contact) + '</div>'
+    + '<div style="color:#F4C4A8;font-size:14px;font-weight:700;">Local ' + esc(p.city || "Puget Sound") + ' builder</div>'
+    + '<div style="font-family:var(--serif);font-size:1.25rem;font-weight:700;margin:8px 0 10px;">Planning work at ' + esc(site) + '?</div>'
+    + '<p style="margin:0 0 14px;font-size:0.875rem;color:rgba(255,253,249,0.88);">We saw the permit filing for your property. We are a licensed crew working nearby and can give you a clear second quote or take on a phase you have not booked yet.</p>'
+    + '<div style="background:#B8421A;color:#FFFDF9;display:inline-block;padding:7px 12px;border-radius:6px;font-size:0.875rem;font-weight:700;">' + esc(co) + ' | ' + esc(contact) + '</div>'
     + '</div>'
     + '<div class="pc-card-preview" style="padding:20px;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;">'
-    +   '<div style="flex:1 1 240px;font-size:0.85rem;border-right:1px solid var(--rule);padding-right:14px;">'
+    +   '<div style="flex:1 1 240px;font-size:0.875rem;border-right:1px solid var(--outline);padding-right:14px;">'
     +     '<p style="margin:0 0 8px;"><strong>Hi ' + esc(owner) + ',</strong></p>'
     +     '<p style="margin:0 0 10px;">Saw the permit filing at <strong>' + esc(site) + '</strong>. Reach out anytime if you want a comparison quote.</p>'
-    +     '<p style="margin:0;color:var(--ink-soft);"><strong>' + esc(co) + '</strong><br>' + esc(contact) + '</p>'
+    +     '<p style="margin:0;color:var(--on-surface-muted);"><strong>' + esc(co) + '</strong><br>' + esc(contact) + '</p>'
     +   '</div>'
     +   '<div style="flex:0 0 210px;display:flex;flex-direction:column;justify-content:space-between;">'
-    +     '<div style="align-self:flex-end;border:1px dashed var(--rule-strong);padding:6px 9px;font-size:10px;color:var(--ink-soft);">FIRST-CLASS<br>POSTAGE</div>'
-    +     '<div style="font-size:0.84rem;line-height:1.45;margin-top:24px;"><strong>' + esc(owner) + '</strong><br>' + esc(mailTo) + '</div>'
+    +     '<div style="align-self:flex-end;border:1px dashed var(--outline-strong);padding:6px 9px;font-size:12px;color:var(--on-surface-muted);">FIRST-CLASS<br>POSTAGE</div>'
+    +     '<div style="font-size:0.875rem;line-height:1.45;margin-top:24px;"><strong>' + esc(owner) + '</strong><br>' + esc(mailTo) + '</div>'
     +   '</div>'
     + '</div>';
 }}
@@ -1911,7 +2252,7 @@ function applyFilters() {{
     if (state.savedOnly && !isSavedOrWatched(p)) return false;
     if (q) {{
       const priv = getPriv(p);
-      const hayParts = [p.city, p.zip, p.masked_address, p.masked_title, p.masked_summary, p.nice_tags, p.status];
+      const hayParts = [p.city, p.zip, p.masked_street, p.masked_title, p.masked_summary, p.nice_tags, p.status];
       if (priv) hayParts.push(priv.address, priv.title, priv.owner_name, priv.contractor, priv.summary);
       if (!hayParts.join(" ").toLowerCase().includes(q)) return false;
     }}
@@ -1940,6 +2281,7 @@ document.getElementById("hero-switch-btn").addEventListener("click", () => {{
   try {{ localStorage.removeItem("bf_member_email"); }} catch (_e) {{}}
   syncUnlockUI();
   applyFilters();
+  announce("Permit records locked.");
 }});
 document.getElementById("hero-dl-btn").addEventListener("click", exportFilteredCsv);
 document.getElementById("dl-filtered").addEventListener("click", exportFilteredCsv);
@@ -1951,40 +2293,32 @@ document.getElementById("pc-close").addEventListener("click", () => document.get
 document.getElementById("pc-cancel").addEventListener("click", () => document.getElementById("postcard-modal").close());
 document.getElementById("pc-print").addEventListener("click", () => window.print());
 
-document.querySelectorAll("[data-city]").forEach(btn => {{
-  btn.addEventListener("click", () => {{
-    document.querySelectorAll("[data-city]").forEach(b => b.classList.remove("active"));
-    btn.classList.add("active");
-    state.city = btn.dataset.city;
-    applyFilters();
+document.querySelectorAll("input[name='area-filter']").forEach(radio => {{
+  radio.addEventListener("change", () => {{
+    if (radio.checked) {{
+      state.city = radio.value;
+      applyFilters();
+    }}
   }});
 }});
-document.querySelectorAll("[data-trade]").forEach(btn => {{
-  btn.addEventListener("click", () => {{
-    document.querySelectorAll("[data-trade]").forEach(b => b.classList.remove("active"));
-    btn.classList.add("active");
-    state.trade = btn.dataset.trade;
-    applyFilters();
-  }});
-}});
-document.getElementById("btn-ob").addEventListener("click", e => {{
-  state.ob = !state.ob;
-  e.currentTarget.classList.toggle("active", state.ob);
+document.getElementById("chk-ob").addEventListener("change", e => {{
+  state.ob = e.currentTarget.checked;
   applyFilters();
 }});
-document.getElementById("btn-gc").addEventListener("click", e => {{
-  state.gc = !state.gc;
-  e.currentTarget.classList.toggle("active", state.gc);
+document.getElementById("chk-gc").addEventListener("change", e => {{
+  state.gc = e.currentTarget.checked;
   applyFilters();
 }});
-document.getElementById("btn-greenlit").addEventListener("click", e => {{
-  state.greenlit = !state.greenlit;
-  e.currentTarget.classList.toggle("active", state.greenlit);
+document.getElementById("chk-greenlit").addEventListener("change", e => {{
+  state.greenlit = e.currentTarget.checked;
   applyFilters();
 }});
-document.getElementById("btn-saved").addEventListener("click", e => {{
-  state.savedOnly = !state.savedOnly;
-  e.currentTarget.classList.toggle("active", state.savedOnly);
+document.getElementById("chk-saved").addEventListener("change", e => {{
+  state.savedOnly = e.currentTarget.checked;
+  applyFilters();
+}});
+document.getElementById("f-trade").addEventListener("change", e => {{
+  state.trade = e.target.value;
   applyFilters();
 }});
 document.getElementById("f-search").addEventListener("input", e => {{
@@ -1997,15 +2331,17 @@ document.getElementById("f-sort").addEventListener("change", e => {{
 }});
 document.getElementById("f-reset").addEventListener("click", () => {{
   state.city = ""; state.trade = ""; state.ob = false; state.gc = false; state.greenlit = false; state.savedOnly = false; state.sort = "bidscore"; state.q = "";
-  document.querySelectorAll("[data-city]").forEach(b => b.classList.toggle("active", b.dataset.city === ""));
-  document.querySelectorAll("[data-trade]").forEach(b => b.classList.toggle("active", b.dataset.trade === ""));
-  document.getElementById("btn-ob").classList.remove("active");
-  document.getElementById("btn-gc").classList.remove("active");
-  document.getElementById("btn-greenlit").classList.remove("active");
-  document.getElementById("btn-saved").classList.remove("active");
+  const allArea = document.querySelector("input[name='area-filter'][value='']");
+  if (allArea) allArea.checked = true;
+  document.getElementById("chk-ob").checked = false;
+  document.getElementById("chk-gc").checked = false;
+  document.getElementById("chk-greenlit").checked = false;
+  document.getElementById("chk-saved").checked = false;
+  document.getElementById("f-trade").value = "";
   document.getElementById("f-search").value = "";
   document.getElementById("f-sort").value = "bidscore";
   applyFilters();
+  announce("Filters reset.");
 }});
 
 syncUnlockUI();
@@ -2067,35 +2403,38 @@ def _render_subpage(
 </head>
 <body>
 {_header_html(is_index=False)}
-<section class="hero-band" style="padding:32px 0 36px;">
+<main id="main-content" tabindex="-1">
   <div class="wrap">
-    <div class="live-pill"><span class="live-dot" aria-hidden="true"></span><a href="index.html" style="color:#D1F0E0;text-decoration:none;">All Puget Sound permits</a></div>
-    <h1 style="font-size:clamp(1.7rem,3.4vw,2.4rem);">{html.escape(heading)}</h1>
-    <p class="hero-sub" style="margin-bottom:18px;">{html.escape(intro)} {len(permits)} active filings totaling ${total_val:,.0f} in listed project value.</p>
-    <div style="display:flex;gap:10px;flex-wrap:wrap;">
-      <a class="btn" href="index.html#unlock">{LOCK_SVG} Unlock full addresses &amp; phones</a>
-      <a class="btn ghost-light" href="index.html#jobs">Open live filter</a>
+    <div class="masthead">
+      <h1>{html.escape(heading)}</h1>
+      <p class="masthead-sub tabular">{html.escape(intro)} {len(permits)} active filings totaling ${total_val:,.0f} in listed project value.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <a class="btn sm" href="index.html#unlock">{LOCK_SVG} Unlock full addresses &amp; phones</a>
+        <a class="btn secondary sm" href="index.html#jobs">Open live filter</a>
+      </div>
     </div>
-  </div>
-</section>
-<main>
-  <div class="wrap">
+    <h2 class="visually-hidden">Active permits</h2>
     <div class="jobs-grid">
       {"".join(cards) if cards else '<div class="job-card">No active permits matched this area right now.</div>'}
     </div>
-    <h2 class="section-title" style="margin-top:40px;">Other Puget Sound areas &amp; trades</h2>
-    <div class="browse-links">{related}</div>
+    <section aria-labelledby="other-areas-heading" style="margin-top:40px;">
+      <h2 class="section-title" id="other-areas-heading">Other Puget Sound areas &amp; trades</h2>
+      <div class="browse-links">{related}</div>
+    </section>
   </div>
 </main>
 {_footer_html(contact_email)}
+<div id="bf-announcer" class="visually-hidden" aria-live="polite"></div>
 <script>
-document.querySelectorAll(".copy-script-btn").forEach(function(btn) {{
-  btn.addEventListener("click", function() {{
+document.querySelectorAll(".copy-script-btn").forEach(function (btn) {{
+  btn.addEventListener("click", function () {{
     var txt = btn.getAttribute("data-script") || "";
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt);
     var prev = btn.innerHTML;
     btn.textContent = "Copied Intro Script";
-    setTimeout(function() {{ btn.innerHTML = prev; }}, 1800);
+    var ann = document.getElementById("bf-announcer");
+    if (ann) ann.textContent = "Intro script copied to clipboard.";
+    setTimeout(function () {{ btn.innerHTML = prev; }}, 1800);
   }});
 }});
 </script>
@@ -2116,9 +2455,9 @@ def _render_legal_page(title: str, heading: str, body_html: str, contact_email: 
 </head>
 <body>
 {_header_html(is_index=False)}
-<main>
+<main id="main-content" tabindex="-1">
   <div class="wrap">
-    <h1 class="section-title" style="font-size:2rem;margin-bottom:18px;">{html.escape(heading)}</h1>
+    <h1 style="margin-bottom:18px;">{html.escape(heading)}</h1>
     <div class="legal-panel">{body_html}</div>
   </div>
 </main>
@@ -2168,7 +2507,6 @@ def build_seo_site(
     out_dir.mkdir(parents=True, exist_ok=True)
     contact = (contact_email or get_settings().admin_email or "").strip()
 
-    # Remove any legacy unshielded public CSV so visitors unlock via the newsletter gate
     legacy_csv = out_dir / "buildfilings_puget_sound.csv"
     if legacy_csv.exists():
         legacy_csv.unlink()

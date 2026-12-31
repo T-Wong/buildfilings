@@ -6,52 +6,139 @@
 <title>Tacoma ADUs &amp; Backyard Cottages Permits | BuildFilings</title>
 <meta name="description" content="Active Tacoma: ADUs &amp; Backyard Cottages matched with county property values and Washington L&amp;I contractor data.">
 <link rel="canonical" href="https://t-wong.github.io/buildfilings/tacoma-adu-permits.html">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' rx='6' fill='%23B8421A'/%3E%3Cpath d='M5.5 14.5L14 7L22.5 14.5M8.5 13V21H19.5V13' fill='none' stroke='%23FFFDF9' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=optional" rel="stylesheet">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Tacoma ADUs & Backyard Cottages Permits | BuildFilings", "description": "Active Tacoma: ADUs & Backyard Cottages matched with county property values and Washington L&I contractor data.", "url": "https://t-wong.github.io/buildfilings/tacoma-adu-permits.html"}</script>
 <style>
   :root {
-    --pine: #102A23;
-    --pine-mid: #194035;
-    --pine-soft: #225446;
-    --cedar: #C84B1F;
-    --cedar-hover: #A83B15;
-    --cedar-tint: #FDF1EC;
-    --paper: #F5F2EB;
-    --card: #FFFFFF;
-    --tint: #EFECE3;
-    --rule: #DDD7CB;
-    --rule-strong: #B9B0A0;
-    --ink: #1A1F1D;
-    --ink-soft: #4A5551;
-    --call-bg: #1B5E43;
-    --call-hover: #134732;
-    --slate-bg: #EBF1F6;
-    --slate-ink: #1F4568;
-    --serif: "Fraunces", Georgia, "Times New Roman", serif;
-    --sans: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+    /* Canonical tokens synced with DESIGN.md */
+    --surface: #F5F2EB;
+    --surface-card: #FFFFFF;
+    --surface-subtle: #EFECE3;
+    --outline: #DDD7CB;
+    --outline-strong: #8A8172;
+    --primary: #102A23;
+    --on-primary: #FFFDF9;
+    --primary-soft: #1D4B3E;
+    --secondary: #B8421A;
+    --secondary-hover: #9A3512;
+    --secondary-container: #FDF1EC;
+    --on-secondary: #FFFDF9;
+    --on-secondary-container: #9A3512;
+    --on-surface: #1A1F1D;
+    --on-surface-muted: #47524E;
+    --call: #16573D;
+    --call-hover: #10412D;
+    --call-container: #E3F3EC;
+    --on-call-container: #124832;
+    --info-container: #EBF1F6;
+    --on-info-container: #1D4263;
+    --warning-container: #FEF3C7;
+    --on-warning-container: #7C360A;
+    --danger-container: #FEE2E2;
+    --on-danger-container: #991B1B;
+
+    /* Strict 2-font system + 3-size body scale */
+    --serif: "Fraunces", "Fraunces Fallback", Georgia, "Times New Roman", serif;
+    --sans: "Plus Jakarta Sans", "Jakarta Fallback", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --text-heading: 1.25rem;
+    --text-body: 1rem;
+    --text-meta: 0.875rem;
+    --radius-sm: 6px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --dur-state: 150ms;
+    --target-min: 44px;
   }
+
+  @font-face {
+    font-family: "Fraunces Fallback";
+    src: local("Georgia"), local("Times New Roman");
+    size-adjust: 105%;
+    ascent-override: 96%;
+    descent-override: 24%;
+    line-gap-override: 0%;
+  }
+  @font-face {
+    font-family: "Jakarta Fallback";
+    src: local("Segoe UI"), local("Arial");
+    size-adjust: 102%;
+    ascent-override: 97%;
+    descent-override: 25%;
+    line-gap-override: 0%;
+  }
+
+  @media (max-width: 760px), (pointer: coarse) {
+    :root { --target-min: 48px; }
+    .site-header { position: static; }
+    .job-title a, .detail-item a { display: inline-flex; align-items: center; min-height: 48px; min-width: 48px; }
+  }
+
   *, *::before, *::after { box-sizing: border-box; }
-  html { scroll-behavior: smooth; font-size: 16px; }
+  html {
+    font-size: 16px;
+    scroll-padding-top: 80px;
+  }
   body {
     margin: 0;
     font-family: var(--sans);
-    color: var(--ink);
-    background: var(--paper);
+    font-size: var(--text-body);
+    color: var(--on-surface);
+    background: var(--surface);
     line-height: 1.55;
+    overflow-wrap: break-word;
     -webkit-font-smoothing: antialiased;
   }
-  a { color: var(--pine-soft); text-underline-offset: 3px; }
-  a:hover { color: var(--cedar); }
-  :focus-visible { outline: 2px solid var(--cedar); outline-offset: 2px; border-radius: 4px; }
-  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 22px; }
+  a {
+    color: var(--primary-soft);
+    text-underline-offset: 3px;
+    transition: color var(--dur-state) var(--ease-out);
+  }
+  a:hover { color: var(--secondary-hover); }
+  :where(a, code) { overflow-wrap: anywhere; }
+  :focus-visible {
+    outline: 3px solid var(--secondary);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
 
-  /* Header */
+  .visually-hidden:where(:not(:focus-within, :active)) {
+    position: absolute !important;
+    clip-path: inset(50%) !important;
+    overflow: hidden !important;
+    width: 1px !important;
+    height: 1px !important;
+    margin: -1px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    white-space: nowrap !important;
+  }
+  .skip-link:focus-visible {
+    position: fixed;
+    top: 10px;
+    left: 12px;
+    z-index: 100;
+    background: var(--secondary);
+    color: var(--on-secondary);
+    padding: 10px 16px;
+    border-radius: var(--radius-md);
+    font-weight: 600;
+    text-decoration: none;
+    min-height: var(--target-min);
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+  .tabular { font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; }
+
+  /* Sticky Single-Line Architectural Header */
   .site-header {
-    background: var(--pine);
-    border-bottom: 1px solid rgba(255,255,255,0.1);
+    background: var(--primary);
+    border-bottom: 3px solid var(--secondary);
     position: sticky;
     top: 0;
     z-index: 30;
@@ -69,161 +156,185 @@
     align-items: center;
     gap: 10px;
     text-decoration: none;
-    color: #FFFDF9;
+    color: var(--on-primary);
     font-family: var(--serif);
     font-size: 1.25rem;
     font-weight: 700;
     letter-spacing: -0.02em;
     margin-right: auto;
+    min-height: var(--target-min);
   }
-  .brand:hover { color: #FFFDF9; }
+  .brand:hover { color: var(--on-primary); }
   .nav-links { display: flex; gap: 4px; align-items: center; flex-wrap: wrap; }
   .nav-links a, .nav-links button.nav-btn {
-    color: rgba(255,253,249,0.84);
+    color: rgba(255, 253, 249, 0.88);
     text-decoration: none;
     font-family: var(--sans);
-    font-size: 0.9rem;
+    font-size: var(--text-meta);
     font-weight: 500;
     padding: 9px 13px;
-    border-radius: 7px;
-    min-height: 44px;
+    border-radius: var(--radius-md);
+    min-height: var(--target-min);
+    min-width: var(--target-min);
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 6px;
     border: 0;
     background: transparent;
     cursor: pointer;
-    transition: background 140ms ease, color 140ms ease;
+    white-space: nowrap;
+    transition: background-color var(--dur-state) var(--ease-out), color var(--dur-state) var(--ease-out);
   }
-  .nav-links a:hover, .nav-links button.nav-btn:hover { background: rgba(255,255,255,0.1); color: #FFFDF9; }
-  .nav-links .nav-cta {
-    background: var(--cedar) !important;
-    color: #FFFDF9 !important;
-    font-weight: 600 !important;
+  .nav-links a:hover, .nav-links button.nav-btn:hover {
+    background: rgba(255, 255, 255, 0.12);
+    color: var(--on-primary);
+  }
+  .nav-links button.nav-btn.nav-cta,
+  .nav-links a.nav-cta {
+    background: var(--secondary);
+    color: var(--on-secondary);
+    font-weight: 600;
     margin-left: 4px;
   }
-  .nav-links .nav-cta:hover { background: var(--cedar-hover) !important; }
-  .nav-links .nav-cta.is-unlocked { background: var(--call-bg) !important; }
+  .nav-links button.nav-btn.nav-cta:hover,
+  .nav-links a.nav-cta:hover { background: var(--secondary-hover); color: var(--on-secondary); }
+  .nav-links button.nav-btn.nav-cta.is-unlocked,
+  .nav-links a.nav-cta.is-unlocked { background: var(--call); color: var(--on-primary); }
+  .nav-links button.nav-btn.nav-cta.is-unlocked:hover,
+  .nav-links a.nav-cta.is-unlocked:hover { background: var(--call-hover); }
 
-  /* Full-bleed PNW Evergreen Hero */
-  .hero-band {
-    background-color: var(--pine);
-    background-image:
-      linear-gradient(rgba(255,255,255,0.032) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255,255,255,0.032) 1px, transparent 1px);
-    background-size: 36px 36px;
-    color: #FFFDF9;
-    padding: 40px 0 44px;
-    border-bottom: 4px solid var(--cedar);
-  }
-  .hero-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.95fr);
-    gap: 34px;
-    align-items: center;
-  }
-  @media (max-width: 860px) { .hero-grid { grid-template-columns: 1fr; gap: 24px; } }
-  .live-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 0.84rem;
-    font-weight: 600;
-    color: #D1F0E0;
-    background: rgba(27, 94, 67, 0.45);
-    border: 1px solid rgba(159, 211, 188, 0.3);
-    padding: 5px 12px;
-    border-radius: 999px;
-    margin-bottom: 14px;
-  }
-  .live-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: #4ADE80;
-    box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.22);
-  }
-  .hero-band h1 {
+  /* Directory-Index Utility Masthead (opens directly into live permits) */
+  main { padding: 24px 0 64px; }
+  h1 {
     font-family: var(--serif);
-    font-size: clamp(1.95rem, 3.8vw, 2.85rem);
+    font-size: clamp(1.65rem, 2.8vw, 2.2rem);
     font-weight: 700;
-    line-height: 1.1;
+    line-height: 1.14;
     letter-spacing: -0.025em;
-    margin: 0 0 14px;
-    color: #FFFDF9;
-  }
-  .hero-sub {
-    font-size: 1.03rem;
-    line-height: 1.6;
-    color: rgba(255,253,249,0.84);
-    margin: 0 0 22px;
-    max-width: 54ch;
-  }
-  .hero-proof {
-    display: flex;
-    gap: 18px 22px;
-    flex-wrap: wrap;
-    font-size: 0.88rem;
-    color: rgba(255,253,249,0.78);
-  }
-  .hero-proof strong { color: #FFFDF9; font-family: var(--mono); }
-
-  /* Hero Unlock Card */
-  .unlock-card {
-    background: #FFFDF9;
-    color: var(--ink);
-    border-radius: 12px;
-    padding: 22px 24px;
-    box-shadow: 0 20px 44px rgba(0,0,0,0.28);
-    border: 1px solid rgba(255,255,255,0.2);
-  }
-  .unlock-card h2 {
-    font-family: var(--serif);
-    font-size: 1.28rem;
-    line-height: 1.22;
     margin: 0 0 8px;
-    color: var(--ink);
+    color: var(--on-surface);
+    text-wrap: balance;
   }
-  .unlock-card p {
-    font-size: 0.9rem;
-    color: var(--ink-soft);
-    margin: 0 0 14px;
+  h2.section-title {
+    font-family: var(--serif);
+    font-size: var(--text-heading);
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    line-height: 1.25;
+    margin: 0 0 6px;
+    color: var(--on-surface);
+    text-wrap: balance;
   }
-  .field-group { margin-bottom: 11px; }
+  h3 {
+    font-family: var(--serif);
+    font-size: var(--text-heading);
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    line-height: 1.25;
+    margin: 0 0 6px;
+    color: var(--on-surface);
+    text-wrap: balance;
+  }
+  p, li { text-wrap: pretty; }
+
+  .masthead {
+    padding-bottom: 18px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid var(--outline);
+  }
+  .masthead-sub {
+    font-size: var(--text-body);
+    color: var(--on-surface-muted);
+    margin: 0 0 16px;
+    max-width: 65ch;
+  }
+
+  /* Compact Inline ExploreDrop-Style Unlock Strip */
+  .unlock-strip {
+    background: var(--surface-card);
+    border: 1px solid var(--outline);
+    border-left: 5px solid var(--secondary);
+    border-radius: var(--radius-lg);
+    padding: 16px 20px;
+  }
+  .unlock-strip.is-open {
+    border-left-color: var(--call);
+    background: var(--call-container);
+  }
+  .unlock-strip-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .unlock-strip-head h2 {
+    font-family: var(--serif);
+    font-size: var(--text-heading);
+    line-height: 1.25;
+    margin: 0;
+    color: var(--on-surface);
+  }
+  .unlock-strip-copy {
+    font-size: var(--text-meta);
+    color: var(--on-surface-muted);
+    margin: 4px 0 0;
+    max-width: 65ch;
+  }
+  .unlock-inline-form {
+    display: grid;
+    grid-template-columns: minmax(220px, 1.3fr) minmax(180px, 0.9fr) auto;
+    gap: 10px 12px;
+    align-items: start;
+  }
+  @media (max-width: 780px) {
+    .unlock-inline-form { grid-template-columns: 1fr; }
+  }
   .field-group label {
     display: block;
-    font-size: 0.81rem;
+    font-size: var(--text-meta);
     font-weight: 600;
-    color: var(--ink);
+    color: var(--on-surface);
     margin-bottom: 4px;
   }
   .text-input, .select-input {
     width: 100%;
-    min-height: 44px;
+    min-height: var(--target-min);
     padding: 9px 12px;
-    border: 1px solid var(--rule-strong);
-    border-radius: 8px;
+    border: 1px solid var(--outline-strong);
+    border-radius: var(--radius-md);
     font-family: var(--sans);
-    font-size: 0.93rem;
-    background: #FFFFFF;
-    color: var(--ink);
+    font-size: var(--text-body);
+    background: var(--surface-card);
+    color: var(--on-surface);
+    transition: border-color var(--dur-state) var(--ease-out), background-color var(--dur-state) var(--ease-out);
   }
+  :is(.text-input, .select-input, .search-input):is(:user-invalid, .user-invalid-fallback) {
+    border-color: var(--on-danger-container);
+    background-color: var(--danger-container);
+  }
+  :is(.text-input, .select-input):is(:user-invalid, .user-invalid-fallback) + .field-error {
+    display: block;
+  }
+  .text-input:user-valid { border-color: var(--call); }
+  .field-error {
+    display: none;
+    margin-top: 6px;
+    padding: 6px 10px;
+    border-radius: var(--radius-sm);
+    background: var(--danger-container);
+    color: var(--on-danger-container);
+    font-size: var(--text-meta);
+    font-weight: 500;
+  }
+  .unlock-submit-col { padding-top: 25px; }
+  @media (max-width: 780px) { .unlock-submit-col { padding-top: 2px; } }
   .unlock-fine {
-    font-size: 0.8rem;
-    color: var(--ink-soft);
+    font-size: var(--text-meta);
+    color: var(--on-surface-muted);
     margin: 10px 0 0;
-  }
-  .unlocked-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 4px 10px;
-    border-radius: 6px;
-    background: #E3F3EC;
-    color: var(--call-bg);
-    font-size: 0.8rem;
-    font-weight: 700;
-    margin-bottom: 10px;
   }
 
   /* Buttons */
@@ -232,267 +343,326 @@
     align-items: center;
     justify-content: center;
     gap: 7px;
-    min-height: 46px;
-    padding: 10px 18px;
-    border-radius: 8px;
+    min-height: var(--target-min);
+    min-width: var(--target-min);
+    padding: 10px 16px;
+    border-radius: var(--radius-md);
     border: 1px solid transparent;
-    background: var(--cedar);
-    color: #FFFDF9;
+    background: var(--secondary);
+    color: var(--on-secondary);
     font-family: var(--sans);
-    font-size: 0.93rem;
+    font-size: var(--text-body);
     font-weight: 600;
     text-decoration: none;
     cursor: pointer;
-    transition: background 140ms ease, transform 120ms ease;
+    transition: background-color var(--dur-state) var(--ease-out), border-color var(--dur-state) var(--ease-out), color var(--dur-state) var(--ease-out), transform 120ms var(--ease-out);
   }
-  .btn:hover { background: var(--cedar-hover); color: #FFFDF9; }
+  .btn:hover { background: var(--secondary-hover); color: var(--on-secondary); }
   .btn:active { transform: translateY(1px); }
   .btn.ghost-light {
-    background: rgba(255,255,255,0.1);
-    color: #FFFDF9;
-    border-color: rgba(255,255,255,0.28);
+    background: rgba(255, 255, 255, 0.12);
+    color: var(--on-primary);
+    border-color: rgba(255, 255, 255, 0.36);
+    font-size: var(--text-meta);
   }
-  .btn.ghost-light:hover { background: rgba(255,255,255,0.18); color: #FFFDF9; }
+  .btn.ghost-light:hover { background: rgba(255, 255, 255, 0.22); color: var(--on-primary); }
   .btn.secondary {
-    background: var(--card);
-    color: var(--ink);
-    border-color: var(--rule-strong);
+    background: var(--surface-card);
+    color: var(--on-surface);
+    border-color: var(--outline-strong);
+    font-size: var(--text-meta);
   }
-  .btn.secondary:hover { background: var(--tint); color: var(--ink); }
+  .btn.secondary:hover { background: var(--surface-subtle); color: var(--on-surface); border-color: var(--primary); }
   .btn.call {
-    background: var(--call-bg);
-    color: #FFFDF9;
-    font-family: var(--mono);
-    font-size: 0.87rem;
+    background: var(--call);
+    color: var(--on-primary);
+    font-size: var(--text-meta);
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1;
   }
-  .btn.call:hover { background: var(--call-hover); color: #FFFDF9; }
-  .btn.sm { min-height: 40px; padding: 7px 13px; font-size: 0.85rem; }
+  .btn.call:hover { background: var(--call-hover); color: var(--on-primary); }
+  .btn.sm {
+    min-height: var(--target-min);
+    padding: 8px 13px;
+    font-size: var(--text-meta);
+  }
+  .btn.text-action {
+    background: transparent;
+    border-color: transparent;
+    color: var(--primary-soft);
+    font-size: var(--text-meta);
+    padding: 8px 10px;
+  }
+  .btn.text-action:hover {
+    background: var(--surface-subtle);
+    color: var(--on-surface);
+  }
+  .btn.text-action[aria-pressed="true"] {
+    background: var(--call-container);
+    color: var(--on-call-container);
+  }
 
-  /* Interactive Filter Dock */
-  main { padding: 30px 0 72px; }
-  .section-title {
-    font-family: var(--serif);
-    font-size: clamp(1.4rem, 2.4vw, 1.85rem);
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    margin: 0 0 6px;
+  /* Filter Workbench with Non-Button Segmented Controls */
+  .section-sub {
+    color: var(--on-surface-muted);
+    margin: 0 0 18px;
+    max-width: 65ch;
+    font-size: var(--text-body);
   }
-  .section-sub { color: var(--ink-soft); margin: 0 0 20px; max-width: 62ch; font-size: 0.95rem; }
   .filter-dock {
-    background: var(--card);
-    border: 1px solid var(--rule);
-    border-radius: 12px;
-    padding: 18px 20px;
-    margin-bottom: 18px;
-    box-shadow: 0 4px 16px rgba(16,42,35,0.04);
+    background: var(--surface-card);
+    border: 1px solid var(--outline);
+    border-radius: var(--radius-lg);
+    padding: 16px 18px;
+    margin-bottom: 16px;
+    display: grid;
+    gap: 12px;
   }
-  .filter-row {
+  .seg-fieldset {
+    border: 0;
+    margin: 0;
+    padding: 0;
     display: flex;
-    gap: 8px;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+    min-inline-size: 0;
+  }
+  .seg-legend {
+    font-size: var(--text-meta);
+    font-weight: 700;
+    color: var(--on-surface-muted);
+    padding: 0;
+    float: left;
+    min-width: 56px;
+  }
+  .seg-track {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    background: var(--surface-subtle);
+    border: 1px solid var(--outline);
+    border-radius: var(--radius-md);
+    padding: 4px;
+    max-width: 100%;
+  }
+  .seg-option {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--target-min);
+    min-width: var(--target-min);
+    padding: 6px 12px;
+    border-radius: var(--radius-sm);
+    font-size: var(--text-meta);
+    font-weight: 600;
+    color: var(--on-surface);
+    cursor: pointer;
+    user-select: none;
+    transition: background-color var(--dur-state) var(--ease-out), color var(--dur-state) var(--ease-out);
+  }
+  .seg-option:hover { background: var(--surface-card); }
+  .seg-option:has(input:checked) {
+    background: var(--primary);
+    color: var(--on-primary);
+  }
+  .seg-option.seg-ob:has(input:checked) {
+    background: var(--secondary);
+    color: var(--on-secondary);
+  }
+  .seg-option.seg-gc:has(input:checked) {
+    background: var(--call);
+    color: var(--on-primary);
+  }
+  .seg-option.seg-watch:has(input:checked) {
+    background: var(--on-info-container);
+    color: var(--on-primary);
+  }
+  .seg-option:has(input:focus-visible) {
+    outline: 3px solid var(--secondary);
+    outline-offset: 2px;
+  }
+
+  .utility-row {
+    display: flex;
+    gap: 10px;
     flex-wrap: wrap;
     align-items: center;
-    margin-bottom: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--outline);
   }
-  .filter-row:last-child { margin-bottom: 0; }
-  .filter-label {
-    font-size: 0.82rem;
-    font-weight: 700;
-    color: var(--ink-soft);
-    min-width: 54px;
-  }
-  .pill-btn {
-    min-height: 38px;
-    padding: 6px 13px;
-    border-radius: 999px;
-    border: 1px solid var(--rule-strong);
-    background: var(--paper);
-    color: var(--ink);
-    font-family: var(--sans);
-    font-size: 0.85rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 130ms ease;
-  }
-  .pill-btn:hover { border-color: var(--pine); background: var(--tint); }
-  .pill-btn.active {
-    background: var(--pine);
-    border-color: var(--pine);
-    color: #FFFDF9;
-  }
-  .pill-btn.special-ob.active { background: var(--cedar); border-color: var(--cedar); color: #FFFDF9; }
-  .pill-btn.special-gc.active { background: var(--call-bg); border-color: var(--call-bg); color: #FFFDF9; }
-  .pill-btn.special-watch.active { background: var(--slate-ink); border-color: var(--slate-ink); color: #FFFDF9; }
   .search-input {
-    min-height: 42px;
-    padding: 8px 13px;
-    border: 1px solid var(--rule-strong);
-    border-radius: 8px;
+    min-height: var(--target-min);
+    padding: 8px 12px;
+    border: 1px solid var(--outline-strong);
+    border-radius: var(--radius-md);
     font-family: var(--sans);
-    font-size: 0.91rem;
-    background: #FFFDF9;
-    color: var(--ink);
+    font-size: var(--text-body);
+    background: var(--surface-card);
+    color: var(--on-surface);
     flex: 1 1 220px;
-    max-width: 340px;
+    max-width: 320px;
   }
   .sort-select {
-    min-height: 42px;
-    padding: 8px 11px;
-    border: 1px solid var(--rule-strong);
-    border-radius: 8px;
+    min-height: var(--target-min);
+    padding: 8px 12px;
+    border: 1px solid var(--outline-strong);
+    border-radius: var(--radius-md);
     font-family: var(--sans);
-    font-size: 0.87rem;
+    font-size: var(--text-meta);
     font-weight: 600;
-    background: #FFFDF9;
-    color: var(--ink);
+    background: var(--surface-card);
+    color: var(--on-surface);
+    max-width: 100%;
   }
+  @media (max-width: 640px) {
+    .search-input, .sort-select { max-width: none; width: 100%; flex: 1 1 100%; }
+  }
+
   .results-bar {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 12px;
+    gap: 8px 16px;
     flex-wrap: wrap;
     margin: 0 0 14px;
+    font-size: var(--text-meta);
+    color: var(--on-surface-muted);
   }
-  .results-count { font-size: 0.93rem; font-weight: 600; color: var(--ink-soft); }
+  .results-count { font-weight: 700; color: var(--on-surface); }
 
-  /* Job Sheet Cards */
+  /* Permit Job Sheet Cards (container-driven + content-visibility: auto) */
   .jobs-grid {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 15px;
+    gap: 16px;
+    container: jobs / inline-size;
   }
   .job-card {
-    background: var(--card);
-    border: 1px solid var(--rule);
-    border-radius: 12px;
+    background: var(--surface-card);
+    border: 1px solid var(--outline);
+    border-left: 5px solid var(--primary);
+    border-radius: var(--radius-lg);
     padding: 20px 22px;
   }
-  .job-card.type-ob { border-left: 5px solid var(--cedar); }
-  .job-card.type-gc { border-left: 5px solid var(--call-bg); }
-  .job-card.type-plan { border-left: 5px solid var(--slate-ink); }
-  .job-card.is-shielded { background: #FDFCFA; }
+  .job-card:nth-child(n+4) {
+    content-visibility: auto;
+    contain-intrinsic-size: auto none auto 300px;
+  }
+  .job-card.type-ob { border-left-color: var(--secondary); }
+  .job-card.type-gc { border-left-color: var(--call); }
+  .job-card.type-plan { border-left-color: var(--on-info-container); }
+
   .job-top {
     display: flex;
     justify-content: space-between;
-    align-items: flex-start;
-    gap: 14px;
+    align-items: center;
+    gap: 8px 14px;
     flex-wrap: wrap;
     margin-bottom: 10px;
+    font-size: var(--text-meta);
+    color: var(--on-surface-muted);
   }
-  .job-badges { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
-  .tag-pill {
+  .job-meta-line {
+    display: flex;
+    gap: 8px 10px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .meta-sep { color: var(--outline-strong); }
+  .meta-loc { font-weight: 700; color: var(--on-surface); }
+  .signal-ob { color: var(--on-secondary-container); font-weight: 700; }
+  .signal-gc { color: var(--on-call-container); font-weight: 700; }
+  .signal-inv { color: var(--on-info-container); font-weight: 700; }
+  .signal-stage { color: var(--on-warning-container); font-weight: 700; }
+  .signal-sample { color: var(--primary-soft); font-weight: 700; }
+
+  .score-badge {
     display: inline-flex;
     align-items: center;
-    gap: 5px;
-    padding: 4px 10px;
-    border-radius: 6px;
-    font-size: 0.79rem;
+    padding: 3px 9px;
+    border-radius: var(--radius-sm);
+    font-size: var(--text-meta);
     font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1;
+    white-space: nowrap;
   }
-  .tag-ob { background: var(--cedar-tint); color: var(--cedar); }
-  .tag-gc { background: #E3F3EC; color: var(--call-bg); }
-  .tag-inv { background: var(--slate-bg); color: var(--slate-ink); }
-  .tag-city { background: var(--tint); color: var(--ink); font-family: var(--mono); font-size: 0.78rem; }
-  .tag-watch { background: #E3F3EC; color: var(--call-bg); border: 1px solid #9FD3BC; }
-  .tag-flip { background: #FEF3C7; color: #92400E; }
-  .tag-sample { background: #E8F1EE; color: var(--pine); border: 1px solid #BDD6CC; }
-  .tag-score { font-family: var(--mono); font-size: 0.78rem; font-weight: 700; }
-  .tag-score.tier-top { background: var(--pine); color: #FFFDF9; }
-  .tag-score.tier-strong { background: #E3F3EC; color: var(--call-bg); }
-  .tag-score.tier-std { background: var(--tint); color: var(--ink-soft); }
-  .score-factors {
-    display: flex;
-    gap: 6px;
-    flex-wrap: wrap;
-    margin: 0 0 8px;
-  }
-  .factor-chip {
-    font-size: 0.76rem;
-    font-weight: 600;
-    color: var(--pine-soft);
-    background: #F1F6F3;
-    border: 1px solid #D3E3DA;
-    padding: 2px 8px;
-    border-radius: 999px;
-  }
-  .bidscore-band {
-    margin-top: 40px;
-    background: var(--card);
-    border: 1px solid var(--rule);
-    border-radius: 12px;
-    padding: 24px 26px;
-  }
-  .bidscore-grid {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 14px;
-    margin-top: 16px;
-  }
-  @media (max-width: 860px) { .bidscore-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 520px) { .bidscore-grid { grid-template-columns: 1fr; } }
-  .bs-pillar {
-    background: var(--paper);
-    border: 1px solid var(--rule);
-    border-radius: 9px;
-    padding: 14px 15px;
-  }
-  .bs-pts {
-    font-family: var(--mono);
-    font-size: 0.78rem;
-    font-weight: 700;
-    color: var(--cedar);
-    margin-bottom: 5px;
-  }
-  .bs-pillar h3 { margin: 0 0 5px; font-size: 0.96rem; }
-  .bs-pillar p { margin: 0; font-size: 0.85rem; color: var(--ink-soft); line-height: 1.48; }
-  .job-stage { font-size: 0.81rem; color: var(--ink-soft); font-weight: 600; }
+  .score-badge.tier-top { background: var(--primary); color: var(--on-primary); }
+  .score-badge.tier-strong { background: var(--call-container); color: var(--on-call-container); }
+  .score-badge.tier-std { background: var(--surface-subtle); color: var(--on-surface-muted); }
 
   .job-body {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(210px, 245px);
-    gap: 20px;
-    align-items: start;
+    grid-template-columns: 1fr;
+    gap: 14px;
   }
-  @media (max-width: 760px) { .job-body { grid-template-columns: 1fr; gap: 12px; } }
+  .money-col {
+    border-top: 1px solid var(--outline);
+    padding-top: 12px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px 18px;
+  }
+  @container jobs (inline-size > 42rem) {
+    .job-body {
+      grid-template-columns: minmax(0, 1fr) 220px;
+      gap: 22px;
+      align-items: start;
+    }
+    .money-col {
+      border-top: 0;
+      padding-top: 0;
+      border-left: 1px solid var(--outline);
+      padding-left: 20px;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+  }
 
   .job-title {
     font-family: var(--serif);
-    font-size: 1.22rem;
+    font-size: var(--text-heading);
     line-height: 1.25;
     margin: 0 0 6px;
   }
-  .job-title a { color: var(--ink); text-decoration: none; }
-  .job-title a:hover { color: var(--cedar); text-decoration: underline; }
+  .job-title a { color: var(--on-surface); text-decoration: none; }
+  .job-title a:hover { color: var(--secondary-hover); text-decoration: underline; }
+  .score-reasons {
+    font-size: var(--text-meta);
+    font-weight: 600;
+    color: var(--primary-soft);
+    margin: 0 0 8px;
+  }
   .job-why {
-    font-size: 0.93rem;
+    font-size: var(--text-body);
     font-weight: 500;
-    color: var(--ink);
-    margin: 0 0 7px;
+    color: var(--on-surface);
+    margin: 0 0 6px;
+    max-width: 65ch;
   }
   .job-desc {
-    font-size: 0.9rem;
-    color: var(--ink-soft);
+    font-size: var(--text-meta);
+    color: var(--on-surface-muted);
     margin: 0;
-    max-width: 68ch;
+    max-width: 65ch;
   }
-  .money-box {
-    background: var(--paper);
-    border: 1px solid var(--rule);
-    border-radius: 10px;
-    padding: 12px 14px;
-    display: grid;
-    gap: 10px;
+  .money-row { font-size: var(--text-meta); color: var(--on-surface-muted); }
+  .money-row strong {
+    display: block;
+    font-size: var(--text-body);
+    font-weight: 700;
+    color: var(--on-surface);
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1;
   }
-  .money-row span { display: block; font-size: 0.77rem; color: var(--ink-soft); }
-  .money-row strong { font-family: var(--mono); font-size: 1.06rem; color: var(--ink); }
 
-  /* Shielded / Blurred Contact Strip (ExploreDrop style) */
+  /* Shielded Contact Strip (hairline divider, no nested boxes, a11y-safe blur) */
   .shield-bar {
     margin-top: 14px;
-    padding: 12px 14px;
-    background: var(--paper);
-    border: 1px dashed var(--rule-strong);
-    border-radius: 9px;
+    padding-top: 14px;
+    border-top: 1px solid var(--outline);
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -501,75 +671,108 @@
   }
   .shield-items {
     display: flex;
-    gap: 10px 14px;
+    gap: 8px 18px;
     flex-wrap: wrap;
     align-items: center;
-    font-size: 0.84rem;
-    color: var(--ink-soft);
+    font-size: var(--text-meta);
+    color: var(--on-surface-muted);
   }
-  .shield-chip {
+  .shield-item {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    background: var(--card);
-    border: 1px solid var(--rule);
-    padding: 4px 10px;
-    border-radius: 6px;
-    font-size: 0.82rem;
-    color: var(--ink-soft);
   }
   .blur-mask {
     display: inline-block;
     filter: blur(4px);
     user-select: none;
     pointer-events: none;
-    color: var(--ink);
-    font-family: var(--mono);
+    color: var(--on-surface);
+    font-variant-numeric: tabular-nums;
   }
 
   .job-actions {
-    margin-top: 15px;
+    margin-top: 14px;
     padding-top: 14px;
-    border-top: 1px solid var(--rule);
+    border-top: 1px solid var(--outline);
     display: flex;
-    gap: 9px;
+    gap: 8px;
     flex-wrap: wrap;
     align-items: center;
   }
-
   .dnc-note {
     margin-top: 8px;
-    font-size: 0.78rem;
-    color: var(--ink-soft);
+    font-size: var(--text-meta);
+    color: var(--on-surface-muted);
   }
-  /* Expandable Full Details Drawer */
+
+  /* Expandable Details Drawer with Semantic <dl> */
   details.more-details {
-    margin-top: 12px;
-    font-size: 0.87rem;
+    margin-top: 10px;
+    font-size: var(--text-meta);
   }
   details.more-details summary {
     cursor: pointer;
-    color: var(--pine-soft);
+    color: var(--primary-soft);
     font-weight: 600;
-    padding: 4px 0;
+    min-height: var(--target-min);
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 4px;
     user-select: none;
   }
-  details.more-details summary:hover { color: var(--cedar); }
-  .detail-grid {
-    margin-top: 10px;
-    background: var(--paper);
-    border: 1px solid var(--rule);
-    border-radius: 8px;
-    padding: 12px 14px;
+  details.more-details summary:hover { color: var(--secondary-hover); }
+  dl.detail-grid {
+    margin: 8px 0 0;
+    padding: 14px 0 0;
+    border-top: 1px solid var(--outline);
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
-    gap: 10px 16px;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 12px 18px;
   }
-  .detail-item span { display: block; font-size: 0.75rem; color: var(--ink-soft); }
-  .detail-item strong { font-size: 0.86rem; color: var(--ink); word-break: break-word; }
+  .detail-item dt {
+    font-size: var(--text-meta);
+    color: var(--on-surface-muted);
+    margin: 0 0 2px;
+  }
+  .detail-item dd {
+    margin: 0;
+    font-size: var(--text-meta);
+    font-weight: 600;
+    color: var(--on-surface);
+    word-break: break-word;
+  }
+
+  /* BidScore Explainer Band */
+  .bidscore-band {
+    margin-top: 40px;
+    background: var(--surface-card);
+    border: 1px solid var(--outline);
+    border-radius: var(--radius-lg);
+    padding: 24px 26px;
+  }
+  .bidscore-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 18px;
+    padding-top: 18px;
+    border-top: 1px solid var(--outline);
+  }
+  @media (max-width: 860px) { .bidscore-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 520px) { .bidscore-grid { grid-template-columns: 1fr; } }
+  .bs-pts {
+    font-size: var(--text-meta);
+    font-weight: 700;
+    color: var(--on-secondary-container);
+    margin-bottom: 4px;
+    font-variant-numeric: tabular-nums;
+  }
+  .bs-pillar h3 { margin: 0 0 6px; font-size: var(--text-body); font-family: var(--sans); font-weight: 700; }
+  .bs-pillar p { margin: 0; font-size: var(--text-meta); color: var(--on-surface-muted); line-height: 1.5; }
 
   /* Access Tiers Section */
-  .compare-section { margin-top: 44px; }
+  .compare-section { margin-top: 40px; }
   .compare-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -578,69 +781,81 @@
   }
   @media (max-width: 780px) { .compare-grid { grid-template-columns: 1fr; } }
   .plan-card {
-    background: var(--card);
-    border: 1px solid var(--rule);
-    border-radius: 12px;
+    background: var(--surface-card);
+    border: 1px solid var(--outline);
+    border-radius: var(--radius-lg);
     padding: 24px 26px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
   }
   .plan-card.pro {
-    border: 2px solid var(--pine);
-    background: #FFFDF9;
+    border: 2px solid var(--primary);
   }
   .plan-price {
-    font-family: var(--mono);
-    font-size: 1.42rem;
+    font-size: var(--text-heading);
     font-weight: 700;
-    color: var(--ink);
+    color: var(--on-surface);
     margin: 6px 0 12px;
+    font-variant-numeric: tabular-nums;
   }
-  .plan-price span { font-size: 0.86rem; font-weight: 500; color: var(--ink-soft); font-family: var(--sans); }
+  .plan-price span { font-size: var(--text-meta); font-weight: 500; color: var(--on-surface-muted); }
   .plan-list {
     margin: 0 0 20px;
-    padding-left: 18px;
-    color: var(--ink);
-    font-size: 0.92rem;
-    line-height: 1.6;
+    padding-left: 20px;
+    color: var(--on-surface);
+    font-size: var(--text-body);
+    line-height: 1.55;
   }
   .plan-list li { margin-bottom: 6px; }
 
-  /* Dialog Modals (Newsletter Unlock + 4x6 Postcard) */
+  /* Native <dialog> Modals with Pure-CSS Scroll Containment */
   dialog.pc-dialog {
-    border: 1px solid var(--rule-strong);
-    border-radius: 14px;
+    border: 1px solid var(--outline-strong);
+    border-radius: var(--radius-lg);
     padding: 0;
     max-width: 680px;
     width: calc(100% - 28px);
-    background: var(--paper);
-    color: var(--ink);
-    box-shadow: 0 24px 60px rgba(16,42,35,0.35);
+    background: var(--surface);
+    color: var(--on-surface);
+    box-shadow: 0 24px 60px rgba(16, 42, 35, 0.28);
   }
   dialog.pc-dialog.narrow { max-width: 470px; }
-  dialog.pc-dialog::backdrop { background: rgba(16,42,35,0.58); }
+  dialog.pc-dialog:modal {
+    overscroll-behavior: contain;
+  }
+  dialog.pc-dialog::backdrop {
+    background: rgba(16, 42, 35, 0.58);
+    overflow: hidden;
+    overscroll-behavior: contain;
+  }
   .pc-head {
-    background: var(--pine);
-    color: #FFFDF9;
-    padding: 16px 20px;
+    background: var(--primary);
+    color: var(--on-primary);
+    padding: 14px 20px;
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 12px;
   }
+  .pc-head h2 {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: var(--text-heading);
+    color: var(--on-primary);
+  }
   .pc-body { padding: 20px 22px 24px; }
   .pc-inputs {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 10px;
+    gap: 12px;
     margin-bottom: 14px;
   }
   @media (max-width: 600px) { .pc-inputs { grid-template-columns: 1fr; } }
   .pc-card-preview {
-    background: #FFFDF9;
-    border: 1px solid var(--rule-strong);
-    border-radius: 10px;
+    background: var(--surface-card);
+    border: 1px solid var(--outline-strong);
+    border-radius: var(--radius-md);
     overflow: hidden;
     margin-bottom: 12px;
   }
@@ -653,47 +868,63 @@
 
   .browse-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
   .browse-chip {
-    background: var(--card);
-    border: 1px solid var(--rule);
-    color: var(--ink);
+    background: var(--surface-card);
+    border: 1px solid var(--outline);
+    color: var(--on-surface);
     text-decoration: none;
-    font-size: 0.85rem;
+    font-size: var(--text-meta);
     font-weight: 500;
-    padding: 8px 13px;
-    border-radius: 8px;
+    padding: 10px 14px;
+    border-radius: var(--radius-md);
+    min-height: var(--target-min);
+    display: inline-flex;
+    align-items: center;
+    transition: border-color var(--dur-state) var(--ease-out), background-color var(--dur-state) var(--ease-out), color var(--dur-state) var(--ease-out);
   }
-  .browse-chip:hover { border-color: var(--pine); color: var(--pine); background: var(--tint); }
+  .browse-chip:hover { border-color: var(--primary); color: var(--primary); background: var(--surface-subtle); }
 
   .site-footer {
-    background: var(--card);
-    border-top: 1px solid var(--rule);
-    padding: 28px 0;
-    color: var(--ink-soft);
-    font-size: 0.86rem;
+    background: var(--surface-card);
+    border-top: 1px solid var(--outline);
+    padding: 24px 0;
+    color: var(--on-surface-muted);
+    font-size: var(--text-meta);
   }
-  .footer-inner { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .footer-inner { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: center; }
+  .footer-links { display: flex; gap: 12px 18px; flex-wrap: wrap; align-items: center; }
+  .footer-links a { min-height: var(--target-min); min-width: var(--target-min); display: inline-flex; align-items: center; justify-content: center; }
+
   .legal-panel {
-    background: var(--card);
-    border: 1px solid var(--rule);
-    border-radius: 12px;
+    background: var(--surface-card);
+    border: 1px solid var(--outline);
+    border-radius: var(--radius-lg);
     padding: 26px 28px;
     max-width: 760px;
   }
-  .legal-panel p { margin: 0 0 14px; }
+  .legal-panel p { margin: 0 0 14px; font-size: var(--text-body); }
   .legal-panel p:last-child { margin-bottom: 0; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
 </style>
 </head>
 <body>
+<a class="skip-link visually-hidden" href="#main-content">Skip to permits</a>
 <header class="site-header">
   <div class="wrap">
     <div class="nav-bar">
       <a class="brand" href="index.html"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-  <rect width="28" height="28" rx="6" fill="#C84B1F"/>
+  <rect width="28" height="28" rx="6" fill="#B8421A"/>
   <path d="M5.5 14.5L14 7L22.5 14.5" stroke="#FFFDF9" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
   <path d="M8.5 13V21H19.5V13" stroke="#FFFDF9" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
   <path d="M12.5 21V16.5H15.5V21" stroke="#FFFDF9" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
 </svg><span>BuildFilings</span></a>
-      <nav class="nav-links" aria-label="Main navigation">
+      <nav class="nav-links" aria-label="Primary">
         <a href="index.html#jobs">Live permits</a>
         <a href="index.html#bidscore">BidScore</a>
         <a href="index.html#plans">Access</a>
@@ -703,76 +934,74 @@
     </div>
   </div>
 </header>
-<section class="hero-band" style="padding:32px 0 36px;">
+<main id="main-content" tabindex="-1">
   <div class="wrap">
-    <div class="live-pill"><span class="live-dot" aria-hidden="true"></span><a href="index.html" style="color:#D1F0E0;text-decoration:none;">All Puget Sound permits</a></div>
-    <h1 style="font-size:clamp(1.7rem,3.4vw,2.4rem);">Tacoma: ADUs &amp; Backyard Cottages</h1>
-    <p class="hero-sub" style="margin-bottom:18px;">Current building permits paired with county tax values and Washington L&amp;I contractor contacts. 1 active filings totaling $127,575 in listed project value.</p>
-    <div style="display:flex;gap:10px;flex-wrap:wrap;">
-      <a class="btn" href="index.html#unlock"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Unlock full addresses &amp; phones</a>
-      <a class="btn ghost-light" href="index.html#jobs">Open live filter</a>
+    <div class="masthead">
+      <h1>Tacoma: ADUs &amp; Backyard Cottages</h1>
+      <p class="masthead-sub tabular">Current building permits paired with county tax values and Washington L&amp;I contractor contacts. 1 active filings totaling $127,575 in listed project value.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <a class="btn sm" href="index.html#unlock"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Unlock full addresses &amp; phones</a>
+        <a class="btn secondary sm" href="index.html#jobs">Open live filter</a>
+      </div>
     </div>
-  </div>
-</section>
-<main>
-  <div class="wrap">
+    <h2 class="visually-hidden">Active permits</h2>
     <div class="jobs-grid">
       <article class="job-card ">
   <div class="job-top">
-    <div class="job-badges">
-      <span class="tag-pill tag-sample">Open sample</span>
-      <span class="tag-pill tag-score tier-strong">BidScore 70</span>
-      <span class="tag-pill tag-city">Active permit</span>
-      <span class="tag-pill tag-flip">Permit Fees Due</span>
-      <span class="tag-pill tag-city">Tacoma 98407</span>
-    </div>
+    <div class="job-meta-line"><span class="score-badge tier-strong">BidScore 70</span><span class="meta-loc tabular">Tacoma 98407</span> <span class="meta-sep" aria-hidden="true">&middot;</span> <span>Active permit</span> <span class="meta-sep" aria-hidden="true">&middot;</span> <span class="signal-sample">Open sample</span> <span class="meta-sep" aria-hidden="true">&middot;</span> <span class="signal-stage">Permit Fees Due</span></div>
     <span class="job-stage">Permit Fees Due</span>
   </div>
   <div class="job-body">
     <div>
       <h3 class="job-title"><a href="https://aca-prod.accela.com/TACOMA/urlrouting.ashx?type=1000&amp;Module=Permits&amp;capID1=DUB26&amp;capID2=00000&amp;capID3=00QNK&amp;agencyCode=TACOMA" target="_blank" rel="noopener">Residential Build at 4415 N 32ND ST</a></h3>
-      <div class="score-factors"><span class="factor-chip">$128k sweet-spot budget</span><span class="factor-chip">$699k parcel</span></div>
+      <p class="score-reasons">Ranked for: $128k sweet-spot budget &middot; $699k parcel</p>
       <p class="job-why">Active permit filing in Tacoma.</p>
       <p class="job-desc">Est. $127,575 | Status: Permit Fees Due | Filed: 2026-12-21. Construct a 739sqft 1bed/1.25ba DADU. Includes plumbing and mechanical scopes per plans.</p>
     </div>
-    <div class="money-box">
-      <div class="money-row"><span>Estimated Job Budget</span><strong>$127,575</strong></div>
-      <div class="money-row"><span>Property Value (County Tax)</span><strong>$699,400</strong></div>
+    <div class="money-col">
+      <div class="money-row">Estimated budget<strong>$127,575</strong></div>
+      <div class="money-row">County parcel value<strong>$699,400</strong></div>
+      <div class="money-row tabular">9,405 sq ft &middot; Zone UR1</div>
     </div>
   </div>
   <div class="job-actions">
-    <button class="btn secondary sm copy-script-btn" type="button" data-script="Hi, I saw the recent project filing at 4415 N 32ND ST in Tacoma. We are a licensed Puget Sound crew and would like to get on your bid list before work starts."><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copy Intro Script</button><a class="btn secondary sm" href="https://www.google.com/maps/search/?api=1&amp;query=4415+N+32ND+ST%2C+Tacoma%2C+WA+98407" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> Street View</a><a class="btn secondary sm" href="https://aca-prod.accela.com/TACOMA/urlrouting.ashx?type=1000&amp;Module=Permits&amp;capID1=DUB26&amp;capID2=00000&amp;capID3=00QNK&amp;agencyCode=TACOMA" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg> City Permit</a>
+    <button class="btn secondary sm copy-script-btn" type="button" data-script="Hi, I saw the recent project filing at 4415 N 32ND ST in Tacoma. We are a licensed Puget Sound crew and would like to get on your bid list before work starts."><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copy Intro Script</button><a class="btn text-action sm" href="https://www.google.com/maps/search/?api=1&amp;query=4415+N+32ND+ST%2C+Tacoma%2C+WA+98407" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> Street View</a><a class="btn text-action sm" href="https://aca-prod.accela.com/TACOMA/urlrouting.ashx?type=1000&amp;Module=Permits&amp;capID1=DUB26&amp;capID2=00000&amp;capID3=00QNK&amp;agencyCode=TACOMA" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg> City Permit</a>
   </div>
   
   <details class="more-details">
     <summary>Permit &amp; property details</summary>
-    <div class="detail-grid"><div class="detail-item"><span>Permit Number</span><strong>BLDRN26-0417</strong></div><div class="detail-item"><span>City Status</span><strong>Permit Fees Due</strong></div><div class="detail-item"><span>Job Site Address</span><strong>4415 N 32ND ST, Tacoma 98407</strong></div><div class="detail-item"><span>Tax Mailing Address</span><strong>4415 N 32ND ST, TACOMA, WA, 98407-4720</strong></div><div class="detail-item"><span>Lot Size</span><strong>9,405 sq ft</strong></div><div class="detail-item"><span>Zoning Code</span><strong>UR1</strong></div><div class="detail-item"><span>Property Type</span><strong>SINGLE FAMILY DWELLING</strong></div><div class="detail-item"><span>Trades</span><strong>ADUs &amp; Backyard Cottages, HVAC &amp; Mechanical, Plumbing, $100k+ Job</strong></div><div class="detail-item"><span>County Tax Record</span><strong><a href="https://atip.piercecountywa.gov/app/v2/parcelDetail/4170000790/summary" target="_blank" rel="noopener">Open County Assessor</a></strong></div></div>
+    <dl class="detail-grid"><div class="detail-item"><dt>Permit Number</dt><dd class="tabular">BLDRN26-0417</dd></div><div class="detail-item"><dt>City Status</dt><dd class="tabular">Permit Fees Due</dd></div><div class="detail-item"><dt>Job Site Address</dt><dd class="tabular">4415 N 32ND ST, Tacoma 98407</dd></div><div class="detail-item"><dt>Tax Mailing Address</dt><dd class="tabular">4415 N 32ND ST, TACOMA, WA, 98407-4720</dd></div><div class="detail-item"><dt>Lot Size</dt><dd class="tabular">9,405 sq ft</dd></div><div class="detail-item"><dt>Zoning Code</dt><dd class="tabular">UR1</dd></div><div class="detail-item"><dt>Property Type</dt><dd class="tabular">SINGLE FAMILY DWELLING</dd></div><div class="detail-item"><dt>Trades</dt><dd class="tabular">ADUs &amp; Backyard Cottages, HVAC &amp; Mechanical, Plumbing, $100k+ Job</dd></div><div class="detail-item"><dt>County Tax Record</dt><dd class="tabular"><a href="https://atip.piercecountywa.gov/app/v2/parcelDetail/4170000790/summary" target="_blank" rel="noopener">Open County Assessor</a></dd></div></dl>
   </details>
 </article>
     </div>
-    <h2 class="section-title" style="margin-top:40px;">Other Puget Sound areas &amp; trades</h2>
-    <div class="browse-links"><a class="browse-chip" href="bellevue-building-permits.html">Active building permits in Bellevue</a><a class="browse-chip" href="bellevue-adu-permits.html">Bellevue: ADUs &amp; Backyard Cottages</a><a class="browse-chip" href="bellevue-remodel-permits.html">Bellevue: Home Remodels &amp; Additions</a><a class="browse-chip" href="bellevue-commercial-ti-permits.html">Bellevue: Commercial Build-Outs</a><a class="browse-chip" href="bellevue-electrical-permits.html">Bellevue: Electrical &amp; Panels</a><a class="browse-chip" href="bellevue-owner-builder-permits.html">Bellevue: Owner-Builder (No GC Listed)</a><a class="browse-chip" href="gig-harbor-building-permits.html">Active building permits in Gig Harbor</a><a class="browse-chip" href="gig-harbor-remodel-permits.html">Gig Harbor: Home Remodels &amp; Additions</a><a class="browse-chip" href="gig-harbor-roof-permits.html">Gig Harbor: Roofing</a><a class="browse-chip" href="kent-building-permits.html">Active building permits in Kent</a><a class="browse-chip" href="kent-pre-construction-permits.html">Kent: Early Planning &amp; Land Use</a><a class="browse-chip" href="kirkland-building-permits.html">Active building permits in Kirkland</a><a class="browse-chip" href="kirkland-remodel-permits.html">Kirkland: Home Remodels &amp; Additions</a><a class="browse-chip" href="kirkland-commercial-ti-permits.html">Kirkland: Commercial Build-Outs</a><a class="browse-chip" href="kirkland-hvac-permits.html">Kirkland: HVAC &amp; Mechanical</a><a class="browse-chip" href="kirkland-electrical-permits.html">Kirkland: Electrical &amp; Panels</a><a class="browse-chip" href="kirkland-foundation-permits.html">Kirkland: Foundation &amp; Structural</a><a class="browse-chip" href="kirkland-plumbing-permits.html">Kirkland: Plumbing</a></div>
+    <section aria-labelledby="other-areas-heading" style="margin-top:40px;">
+      <h2 class="section-title" id="other-areas-heading">Other Puget Sound areas &amp; trades</h2>
+      <div class="browse-links"><a class="browse-chip" href="bellevue-building-permits.html">Active building permits in Bellevue</a><a class="browse-chip" href="bellevue-adu-permits.html">Bellevue: ADUs &amp; Backyard Cottages</a><a class="browse-chip" href="bellevue-remodel-permits.html">Bellevue: Home Remodels &amp; Additions</a><a class="browse-chip" href="bellevue-commercial-ti-permits.html">Bellevue: Commercial Build-Outs</a><a class="browse-chip" href="bellevue-electrical-permits.html">Bellevue: Electrical &amp; Panels</a><a class="browse-chip" href="bellevue-owner-builder-permits.html">Bellevue: Owner-Builder (No GC Listed)</a><a class="browse-chip" href="gig-harbor-building-permits.html">Active building permits in Gig Harbor</a><a class="browse-chip" href="gig-harbor-remodel-permits.html">Gig Harbor: Home Remodels &amp; Additions</a><a class="browse-chip" href="gig-harbor-roof-permits.html">Gig Harbor: Roofing</a><a class="browse-chip" href="kent-building-permits.html">Active building permits in Kent</a><a class="browse-chip" href="kent-pre-construction-permits.html">Kent: Early Planning &amp; Land Use</a><a class="browse-chip" href="kirkland-building-permits.html">Active building permits in Kirkland</a><a class="browse-chip" href="kirkland-remodel-permits.html">Kirkland: Home Remodels &amp; Additions</a><a class="browse-chip" href="kirkland-commercial-ti-permits.html">Kirkland: Commercial Build-Outs</a><a class="browse-chip" href="kirkland-hvac-permits.html">Kirkland: HVAC &amp; Mechanical</a><a class="browse-chip" href="kirkland-electrical-permits.html">Kirkland: Electrical &amp; Panels</a><a class="browse-chip" href="kirkland-foundation-permits.html">Kirkland: Foundation &amp; Structural</a><a class="browse-chip" href="kirkland-roof-permits.html">Kirkland: Roofing</a></div>
+    </section>
   </div>
 </main>
 <footer class="site-footer">
   <div class="wrap footer-inner">
-    <div><strong>BuildFilings</strong> Puget Sound building permits paired with county tax records and active Washington L&amp;I business registrations. Public records only; verify with the issuing city and confirm TCPA/DNC compliance before contacting any business.</div>
-    <div style="display:flex;gap:16px;flex-wrap:wrap;">
-      <span><a href="mailto:wongtyler1@gmail.com">wongtyler1@gmail.com</a></span>
+    <div><strong>BuildFilings</strong>: Puget Sound building permits paired with county tax records and active Washington L&amp;I business registrations. Public records only; verify with the issuing city and confirm TCPA/DNC compliance before contacting any business.</div>
+    <div class="footer-links">
+      <a href="mailto:wongtyler1@gmail.com">wongtyler1@gmail.com</a>
       <a href="mailto:wongtyler1%40gmail.com?subject=BuildFilings%20Listing%20Removal%20Request&amp;body=Please%20remove%20the%20following%20permit%20or%20business%20contact%20from%20BuildFilings%3A%5Cn%5CnPermit%20or%20address%3A%5CnReason%3A%5Cn">Request listing removal</a>
       <a href="terms.html">Terms</a>
       <a href="privacy.html">Privacy</a>
     </div>
   </div>
 </footer>
+<div id="bf-announcer" class="visually-hidden" aria-live="polite"></div>
 <script>
-document.querySelectorAll(".copy-script-btn").forEach(function(btn) {
-  btn.addEventListener("click", function() {
+document.querySelectorAll(".copy-script-btn").forEach(function (btn) {
+  btn.addEventListener("click", function () {
     var txt = btn.getAttribute("data-script") || "";
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt);
     var prev = btn.innerHTML;
     btn.textContent = "Copied Intro Script";
-    setTimeout(function() { btn.innerHTML = prev; }, 1800);
+    var ann = document.getElementById("bf-announcer");
+    if (ann) ann.textContent = "Intro script copied to clipboard.";
+    setTimeout(function () { btn.innerHTML = prev; }, 1800);
   });
 });
 </script>
