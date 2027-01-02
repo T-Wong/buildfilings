@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=optional" rel="stylesheet">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "CollectionPage", "name": "Kirkland Home Remodels & Additions Permits | BuildFilings", "description": "16 active Kirkland: Home Remodels & Additions filings matched with county parcel values, BidScore rankings, and active WA L&I business phones.", "url": "https://t-wong.github.io/buildfilings/kirkland-remodel-permits.html", "numberOfItems": 16}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Puget Sound Permits", "item": "https://t-wong.github.io/buildfilings/index.html"}, {"@type": "ListItem", "position": 2, "name": "Kirkland Permits", "item": "https://t-wong.github.io/buildfilings/kirkland-building-permits.html"}, {"@type": "ListItem", "position": 3, "name": "Kirkland: Home Remodels & Additions", "item": "https://t-wong.github.io/buildfilings/kirkland-remodel-permits.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many active filings are listed under Kirkland: Home Remodels & Additions?", "acceptedAnswer": {"@type": "Answer", "text": "There are currently 16 active permits indexed for Kirkland: Home Remodels & Additions. 0 are owner-builder filings and 0 have matched WA L&I business contractor phones."}}, {"@type": "Question", "name": "What property values and budgets are typical for Kirkland: Home Remodels & Additions?", "acceptedAnswer": {"@type": "Answer", "text": "Many municipal filings omit raw budget estimates, on parcels with an average county tax assessment of $6,632,844. Top active ZIP codes right now are 98034, 98033."}}, {"@type": "Question", "name": "How do local trade contractors reach decision-makers on Kirkland: Home Remodels & Additions?", "acceptedAnswer": {"@type": "Answer", "text": "Open two live samples directly on this page or join the free BuildFilings newsletter to unlock exact street numbers, county tax mailing addresses for 4x6 owner postcards, and active WA L&I business phone numbers. Always confirm permit status with the issuing jurisdiction and verify TCPA/DNC compliance before outreach."}}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "CollectionPage", "name": "Kirkland Home Remodels & Additions Permits | BuildFilings", "description": "16 active Kirkland: Home Remodels & Additions filings matched with county parcel values, BidScore rankings, and active WA L&I business phones.", "url": "https://t-wong.github.io/buildfilings/kirkland-remodel-permits.html", "numberOfItems": 16}, {"@type": "Dataset", "name": "Kirkland: Home Remodels & Additions Dataset | BuildFilings", "description": "BuildFilings currently indexes 16 active permits for Kirkland: Home Remodels & Additions. Several filings leave project valuation blank on the city portal, so BidScore weights county parcel equity instead. Average county assessed parcel value is $6,632,844. 0 filings (0%) are owner-builder permits with no general contractor listed, and 0 are matched to active Washington L&I business phone numbers. Most filings are concentrated in ZIP codes 98034, 98033. Top active scopes include Home Remodels & Additions, Electrical & Panels, Commercial Build-Outs. Common permit stages right now are Applied and Issued.", "url": "https://t-wong.github.io/buildfilings/kirkland-remodel-permits.html", "spatialCoverage": "Kirkland, Washington", "creator": {"@type": "Organization", "name": "BuildFilings", "url": "https://t-wong.github.io/buildfilings/index.html"}, "variableMeasured": ["BidScore (0-100)", "Estimated Construction Valuation", "County Assessed Parcel Value", "Owner-Builder Indicator"], "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://t-wong.github.io/buildfilings/permits-index.json"}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Puget Sound Permits", "item": "https://t-wong.github.io/buildfilings/index.html"}, {"@type": "ListItem", "position": 2, "name": "Kirkland Permits", "item": "https://t-wong.github.io/buildfilings/kirkland-building-permits.html"}, {"@type": "ListItem", "position": 3, "name": "Kirkland: Home Remodels & Additions", "item": "https://t-wong.github.io/buildfilings/kirkland-remodel-permits.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many active filings are listed under Kirkland: Home Remodels & Additions?", "acceptedAnswer": {"@type": "Answer", "text": "There are currently 16 active permits indexed for Kirkland: Home Remodels & Additions. 0 are owner-builder filings and 0 have matched WA L&I business contractor phones."}}, {"@type": "Question", "name": "What property values and budgets are typical for Kirkland: Home Remodels & Additions?", "acceptedAnswer": {"@type": "Answer", "text": "Many municipal filings omit raw budget estimates, on parcels with an average county tax assessment of $6,632,844. Top active ZIP codes right now are 98034, 98033."}}, {"@type": "Question", "name": "How do local trade contractors reach decision-makers on Kirkland: Home Remodels & Additions?", "acceptedAnswer": {"@type": "Answer", "text": "Open two live samples directly on this page or join the free BuildFilings newsletter to unlock exact street numbers, county tax mailing addresses for 4x6 owner postcards, and active WA L&I business phone numbers. Always confirm permit status with the issuing jurisdiction and verify TCPA/DNC compliance before outreach."}}]}]}</script>
 <style>
   :root {
     /* Canonical tokens synced with DESIGN.md */
@@ -1055,6 +1055,134 @@
   .faq-item h3 { font-size: var(--text-body); font-family: var(--sans); font-weight: 700; margin: 0 0 4px; }
   .faq-item p { margin: 0; font-size: var(--text-meta); color: var(--on-surface-muted); max-width: 72ch; }
 
+  /* Modern Web Guidance Native <details> FAQ Accordion (crawlable & find-in-page searchable) */
+  .faq-accordion { margin-top: 14px; display: grid; gap: 10px; }
+  details.faq-details {
+    border: 1px solid var(--outline);
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    padding: 0 16px;
+  }
+  details.faq-details summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: var(--target-min);
+    padding: 10px 0;
+    font-size: var(--text-body);
+    font-weight: 700;
+    color: var(--on-surface);
+    cursor: pointer;
+  }
+  details.faq-details summary::-webkit-details-marker { display: none; }
+  details.faq-details summary::before {
+    content: "";
+    inline-size: 16px;
+    block-size: 16px;
+    flex-shrink: 0;
+    background-color: var(--primary-soft);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") no-repeat center / contain;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") no-repeat center / contain;
+    rotate: -90deg;
+  }
+  details.faq-details[open] > summary::before { rotate: 0deg; }
+  details.faq-details::details-content {
+    interpolate-size: allow-keywords;
+    overflow: clip;
+    contain: layout;
+  }
+  details.faq-details:not([open])::details-content { block-size: 0; }
+  @media (prefers-reduced-motion: no-preference) {
+    details.faq-details summary::before { transition: rotate 0.18s var(--ease-out); }
+    details.faq-details::details-content {
+      transition: block-size 0.24s var(--ease-out), content-visibility 0.24s var(--ease-out), display 0.24s var(--ease-out);
+      transition-behavior: allow-discrete;
+    }
+  }
+  .faq-answer {
+    margin: 0 0 14px;
+    padding-left: 26px;
+    font-size: var(--text-meta);
+    color: var(--on-surface-muted);
+    max-width: 72ch;
+    line-height: 1.55;
+  }
+
+  /* Zero-Prompt Quick Queries & Parsed Natural-Language Intent Bar */
+  .quick-queries {
+    display: flex;
+    gap: 6px 8px;
+    flex-wrap: wrap;
+    align-items: center;
+    padding-top: 8px;
+    border-top: 1px solid var(--outline);
+    font-size: var(--text-meta);
+    color: var(--on-surface-muted);
+  }
+  .quick-query-btn {
+    background: var(--surface);
+    border: 1px solid var(--outline-strong);
+    color: var(--on-surface);
+    border-radius: var(--radius-sm);
+    padding: 6px 11px;
+    min-height: var(--target-min);
+    font-family: var(--sans);
+    font-size: var(--text-meta);
+    font-weight: 500;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    transition: border-color var(--dur-state) var(--ease-out), background-color var(--dur-state) var(--ease-out), color var(--dur-state) var(--ease-out);
+  }
+  .quick-query-btn:hover { border-color: var(--primary); background: var(--surface-subtle); color: var(--primary); }
+  .quick-query-btn[aria-pressed="true"] { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
+  .nl-intent-bar {
+    display: flex;
+    gap: 8px 10px;
+    flex-wrap: wrap;
+    align-items: center;
+    padding: 8px 12px;
+    border-radius: var(--radius-md);
+    background: var(--info-container);
+    color: var(--on-info-container);
+    font-size: var(--text-meta);
+    font-weight: 600;
+  }
+  .nl-intent-bar[hidden] { display: none; }
+
+  /* Anti-Slop Verifiable Public-Record Provenance Grid */
+  .provenance-band {
+    margin-top: 36px;
+    background: var(--surface-card);
+    border: 1px solid var(--outline);
+    border-radius: var(--radius-lg);
+    padding: 22px 24px;
+  }
+  .provenance-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+    gap: 10px;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--outline);
+  }
+  .prov-item {
+    background: var(--surface);
+    border: 1px solid var(--outline);
+    border-radius: var(--radius-md);
+    padding: 10px 12px;
+    font-size: var(--text-meta);
+    color: var(--on-surface-muted);
+  }
+  .prov-item strong {
+    display: block;
+    color: var(--on-surface);
+    font-size: var(--text-body);
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1;
+  }
+
   /* Builder Directory */
   .builder-grid {
     display: grid;
@@ -1481,6 +1609,8 @@
       <a href="mailto:wongtyler1@gmail.com">wongtyler1@gmail.com</a>
       <a href="builders.html">Active WA Builders</a>
       <a href="llms.txt">llms.txt</a>
+      <a href="llms-full.txt">llms-full.txt</a>
+      <a href="permits-index.json">JSON Feed</a>
       <a href="mailto:wongtyler1%40gmail.com?subject=BuildFilings%20Listing%20Removal%20Request&amp;body=Please%20remove%20the%20following%20permit%20or%20business%20contact%20from%20BuildFilings%3A%5Cn%5CnPermit%20or%20address%3A%5CnReason%3A%5Cn">Request listing removal</a>
       <a href="terms.html">Terms</a>
       <a href="privacy.html">Privacy</a>

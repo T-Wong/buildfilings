@@ -1055,6 +1055,134 @@
   .faq-item h3 { font-size: var(--text-body); font-family: var(--sans); font-weight: 700; margin: 0 0 4px; }
   .faq-item p { margin: 0; font-size: var(--text-meta); color: var(--on-surface-muted); max-width: 72ch; }
 
+  /* Modern Web Guidance Native <details> FAQ Accordion (crawlable & find-in-page searchable) */
+  .faq-accordion { margin-top: 14px; display: grid; gap: 10px; }
+  details.faq-details {
+    border: 1px solid var(--outline);
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    padding: 0 16px;
+  }
+  details.faq-details summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: var(--target-min);
+    padding: 10px 0;
+    font-size: var(--text-body);
+    font-weight: 700;
+    color: var(--on-surface);
+    cursor: pointer;
+  }
+  details.faq-details summary::-webkit-details-marker { display: none; }
+  details.faq-details summary::before {
+    content: "";
+    inline-size: 16px;
+    block-size: 16px;
+    flex-shrink: 0;
+    background-color: var(--primary-soft);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") no-repeat center / contain;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") no-repeat center / contain;
+    rotate: -90deg;
+  }
+  details.faq-details[open] > summary::before { rotate: 0deg; }
+  details.faq-details::details-content {
+    interpolate-size: allow-keywords;
+    overflow: clip;
+    contain: layout;
+  }
+  details.faq-details:not([open])::details-content { block-size: 0; }
+  @media (prefers-reduced-motion: no-preference) {
+    details.faq-details summary::before { transition: rotate 0.18s var(--ease-out); }
+    details.faq-details::details-content {
+      transition: block-size 0.24s var(--ease-out), content-visibility 0.24s var(--ease-out), display 0.24s var(--ease-out);
+      transition-behavior: allow-discrete;
+    }
+  }
+  .faq-answer {
+    margin: 0 0 14px;
+    padding-left: 26px;
+    font-size: var(--text-meta);
+    color: var(--on-surface-muted);
+    max-width: 72ch;
+    line-height: 1.55;
+  }
+
+  /* Zero-Prompt Quick Queries & Parsed Natural-Language Intent Bar */
+  .quick-queries {
+    display: flex;
+    gap: 6px 8px;
+    flex-wrap: wrap;
+    align-items: center;
+    padding-top: 8px;
+    border-top: 1px solid var(--outline);
+    font-size: var(--text-meta);
+    color: var(--on-surface-muted);
+  }
+  .quick-query-btn {
+    background: var(--surface);
+    border: 1px solid var(--outline-strong);
+    color: var(--on-surface);
+    border-radius: var(--radius-sm);
+    padding: 6px 11px;
+    min-height: var(--target-min);
+    font-family: var(--sans);
+    font-size: var(--text-meta);
+    font-weight: 500;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    transition: border-color var(--dur-state) var(--ease-out), background-color var(--dur-state) var(--ease-out), color var(--dur-state) var(--ease-out);
+  }
+  .quick-query-btn:hover { border-color: var(--primary); background: var(--surface-subtle); color: var(--primary); }
+  .quick-query-btn[aria-pressed="true"] { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
+  .nl-intent-bar {
+    display: flex;
+    gap: 8px 10px;
+    flex-wrap: wrap;
+    align-items: center;
+    padding: 8px 12px;
+    border-radius: var(--radius-md);
+    background: var(--info-container);
+    color: var(--on-info-container);
+    font-size: var(--text-meta);
+    font-weight: 600;
+  }
+  .nl-intent-bar[hidden] { display: none; }
+
+  /* Anti-Slop Verifiable Public-Record Provenance Grid */
+  .provenance-band {
+    margin-top: 36px;
+    background: var(--surface-card);
+    border: 1px solid var(--outline);
+    border-radius: var(--radius-lg);
+    padding: 22px 24px;
+  }
+  .provenance-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+    gap: 10px;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--outline);
+  }
+  .prov-item {
+    background: var(--surface);
+    border: 1px solid var(--outline);
+    border-radius: var(--radius-md);
+    padding: 10px 12px;
+    font-size: var(--text-meta);
+    color: var(--on-surface-muted);
+  }
+  .prov-item strong {
+    display: block;
+    color: var(--on-surface);
+    font-size: var(--text-body);
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1;
+  }
+
   /* Builder Directory */
   .builder-grid {
     display: grid;
@@ -1218,6 +1346,7 @@
       <h1 id="dossier-heading">New on 36TH AVE SW (+1 related permit on site)</h1>
       <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;" id="dossier-top-actions">
         <a class="btn pine sm" href="#follow-permit"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg> Follow this permit</a>
+        <button class="btn secondary sm" id="dossier-copy-md" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg> Copy brief (.md)</button>
         <button class="btn secondary sm" id="dossier-share-btn" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Share link</button>
       </div>
     </section>
@@ -1324,6 +1453,8 @@
       <a href="mailto:wongtyler1@gmail.com">wongtyler1@gmail.com</a>
       <a href="builders.html">Active WA Builders</a>
       <a href="llms.txt">llms.txt</a>
+      <a href="llms-full.txt">llms-full.txt</a>
+      <a href="permits-index.json">JSON Feed</a>
       <a href="mailto:wongtyler1%40gmail.com?subject=BuildFilings%20Listing%20Removal%20Request&amp;body=Please%20remove%20the%20following%20permit%20or%20business%20contact%20from%20BuildFilings%3A%5Cn%5CnPermit%20or%20address%3A%5CnReason%3A%5Cn">Request listing removal</a>
       <a href="terms.html">Terms</a>
       <a href="privacy.html">Privacy</a>
@@ -1333,7 +1464,7 @@
 <div id="bf-announcer" class="visually-hidden" aria-live="polite"></div>
 
 <script>
-const DOSSIER = {"sample": false, "city": "Seattle", "zip": "98126", "status": "Reviews In Process", "masked_title": "New on 36TH AVE SW (+1 related permit on site)", "masked_street": "36TH AVE SW", "masked_phone": "", "phone_area": "", "has_gc_phone": false, "owner_builder": false, "zoning": "NR", "present_use": "Single Family(Res Use/Zone)", "lot_str": "6,978 sq ft", "nice_tags": "Home Remodels & Additions, $100k+ Job", "builder_href": "", "priv": "eyJpZCI6IjcxNjc0OTYtQ04iLCJ0aXRsZSI6Ik5ldyBhdCA5MDIyIDM2VEggQVZFIFNXICgrMSByZWxhdGVkIHBlcm1pdCBvbiBzaXRlKSIsIndoeSI6IiQ2NTgsMTMyIHByb2plY3QgY3VycmVudGx5IGluIGNpdHkgcGxhbiByZXZpZXcuIiwic2NvcGUiOiJDb25zdHJ1Y3QgYWRkaXRpb25zIGFuZCBzdWJzdGFudGlhbCBhbHRlcmF0aW9ucyB0byBjb252ZXJ0IG9uZS1mYW1pbHkgZHdlbGxpbmcgaW50byB0d28tZmFtaWx5IGR3ZWxsaW5nIHBlciBwbGFuLiAoQWxsb3cgaG91c2luZyBmb3Igb25lIG5ldyBkZXRhY2hlZCBkd2VsbGluZyB1bml0IGFuZCBmb3Igb25lIGF0dGFjaGVkIGR3ZWxsaW5nIHVuaXQgYXQgYW4gZXhpc3Rpbmcgc3RydWN0dXJlIHBlciBsYW5kIHVzZSBjb2RlLiBDb25zdHJ1Y3Qgd2VzdCBvbmUtZmFtaWx5IGR3ZWxsaW5nIGFuZCBjb25zdHJ1Y3QgYWRkaXRpb24gYW5kIHN1YnN0YW50aWFsIGFsdGVyYXRpb25zIGZvciBhIHR3by1mYW1pbHkgZHdlbGxpbmcgcGVyIHBsYW4uIFJldmlldyBhbmQgcHJvXHUyMDI2Iiwib3duZXJfbmFtZSI6IiIsImNvbnRyYWN0b3IiOiIiLCJnY19waG9uZSI6IiIsImdjX2xpY2Vuc2UiOiIiLCJhZGRyZXNzIjoiOTAyMiAzNlRIIEFWRSBTVyIsIm1haWxpbmdfYWRkcmVzcyI6IjkwMjIgMzZUSCBBVkUgU1csIFNlYXR0bGUsIFdBIDk4MTI2Iiwib3V0cmVhY2hfc2NyaXB0IjoiSGksIEkgc2F3IHRoZSByZWNlbnQgcHJvamVjdCBmaWxpbmcgYXQgOTAyMiAzNlRIIEFWRSBTVyBpbiBTZWF0dGxlLiBXZSBhcmUgYSBsaWNlbnNlZCBQdWdldCBTb3VuZCBjcmV3IGFuZCB3b3VsZCBsaWtlIHRvIGdldCBvbiB5b3VyIGJpZCBsaXN0IGJlZm9yZSB3b3JrIHN0YXJ0cy4iLCJzbXNfdXJsIjoiIiwidXJsIjoiaHR0cHM6Ly9zZXJ2aWNlcy5zZWF0dGxlLmdvdi9wb3J0YWwvY3VzdG9taXplL0xpbmtUb1JlY29yZC5hc3B4P2FsdElkPTcxNjc0OTYtQ04iLCJhc3Nlc3Nvcl91cmwiOiJodHRwczovL2JsdWUua2luZ2NvdW50eS5jb20vQXNzZXNzb3IvZVJlYWxQcm9wZXJ0eS9EZXRhaWwuYXNweD9QYXJjZWxOYnI9MjQ5MTIwMDgzMCIsIm1hcHNfdXJsIjoiaHR0cHM6Ly93d3cuZ29vZ2xlLmNvbS9tYXBzL3NlYXJjaC8/YXBpPTEmcXVlcnk9OTAyMiszNlRIK0FWRStTVyUyQytTZWF0dGxlJTJDK1dBKzk4MTI2In0="};
+const DOSSIER = {"sample": false, "city": "Seattle", "zip": "98126", "status": "Reviews In Process", "score": 76, "val_str": "$658,132", "assessed_str": "$705,000", "action_win": "Bid window open", "factors": ["$658k sweet-spot budget", "$705k parcel"], "canonical": "https://t-wong.github.io/buildfilings/permit-seattle-new-on-36th-ave-sw-1-related-permit-on-site-1c2e08.html", "masked_title": "New on 36TH AVE SW (+1 related permit on site)", "masked_street": "36TH AVE SW", "masked_phone": "", "phone_area": "", "has_gc_phone": false, "owner_builder": false, "zoning": "NR", "present_use": "Single Family(Res Use/Zone)", "lot_str": "6,978 sq ft", "nice_tags": "Home Remodels & Additions, $100k+ Job", "locked_scope": "Construct additions and substantial alterations to convert one-family dwelling into two-family dwelling per plan. (Allow housing for one new detached dwelling unit and for one attached dwelling unit at an existing structure per land use code. Construct west one-family dwelling and construct addition and substantial alterations for a two-family dwelling per plan. Review and pro\u2026", "locked_why": "$658,132 project currently in city review.", "builder_href": "", "priv": "eyJpZCI6IjcxNjc0OTYtQ04iLCJ0aXRsZSI6Ik5ldyBhdCA5MDIyIDM2VEggQVZFIFNXICgrMSByZWxhdGVkIHBlcm1pdCBvbiBzaXRlKSIsIndoeSI6IiQ2NTgsMTMyIHByb2plY3QgY3VycmVudGx5IGluIGNpdHkgcGxhbiByZXZpZXcuIiwic2NvcGUiOiJDb25zdHJ1Y3QgYWRkaXRpb25zIGFuZCBzdWJzdGFudGlhbCBhbHRlcmF0aW9ucyB0byBjb252ZXJ0IG9uZS1mYW1pbHkgZHdlbGxpbmcgaW50byB0d28tZmFtaWx5IGR3ZWxsaW5nIHBlciBwbGFuLiAoQWxsb3cgaG91c2luZyBmb3Igb25lIG5ldyBkZXRhY2hlZCBkd2VsbGluZyB1bml0IGFuZCBmb3Igb25lIGF0dGFjaGVkIGR3ZWxsaW5nIHVuaXQgYXQgYW4gZXhpc3Rpbmcgc3RydWN0dXJlIHBlciBsYW5kIHVzZSBjb2RlLiBDb25zdHJ1Y3Qgd2VzdCBvbmUtZmFtaWx5IGR3ZWxsaW5nIGFuZCBjb25zdHJ1Y3QgYWRkaXRpb24gYW5kIHN1YnN0YW50aWFsIGFsdGVyYXRpb25zIGZvciBhIHR3by1mYW1pbHkgZHdlbGxpbmcgcGVyIHBsYW4uIFJldmlldyBhbmQgcHJvXHUyMDI2Iiwib3duZXJfbmFtZSI6IiIsImNvbnRyYWN0b3IiOiIiLCJnY19waG9uZSI6IiIsImdjX2xpY2Vuc2UiOiIiLCJhZGRyZXNzIjoiOTAyMiAzNlRIIEFWRSBTVyIsIm1haWxpbmdfYWRkcmVzcyI6IjkwMjIgMzZUSCBBVkUgU1csIFNlYXR0bGUsIFdBIDk4MTI2Iiwib3V0cmVhY2hfc2NyaXB0IjoiSGksIEkgc2F3IHRoZSByZWNlbnQgcHJvamVjdCBmaWxpbmcgYXQgOTAyMiAzNlRIIEFWRSBTVyBpbiBTZWF0dGxlLiBXZSBhcmUgYSBsaWNlbnNlZCBQdWdldCBTb3VuZCBjcmV3IGFuZCB3b3VsZCBsaWtlIHRvIGdldCBvbiB5b3VyIGJpZCBsaXN0IGJlZm9yZSB3b3JrIHN0YXJ0cy4iLCJzbXNfdXJsIjoiIiwidXJsIjoiaHR0cHM6Ly9zZXJ2aWNlcy5zZWF0dGxlLmdvdi9wb3J0YWwvY3VzdG9taXplL0xpbmtUb1JlY29yZC5hc3B4P2FsdElkPTcxNjc0OTYtQ04iLCJhc3Nlc3Nvcl91cmwiOiJodHRwczovL2JsdWUua2luZ2NvdW50eS5jb20vQXNzZXNzb3IvZVJlYWxQcm9wZXJ0eS9EZXRhaWwuYXNweD9QYXJjZWxOYnI9MjQ5MTIwMDgzMCIsIm1hcHNfdXJsIjoiaHR0cHM6Ly93d3cuZ29vZ2xlLmNvbS9tYXBzL3NlYXJjaC8/YXBpPTEmcXVlcnk9OTAyMiszNlRIK0FWRStTVyUyQytTZWF0dGxlJTJDK1dBKzk4MTI2In0="};
 const SIGNUP_ENDPOINT = "https://formsubmit.co/ajax/wongtyler1%40gmail.com";
 const PHONE_ICON = "<svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z\"/></svg>";
 const SMS_ICON = "<svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z\"/></svg>";
@@ -1426,6 +1557,51 @@ function renderDossierState() {
     });
   }
 }
+
+function buildDossierMarkdown() {
+  const priv = DOSSIER.open || (memberEmail ? decodePriv(DOSSIER.priv) : null);
+  const heading = priv ? (priv.title || DOSSIER.masked_title) : DOSSIER.masked_title;
+  const scope = priv ? (priv.scope || "") : (DOSSIER.locked_scope || "");
+  const why = priv ? (priv.why || "") : (DOSSIER.locked_why || "");
+  const lines = [
+    "# " + heading,
+    "",
+    "- **City / ZIP:** " + (DOSSIER.city + " " + DOSSIER.zip).trim(),
+    "- **BidScore:** " + DOSSIER.score + " / 100" + (DOSSIER.factors && DOSSIER.factors.length ? " (" + DOSSIER.factors.join("; ") + ")" : ""),
+    "- **Hiring Window:** " + DOSSIER.action_win + " (" + DOSSIER.status + ")",
+    "- **Estimated Budget:** " + DOSSIER.val_str,
+    "- **County Parcel Value:** " + DOSSIER.assessed_str,
+    "- **Lot Size / Zoning:** " + (DOSSIER.lot_str || "Unlisted") + " / " + (DOSSIER.zoning || "Unlisted"),
+    "- **Matched Trades:** " + (DOSSIER.nice_tags || "General Building")
+  ];
+  if (priv) {
+    lines.push("- **Site Address:** " + (priv.address + ", " + DOSSIER.city + " " + DOSSIER.zip).trim());
+    if (priv.id) lines.push("- **Permit #:** " + priv.id);
+    if (priv.contractor) lines.push("- **Listed Contractor:** " + priv.contractor + (priv.gc_license ? " (WA L&I #" + priv.gc_license + ")" : ""));
+    if (priv.gc_phone) lines.push("- **WA L&I Business Phone:** " + priv.gc_phone + " (not DNC-scrubbed; manual B2B inquiries only)");
+    if (priv.owner_name) lines.push("- **Entity / Business Owner:** " + priv.owner_name);
+    if (priv.mailing_address) lines.push("- **Tax Mailing Address:** " + priv.mailing_address);
+    if (priv.url) lines.push("- **Official City Permit:** " + priv.url);
+  } else {
+    lines.push("- **Street Corridor:** " + DOSSIER.masked_street + " (exact house number and contact unlock free at " + DOSSIER.canonical + ")");
+  }
+  lines.push("", "## Project Scope", scope, "", "## Bid Opportunity", why);
+  if (priv && priv.outreach_script) {
+    lines.push("", "## Tailored Outreach Draft", priv.outreach_script);
+  }
+  lines.push("", "Source: " + DOSSIER.canonical);
+  return lines.join("\n");
+}
+
+document.getElementById("dossier-copy-md").addEventListener("click", e => {
+  const md = buildDossierMarkdown();
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(md);
+  const btn = e.currentTarget;
+  const prev = btn.innerHTML;
+  btn.textContent = "Copied brief (.md)";
+  announce("Markdown permit brief copied to clipboard.");
+  setTimeout(() => { btn.innerHTML = prev; }, 1800);
+});
 
 document.getElementById("dossier-share-btn").addEventListener("click", e => {
   if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(window.location.href);

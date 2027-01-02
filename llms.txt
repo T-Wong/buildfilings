@@ -51,6 +51,10 @@
 - [Remodel / Addition on NE 70TH ST (Seattle)](https://t-wong.github.io/buildfilings/permit-seattle-remodel-addition-on-ne-70th-st-a67ae1.html): BidScore 82, Bid window open
 - [Remodel / Addition on 3RD AVE W (Seattle)](https://t-wong.github.io/buildfilings/permit-seattle-remodel-addition-on-3rd-ave-w-5c7c9d.html): BidScore 82, Bid window open
 
+## Machine-Readable Feeds
+- [Full Markdown Market Brief (llms-full.txt)](https://t-wong.github.io/buildfilings/llms-full.txt): Complete city stats, trade mix, builders, and top 30 masked job dossiers
+- [Public JSON Permit Index (permits-index.json)](https://t-wong.github.io/buildfilings/permits-index.json): Privacy-shielded BidScore dataset across all indexed Puget Sound filings
+
 ## Compliance & Policies
 - [Terms of Service](https://t-wong.github.io/buildfilings/terms.html): Public records notice, TCPA/DNC compliance, RCW 42.56.070
 - [Privacy Policy](https://t-wong.github.io/buildfilings/privacy.html): Personal homeowner and individual principal names omitted; listing removal instructions

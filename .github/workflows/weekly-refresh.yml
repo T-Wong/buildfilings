@@ -39,7 +39,7 @@ jobs:
         run: |
           git config user.name "BuildFilings Bot"
           git config user.email "actions@users.noreply.github.com"
-          git add -A *.html sitemap.xml robots.txt llms.txt
+          git add -A *.html sitemap.xml robots.txt llms.txt llms-full.txt permits-index.json
           if git diff --cached --quiet; then
             echo "No permit changes to commit."
           else
@@ -50,7 +50,7 @@ jobs:
       - name: Stage public static files for GitHub Pages
         run: |
           mkdir -p _site
-          cp -p *.html sitemap.xml robots.txt llms.txt _site/
+          cp -p *.html sitemap.xml robots.txt llms.txt llms-full.txt permits-index.json _site/
           touch _site/.nojekyll
 
       - name: Upload Pages artifact

@@ -1144,6 +1144,134 @@ SHARED_CSS = """
   .faq-item h3 { font-size: var(--text-body); font-family: var(--sans); font-weight: 700; margin: 0 0 4px; }
   .faq-item p { margin: 0; font-size: var(--text-meta); color: var(--on-surface-muted); max-width: 72ch; }
 
+  /* Modern Web Guidance Native <details> FAQ Accordion (crawlable & find-in-page searchable) */
+  .faq-accordion { margin-top: 14px; display: grid; gap: 10px; }
+  details.faq-details {
+    border: 1px solid var(--outline);
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    padding: 0 16px;
+  }
+  details.faq-details summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: var(--target-min);
+    padding: 10px 0;
+    font-size: var(--text-body);
+    font-weight: 700;
+    color: var(--on-surface);
+    cursor: pointer;
+  }
+  details.faq-details summary::-webkit-details-marker { display: none; }
+  details.faq-details summary::before {
+    content: "";
+    inline-size: 16px;
+    block-size: 16px;
+    flex-shrink: 0;
+    background-color: var(--primary-soft);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") no-repeat center / contain;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") no-repeat center / contain;
+    rotate: -90deg;
+  }
+  details.faq-details[open] > summary::before { rotate: 0deg; }
+  details.faq-details::details-content {
+    interpolate-size: allow-keywords;
+    overflow: clip;
+    contain: layout;
+  }
+  details.faq-details:not([open])::details-content { block-size: 0; }
+  @media (prefers-reduced-motion: no-preference) {
+    details.faq-details summary::before { transition: rotate 0.18s var(--ease-out); }
+    details.faq-details::details-content {
+      transition: block-size 0.24s var(--ease-out), content-visibility 0.24s var(--ease-out), display 0.24s var(--ease-out);
+      transition-behavior: allow-discrete;
+    }
+  }
+  .faq-answer {
+    margin: 0 0 14px;
+    padding-left: 26px;
+    font-size: var(--text-meta);
+    color: var(--on-surface-muted);
+    max-width: 72ch;
+    line-height: 1.55;
+  }
+
+  /* Zero-Prompt Quick Queries & Parsed Natural-Language Intent Bar */
+  .quick-queries {
+    display: flex;
+    gap: 6px 8px;
+    flex-wrap: wrap;
+    align-items: center;
+    padding-top: 8px;
+    border-top: 1px solid var(--outline);
+    font-size: var(--text-meta);
+    color: var(--on-surface-muted);
+  }
+  .quick-query-btn {
+    background: var(--surface);
+    border: 1px solid var(--outline-strong);
+    color: var(--on-surface);
+    border-radius: var(--radius-sm);
+    padding: 6px 11px;
+    min-height: var(--target-min);
+    font-family: var(--sans);
+    font-size: var(--text-meta);
+    font-weight: 500;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    transition: border-color var(--dur-state) var(--ease-out), background-color var(--dur-state) var(--ease-out), color var(--dur-state) var(--ease-out);
+  }
+  .quick-query-btn:hover { border-color: var(--primary); background: var(--surface-subtle); color: var(--primary); }
+  .quick-query-btn[aria-pressed="true"] { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
+  .nl-intent-bar {
+    display: flex;
+    gap: 8px 10px;
+    flex-wrap: wrap;
+    align-items: center;
+    padding: 8px 12px;
+    border-radius: var(--radius-md);
+    background: var(--info-container);
+    color: var(--on-info-container);
+    font-size: var(--text-meta);
+    font-weight: 600;
+  }
+  .nl-intent-bar[hidden] { display: none; }
+
+  /* Anti-Slop Verifiable Public-Record Provenance Grid */
+  .provenance-band {
+    margin-top: 36px;
+    background: var(--surface-card);
+    border: 1px solid var(--outline);
+    border-radius: var(--radius-lg);
+    padding: 22px 24px;
+  }
+  .provenance-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+    gap: 10px;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--outline);
+  }
+  .prov-item {
+    background: var(--surface);
+    border: 1px solid var(--outline);
+    border-radius: var(--radius-md);
+    padding: 10px 12px;
+    font-size: var(--text-meta);
+    color: var(--on-surface-muted);
+  }
+  .prov-item strong {
+    display: block;
+    color: var(--on-surface);
+    font-size: var(--text-body);
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1;
+  }
+
   /* Builder Directory */
   .builder-grid {
     display: grid;
@@ -1580,6 +1708,8 @@ def _footer_html(contact_email: str) -> str:
       {mail}
       <a href="builders.html">Active WA Builders</a>
       <a href="llms.txt">llms.txt</a>
+      <a href="llms-full.txt">llms-full.txt</a>
+      <a href="permits-index.json">JSON Feed</a>
       <a href="{html.escape(removal_href)}">Request listing removal</a>
       <a href="terms.html">Terms</a>
       <a href="privacy.html">Privacy</a>
@@ -1873,6 +2003,12 @@ def _render_permit_dossier_page(
         "city": city,
         "zip": zipcode,
         "status": stage,
+        "score": score,
+        "val_str": val_str,
+        "assessed_str": assessed_str,
+        "action_win": action_win,
+        "factors": factors,
+        "canonical": canonical,
         "masked_title": masked_title,
         "masked_street": street_only,
         "masked_phone": _mask_phone(str(p.get("gc_phone") or "")) if p.get("gc_phone") else "",
@@ -1883,6 +2019,8 @@ def _render_permit_dossier_page(
         "present_use": str(p.get("present_use") or ""),
         "lot_str": lot_str,
         "nice_tags": nice_tags,
+        "locked_scope": locked_scope,
+        "locked_why": locked_why,
         "builder_href": builder_href,
         "priv": _encode_priv(priv_payload),
     }
@@ -1942,6 +2080,7 @@ def _render_permit_dossier_page(
       <h1 id="dossier-heading">{html.escape(page_heading)}</h1>
       <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;" id="dossier-top-actions">
         <a class="btn pine sm" href="#follow-permit">{BELL_SVG} Follow this permit</a>
+        <button class="btn secondary sm" id="dossier-copy-md" type="button">{DOC_SVG} Copy brief (.md)</button>
         <button class="btn secondary sm" id="dossier-share-btn" type="button">{COPY_SVG} Share link</button>
       </div>
     </section>
@@ -2139,6 +2278,51 @@ function renderDossierState() {{
   }}
 }}
 
+function buildDossierMarkdown() {{
+  const priv = DOSSIER.open || (memberEmail ? decodePriv(DOSSIER.priv) : null);
+  const heading = priv ? (priv.title || DOSSIER.masked_title) : DOSSIER.masked_title;
+  const scope = priv ? (priv.scope || "") : (DOSSIER.locked_scope || "");
+  const why = priv ? (priv.why || "") : (DOSSIER.locked_why || "");
+  const lines = [
+    "# " + heading,
+    "",
+    "- **City / ZIP:** " + (DOSSIER.city + " " + DOSSIER.zip).trim(),
+    "- **BidScore:** " + DOSSIER.score + " / 100" + (DOSSIER.factors && DOSSIER.factors.length ? " (" + DOSSIER.factors.join("; ") + ")" : ""),
+    "- **Hiring Window:** " + DOSSIER.action_win + " (" + DOSSIER.status + ")",
+    "- **Estimated Budget:** " + DOSSIER.val_str,
+    "- **County Parcel Value:** " + DOSSIER.assessed_str,
+    "- **Lot Size / Zoning:** " + (DOSSIER.lot_str || "Unlisted") + " / " + (DOSSIER.zoning || "Unlisted"),
+    "- **Matched Trades:** " + (DOSSIER.nice_tags || "General Building")
+  ];
+  if (priv) {{
+    lines.push("- **Site Address:** " + (priv.address + ", " + DOSSIER.city + " " + DOSSIER.zip).trim());
+    if (priv.id) lines.push("- **Permit #:** " + priv.id);
+    if (priv.contractor) lines.push("- **Listed Contractor:** " + priv.contractor + (priv.gc_license ? " (WA L&I #" + priv.gc_license + ")" : ""));
+    if (priv.gc_phone) lines.push("- **WA L&I Business Phone:** " + priv.gc_phone + " (not DNC-scrubbed; manual B2B inquiries only)");
+    if (priv.owner_name) lines.push("- **Entity / Business Owner:** " + priv.owner_name);
+    if (priv.mailing_address) lines.push("- **Tax Mailing Address:** " + priv.mailing_address);
+    if (priv.url) lines.push("- **Official City Permit:** " + priv.url);
+  }} else {{
+    lines.push("- **Street Corridor:** " + DOSSIER.masked_street + " (exact house number and contact unlock free at " + DOSSIER.canonical + ")");
+  }}
+  lines.push("", "## Project Scope", scope, "", "## Bid Opportunity", why);
+  if (priv && priv.outreach_script) {{
+    lines.push("", "## Tailored Outreach Draft", priv.outreach_script);
+  }}
+  lines.push("", "Source: " + DOSSIER.canonical);
+  return lines.join("\\n");
+}}
+
+document.getElementById("dossier-copy-md").addEventListener("click", e => {{
+  const md = buildDossierMarkdown();
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(md);
+  const btn = e.currentTarget;
+  const prev = btn.innerHTML;
+  btn.textContent = "Copied brief (.md)";
+  announce("Markdown permit brief copied to clipboard.");
+  setTimeout(() => {{ btn.innerHTML = prev; }}, 1800);
+}});
+
 document.getElementById("dossier-share-btn").addEventListener("click", e => {{
   if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(window.location.href);
   const btn = e.currentTarget;
@@ -2198,20 +2382,114 @@ def _render_interactive_index(
         "with BidScore rankings, county parcel values, active WA L&I business phones, and 1-click postcards."
     )
     canonical = f"{base_url.rstrip('/')}/index.html"
-    json_ld = json.dumps({
-        "@context": "https://schema.org",
-        "@type": "WebApplication",
-        "name": "BuildFilings",
-        "description": description,
-        "url": canonical,
-        "applicationCategory": "BusinessApplication",
-        "areaServed": "Puget Sound, Washington",
-    })
-
     ob_count = sum(1 for p in permits if p.get("owner_builder"))
     gc_phone_count = sum(1 for p in permits if p.get("gc_phone"))
     greenlit_count = sum(1 for p in permits if _is_greenlit_status(p))
     total_val = sum(float(p.get("valuation") or 0) for p in permits)
+    vals_for_med = sorted(float(p.get("valuation") or 0) for p in permits if float(p.get("valuation") or 0) > 0)
+    med_val = median(vals_for_med) if vals_for_med else 0.0
+    assessed_vals = [float(p.get("assessed_value") or 0) for p in permits if float(p.get("assessed_value") or 0) > 0]
+    avg_parcel = (sum(assessed_vals) / len(assessed_vals)) if assessed_vals else 0.0
+
+    source_labels = {
+        "seattle": "Seattle SDCI",
+        "seattle_landuse": "Seattle Land Use",
+        "bellevue": "Bellevue Permits",
+        "kirkland": "Kirkland Open Data",
+        "tacoma": "Tacoma Accela",
+        "pierce_county": "Pierce County GIS",
+        "kent": "Kent Open Data",
+    }
+    source_counts = Counter(str(p.get("source") or "").strip().lower() for p in permits if p.get("source"))
+    prov_items_html = "".join(
+        f'<div class="prov-item"><strong>{source_counts[k]}</strong>{html.escape(lbl)}</div>'
+        for k, lbl in source_labels.items()
+        if source_counts.get(k, 0) > 0
+    )
+    if not prov_items_html:
+        prov_items_html = f'<div class="prov-item"><strong>{len(permits)}</strong>Puget Sound Feeds</div>'
+
+    index_faqs = [
+        (
+            "Where can contractors find Puget Sound building permits before construction starts?",
+            f"BuildFilings combines seven official city and county portals (Seattle, Seattle Land Use, Bellevue, Kirkland, Tacoma, Kent, and Pierce County) into one map, indexing {len(permits)} active filings totaling ${total_val:,.0f} alongside King and Pierce County tax values.",
+        ),
+        (
+            "How does BidScore (0-100) rank contractor permit opportunities?",
+            "BidScore strips government agency work and scores private jobs up to 100 across four signals: direct decision-maker access (up to 30 pts), pre-lock review timing (up to 36 pts), local crew budget sweet spot (up to 20 pts), and county parcel equity (up to 14 pts).",
+        ),
+        (
+            "How do subcontractors get active WA L&I business phone numbers for listed builders?",
+            f"Every business contractor on the board is matched against the public Washington State L&I active contractor registry ({gc_phone_count} active business phones matched right now). Join free with your email to reveal numbers; verify TCPA and DNC rules before outreach.",
+        ),
+        (
+            "How can local contractors mail owner-builders without paying a monthly software fee?",
+            f"Right now {ob_count} active filings are owner-builder permits with no general contractor listed (average parcel value ${avg_parcel:,.0f}). You can print 4x6 postcards free from any unlocked card, or order a $3/card pay-per-batch mailing with zero subscription.",
+        ),
+    ]
+    faq_details_html = "".join(
+        f'<details class="faq-details"{" open" if i == 0 else ""}>'
+        f'<summary>{html.escape(q)}</summary>'
+        f'<p class="faq-answer">{html.escape(a)}</p>'
+        f'</details>'
+        for i, (q, a) in enumerate(index_faqs)
+    )
+
+    root_url = base_url.rstrip("/")
+    json_ld = json.dumps({
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "Organization",
+                "name": "BuildFilings",
+                "url": f"{root_url}/index.html",
+                "description": "Puget Sound building permit map and BidScore index combining official municipal portals, county assessor records, and active Washington State L&I business registrations.",
+                "areaServed": "Puget Sound, Washington",
+            },
+            {
+                "@type": "WebApplication",
+                "name": "BuildFilings",
+                "description": description,
+                "url": canonical,
+                "applicationCategory": "BusinessApplication",
+                "areaServed": "Puget Sound, Washington",
+                "offers": [
+                    {"@type": "Offer", "name": "Free Live Permit Radar", "price": "0", "priceCurrency": "USD"},
+                    {"@type": "Offer", "name": "Pay-Per-Postcard Direct Mail", "price": "3", "priceCurrency": "USD"},
+                    {"@type": "Offer", "name": "Pro Builder & Status-Flip Alerts", "price": "49", "priceCurrency": "USD"},
+                ],
+            },
+            {
+                "@type": "Dataset",
+                "name": "Puget Sound Active Building Permits & BidScore Index",
+                "description": (
+                    f"{len(permits)} active Puget Sound building and land-use permits totaling ${total_val:,.0f} "
+                    f"(median listed budget ${med_val:,.0f}, {ob_count} owner-builder filings, {gc_phone_count} active WA L&I business phones)."
+                ),
+                "url": canonical,
+                "spatialCoverage": "Puget Sound, Washington",
+                "creator": {"@type": "Organization", "name": "BuildFilings", "url": f"{root_url}/index.html"},
+                "variableMeasured": [
+                    "BidScore (0-100)",
+                    "Estimated Construction Valuation",
+                    "County Assessed Parcel Value",
+                    "Permit Stage",
+                    "Owner-Builder Indicator",
+                ],
+                "distribution": [
+                    {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": f"{root_url}/permits-index.json"},
+                    {"@type": "DataDownload", "encodingFormat": "text/markdown", "contentUrl": f"{root_url}/llms-full.txt"},
+                ],
+            },
+            {
+                "@type": "FAQPage",
+                "mainEntity": [
+                    {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}
+                    for q, a in index_faqs
+                ],
+            },
+        ],
+    })
 
     priority_cities = ["Seattle", "Bellevue", "Kirkland", "Tacoma", "Gig Harbor", "Puyallup", "Kent"]
     present_cities = sorted(
@@ -2407,8 +2685,8 @@ def _render_interactive_index(
         </fieldset>
 
         <div class="utility-row">
-          <label class="visually-hidden" for="f-search">Search permits by ZIP, street, or keyword</label>
-          <input class="search-input" id="f-search" type="search" enterkeyhint="search" placeholder="Search ZIP, street, or keyword...">
+          <label class="visually-hidden" for="f-search">Search permits in plain English, ZIP, street, or keyword</label>
+          <input class="search-input" id="f-search" type="search" enterkeyhint="search" placeholder="Try &quot;bellevue over 200k&quot; or &quot;seattle owner builder&quot;...">
 
           <button class="btn secondary sm" id="btn-near-me" type="button" aria-pressed="false">{LOC_SVG} Near me</button>
 
@@ -2424,6 +2702,18 @@ def _render_interactive_index(
 
           <button class="btn secondary sm" id="f-reset" type="button">Reset</button>
           <button class="btn sm" id="dl-filtered" type="button" style="margin-left:auto;">{LOCK_SVG} Unlock CSV ({len(permits)})</button>
+        </div>
+
+        <div class="quick-queries" aria-label="One-tap smart queries">
+          <span>Quick views:</span>
+          <button class="quick-query-btn" type="button" aria-pressed="false" data-query="owner builder over 1m parcel">Owner-builders on $1M+ parcels</button>
+          <button class="quick-query-btn" type="button" aria-pressed="false" data-query="gc phone">WA L&amp;I phones ready to call</button>
+          <button class="quick-query-btn" type="button" aria-pressed="false" data-query="commercial over 250k">Commercial build-outs $250k+</button>
+        </div>
+
+        <div class="nl-intent-bar" id="nl-intent-bar" hidden>
+          <span id="nl-intent-text"></span>
+          <button class="btn secondary sm" id="nl-intent-clear" type="button" style="margin-left:auto;">Clear search</button>
         </div>
       </div>
 
@@ -2592,6 +2882,24 @@ def _render_interactive_index(
       </div>
     </section>
 
+    <section class="provenance-band" aria-labelledby="provenance-heading">
+      <h2 class="section-title" id="provenance-heading">Official public-record sources indexed right now</h2>
+      <p class="section-sub" style="margin-bottom:0;">Every job card is built directly from public city portals, King and Pierce County tax parcel records, and active Washington State L&amp;I business registrations.</p>
+      <div class="provenance-grid">
+        {prov_items_html}
+        <div class="prov-item"><strong>{gc_phone_count}</strong>WA L&amp;I Active Phones</div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;">
+        <a class="btn secondary sm" href="permits-index.json">{DOC_SVG} Public JSON Feed</a>
+        <a class="btn secondary sm" href="llms-full.txt">{DOC_SVG} Markdown Market Brief</a>
+      </div>
+    </section>
+
+    <section class="faq-band" aria-labelledby="index-faq-heading">
+      <h2 class="section-title" id="index-faq-heading">Common questions from Puget Sound contractors</h2>
+      <div class="faq-accordion">{faq_details_html}</div>
+    </section>
+
     <section aria-labelledby="browse-areas-heading" style="margin-top:40px;">
       <h2 class="section-title" id="browse-areas-heading">Browse local permit pages &amp; active builders</h2>
       <p class="section-sub" style="margin-bottom:12px;">Jump straight to market snapshots by city, trade, ZIP code, or active Washington business builders.</p>
@@ -2689,6 +2997,125 @@ const LOC_ICON = {json.dumps(LOC_SVG)};
 
 const INITIAL_PAGE_SIZE = 8;
 const LOAD_MORE_STEP = 10;
+const TRADE_ANGLES = {{
+  remodel: {{ label: "Remodel & addition", pitch: "we run a licensed local remodeling crew and can turn around a clear bid or cover framing and finish carpentry", cardHead: "Need a local remodel bid at " }},
+  adu: {{ label: "ADU / DADU", pitch: "we build and sub on backyard cottages and DADUs across the area and know local utility and setback requirements", cardHead: "Building an ADU at " }},
+  commercial_ti: {{ label: "Commercial TI", pitch: "our commercial tenant-improvement crew handles interior build-outs, partitions, and code-compliant finishes on tight schedules", cardHead: "Commercial build-out bid for " }},
+  hvac: {{ label: "HVAC & mechanical", pitch: "we are a licensed WA HVAC crew handling heat pumps, ductwork, and Manual J load calcs with fast turnarounds", cardHead: "Need a licensed HVAC quote at " }},
+  electrical: {{ label: "Electrical", pitch: "our licensed WA electrical crew handles service upgrades, rough-in wiring, panels, and EV circuits", cardHead: "Need a licensed electrical bid at " }},
+  foundation: {{ label: "Foundation & concrete", pitch: "our local concrete and foundation crew has openings for footings, slabs, stem walls, and site prep", cardHead: "Need a foundation & concrete bid at " }},
+  roof: {{ label: "Roofing", pitch: "we are a licensed local roofing crew providing fast material and labor quotes for new roofs and tear-offs", cardHead: "Need a roofing quote at " }},
+  plumbing: {{ label: "Plumbing", pitch: "our licensed WA plumbing crew handles rough-ins, side-sewer hookups, and fixture installs", cardHead: "Need a licensed plumbing bid at " }},
+  pre_construction: {{ label: "Pre-construction", pitch: "we work with owners and builders early during land-use review to provide realistic preliminary budgets and constructability feedback", cardHead: "Early budget support for " }}
+}};
+
+function buildTradeScript(p, priv) {{
+  const base = (priv && priv.outreach_script) || "";
+  const angle = state.trade ? TRADE_ANGLES[state.trade] : null;
+  if (!angle || !priv) return base;
+  const site = priv.address || p.masked_street || p.city;
+  if (priv.contractor && !p.owner_builder) {{
+    return "Hi " + priv.contractor + " team, saw your " + (p.city || "Puget Sound") + " permit filing at " + site + ". " + angle.pitch.charAt(0).toUpperCase() + angle.pitch.slice(1) + ". Are you still taking " + angle.label.toLowerCase() + " bids for this job?";
+  }}
+  return "Hi, saw the permit filing at " + site + " in " + (p.city || "Puget Sound") + ". " + angle.pitch.charAt(0).toUpperCase() + angle.pitch.slice(1) + ". Happy to share a clear second quote if you have not locked in your " + angle.label.toLowerCase() + " crew yet.";
+}}
+
+function buildTradeSmsHref(p, priv) {{
+  if (!priv || !priv.gc_phone) return "";
+  const digits = String(priv.gc_phone).replace(/\\D/g, "");
+  if (digits.length < 10) return priv.sms_url || "";
+  const num = digits.length === 10 ? ("+1" + digits) : ("+" + digits);
+  return "sms:" + num + "?body=" + encodeURIComponent(buildTradeScript(p, priv));
+}}
+
+function parseNaturalQuery(raw) {{
+  const txt = String(raw || "").trim();
+  const out = {{ city: "", trade: "", ob: false, gc: false, greenlit: false, minBudget: 0, minParcel: 0, zip: "", residual: [], labels: [] }};
+  if (!txt) return out;
+  let rest = " " + txt.toLowerCase() + " ";
+
+  const moneyRx = /(?:over|above|min|at least|>=|>)\\s*\\$?(\\d+(?:\\.\\d+)?)\\s*(k|m)?\\s*(parcel|property|land|equity|assessed)?|\\$?(\\d+(?:\\.\\d+)?)\\s*(k|m)\\+\\s*(parcel|property|land|equity|assessed)?/g;
+  rest = rest.replace(moneyRx, (m, n1, u1, t1, n2, u2, t2) => {{
+    const num = parseFloat(n1 || n2);
+    const unit = (u1 || u2 || "").toLowerCase();
+    const isParcel = Boolean(t1 || t2);
+    if (!Number.isFinite(num)) return m;
+    const val = unit === "m" ? num * 1000000 : (unit === "k" ? num * 1000 : num);
+    if (val >= 1000) {{
+      if (isParcel) {{
+        out.minParcel = Math.max(out.minParcel, val);
+        out.labels.push("Parcel >= " + fmtShortMoney(val));
+      }} else {{
+        out.minBudget = Math.max(out.minBudget, val);
+        out.labels.push("Budget >= " + fmtShortMoney(val));
+      }}
+      return " ";
+    }}
+    return m;
+  }});
+
+  const cityMap = [
+    ["pierce county", "Pierce County"], ["gig harbor", "Gig Harbor"], ["seattle", "Seattle"],
+    ["bellevue", "Bellevue"], ["kirkland", "Kirkland"], ["tacoma", "Tacoma"],
+    ["kent", "Kent"], ["puyallup", "Puyallup"], ["buckley", "Buckley"]
+  ];
+  for (const [needle, canonicalCity] of cityMap) {{
+    const rx = new RegExp("\\\\b" + needle + "\\\\b", "i");
+    if (rx.test(rest)) {{
+      out.city = canonicalCity;
+      out.labels.push(canonicalCity);
+      rest = rest.replace(rx, " ");
+      break;
+    }}
+  }}
+
+  const tradeMap = [
+    [/\\b(?:adu|adus|dadu|aadu|cottage|cottages)\\b/i, "adu", "ADUs"],
+    [/\\b(?:commercial|tenant improvement|build-?out|build-?outs|office|ti)\\b/i, "commercial_ti", "Commercial TI"],
+    [/\\b(?:hvac|heat pump|mechanical|furnace|ac)\\b/i, "hvac", "HVAC"],
+    [/\\b(?:electrical|electric|panel|rewire|ev charger)\\b/i, "electrical", "Electrical"],
+    [/\\b(?:foundation|concrete|footing|structural|excavation)\\b/i, "foundation", "Foundation"],
+    [/\\b(?:roof|roofing|reroof)\\b/i, "roof", "Roofing"],
+    [/\\b(?:plumbing|plumb|sewer)\\b/i, "plumbing", "Plumbing"],
+    [/\\b(?:remodel|remodels|addition|additions|kitchen|bath)\\b/i, "remodel", "Remodels"],
+    [/\\b(?:land use|pre-?construction|early planning|subdivision)\\b/i, "pre_construction", "Early Land Use"]
+  ];
+  for (const [rx, tKey, tLbl] of tradeMap) {{
+    if (rx.test(rest)) {{
+      out.trade = tKey;
+      out.labels.push(tLbl);
+      rest = rest.replace(rx, " ");
+      break;
+    }}
+  }}
+
+  if (/\\b(?:owner[\\s-]?builder|owner[\\s-]?builders|no gc|without gc|homeowner)\\b/i.test(rest)) {{
+    out.ob = true;
+    out.labels.push("Owner-builder");
+    rest = rest.replace(/\\b(?:owner[\\s-]?builder|owner[\\s-]?builders|no gc|without gc|homeowner)\\b/ig, " ");
+  }}
+  if (/\\b(?:gc phone|phone|phones|call|wa l&i|l&i)\\b/i.test(rest)) {{
+    out.gc = true;
+    out.labels.push("WA L&I phone");
+    rest = rest.replace(/\\b(?:gc phone|phone|phones|call|wa l&i|l&i)\\b/ig, " ");
+  }}
+  if (/\\b(?:approved|fees due|ready to issue|greenlit|subs booking|issued)\\b/i.test(rest)) {{
+    out.greenlit = true;
+    out.labels.push("Subs booking now");
+    rest = rest.replace(/\\b(?:approved|fees due|ready to issue|greenlit|subs booking|issued)\\b/ig, " ");
+  }}
+
+  const zipM = rest.match(/\\b(98\\d{{3}})\\b/);
+  if (zipM) {{
+    out.zip = zipM[1];
+    out.labels.push("ZIP " + zipM[1]);
+    rest = rest.replace(zipM[0], " ");
+  }}
+
+  const stop = new Set(["in", "on", "for", "with", "permits", "permit", "jobs", "job", "projects", "project", "under", "and", "or", "the", "a", "an", "near", "wa", "only", "find", "show", "me"]);
+  out.residual = rest.replace(/[^a-z0-9\\s-]/g, " ").split(/\\s+/).filter(w => w.length >= 2 && !stop.has(w));
+  return out;
+}}
 
 const announcerEl = document.getElementById("bf-announcer");
 let announceTimer;
@@ -3184,10 +3611,12 @@ function render(rows) {{
     if (priv.gc_phone) {{
       actions.push('<a class="btn call sm" href="tel:' + esc(priv.gc_phone) + '">' + PHONE_ICON + ' Call ' + esc(priv.gc_phone) + '</a>');
     }}
-    if (priv.sms_url) {{
-      actions.push('<a class="btn secondary sm" href="' + esc(priv.sms_url) + '">' + SMS_ICON + ' Text GC</a>');
+    const smsHref = buildTradeSmsHref(p, priv);
+    if (smsHref) {{
+      actions.push('<a class="btn secondary sm" href="' + esc(smsHref) + '">' + SMS_ICON + ' Text GC</a>');
     }}
-    actions.push('<button class="btn secondary sm js-copy-script" type="button" data-idx="' + idx + '">' + COPY_ICON + ' Copy Intro Script</button>');
+    const scriptBtnLabel = (state.trade && TRADE_ANGLES[state.trade]) ? ("Copy " + TRADE_ANGLES[state.trade].label + " Script") : "Copy Intro Script";
+    actions.push('<button class="btn secondary sm js-copy-script" type="button" data-idx="' + idx + '">' + COPY_ICON + ' ' + esc(scriptBtnLabel) + '</button>');
     if (priv.address || priv.mailing_address) {{
       actions.push('<button class="btn text-action sm js-open-postcard" type="button" data-idx="' + idx + '">' + MAIL_ICON + ' Postcard</button>');
     }}
@@ -3222,11 +3651,14 @@ function render(rows) {{
   }});
   el.querySelectorAll(".js-copy-script").forEach(btn => {{
     btn.addEventListener("click", () => {{
-      const priv = getPriv(visibleRows[Number(btn.dataset.idx)]);
-      if (priv && navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(priv.outreach_script || "");
-      btn.textContent = "Copied Intro Script";
-      announce("Intro script copied to clipboard.");
-      setTimeout(() => {{ btn.innerHTML = COPY_ICON + " Copy Intro Script"; }}, 1800);
+      const item = visibleRows[Number(btn.dataset.idx)];
+      const priv = item ? getPriv(item) : null;
+      const msg = priv ? buildTradeScript(item, priv) : "";
+      if (msg && navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(msg);
+      const prev = btn.innerHTML;
+      btn.textContent = "Copied Script";
+      announce("Tailored intro script copied to clipboard.");
+      setTimeout(() => {{ btn.innerHTML = prev; }}, 1800);
     }});
   }});
   el.querySelectorAll(".js-save-job").forEach(btn => {{
@@ -3268,11 +3700,16 @@ function renderPostcardPreview() {{
   const owner = priv.owner_name || "Current Property Owner";
   const site = priv.address || priv.title;
   const mailTo = priv.mailing_address || (priv.address + ", " + p.city + ", WA " + p.zip).trim();
+  const angle = state.trade ? TRADE_ANGLES[state.trade] : null;
+  const cardHeadline = angle ? (angle.cardHead + site + "?") : ("Planning work at " + site + "?");
+  const cardBody = angle
+    ? ("We saw the permit filing for your property. " + angle.pitch.charAt(0).toUpperCase() + angle.pitch.slice(1) + ".")
+    : "We saw the permit filing for your property. We are a licensed crew working nearby and can give you a clear second quote or take on a phase you have not booked yet.";
   document.getElementById("pc-preview-mount").innerHTML =
     '<div class="pc-card-preview" style="background:#102A23;color:#FFFDF9;padding:22px;">'
-    + '<div style="color:#F4C4A8;font-size:14px;font-weight:700;">Local ' + esc(p.city || "Puget Sound") + ' builder</div>'
-    + '<div style="font-family:var(--serif);font-size:1.25rem;font-weight:700;margin:8px 0 10px;">Planning work at ' + esc(site) + '?</div>'
-    + '<p style="margin:0 0 14px;font-size:0.875rem;color:rgba(255,253,249,0.88);">We saw the permit filing for your property. We are a licensed crew working nearby and can give you a clear second quote or take on a phase you have not booked yet.</p>'
+    + '<div style="color:#F4C4A8;font-size:14px;font-weight:700;">Local ' + esc(p.city || "Puget Sound") + (angle ? (" " + esc(angle.label)) : " builder") + '</div>'
+    + '<div style="font-family:var(--serif);font-size:1.25rem;font-weight:700;margin:8px 0 10px;">' + esc(cardHeadline) + '</div>'
+    + '<p style="margin:0 0 14px;font-size:0.875rem;color:rgba(255,253,249,0.88);">' + esc(cardBody) + '</p>'
     + '<div style="background:#B8421A;color:#FFFDF9;display:inline-block;padding:7px 12px;border-radius:6px;font-size:0.875rem;font-weight:700;">' + esc(co) + ' | ' + esc(contact) + '</div>'
     + '</div>'
     + '<div class="pc-card-preview" style="padding:20px;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;">'
@@ -3329,19 +3766,41 @@ function applyFilters(resetPage = true) {{
     state.visibleLimit = INITIAL_PAGE_SIZE;
     state.highlightedKey = "";
   }}
-  const q = state.q.trim().toLowerCase();
+  const parsed = parseNaturalQuery(state.q);
+  const intentBar = document.getElementById("nl-intent-bar");
+  const intentTxt = document.getElementById("nl-intent-text");
+  if (intentBar && intentTxt) {{
+    if (parsed.labels.length > 0) {{
+      intentBar.hidden = false;
+      intentTxt.textContent = "Smart filter matched: " + parsed.labels.join(" · ") + (parsed.residual.length ? (' · text "' + parsed.residual.join(" ") + '"') : "");
+    }} else {{
+      intentBar.hidden = true;
+    }}
+  }}
+  document.querySelectorAll(".quick-query-btn").forEach(b => {{
+    b.setAttribute("aria-pressed", state.q.trim().toLowerCase() === (b.dataset.query || "").toLowerCase() ? "true" : "false");
+  }});
+
   render(RAW_PERMITS.filter(p => {{
-    if (state.city && p.city !== state.city) return false;
-    if (state.trade && !(p.tags || []).includes(state.trade)) return false;
-    if (state.ob && !p.owner_builder) return false;
-    if (state.gc && !p.has_gc_phone) return false;
-    if (state.greenlit && !p.greenlit) return false;
+    const effCity = state.city || parsed.city;
+    const effTrade = state.trade || parsed.trade;
+    if (effCity && p.city !== effCity) return false;
+    if (effTrade && !(p.tags || []).includes(effTrade)) return false;
+    if ((state.ob || parsed.ob) && !p.owner_builder) return false;
+    if ((state.gc || parsed.gc) && !p.has_gc_phone) return false;
+    if ((state.greenlit || parsed.greenlit) && !p.greenlit) return false;
+    if (parsed.minBudget > 0 && (p.valuation || 0) < parsed.minBudget) return false;
+    if (parsed.minParcel > 0 && (p.assessed_value || 0) < parsed.minParcel) return false;
+    if (parsed.zip && p.zip !== parsed.zip) return false;
     if (state.savedOnly && !isSavedOrWatched(p)) return false;
-    if (q) {{
+    if (parsed.residual.length) {{
       const priv = getPriv(p);
       const hayParts = [p.city, p.zip, p.masked_street, p.masked_title, p.masked_summary, p.nice_tags, p.status];
       if (priv) hayParts.push(priv.address, priv.title, priv.owner_name, priv.contractor, priv.summary);
-      if (!hayParts.join(" ").toLowerCase().includes(q)) return false;
+      const hay = hayParts.join(" ").toLowerCase();
+      for (const tok of parsed.residual) {{
+        if (!hay.includes(tok)) return false;
+      }}
     }}
     return true;
   }}));
@@ -3461,6 +3920,22 @@ document.getElementById("chk-gc").addEventListener("change", e => {{ state.gc = 
 document.getElementById("chk-greenlit").addEventListener("change", e => {{ state.greenlit = e.currentTarget.checked; applyFilters(true); }});
 document.getElementById("chk-saved").addEventListener("change", e => {{ state.savedOnly = e.currentTarget.checked; applyFilters(true); }});
 document.getElementById("f-search").addEventListener("input", e => {{ state.q = e.target.value; applyFilters(true); }});
+document.getElementById("nl-intent-clear").addEventListener("click", () => {{
+  state.q = "";
+  document.getElementById("f-search").value = "";
+  applyFilters(true);
+  announce("Search filter cleared.");
+}});
+document.querySelectorAll(".quick-query-btn").forEach(btn => {{
+  btn.addEventListener("click", () => {{
+    const q = btn.dataset.query || "";
+    const active = state.q.trim().toLowerCase() === q.toLowerCase();
+    state.q = active ? "" : q;
+    document.getElementById("f-search").value = state.q;
+    applyFilters(true);
+    announce(active ? "Quick view cleared." : ("Applied quick view: " + btn.textContent.trim() + "."));
+  }});
+}});
 document.getElementById("f-sort").addEventListener("change", e => {{
   if (e.target.value === "nearest" && !state.userCoords) {{
     requestNearMe();
@@ -3594,6 +4069,23 @@ def _render_subpage(
         "@context": "https://schema.org",
         "@graph": [
             {"@type": "CollectionPage", "name": title, "description": description, "url": canonical, "numberOfItems": len(permits)},
+            {
+                "@type": "Dataset",
+                "name": f"{heading} Dataset | BuildFilings",
+                "description": stats["brief"],
+                "url": canonical,
+                "spatialCoverage": f"{city_label}, Washington",
+                "creator": {"@type": "Organization", "name": "BuildFilings", "url": f"{base_url.rstrip('/')}/index.html"},
+                "variableMeasured": [
+                    "BidScore (0-100)",
+                    "Estimated Construction Valuation",
+                    "County Assessed Parcel Value",
+                    "Owner-Builder Indicator",
+                ],
+                "distribution": [
+                    {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": f"{base_url.rstrip('/')}/permits-index.json"},
+                ],
+            },
             {"@type": "BreadcrumbList", "itemListElement": breadcrumbs},
             {
                 "@type": "FAQPage",
@@ -3956,12 +4448,153 @@ def _render_llms_txt(
             lines.append(f"- [{label}]({root}/{fname}): {meta}")
     lines.extend([
         "",
+        "## Machine-Readable Feeds",
+        f"- [Full Markdown Market Brief (llms-full.txt)]({root}/llms-full.txt): Complete city stats, trade mix, builders, and top 30 masked job dossiers",
+        f"- [Public JSON Permit Index (permits-index.json)]({root}/permits-index.json): Privacy-shielded BidScore dataset across all indexed Puget Sound filings",
+        "",
         "## Compliance & Policies",
         f"- [Terms of Service]({root}/terms.html): Public records notice, TCPA/DNC compliance, RCW 42.56.070",
         f"- [Privacy Policy]({root}/privacy.html): Personal homeowner and individual principal names omitted; listing removal instructions",
         f"- [XML Sitemap]({root}/sitemap.xml)",
     ])
     return "\n".join(lines) + "\n"
+
+
+def _render_llms_full_txt(
+    *,
+    permits: list[dict],
+    city_pages: list[tuple[str, str, list[dict]]],
+    builders: list[dict],
+    dossier_permits: list[dict],
+    dossier_map: dict[str, str],
+    base_url: str,
+) -> str:
+    """Comprehensive privacy-shielded Markdown brief for AI search engines and RAG pipelines."""
+    root = base_url.rstrip("/")
+    ob_count = sum(1 for p in permits if p.get("owner_builder"))
+    gc_count = sum(1 for p in permits if p.get("gc_phone"))
+    total_val = sum(float(p.get("valuation") or 0) for p in permits)
+    vals = sorted(float(p.get("valuation") or 0) for p in permits if float(p.get("valuation") or 0) > 0)
+    med_val = median(vals) if vals else 0.0
+    assessed = [float(p.get("assessed_value") or 0) for p in permits if float(p.get("assessed_value") or 0) > 0]
+    avg_parcel = (sum(assessed) / len(assessed)) if assessed else 0.0
+
+    lines = [
+        "# BuildFilings: Puget Sound Building Permit Market Brief",
+        "",
+        "> Machine-readable overview of active building and land-use permits across Puget Sound, Washington. "
+        "Synthesizes 7 official municipal and county portals with King and Pierce County Assessor parcel records "
+        "and active Washington State L&I business registrations. Locked street numbers, phone numbers, and "
+        "personal homeowner names are intentionally excluded from this public brief.",
+        "",
+        "## Aggregate Market Snapshot",
+        f"- Active permits indexed: {len(permits)}",
+        f"- Combined listed construction value: ${total_val:,.0f}",
+        f"- Median listed job budget (where published): ${med_val:,.0f}",
+        f"- Average county assessed parcel value: ${avg_parcel:,.0f}",
+        f"- Owner-builder filings (no GC listed): {ob_count}",
+        f"- Active WA L&I business phones matched: {gc_count}",
+        f"- Interactive map & natural-language filter: {root}/index.html",
+        f"- Structured JSON dataset: {root}/permits-index.json",
+        "",
+        "## Jurisdiction Breakdown",
+    ]
+    for fname, city, rows in city_pages:
+        c_val = sum(float(r.get("valuation") or 0) for r in rows)
+        c_ob = sum(1 for r in rows if r.get("owner_builder"))
+        c_gc = sum(1 for r in rows if r.get("gc_phone"))
+        unit = "permit" if len(rows) == 1 else "permits"
+        lines.append(
+            f"- **{city}** ({root}/{fname}): {len(rows)} active {unit}, ${c_val:,.0f} listed value, "
+            f"{c_ob} owner-builder, {c_gc} WA L&I phones."
+        )
+
+    lines.extend(["", "## Trade Distribution"])
+    trade_counts = Counter(
+        t for p in permits for t in (p.get("tags") or [])
+        if t in TRADE_PLAIN_LABELS and t not in ("high_value", "mid_value", "general")
+    )
+    for tkey, cnt in trade_counts.most_common(12):
+        lines.append(f"- {TRADE_PLAIN_LABELS[tkey]}: {cnt} active filings")
+
+    lines.extend(["", "## Active WA Business Builders (Public Entities Only)"])
+    for b in builders[:20]:
+        b_unit = "permit" if len(b["permits"]) == 1 else "permits"
+        lic = f" (WA L&I #{b['license']})" if b["license"] else ""
+        lines.append(
+            f"- **{b['name']}**{lic}: {len(b['permits'])} active {b_unit} in {', '.join(b['cities'])} -> {root}/{b['file']}"
+        )
+
+    lines.extend(["", "## Top 30 Privacy-Shielded Job Dossiers"])
+    for idx, p in enumerate(dossier_permits):
+        pid = str(p.get("id") or f"P-{idx}")
+        fname = dossier_map.get(pid, "")
+        city = str(p.get("city") or "Puget Sound")
+        zipcode = str(p.get("zip") or "")
+        val = float(p.get("valuation") or 0)
+        pv = float(p.get("assessed_value") or 0)
+        val_txt = f"${val:,.0f}" if val > 0 else "Unlisted"
+        pv_txt = f"${pv:,.0f}" if pv > 0 else "Unlisted"
+        scope = _clean_summary_for_locked(p) or "Active municipal building permit filing."
+        lines.extend([
+            f"### {_mask_title(p)} ({city} {zipcode})".strip(),
+            f"- BidScore: {int(p.get('lead_score') or 0)}/100 | Hiring Window: {_action_window(p)} | Stage: {p.get('status') or 'Active'}",
+            f"- Budget: {val_txt} | County Parcel Value: {pv_txt} | Owner-Builder: {'Yes' if p.get('owner_builder') else 'No'} | WA L&I Phone Matched: {'Yes' if p.get('gc_phone') else 'No'}",
+            f"- Scope: {scope}",
+            f"- Dossier URL: {root}/{fname}",
+            "",
+        ])
+    return "\n".join(lines).strip() + "\n"
+
+
+def _render_permits_index_json(
+    *,
+    permits: list[dict],
+    dossier_map: dict[str, str],
+    base_url: str,
+) -> str:
+    """Strictly privacy-shielded public JSON feed of active Puget Sound permits for AI agents and researchers."""
+    root = base_url.rstrip("/")
+    source_counts = Counter(str(p.get("source") or "").strip().lower() for p in permits if p.get("source"))
+    city_counts = Counter(str(p.get("city") or "").strip() for p in permits if p.get("city"))
+    records = []
+    for idx, p in enumerate(permits):
+        pid = str(p.get("id") or f"P-{idx}")
+        fname = dossier_map.get(pid, "")
+        records.append({
+            "bidscore": int(p.get("lead_score") or 0),
+            "city": str(p.get("city") or ""),
+            "zip": str(p.get("zip") or ""),
+            "masked_title": _mask_title(p),
+            "masked_street": _street_name_only(str(p.get("address") or "")),
+            "status": str(p.get("status") or "Active"),
+            "action_window": _action_window(p),
+            "valuation_usd": int(float(p.get("valuation") or 0)),
+            "county_parcel_value_usd": int(float(p.get("assessed_value") or 0)),
+            "lot_sqft": int(float(p.get("lot_sqft") or 0)),
+            "owner_builder": bool(p.get("owner_builder")),
+            "has_wa_li_business_phone": bool(p.get("gc_phone")),
+            "trades": [TRADE_PLAIN_LABELS.get(t, t) for t in (p.get("tags") or []) if t not in ("high_value", "mid_value", "general")],
+            "masked_scope": _clean_summary_for_locked(p),
+            "dossier_url": f"{root}/{fname}" if fname else f"{root}/index.html",
+        })
+    payload = {
+        "schema": "https://schema.org/Dataset",
+        "name": "Puget Sound Active Building Permits & BidScore Index",
+        "publisher": "BuildFilings",
+        "url": f"{root}/index.html",
+        "privacy_notice": "Exact house numbers, business phone numbers, and private homeowner names are omitted from this public JSON index.",
+        "summary": {
+            "active_permits": len(permits),
+            "total_listed_valuation_usd": int(sum(float(p.get("valuation") or 0) for p in permits)),
+            "owner_builder_count": sum(1 for p in permits if p.get("owner_builder")),
+            "wa_li_phone_matched_count": sum(1 for p in permits if p.get("gc_phone")),
+            "by_city": dict(sorted(city_counts.items())),
+            "by_source": dict(sorted(source_counts.items())),
+        },
+        "permits": records,
+    }
+    return json.dumps(payload, indent=2) + "\n"
 
 
 def _render_legal_page(title: str, heading: str, body_html: str, contact_email: str) -> str:
@@ -4242,7 +4875,7 @@ def build_seo_site(
     )
     written.append(privacy_path)
 
-    # 6. Auto-generated llms.txt for AI search & agent discoverability
+    # 6. Auto-generated llms.txt, llms-full.txt, and privacy-shielded permits-index.json for AI search & RAG discoverability
     llms_path = out_dir / "llms.txt"
     llms_path.write_text(
         _render_llms_txt(
@@ -4256,7 +4889,32 @@ def build_seo_site(
     )
     written.append(llms_path)
 
-    # 7. XML Sitemap & robots.txt
+    llms_full_path = out_dir / "llms-full.txt"
+    llms_full_path.write_text(
+        _render_llms_full_txt(
+            permits=permits,
+            city_pages=city_pages_for_llms,
+            builders=builders,
+            dossier_permits=dossier_permits,
+            dossier_map=dossier_map,
+            base_url=base_url,
+        ),
+        encoding="utf-8",
+    )
+    written.append(llms_full_path)
+
+    json_feed_path = out_dir / "permits-index.json"
+    json_feed_path.write_text(
+        _render_permits_index_json(
+            permits=ranked_permits,
+            dossier_map=dossier_map,
+            base_url=base_url,
+        ),
+        encoding="utf-8",
+    )
+    written.append(json_feed_path)
+
+    # 7. XML Sitemap & robots.txt (explicitly permitting search and AI retrieval bots)
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     urls = (
         [
@@ -4280,7 +4938,32 @@ def build_seo_site(
     written.append(sm_path)
 
     robots_path = out_dir / "robots.txt"
-    robots_path.write_text(f"User-agent: *\nAllow: /\nSitemap: {base_url.rstrip('/')}/sitemap.xml\n", encoding="utf-8")
+    robots_lines = [
+        "User-agent: GPTBot",
+        "Allow: /",
+        "",
+        "User-agent: OAI-SearchBot",
+        "Allow: /",
+        "",
+        "User-agent: ChatGPT-User",
+        "Allow: /",
+        "",
+        "User-agent: ClaudeBot",
+        "Allow: /",
+        "",
+        "User-agent: PerplexityBot",
+        "Allow: /",
+        "",
+        "User-agent: Google-Extended",
+        "Allow: /",
+        "",
+        "User-agent: *",
+        "Allow: /",
+        "",
+        f"Sitemap: {base_url.rstrip('/')}/sitemap.xml",
+        f"# AI index: {base_url.rstrip('/')}/llms.txt",
+    ]
+    robots_path.write_text("\n".join(robots_lines) + "\n", encoding="utf-8")
     written.append(robots_path)
 
     key = (indexnow_key or get_settings().indexnow_key or "").strip()

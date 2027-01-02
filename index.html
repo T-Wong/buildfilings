@@ -18,7 +18,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=optional" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
 <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "BuildFilings", "description": "Live Puget Sound building permit map and index across Seattle, Bellevue, Kirkland, Tacoma, Kent, and Pierce County with BidScore rankings, county parcel values, active WA L&I business phones, and 1-click postcards.", "url": "https://t-wong.github.io/buildfilings/index.html", "applicationCategory": "BusinessApplication", "areaServed": "Puget Sound, Washington"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "name": "BuildFilings", "url": "https://t-wong.github.io/buildfilings/index.html", "description": "Puget Sound building permit map and BidScore index combining official municipal portals, county assessor records, and active Washington State L&I business registrations.", "areaServed": "Puget Sound, Washington"}, {"@type": "WebApplication", "name": "BuildFilings", "description": "Live Puget Sound building permit map and index across Seattle, Bellevue, Kirkland, Tacoma, Kent, and Pierce County with BidScore rankings, county parcel values, active WA L&I business phones, and 1-click postcards.", "url": "https://t-wong.github.io/buildfilings/index.html", "applicationCategory": "BusinessApplication", "areaServed": "Puget Sound, Washington", "offers": [{"@type": "Offer", "name": "Free Live Permit Radar", "price": "0", "priceCurrency": "USD"}, {"@type": "Offer", "name": "Pay-Per-Postcard Direct Mail", "price": "3", "priceCurrency": "USD"}, {"@type": "Offer", "name": "Pro Builder & Status-Flip Alerts", "price": "49", "priceCurrency": "USD"}]}, {"@type": "Dataset", "name": "Puget Sound Active Building Permits & BidScore Index", "description": "90 active Puget Sound building and land-use permits totaling $20,628,573 (median listed budget $394,868, 13 owner-builder filings, 5 active WA L&I business phones).", "url": "https://t-wong.github.io/buildfilings/index.html", "spatialCoverage": "Puget Sound, Washington", "creator": {"@type": "Organization", "name": "BuildFilings", "url": "https://t-wong.github.io/buildfilings/index.html"}, "variableMeasured": ["BidScore (0-100)", "Estimated Construction Valuation", "County Assessed Parcel Value", "Permit Stage", "Owner-Builder Indicator"], "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://t-wong.github.io/buildfilings/permits-index.json"}, {"@type": "DataDownload", "encodingFormat": "text/markdown", "contentUrl": "https://t-wong.github.io/buildfilings/llms-full.txt"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Where can contractors find Puget Sound building permits before construction starts?", "acceptedAnswer": {"@type": "Answer", "text": "BuildFilings combines seven official city and county portals (Seattle, Seattle Land Use, Bellevue, Kirkland, Tacoma, Kent, and Pierce County) into one map, indexing 90 active filings totaling $20,628,573 alongside King and Pierce County tax values."}}, {"@type": "Question", "name": "How does BidScore (0-100) rank contractor permit opportunities?", "acceptedAnswer": {"@type": "Answer", "text": "BidScore strips government agency work and scores private jobs up to 100 across four signals: direct decision-maker access (up to 30 pts), pre-lock review timing (up to 36 pts), local crew budget sweet spot (up to 20 pts), and county parcel equity (up to 14 pts)."}}, {"@type": "Question", "name": "How do subcontractors get active WA L&I business phone numbers for listed builders?", "acceptedAnswer": {"@type": "Answer", "text": "Every business contractor on the board is matched against the public Washington State L&I active contractor registry (5 active business phones matched right now). Join free with your email to reveal numbers; verify TCPA and DNC rules before outreach."}}, {"@type": "Question", "name": "How can local contractors mail owner-builders without paying a monthly software fee?", "acceptedAnswer": {"@type": "Answer", "text": "Right now 13 active filings are owner-builder permits with no general contractor listed (average parcel value $9,025,476). You can print 4x6 postcards free from any unlocked card, or order a $3/card pay-per-batch mailing with zero subscription."}}]}]}</script>
 <style>
   :root {
     /* Canonical tokens synced with DESIGN.md */
@@ -1057,6 +1057,134 @@
   .faq-item h3 { font-size: var(--text-body); font-family: var(--sans); font-weight: 700; margin: 0 0 4px; }
   .faq-item p { margin: 0; font-size: var(--text-meta); color: var(--on-surface-muted); max-width: 72ch; }
 
+  /* Modern Web Guidance Native <details> FAQ Accordion (crawlable & find-in-page searchable) */
+  .faq-accordion { margin-top: 14px; display: grid; gap: 10px; }
+  details.faq-details {
+    border: 1px solid var(--outline);
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    padding: 0 16px;
+  }
+  details.faq-details summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: var(--target-min);
+    padding: 10px 0;
+    font-size: var(--text-body);
+    font-weight: 700;
+    color: var(--on-surface);
+    cursor: pointer;
+  }
+  details.faq-details summary::-webkit-details-marker { display: none; }
+  details.faq-details summary::before {
+    content: "";
+    inline-size: 16px;
+    block-size: 16px;
+    flex-shrink: 0;
+    background-color: var(--primary-soft);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") no-repeat center / contain;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") no-repeat center / contain;
+    rotate: -90deg;
+  }
+  details.faq-details[open] > summary::before { rotate: 0deg; }
+  details.faq-details::details-content {
+    interpolate-size: allow-keywords;
+    overflow: clip;
+    contain: layout;
+  }
+  details.faq-details:not([open])::details-content { block-size: 0; }
+  @media (prefers-reduced-motion: no-preference) {
+    details.faq-details summary::before { transition: rotate 0.18s var(--ease-out); }
+    details.faq-details::details-content {
+      transition: block-size 0.24s var(--ease-out), content-visibility 0.24s var(--ease-out), display 0.24s var(--ease-out);
+      transition-behavior: allow-discrete;
+    }
+  }
+  .faq-answer {
+    margin: 0 0 14px;
+    padding-left: 26px;
+    font-size: var(--text-meta);
+    color: var(--on-surface-muted);
+    max-width: 72ch;
+    line-height: 1.55;
+  }
+
+  /* Zero-Prompt Quick Queries & Parsed Natural-Language Intent Bar */
+  .quick-queries {
+    display: flex;
+    gap: 6px 8px;
+    flex-wrap: wrap;
+    align-items: center;
+    padding-top: 8px;
+    border-top: 1px solid var(--outline);
+    font-size: var(--text-meta);
+    color: var(--on-surface-muted);
+  }
+  .quick-query-btn {
+    background: var(--surface);
+    border: 1px solid var(--outline-strong);
+    color: var(--on-surface);
+    border-radius: var(--radius-sm);
+    padding: 6px 11px;
+    min-height: var(--target-min);
+    font-family: var(--sans);
+    font-size: var(--text-meta);
+    font-weight: 500;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    transition: border-color var(--dur-state) var(--ease-out), background-color var(--dur-state) var(--ease-out), color var(--dur-state) var(--ease-out);
+  }
+  .quick-query-btn:hover { border-color: var(--primary); background: var(--surface-subtle); color: var(--primary); }
+  .quick-query-btn[aria-pressed="true"] { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
+  .nl-intent-bar {
+    display: flex;
+    gap: 8px 10px;
+    flex-wrap: wrap;
+    align-items: center;
+    padding: 8px 12px;
+    border-radius: var(--radius-md);
+    background: var(--info-container);
+    color: var(--on-info-container);
+    font-size: var(--text-meta);
+    font-weight: 600;
+  }
+  .nl-intent-bar[hidden] { display: none; }
+
+  /* Anti-Slop Verifiable Public-Record Provenance Grid */
+  .provenance-band {
+    margin-top: 36px;
+    background: var(--surface-card);
+    border: 1px solid var(--outline);
+    border-radius: var(--radius-lg);
+    padding: 22px 24px;
+  }
+  .provenance-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+    gap: 10px;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--outline);
+  }
+  .prov-item {
+    background: var(--surface);
+    border: 1px solid var(--outline);
+    border-radius: var(--radius-md);
+    padding: 10px 12px;
+    font-size: var(--text-meta);
+    color: var(--on-surface-muted);
+  }
+  .prov-item strong {
+    display: block;
+    color: var(--on-surface);
+    font-size: var(--text-body);
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1;
+  }
+
   /* Builder Directory */
   .builder-grid {
     display: grid;
@@ -1241,8 +1369,8 @@
         </fieldset>
 
         <div class="utility-row">
-          <label class="visually-hidden" for="f-search">Search permits by ZIP, street, or keyword</label>
-          <input class="search-input" id="f-search" type="search" enterkeyhint="search" placeholder="Search ZIP, street, or keyword...">
+          <label class="visually-hidden" for="f-search">Search permits in plain English, ZIP, street, or keyword</label>
+          <input class="search-input" id="f-search" type="search" enterkeyhint="search" placeholder="Try &quot;bellevue over 200k&quot; or &quot;seattle owner builder&quot;...">
 
           <button class="btn secondary sm" id="btn-near-me" type="button" aria-pressed="false"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></svg> Near me</button>
 
@@ -1258,6 +1386,18 @@
 
           <button class="btn secondary sm" id="f-reset" type="button">Reset</button>
           <button class="btn sm" id="dl-filtered" type="button" style="margin-left:auto;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Unlock CSV (90)</button>
+        </div>
+
+        <div class="quick-queries" aria-label="One-tap smart queries">
+          <span>Quick views:</span>
+          <button class="quick-query-btn" type="button" aria-pressed="false" data-query="owner builder over 1m parcel">Owner-builders on $1M+ parcels</button>
+          <button class="quick-query-btn" type="button" aria-pressed="false" data-query="gc phone">WA L&amp;I phones ready to call</button>
+          <button class="quick-query-btn" type="button" aria-pressed="false" data-query="commercial over 250k">Commercial build-outs $250k+</button>
+        </div>
+
+        <div class="nl-intent-bar" id="nl-intent-bar" hidden>
+          <span id="nl-intent-text"></span>
+          <button class="btn secondary sm" id="nl-intent-clear" type="button" style="margin-left:auto;">Clear search</button>
         </div>
       </div>
 
@@ -1571,6 +1711,24 @@
       </div>
     </section>
 
+    <section class="provenance-band" aria-labelledby="provenance-heading">
+      <h2 class="section-title" id="provenance-heading">Official public-record sources indexed right now</h2>
+      <p class="section-sub" style="margin-bottom:0;">Every job card is built directly from public city portals, King and Pierce County tax parcel records, and active Washington State L&amp;I business registrations.</p>
+      <div class="provenance-grid">
+        <div class="prov-item"><strong>18</strong>Seattle SDCI</div><div class="prov-item"><strong>13</strong>Bellevue Permits</div><div class="prov-item"><strong>19</strong>Kirkland Open Data</div><div class="prov-item"><strong>18</strong>Tacoma Accela</div><div class="prov-item"><strong>20</strong>Pierce County GIS</div><div class="prov-item"><strong>2</strong>Kent Open Data</div>
+        <div class="prov-item"><strong>5</strong>WA L&amp;I Active Phones</div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;">
+        <a class="btn secondary sm" href="permits-index.json"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg> Public JSON Feed</a>
+        <a class="btn secondary sm" href="llms-full.txt"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg> Markdown Market Brief</a>
+      </div>
+    </section>
+
+    <section class="faq-band" aria-labelledby="index-faq-heading">
+      <h2 class="section-title" id="index-faq-heading">Common questions from Puget Sound contractors</h2>
+      <div class="faq-accordion"><details class="faq-details" open><summary>Where can contractors find Puget Sound building permits before construction starts?</summary><p class="faq-answer">BuildFilings combines seven official city and county portals (Seattle, Seattle Land Use, Bellevue, Kirkland, Tacoma, Kent, and Pierce County) into one map, indexing 90 active filings totaling $20,628,573 alongside King and Pierce County tax values.</p></details><details class="faq-details"><summary>How does BidScore (0-100) rank contractor permit opportunities?</summary><p class="faq-answer">BidScore strips government agency work and scores private jobs up to 100 across four signals: direct decision-maker access (up to 30 pts), pre-lock review timing (up to 36 pts), local crew budget sweet spot (up to 20 pts), and county parcel equity (up to 14 pts).</p></details><details class="faq-details"><summary>How do subcontractors get active WA L&amp;I business phone numbers for listed builders?</summary><p class="faq-answer">Every business contractor on the board is matched against the public Washington State L&amp;I active contractor registry (5 active business phones matched right now). Join free with your email to reveal numbers; verify TCPA and DNC rules before outreach.</p></details><details class="faq-details"><summary>How can local contractors mail owner-builders without paying a monthly software fee?</summary><p class="faq-answer">Right now 13 active filings are owner-builder permits with no general contractor listed (average parcel value $9,025,476). You can print 4x6 postcards free from any unlocked card, or order a $3/card pay-per-batch mailing with zero subscription.</p></details></div>
+    </section>
+
     <section aria-labelledby="browse-areas-heading" style="margin-top:40px;">
       <h2 class="section-title" id="browse-areas-heading">Browse local permit pages &amp; active builders</h2>
       <p class="section-sub" style="margin-bottom:12px;">Jump straight to market snapshots by city, trade, ZIP code, or active Washington business builders.</p>
@@ -1599,6 +1757,8 @@
       <a href="mailto:wongtyler1@gmail.com">wongtyler1@gmail.com</a>
       <a href="builders.html">Active WA Builders</a>
       <a href="llms.txt">llms.txt</a>
+      <a href="llms-full.txt">llms-full.txt</a>
+      <a href="permits-index.json">JSON Feed</a>
       <a href="mailto:wongtyler1%40gmail.com?subject=BuildFilings%20Listing%20Removal%20Request&amp;body=Please%20remove%20the%20following%20permit%20or%20business%20contact%20from%20BuildFilings%3A%5Cn%5CnPermit%20or%20address%3A%5CnReason%3A%5Cn">Request listing removal</a>
       <a href="terms.html">Terms</a>
       <a href="privacy.html">Privacy</a>
@@ -1680,6 +1840,125 @@ const LOC_ICON = "<svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"n
 
 const INITIAL_PAGE_SIZE = 8;
 const LOAD_MORE_STEP = 10;
+const TRADE_ANGLES = {
+  remodel: { label: "Remodel & addition", pitch: "we run a licensed local remodeling crew and can turn around a clear bid or cover framing and finish carpentry", cardHead: "Need a local remodel bid at " },
+  adu: { label: "ADU / DADU", pitch: "we build and sub on backyard cottages and DADUs across the area and know local utility and setback requirements", cardHead: "Building an ADU at " },
+  commercial_ti: { label: "Commercial TI", pitch: "our commercial tenant-improvement crew handles interior build-outs, partitions, and code-compliant finishes on tight schedules", cardHead: "Commercial build-out bid for " },
+  hvac: { label: "HVAC & mechanical", pitch: "we are a licensed WA HVAC crew handling heat pumps, ductwork, and Manual J load calcs with fast turnarounds", cardHead: "Need a licensed HVAC quote at " },
+  electrical: { label: "Electrical", pitch: "our licensed WA electrical crew handles service upgrades, rough-in wiring, panels, and EV circuits", cardHead: "Need a licensed electrical bid at " },
+  foundation: { label: "Foundation & concrete", pitch: "our local concrete and foundation crew has openings for footings, slabs, stem walls, and site prep", cardHead: "Need a foundation & concrete bid at " },
+  roof: { label: "Roofing", pitch: "we are a licensed local roofing crew providing fast material and labor quotes for new roofs and tear-offs", cardHead: "Need a roofing quote at " },
+  plumbing: { label: "Plumbing", pitch: "our licensed WA plumbing crew handles rough-ins, side-sewer hookups, and fixture installs", cardHead: "Need a licensed plumbing bid at " },
+  pre_construction: { label: "Pre-construction", pitch: "we work with owners and builders early during land-use review to provide realistic preliminary budgets and constructability feedback", cardHead: "Early budget support for " }
+};
+
+function buildTradeScript(p, priv) {
+  const base = (priv && priv.outreach_script) || "";
+  const angle = state.trade ? TRADE_ANGLES[state.trade] : null;
+  if (!angle || !priv) return base;
+  const site = priv.address || p.masked_street || p.city;
+  if (priv.contractor && !p.owner_builder) {
+    return "Hi " + priv.contractor + " team, saw your " + (p.city || "Puget Sound") + " permit filing at " + site + ". " + angle.pitch.charAt(0).toUpperCase() + angle.pitch.slice(1) + ". Are you still taking " + angle.label.toLowerCase() + " bids for this job?";
+  }
+  return "Hi, saw the permit filing at " + site + " in " + (p.city || "Puget Sound") + ". " + angle.pitch.charAt(0).toUpperCase() + angle.pitch.slice(1) + ". Happy to share a clear second quote if you have not locked in your " + angle.label.toLowerCase() + " crew yet.";
+}
+
+function buildTradeSmsHref(p, priv) {
+  if (!priv || !priv.gc_phone) return "";
+  const digits = String(priv.gc_phone).replace(/\D/g, "");
+  if (digits.length < 10) return priv.sms_url || "";
+  const num = digits.length === 10 ? ("+1" + digits) : ("+" + digits);
+  return "sms:" + num + "?body=" + encodeURIComponent(buildTradeScript(p, priv));
+}
+
+function parseNaturalQuery(raw) {
+  const txt = String(raw || "").trim();
+  const out = { city: "", trade: "", ob: false, gc: false, greenlit: false, minBudget: 0, minParcel: 0, zip: "", residual: [], labels: [] };
+  if (!txt) return out;
+  let rest = " " + txt.toLowerCase() + " ";
+
+  const moneyRx = /(?:over|above|min|at least|>=|>)\s*\$?(\d+(?:\.\d+)?)\s*(k|m)?\s*(parcel|property|land|equity|assessed)?|\$?(\d+(?:\.\d+)?)\s*(k|m)\+\s*(parcel|property|land|equity|assessed)?/g;
+  rest = rest.replace(moneyRx, (m, n1, u1, t1, n2, u2, t2) => {
+    const num = parseFloat(n1 || n2);
+    const unit = (u1 || u2 || "").toLowerCase();
+    const isParcel = Boolean(t1 || t2);
+    if (!Number.isFinite(num)) return m;
+    const val = unit === "m" ? num * 1000000 : (unit === "k" ? num * 1000 : num);
+    if (val >= 1000) {
+      if (isParcel) {
+        out.minParcel = Math.max(out.minParcel, val);
+        out.labels.push("Parcel >= " + fmtShortMoney(val));
+      } else {
+        out.minBudget = Math.max(out.minBudget, val);
+        out.labels.push("Budget >= " + fmtShortMoney(val));
+      }
+      return " ";
+    }
+    return m;
+  });
+
+  const cityMap = [
+    ["pierce county", "Pierce County"], ["gig harbor", "Gig Harbor"], ["seattle", "Seattle"],
+    ["bellevue", "Bellevue"], ["kirkland", "Kirkland"], ["tacoma", "Tacoma"],
+    ["kent", "Kent"], ["puyallup", "Puyallup"], ["buckley", "Buckley"]
+  ];
+  for (const [needle, canonicalCity] of cityMap) {
+    const rx = new RegExp("\\b" + needle + "\\b", "i");
+    if (rx.test(rest)) {
+      out.city = canonicalCity;
+      out.labels.push(canonicalCity);
+      rest = rest.replace(rx, " ");
+      break;
+    }
+  }
+
+  const tradeMap = [
+    [/\b(?:adu|adus|dadu|aadu|cottage|cottages)\b/i, "adu", "ADUs"],
+    [/\b(?:commercial|tenant improvement|build-?out|build-?outs|office|ti)\b/i, "commercial_ti", "Commercial TI"],
+    [/\b(?:hvac|heat pump|mechanical|furnace|ac)\b/i, "hvac", "HVAC"],
+    [/\b(?:electrical|electric|panel|rewire|ev charger)\b/i, "electrical", "Electrical"],
+    [/\b(?:foundation|concrete|footing|structural|excavation)\b/i, "foundation", "Foundation"],
+    [/\b(?:roof|roofing|reroof)\b/i, "roof", "Roofing"],
+    [/\b(?:plumbing|plumb|sewer)\b/i, "plumbing", "Plumbing"],
+    [/\b(?:remodel|remodels|addition|additions|kitchen|bath)\b/i, "remodel", "Remodels"],
+    [/\b(?:land use|pre-?construction|early planning|subdivision)\b/i, "pre_construction", "Early Land Use"]
+  ];
+  for (const [rx, tKey, tLbl] of tradeMap) {
+    if (rx.test(rest)) {
+      out.trade = tKey;
+      out.labels.push(tLbl);
+      rest = rest.replace(rx, " ");
+      break;
+    }
+  }
+
+  if (/\b(?:owner[\s-]?builder|owner[\s-]?builders|no gc|without gc|homeowner)\b/i.test(rest)) {
+    out.ob = true;
+    out.labels.push("Owner-builder");
+    rest = rest.replace(/\b(?:owner[\s-]?builder|owner[\s-]?builders|no gc|without gc|homeowner)\b/ig, " ");
+  }
+  if (/\b(?:gc phone|phone|phones|call|wa l&i|l&i)\b/i.test(rest)) {
+    out.gc = true;
+    out.labels.push("WA L&I phone");
+    rest = rest.replace(/\b(?:gc phone|phone|phones|call|wa l&i|l&i)\b/ig, " ");
+  }
+  if (/\b(?:approved|fees due|ready to issue|greenlit|subs booking|issued)\b/i.test(rest)) {
+    out.greenlit = true;
+    out.labels.push("Subs booking now");
+    rest = rest.replace(/\b(?:approved|fees due|ready to issue|greenlit|subs booking|issued)\b/ig, " ");
+  }
+
+  const zipM = rest.match(/\b(98\d{3})\b/);
+  if (zipM) {
+    out.zip = zipM[1];
+    out.labels.push("ZIP " + zipM[1]);
+    rest = rest.replace(zipM[0], " ");
+  }
+
+  const stop = new Set(["in", "on", "for", "with", "permits", "permit", "jobs", "job", "projects", "project", "under", "and", "or", "the", "a", "an", "near", "wa", "only", "find", "show", "me"]);
+  out.residual = rest.replace(/[^a-z0-9\s-]/g, " ").split(/\s+/).filter(w => w.length >= 2 && !stop.has(w));
+  return out;
+}
 
 const announcerEl = document.getElementById("bf-announcer");
 let announceTimer;
@@ -2175,10 +2454,12 @@ function render(rows) {
     if (priv.gc_phone) {
       actions.push('<a class="btn call sm" href="tel:' + esc(priv.gc_phone) + '">' + PHONE_ICON + ' Call ' + esc(priv.gc_phone) + '</a>');
     }
-    if (priv.sms_url) {
-      actions.push('<a class="btn secondary sm" href="' + esc(priv.sms_url) + '">' + SMS_ICON + ' Text GC</a>');
+    const smsHref = buildTradeSmsHref(p, priv);
+    if (smsHref) {
+      actions.push('<a class="btn secondary sm" href="' + esc(smsHref) + '">' + SMS_ICON + ' Text GC</a>');
     }
-    actions.push('<button class="btn secondary sm js-copy-script" type="button" data-idx="' + idx + '">' + COPY_ICON + ' Copy Intro Script</button>');
+    const scriptBtnLabel = (state.trade && TRADE_ANGLES[state.trade]) ? ("Copy " + TRADE_ANGLES[state.trade].label + " Script") : "Copy Intro Script";
+    actions.push('<button class="btn secondary sm js-copy-script" type="button" data-idx="' + idx + '">' + COPY_ICON + ' ' + esc(scriptBtnLabel) + '</button>');
     if (priv.address || priv.mailing_address) {
       actions.push('<button class="btn text-action sm js-open-postcard" type="button" data-idx="' + idx + '">' + MAIL_ICON + ' Postcard</button>');
     }
@@ -2213,11 +2494,14 @@ function render(rows) {
   });
   el.querySelectorAll(".js-copy-script").forEach(btn => {
     btn.addEventListener("click", () => {
-      const priv = getPriv(visibleRows[Number(btn.dataset.idx)]);
-      if (priv && navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(priv.outreach_script || "");
-      btn.textContent = "Copied Intro Script";
-      announce("Intro script copied to clipboard.");
-      setTimeout(() => { btn.innerHTML = COPY_ICON + " Copy Intro Script"; }, 1800);
+      const item = visibleRows[Number(btn.dataset.idx)];
+      const priv = item ? getPriv(item) : null;
+      const msg = priv ? buildTradeScript(item, priv) : "";
+      if (msg && navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(msg);
+      const prev = btn.innerHTML;
+      btn.textContent = "Copied Script";
+      announce("Tailored intro script copied to clipboard.");
+      setTimeout(() => { btn.innerHTML = prev; }, 1800);
     });
   });
   el.querySelectorAll(".js-save-job").forEach(btn => {
@@ -2259,11 +2543,16 @@ function renderPostcardPreview() {
   const owner = priv.owner_name || "Current Property Owner";
   const site = priv.address || priv.title;
   const mailTo = priv.mailing_address || (priv.address + ", " + p.city + ", WA " + p.zip).trim();
+  const angle = state.trade ? TRADE_ANGLES[state.trade] : null;
+  const cardHeadline = angle ? (angle.cardHead + site + "?") : ("Planning work at " + site + "?");
+  const cardBody = angle
+    ? ("We saw the permit filing for your property. " + angle.pitch.charAt(0).toUpperCase() + angle.pitch.slice(1) + ".")
+    : "We saw the permit filing for your property. We are a licensed crew working nearby and can give you a clear second quote or take on a phase you have not booked yet.";
   document.getElementById("pc-preview-mount").innerHTML =
     '<div class="pc-card-preview" style="background:#102A23;color:#FFFDF9;padding:22px;">'
-    + '<div style="color:#F4C4A8;font-size:14px;font-weight:700;">Local ' + esc(p.city || "Puget Sound") + ' builder</div>'
-    + '<div style="font-family:var(--serif);font-size:1.25rem;font-weight:700;margin:8px 0 10px;">Planning work at ' + esc(site) + '?</div>'
-    + '<p style="margin:0 0 14px;font-size:0.875rem;color:rgba(255,253,249,0.88);">We saw the permit filing for your property. We are a licensed crew working nearby and can give you a clear second quote or take on a phase you have not booked yet.</p>'
+    + '<div style="color:#F4C4A8;font-size:14px;font-weight:700;">Local ' + esc(p.city || "Puget Sound") + (angle ? (" " + esc(angle.label)) : " builder") + '</div>'
+    + '<div style="font-family:var(--serif);font-size:1.25rem;font-weight:700;margin:8px 0 10px;">' + esc(cardHeadline) + '</div>'
+    + '<p style="margin:0 0 14px;font-size:0.875rem;color:rgba(255,253,249,0.88);">' + esc(cardBody) + '</p>'
     + '<div style="background:#B8421A;color:#FFFDF9;display:inline-block;padding:7px 12px;border-radius:6px;font-size:0.875rem;font-weight:700;">' + esc(co) + ' | ' + esc(contact) + '</div>'
     + '</div>'
     + '<div class="pc-card-preview" style="padding:20px;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;">'
@@ -2320,19 +2609,41 @@ function applyFilters(resetPage = true) {
     state.visibleLimit = INITIAL_PAGE_SIZE;
     state.highlightedKey = "";
   }
-  const q = state.q.trim().toLowerCase();
+  const parsed = parseNaturalQuery(state.q);
+  const intentBar = document.getElementById("nl-intent-bar");
+  const intentTxt = document.getElementById("nl-intent-text");
+  if (intentBar && intentTxt) {
+    if (parsed.labels.length > 0) {
+      intentBar.hidden = false;
+      intentTxt.textContent = "Smart filter matched: " + parsed.labels.join(" · ") + (parsed.residual.length ? (' · text "' + parsed.residual.join(" ") + '"') : "");
+    } else {
+      intentBar.hidden = true;
+    }
+  }
+  document.querySelectorAll(".quick-query-btn").forEach(b => {
+    b.setAttribute("aria-pressed", state.q.trim().toLowerCase() === (b.dataset.query || "").toLowerCase() ? "true" : "false");
+  });
+
   render(RAW_PERMITS.filter(p => {
-    if (state.city && p.city !== state.city) return false;
-    if (state.trade && !(p.tags || []).includes(state.trade)) return false;
-    if (state.ob && !p.owner_builder) return false;
-    if (state.gc && !p.has_gc_phone) return false;
-    if (state.greenlit && !p.greenlit) return false;
+    const effCity = state.city || parsed.city;
+    const effTrade = state.trade || parsed.trade;
+    if (effCity && p.city !== effCity) return false;
+    if (effTrade && !(p.tags || []).includes(effTrade)) return false;
+    if ((state.ob || parsed.ob) && !p.owner_builder) return false;
+    if ((state.gc || parsed.gc) && !p.has_gc_phone) return false;
+    if ((state.greenlit || parsed.greenlit) && !p.greenlit) return false;
+    if (parsed.minBudget > 0 && (p.valuation || 0) < parsed.minBudget) return false;
+    if (parsed.minParcel > 0 && (p.assessed_value || 0) < parsed.minParcel) return false;
+    if (parsed.zip && p.zip !== parsed.zip) return false;
     if (state.savedOnly && !isSavedOrWatched(p)) return false;
-    if (q) {
+    if (parsed.residual.length) {
       const priv = getPriv(p);
       const hayParts = [p.city, p.zip, p.masked_street, p.masked_title, p.masked_summary, p.nice_tags, p.status];
       if (priv) hayParts.push(priv.address, priv.title, priv.owner_name, priv.contractor, priv.summary);
-      if (!hayParts.join(" ").toLowerCase().includes(q)) return false;
+      const hay = hayParts.join(" ").toLowerCase();
+      for (const tok of parsed.residual) {
+        if (!hay.includes(tok)) return false;
+      }
     }
     return true;
   }));
@@ -2452,6 +2763,22 @@ document.getElementById("chk-gc").addEventListener("change", e => { state.gc = e
 document.getElementById("chk-greenlit").addEventListener("change", e => { state.greenlit = e.currentTarget.checked; applyFilters(true); });
 document.getElementById("chk-saved").addEventListener("change", e => { state.savedOnly = e.currentTarget.checked; applyFilters(true); });
 document.getElementById("f-search").addEventListener("input", e => { state.q = e.target.value; applyFilters(true); });
+document.getElementById("nl-intent-clear").addEventListener("click", () => {
+  state.q = "";
+  document.getElementById("f-search").value = "";
+  applyFilters(true);
+  announce("Search filter cleared.");
+});
+document.querySelectorAll(".quick-query-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const q = btn.dataset.query || "";
+    const active = state.q.trim().toLowerCase() === q.toLowerCase();
+    state.q = active ? "" : q;
+    document.getElementById("f-search").value = state.q;
+    applyFilters(true);
+    announce(active ? "Quick view cleared." : ("Applied quick view: " + btn.textContent.trim() + "."));
+  });
+});
 document.getElementById("f-sort").addEventListener("change", e => {
   if (e.target.value === "nearest" && !state.userCoords) {
     requestNearMe();
