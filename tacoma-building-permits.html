@@ -80,7 +80,7 @@
   @media (max-width: 760px), (pointer: coarse) {
     :root { --target-min: 48px; }
     .site-header { position: static; }
-    .job-title a, .detail-item a, .breadcrumb a, .builder-link {
+    .job-title a, .detail-item a, .breadcrumb a, .builder-link, .nearby-link {
       display: inline-flex;
       align-items: center;
       min-height: 48px;
@@ -143,7 +143,8 @@
     align-items: center;
   }
 
-  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+  .wrap.narrow { max-width: 1060px; }
   .tabular { font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; }
 
   /* Sticky Single-Line Architectural Header */
@@ -215,15 +216,15 @@
   .nav-links button.nav-btn.nav-cta.is-unlocked:hover,
   .nav-links a.nav-cta.is-unlocked:hover { background: var(--call-hover); }
 
-  /* Directory-Index Utility Masthead */
-  main { padding: 22px 0 64px; }
+  /* Masthead & Typography */
+  main { padding: 20px 0 64px; }
   h1 {
     font-family: var(--serif);
-    font-size: clamp(1.65rem, 2.8vw, 2.2rem);
+    font-size: clamp(1.65rem, 2.7vw, 2.15rem);
     font-weight: 700;
     line-height: 1.14;
     letter-spacing: -0.025em;
-    margin: 0 0 8px;
+    margin: 0 0 6px;
     color: var(--on-surface);
     text-wrap: balance;
   }
@@ -260,107 +261,20 @@
   }
 
   .masthead {
-    padding-bottom: 18px;
-    margin-bottom: 18px;
+    padding-bottom: 14px;
+    margin-bottom: 16px;
     border-bottom: 1px solid var(--outline);
   }
   .masthead-sub {
     font-size: var(--text-body);
     color: var(--on-surface-muted);
-    margin: 0 0 14px;
-    max-width: 68ch;
+    margin: 0 0 12px;
+    max-width: 72ch;
   }
   .trade-summary {
     font-size: var(--text-meta);
     font-weight: 600;
     color: var(--primary-soft);
-    margin: 10px 0 16px;
-  }
-
-  /* Compact Inline ExploreDrop-Style Unlock Strip */
-  .unlock-strip {
-    background: var(--surface-card);
-    border: 1px solid var(--outline);
-    border-left: 5px solid var(--secondary);
-    border-radius: var(--radius-lg);
-    padding: 16px 20px;
-  }
-  .unlock-strip.is-open {
-    border-left-color: var(--call);
-    background: var(--call-container);
-  }
-  .unlock-strip-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 12px;
-    flex-wrap: wrap;
-    margin-bottom: 10px;
-  }
-  .unlock-strip-head h2 {
-    font-family: var(--serif);
-    font-size: var(--text-heading);
-    line-height: 1.25;
-    margin: 0;
-    color: var(--on-surface);
-  }
-  .unlock-strip-copy {
-    font-size: var(--text-meta);
-    color: var(--on-surface-muted);
-    margin: 4px 0 0;
-    max-width: 68ch;
-  }
-  .unlock-inline-form {
-    display: grid;
-    grid-template-columns: minmax(220px, 1.3fr) minmax(180px, 0.9fr) auto;
-    gap: 10px 12px;
-    align-items: start;
-  }
-  @media (max-width: 780px) {
-    .unlock-inline-form { grid-template-columns: 1fr; }
-  }
-  .field-group label {
-    display: block;
-    font-size: var(--text-meta);
-    font-weight: 600;
-    color: var(--on-surface);
-    margin-bottom: 4px;
-  }
-  .text-input, .select-input {
-    width: 100%;
-    min-height: var(--target-min);
-    padding: 9px 12px;
-    border: 1px solid var(--outline-strong);
-    border-radius: var(--radius-md);
-    font-family: var(--sans);
-    font-size: var(--text-body);
-    background: var(--surface-card);
-    color: var(--on-surface);
-    transition: border-color var(--dur-state) var(--ease-out), background-color var(--dur-state) var(--ease-out);
-  }
-  :is(.text-input, .select-input, .search-input):is(:user-invalid, .user-invalid-fallback) {
-    border-color: var(--on-danger-container);
-    background-color: var(--danger-container);
-  }
-  :is(.text-input, .select-input):is(:user-invalid, .user-invalid-fallback) + .field-error {
-    display: block;
-  }
-  .text-input:user-valid { border-color: var(--call); }
-  .field-error {
-    display: none;
-    margin-top: 6px;
-    padding: 6px 10px;
-    border-radius: var(--radius-sm);
-    background: var(--danger-container);
-    color: var(--on-danger-container);
-    font-size: var(--text-meta);
-    font-weight: 500;
-  }
-  .unlock-submit-col { padding-top: 25px; }
-  @media (max-width: 780px) { .unlock-submit-col { padding-top: 2px; } }
-  .unlock-fine {
-    font-size: var(--text-meta);
-    color: var(--on-surface-muted);
     margin: 10px 0 0;
   }
 
@@ -386,6 +300,12 @@
   }
   .btn:hover { background: var(--secondary-hover); color: var(--on-secondary); }
   .btn:active { transform: translateY(1px); }
+  .btn.pine {
+    background: var(--primary);
+    color: var(--on-primary);
+    font-size: var(--text-meta);
+  }
+  .btn.pine:hover { background: var(--primary-soft); color: var(--on-primary); }
   .btn.ghost-light {
     background: rgba(255, 255, 255, 0.12);
     color: var(--on-primary);
@@ -400,6 +320,11 @@
     font-size: var(--text-meta);
   }
   .btn.secondary:hover { background: var(--surface-subtle); color: var(--on-surface); border-color: var(--primary); }
+  .btn.secondary[aria-pressed="true"] {
+    background: var(--primary);
+    color: var(--on-primary);
+    border-color: var(--primary);
+  }
   .btn.call {
     background: var(--call);
     color: var(--on-primary);
@@ -429,98 +354,28 @@
     color: var(--on-call-container);
   }
 
-  /* Interactive Permit Map Shell */
-  .map-panel {
-    background: var(--surface-card);
-    border: 1px solid var(--outline);
-    border-radius: var(--radius-lg);
-    overflow: hidden;
-    margin-bottom: 16px;
-  }
-  .map-bar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px 16px;
-    flex-wrap: wrap;
-    padding: 10px 16px;
-    background: var(--surface-subtle);
-    border-bottom: 1px solid var(--outline);
-    font-size: var(--text-meta);
-  }
-  .map-legend {
-    display: flex;
-    gap: 10px 16px;
-    flex-wrap: wrap;
-    align-items: center;
-    color: var(--on-surface);
-    font-weight: 500;
-  }
-  .legend-item { display: inline-flex; align-items: center; gap: 6px; }
-  .legend-swatch {
-    width: 11px;
-    height: 11px;
-    border-radius: 50%;
-    border: 2px solid #FFFDF9;
-    box-shadow: 0 0 0 1px rgba(16, 42, 35, 0.25);
-    display: inline-block;
-  }
-  #permit-map {
-    width: 100%;
-    height: 340px;
-    background: var(--surface-subtle);
-    position: relative;
-    z-index: 1;
-  }
-  @media (max-width: 760px) {
-    #permit-map { height: 260px; }
-  }
-  .map-fallback {
-    padding: 20px;
-    color: var(--on-surface-muted);
-    font-size: var(--text-meta);
-  }
-  .leaflet-bar a,
-  .leaflet-touch .leaflet-bar a {
-    width: var(--target-min) !important;
-    height: var(--target-min) !important;
-    line-height: var(--target-min) !important;
-    color: var(--on-surface) !important;
-    font-weight: 700 !important;
-  }
-  .leaflet-popup-content {
-    font-family: var(--sans);
-    font-size: var(--text-meta);
-    color: var(--on-surface);
-    line-height: 1.45;
-  }
-  .leaflet-popup-content .map-pop-btn {
-    margin-top: 8px;
-    width: 100%;
-  }
-
-  /* Filter Workbench with Non-Button Segmented Controls */
+  /* Filter Workbench & Connected Segmented Controls */
   .section-sub {
     color: var(--on-surface-muted);
     margin: 0 0 16px;
-    max-width: 65ch;
+    max-width: 68ch;
     font-size: var(--text-body);
   }
   .filter-dock {
     background: var(--surface-card);
     border: 1px solid var(--outline);
     border-radius: var(--radius-lg);
-    padding: 16px 18px;
+    padding: 14px 16px;
     margin-bottom: 16px;
     display: grid;
-    gap: 12px;
+    gap: 10px;
   }
   .seg-fieldset {
     border: 0;
     margin: 0;
     padding: 0;
     display: flex;
-    gap: 10px;
+    gap: 8px 10px;
     align-items: center;
     flex-wrap: wrap;
     min-inline-size: 0;
@@ -550,7 +405,7 @@
     justify-content: center;
     min-height: var(--target-min);
     min-width: var(--target-min);
-    padding: 6px 12px;
+    padding: 6px 11px;
     border-radius: var(--radius-sm);
     font-size: var(--text-meta);
     font-weight: 600;
@@ -583,10 +438,10 @@
 
   .utility-row {
     display: flex;
-    gap: 10px;
+    gap: 8px 10px;
     flex-wrap: wrap;
     align-items: center;
-    padding-top: 12px;
+    padding-top: 10px;
     border-top: 1px solid var(--outline);
   }
   .search-input {
@@ -598,8 +453,8 @@
     font-size: var(--text-body);
     background: var(--surface-card);
     color: var(--on-surface);
-    flex: 1 1 220px;
-    max-width: 320px;
+    flex: 1 1 210px;
+    max-width: 300px;
   }
   .sort-select {
     min-height: var(--target-min);
@@ -617,23 +472,110 @@
     .search-input, .sort-select { max-width: none; width: 100%; flex: 1 1 100%; }
   }
 
+  /* OpenWashington-Style Split-Screen Map + Compact List Workspace */
+  .workspace-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(360px, 0.95fr);
+    gap: 18px;
+    align-items: start;
+  }
+  .workspace-split.map-hidden { grid-template-columns: 1fr; }
+  .workspace-split.map-hidden .map-column { position: static; }
+  @media (max-width: 980px) {
+    .workspace-split { grid-template-columns: 1fr; }
+  }
+  .map-column {
+    position: sticky;
+    top: 78px;
+  }
+  @media (max-width: 980px) {
+    .map-column { position: static; }
+  }
+  .map-panel {
+    background: var(--surface-card);
+    border: 1px solid var(--outline);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+  .map-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px 12px;
+    flex-wrap: wrap;
+    padding: 10px 14px;
+    background: var(--surface-subtle);
+    border-bottom: 1px solid var(--outline);
+    font-size: var(--text-meta);
+  }
+  .map-legend {
+    display: flex;
+    gap: 8px 14px;
+    flex-wrap: wrap;
+    align-items: center;
+    color: var(--on-surface);
+    font-weight: 500;
+  }
+  .legend-item { display: inline-flex; align-items: center; gap: 6px; }
+  .legend-swatch {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    border: 2px solid #FFFDF9;
+    box-shadow: 0 0 0 1px rgba(16, 42, 35, 0.25);
+    display: inline-block;
+  }
+  #permit-map {
+    width: 100%;
+    height: 540px;
+    background: var(--surface-subtle);
+    position: relative;
+    z-index: 1;
+  }
+  @media (max-width: 980px) {
+    #permit-map { height: 320px; }
+  }
+  @media (max-width: 640px) {
+    #permit-map { height: 250px; }
+  }
+  .map-fallback {
+    padding: 20px;
+    color: var(--on-surface-muted);
+    font-size: var(--text-meta);
+  }
+  .leaflet-bar a,
+  .leaflet-touch .leaflet-bar a {
+    width: var(--target-min) !important;
+    height: var(--target-min) !important;
+    line-height: var(--target-min) !important;
+    color: var(--on-surface) !important;
+    font-weight: 700 !important;
+  }
+  .leaflet-popup-content {
+    font-family: var(--sans);
+    font-size: var(--text-meta);
+    color: var(--on-surface);
+    line-height: 1.45;
+  }
+  .leaflet-popup-content .map-pop-btn { margin-top: 8px; width: 100%; }
+
   .results-bar {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 8px 16px;
+    gap: 6px 14px;
     flex-wrap: wrap;
-    margin: 0 0 14px;
+    margin: 0 0 10px;
     font-size: var(--text-meta);
     color: var(--on-surface-muted);
   }
   .results-count { font-weight: 700; color: var(--on-surface); }
 
-  /* Permit Job Sheet Cards (container-driven + content-visibility: auto) */
+  /* Compact Scannable Permit Feed Cards */
   .jobs-grid {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 16px;
+    gap: 12px;
     container: jobs / inline-size;
   }
   .job-card {
@@ -641,11 +583,11 @@
     border: 1px solid var(--outline);
     border-left: 5px solid var(--primary);
     border-radius: var(--radius-lg);
-    padding: 20px 22px;
+    padding: 16px 18px;
   }
-  .job-card:nth-child(n+4) {
+  .job-card:nth-child(n+5) {
     content-visibility: auto;
-    contain-intrinsic-size: auto none auto 300px;
+    contain-intrinsic-size: auto none auto 240px;
   }
   .job-card.type-ob { border-left-color: var(--secondary); }
   .job-card.type-gc { border-left-color: var(--call); }
@@ -659,15 +601,15 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 8px 14px;
+    gap: 6px 10px;
     flex-wrap: wrap;
-    margin-bottom: 10px;
+    margin-bottom: 8px;
     font-size: var(--text-meta);
     color: var(--on-surface-muted);
   }
   .job-meta-line {
     display: flex;
-    gap: 8px 10px;
+    gap: 6px 8px;
     flex-wrap: wrap;
     align-items: center;
   }
@@ -683,7 +625,7 @@
   .score-badge {
     display: inline-flex;
     align-items: center;
-    padding: 3px 9px;
+    padding: 2px 8px;
     border-radius: var(--radius-sm);
     font-size: var(--text-meta);
     font-weight: 700;
@@ -695,111 +637,63 @@
   .score-badge.tier-strong { background: var(--call-container); color: var(--on-call-container); }
   .score-badge.tier-std { background: var(--surface-subtle); color: var(--on-surface-muted); }
 
-  .job-body {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 14px;
-  }
-  .money-col {
-    border-top: 1px solid var(--outline);
-    padding-top: 12px;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-    gap: 10px 18px;
-  }
-  @container jobs (inline-size > 42rem) {
-    .job-body {
-      grid-template-columns: minmax(0, 1fr) 220px;
-      gap: 22px;
-      align-items: start;
-    }
-    .money-col {
-      border-top: 0;
-      padding-top: 0;
-      border-left: 1px solid var(--outline);
-      padding-left: 20px;
-      grid-template-columns: 1fr;
-      gap: 10px;
-    }
-  }
-
   .job-title {
     font-family: var(--serif);
     font-size: var(--text-heading);
-    line-height: 1.25;
+    line-height: 1.24;
     margin: 0 0 6px;
   }
   .job-title a { color: var(--on-surface); text-decoration: none; }
   .job-title a:hover { color: var(--secondary-hover); text-decoration: underline; }
-  .score-reasons {
+  .job-why {
     font-size: var(--text-meta);
     font-weight: 600;
     color: var(--primary-soft);
-    margin: 0 0 8px;
-  }
-  .job-why {
-    font-size: var(--text-body);
-    font-weight: 500;
-    color: var(--on-surface);
-    margin: 0 0 6px;
-    max-width: 65ch;
+    margin: 0 0 5px;
   }
   .job-desc {
     font-size: var(--text-meta);
     color: var(--on-surface-muted);
-    margin: 0;
-    max-width: 65ch;
+    margin: 0 0 10px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
   }
-  .money-row { font-size: var(--text-meta); color: var(--on-surface-muted); }
-  .money-row strong {
-    display: block;
-    font-size: var(--text-body);
-    font-weight: 700;
+  .compact-metrics {
+    display: flex;
+    gap: 8px 18px;
+    flex-wrap: wrap;
+    padding: 10px 0 0;
+    border-top: 1px solid var(--outline);
+    font-size: var(--text-meta);
+    color: var(--on-surface-muted);
+  }
+  .compact-metrics strong {
     color: var(--on-surface);
     font-variant-numeric: tabular-nums;
     font-feature-settings: "tnum" 1;
   }
 
-  /* Pagination Footer under Ledger */
-  .pager-bar {
-    margin-top: 18px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-    flex-wrap: wrap;
-    padding: 14px 18px;
-    background: var(--surface-card);
-    border: 1px solid var(--outline);
-    border-radius: var(--radius-lg);
-    font-size: var(--text-meta);
-    color: var(--on-surface-muted);
-  }
-
-  /* Shielded Contact Strip */
   .shield-bar {
-    margin-top: 14px;
-    padding-top: 14px;
+    margin-top: 10px;
+    padding-top: 10px;
     border-top: 1px solid var(--outline);
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 12px;
+    gap: 8px 12px;
     flex-wrap: wrap;
   }
   .shield-items {
     display: flex;
-    gap: 8px 18px;
+    gap: 6px 14px;
     flex-wrap: wrap;
     align-items: center;
     font-size: var(--text-meta);
     color: var(--on-surface-muted);
   }
-  .shield-item {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-  }
+  .shield-item { display: inline-flex; align-items: center; gap: 6px; }
   .blur-mask {
     display: inline-block;
     filter: blur(4px);
@@ -808,62 +702,238 @@
     color: var(--on-surface);
     font-variant-numeric: tabular-nums;
   }
-
   .job-actions {
-    margin-top: 14px;
-    padding-top: 14px;
+    margin-top: 10px;
+    padding-top: 10px;
     border-top: 1px solid var(--outline);
     display: flex;
-    gap: 8px;
+    gap: 6px 8px;
     flex-wrap: wrap;
     align-items: center;
   }
   .dnc-note {
-    margin-top: 8px;
+    margin-top: 6px;
     font-size: var(--text-meta);
     color: var(--on-surface-muted);
   }
 
-  /* Expandable Details Drawer with Semantic <dl> */
-  details.more-details {
-    margin-top: 10px;
+  .pager-bar {
+    margin-top: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 12px 16px;
+    background: var(--surface-card);
+    border: 1px solid var(--outline);
+    border-radius: var(--radius-lg);
+    font-size: var(--text-meta);
+    color: var(--on-surface-muted);
+  }
+
+  /* Calm Below-the-Workspace Newsletter Unlock Strip */
+  .unlock-strip {
+    margin-top: 32px;
+    background: var(--surface-card);
+    border: 1px solid var(--outline);
+    border-left: 5px solid var(--secondary);
+    border-radius: var(--radius-lg);
+    padding: 20px 24px;
+  }
+  .unlock-strip.is-open {
+    border-left-color: var(--call);
+    background: var(--call-container);
+  }
+  .unlock-strip-head h2 {
+    font-family: var(--serif);
+    font-size: var(--text-heading);
+    line-height: 1.25;
+    margin: 0 0 4px;
+    color: var(--on-surface);
+  }
+  .unlock-strip-copy {
+    font-size: var(--text-meta);
+    color: var(--on-surface-muted);
+    margin: 0 0 14px;
+    max-width: 68ch;
+  }
+  .unlock-inline-form {
+    display: grid;
+    grid-template-columns: minmax(220px, 1.3fr) minmax(180px, 0.9fr) auto;
+    gap: 10px 12px;
+    align-items: start;
+  }
+  @media (max-width: 780px) { .unlock-inline-form { grid-template-columns: 1fr; } }
+  .field-group label {
+    display: block;
+    font-size: var(--text-meta);
+    font-weight: 600;
+    color: var(--on-surface);
+    margin-bottom: 4px;
+  }
+  .text-input, .select-input {
+    width: 100%;
+    min-height: var(--target-min);
+    padding: 9px 12px;
+    border: 1px solid var(--outline-strong);
+    border-radius: var(--radius-md);
+    font-family: var(--sans);
+    font-size: var(--text-body);
+    background: var(--surface-card);
+    color: var(--on-surface);
+    transition: border-color var(--dur-state) var(--ease-out), background-color var(--dur-state) var(--ease-out);
+  }
+  :is(.text-input, .select-input, .search-input):is(:user-invalid, .user-invalid-fallback) {
+    border-color: var(--on-danger-container);
+    background-color: var(--danger-container);
+  }
+  :is(.text-input, .select-input):is(:user-invalid, .user-invalid-fallback) + .field-error { display: block; }
+  .text-input:user-valid { border-color: var(--call); }
+  .field-error {
+    display: none;
+    margin-top: 6px;
+    padding: 6px 10px;
+    border-radius: var(--radius-sm);
+    background: var(--danger-container);
+    color: var(--on-danger-container);
+    font-size: var(--text-meta);
+    font-weight: 500;
+  }
+  .unlock-submit-col { padding-top: 25px; }
+  @media (max-width: 780px) { .unlock-submit-col { padding-top: 2px; } }
+  .unlock-fine { font-size: var(--text-meta); color: var(--on-surface-muted); margin: 10px 0 0; }
+
+  /* OpenWashington-Style 2-Column Per-Permit Job Dossier Layout */
+  .dossier-hero {
+    background: var(--surface-card);
+    border: 1px solid var(--outline);
+    border-radius: var(--radius-lg);
+    padding: 24px 26px;
+    margin-bottom: 18px;
+  }
+  .dossier-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.65fr) minmax(270px, 0.95fr);
+    gap: 18px;
+    align-items: start;
+  }
+  @media (max-width: 860px) { .dossier-grid { grid-template-columns: 1fr; } }
+  .dossier-card {
+    background: var(--surface-card);
+    border: 1px solid var(--outline);
+    border-radius: var(--radius-lg);
+    padding: 22px 24px;
+  }
+  .dossier-block {
+    padding-top: 16px;
+    margin-top: 16px;
+    border-top: 1px solid var(--outline);
+  }
+  .dossier-block:first-child { padding-top: 0; margin-top: 0; border-top: 0; }
+  .dossier-label {
+    font-size: var(--text-meta);
+    font-weight: 700;
+    color: var(--primary-soft);
+    margin: 0 0 6px;
+  }
+  .glance-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 10px;
+  }
+  .glance-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--outline);
+    font-size: var(--text-meta);
+    color: var(--on-surface-muted);
+  }
+  .glance-list li:last-child { border-bottom: 0; padding-bottom: 0; }
+  .glance-list strong {
+    font-size: var(--text-body);
+    color: var(--on-surface);
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1;
+    text-align: right;
+  }
+  .dossier-split-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: 18px;
+  }
+  @media (max-width: 780px) { .dossier-split-row { grid-template-columns: 1fr; } }
+
+  /* 4-Stage Milestone Timeline */
+  .stage-steps {
+    list-style: none;
+    margin: 12px 0 0;
+    padding: 0;
+    display: grid;
+    gap: 10px;
+  }
+  .stage-step {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    border: 1px solid var(--outline);
+    font-size: var(--text-meta);
+    color: var(--on-surface-muted);
+  }
+  .stage-step.is-done {
+    background: var(--call-container);
+    border-color: var(--outline);
+    color: var(--on-call-container);
+    font-weight: 600;
+  }
+  .stage-step.is-current {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: var(--on-primary);
+    font-weight: 700;
+  }
+  .stage-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: currentColor;
+    flex-shrink: 0;
+  }
+  .nearby-list {
+    list-style: none;
+    margin: 12px 0 0;
+    padding: 0;
+    display: grid;
+    gap: 10px;
+  }
+  .nearby-list li {
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--outline);
     font-size: var(--text-meta);
   }
-  details.more-details summary {
-    cursor: pointer;
-    color: var(--primary-soft);
-    font-weight: 600;
-    min-height: var(--target-min);
-    display: inline-flex;
-    align-items: center;
-    padding: 6px 4px;
-    user-select: none;
-  }
-  details.more-details summary:hover { color: var(--secondary-hover); }
+  .nearby-list li:last-child { border-bottom: 0; padding-bottom: 0; }
+
   dl.detail-grid {
     margin: 8px 0 0;
-    padding: 14px 0 0;
-    border-top: 1px solid var(--outline);
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
     gap: 12px 18px;
   }
-  .detail-item dt {
-    font-size: var(--text-meta);
-    color: var(--on-surface-muted);
-    margin: 0 0 2px;
-  }
-  .detail-item dd {
-    margin: 0;
-    font-size: var(--text-meta);
-    font-weight: 600;
-    color: var(--on-surface);
-    word-break: break-word;
-  }
+  .detail-item dt { font-size: var(--text-meta); color: var(--on-surface-muted); margin: 0 0 2px; }
+  .detail-item dd { margin: 0; font-size: var(--text-meta); font-weight: 600; color: var(--on-surface); word-break: break-word; }
 
   /* City Portal vs. BuildFilings Live Side-by-Side Comparison */
   .vs-band {
-    margin-top: 40px;
+    margin-top: 36px;
     background: var(--surface-card);
     border: 1px solid var(--outline);
     border-radius: var(--radius-lg);
@@ -889,23 +959,10 @@
     border: 2px solid var(--primary);
   }
   .vs-col h3 { font-size: var(--text-body); font-family: var(--sans); font-weight: 700; margin: 0 0 10px; }
-  .vs-list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    gap: 8px;
-    font-size: var(--text-meta);
-  }
-  .vs-list li {
-    display: flex;
-    justify-content: space-between;
-    gap: 12px;
-    padding-bottom: 8px;
-    border-bottom: 1px solid var(--outline);
-  }
+  .vs-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: var(--text-meta); }
+  .vs-list li { display: flex; justify-content: space-between; gap: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--outline); }
   .vs-list li:last-child { border-bottom: 0; padding-bottom: 0; }
-  .vs-miss { color: var(--on-surface-muted); }
+  .vs-miss { color: var(--on-surface-muted); text-align: right; }
   .vs-hit { color: var(--on-call-container); font-weight: 700; text-align: right; }
 
   /* BidScore Explainer Band */
@@ -936,7 +993,7 @@
   .bs-pillar h3 { margin: 0 0 6px; font-size: var(--text-body); font-family: var(--sans); font-weight: 700; }
   .bs-pillar p { margin: 0; font-size: var(--text-meta); color: var(--on-surface-muted); line-height: 1.5; }
 
-  /* Repositioned 3-Option Access & Pricing Section */
+  /* 3-Option Access & Pricing Section */
   .compare-section { margin-top: 36px; }
   .compare-grid {
     display: grid;
@@ -954,12 +1011,8 @@
     flex-direction: column;
     justify-content: space-between;
   }
-  .plan-card.featured {
-    border: 2px solid var(--secondary);
-  }
-  .plan-card.pro {
-    border: 2px solid var(--primary);
-  }
+  .plan-card.featured { border: 2px solid var(--secondary); }
+  .plan-card.pro { border: 2px solid var(--primary); }
   .plan-price {
     font-size: var(--text-heading);
     font-weight: 700;
@@ -968,13 +1021,7 @@
     font-variant-numeric: tabular-nums;
   }
   .plan-price span { font-size: var(--text-meta); font-weight: 500; color: var(--on-surface-muted); }
-  .plan-list {
-    margin: 0 0 20px;
-    padding-left: 18px;
-    color: var(--on-surface);
-    font-size: var(--text-meta);
-    line-height: 1.55;
-  }
+  .plan-list { margin: 0 0 20px; padding-left: 18px; color: var(--on-surface); font-size: var(--text-meta); line-height: 1.55; }
   .plan-list li { margin-bottom: 7px; }
 
   /* Local Market Snapshot + FAQ Blocks on SEO Pages */
@@ -1002,20 +1049,13 @@
     border-radius: var(--radius-lg);
     padding: 22px 24px;
   }
-  .faq-list {
-    margin: 14px 0 0;
-    display: grid;
-    gap: 14px;
-  }
-  .faq-item {
-    padding-top: 14px;
-    border-top: 1px solid var(--outline);
-  }
+  .faq-list { margin: 14px 0 0; display: grid; gap: 14px; }
+  .faq-item { padding-top: 14px; border-top: 1px solid var(--outline); }
   .faq-item:first-child { padding-top: 0; border-top: 0; }
   .faq-item h3 { font-size: var(--text-body); font-family: var(--sans); font-weight: 700; margin: 0 0 4px; }
   .faq-item p { margin: 0; font-size: var(--text-meta); color: var(--on-surface-muted); max-width: 72ch; }
 
-  /* Builder Directory Table */
+  /* Builder Directory */
   .builder-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
@@ -1047,9 +1087,7 @@
     box-shadow: 0 24px 60px rgba(16, 42, 35, 0.28);
   }
   dialog.pc-dialog.narrow { max-width: 470px; }
-  dialog.pc-dialog:modal {
-    overscroll-behavior: contain;
-  }
+  dialog.pc-dialog:modal { overscroll-behavior: contain; }
   dialog.pc-dialog::backdrop {
     background: rgba(16, 42, 35, 0.58);
     overflow: hidden;
@@ -1064,19 +1102,9 @@
     align-items: center;
     gap: 12px;
   }
-  .pc-head h2 {
-    margin: 0;
-    font-family: var(--serif);
-    font-size: var(--text-heading);
-    color: var(--on-primary);
-  }
+  .pc-head h2 { margin: 0; font-family: var(--serif); font-size: var(--text-heading); color: var(--on-primary); }
   .pc-body { padding: 20px 22px 24px; }
-  .pc-inputs {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-    margin-bottom: 14px;
-  }
+  .pc-inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
   @media (max-width: 600px) { .pc-inputs { grid-template-columns: 1fr; } }
   .pc-card-preview {
     background: var(--surface-card);
@@ -1093,18 +1121,8 @@
   }
 
   /* Hub-and-Spoke Directory Links */
-  .hub-groups {
-    display: grid;
-    gap: 18px;
-    margin-top: 14px;
-  }
-  .hub-group h3 {
-    font-family: var(--sans);
-    font-size: var(--text-meta);
-    font-weight: 700;
-    color: var(--on-surface-muted);
-    margin: 0 0 8px;
-  }
+  .hub-groups { display: grid; gap: 18px; margin-top: 14px; }
+  .hub-group h3 { font-family: var(--sans); font-size: var(--text-meta); font-weight: 700; color: var(--on-surface-muted); margin: 0 0 8px; }
   .browse-links { display: flex; flex-wrap: wrap; gap: 8px; }
   .browse-chip {
     background: var(--surface-card);
@@ -1164,7 +1182,7 @@
   <path d="M12.5 21V16.5H15.5V21" stroke="#FFFDF9" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
 </svg><span>BuildFilings</span></a>
       <nav class="nav-links" aria-label="Primary">
-        <a href="index.html#jobs">Live permits</a>
+        <a href="index.html#jobs">Live map</a>
         <a href="index.html#compare">vs. City Portals</a>
         <a href="index.html#bidscore">BidScore</a>
         <a href="builders.html">Builders</a>
@@ -1175,7 +1193,7 @@
   </div>
 </header>
 <main id="main-content" tabindex="-1">
-  <div class="wrap">
+  <div class="wrap narrow">
     <nav class="breadcrumb" aria-label="Breadcrumb">
       <a href="index.html">Puget Sound Permits</a> <span aria-hidden="true">/</span> <span>Active building permits in Tacoma</span>
     </nav>
@@ -1201,360 +1219,246 @@
     <div class="job-meta-line"><span class="score-badge tier-top">BidScore 84</span><span class="meta-loc tabular">Tacoma 98409</span> <span class="meta-sep" aria-hidden="true">&middot;</span> <span class="signal-inv">Off-site owner</span> <span class="meta-sep" aria-hidden="true">&middot;</span> <span class="signal-sample">Open sample</span> <span class="meta-sep" aria-hidden="true">&middot;</span> <span class="signal-stage">Permit Fees Due</span></div>
     <span class="window-label">Subs booking now</span>
   </div>
-  <div class="job-body">
-    <div>
-      <h3 class="job-title"><a href="https://aca-prod.accela.com/TACOMA/urlrouting.ashx?type=1000&amp;Module=Permits&amp;capID1=DUB26&amp;capID2=00000&amp;capID3=00QX4&amp;agencyCode=TACOMA" target="_blank" rel="noopener">Mechanical / HVAC Job at 3303 S 35TH ST # B1</a></h3>
-      <p class="score-reasons">Ranked for: Off-site owner &middot; $100k sweet-spot budget &middot; $39.5M parcel</p>
-      <p class="job-why">Property owner lives off-site. County tax mailing address is in the record below.</p>
-      <p class="job-desc">Est. $100,000 | Status: Permit Fees Due | Filed: 2026-12-24. Installing one walk-in cooler and freezer combo unit</p>
-    </div>
-    <div class="money-col">
-      <div class="money-row">Estimated budget<strong>$100,000</strong></div>
-      <div class="money-row">County parcel value<strong>$39,491,200</strong></div>
-      <div class="money-row tabular">693,623 sq ft &middot; Zone M2-STGPD-STMIC</div>
-    </div>
-  </div>
-  <div class="job-actions">
-    <button class="btn secondary sm copy-script-btn" type="button" data-script="Hi, I saw the recent project filing at 3303 S 35TH ST # B1 in Tacoma. We are a licensed Puget Sound crew and would like to get on your bid list before work starts."><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copy Intro Script</button><a class="btn text-action sm" href="https://www.google.com/maps/search/?api=1&amp;query=3303+S+35TH+ST+%23+B1%2C+Tacoma%2C+WA+98409" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> Street View</a><a class="btn text-action sm" href="https://aca-prod.accela.com/TACOMA/urlrouting.ashx?type=1000&amp;Module=Permits&amp;capID1=DUB26&amp;capID2=00000&amp;capID3=00QX4&amp;agencyCode=TACOMA" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg> City Permit</a>
-  </div>
+  <h3 class="job-title"><a href="permit-tacoma-mechanical-hvac-job-on-s-35th-st-b1-5425b6.html">Mechanical / HVAC Job at 3303 S 35TH ST # B1</a></h3>
+  <p class="job-why">Property owner lives off-site. County tax mailing address is in the record.</p>
+  <p class="job-desc">Installing one walk-in cooler and freezer combo unit</p>
+  <div class="compact-metrics"><span>Budget: <strong>$100,000</strong></span><span>Parcel: <strong>$39,491,200</strong></span><span>Lot: <strong>693,623 sq ft</strong></span></div>
+  <div class="job-actions"><button class="btn secondary sm copy-script-btn" type="button" data-script="Hi, I saw the recent project filing at 3303 S 35TH ST # B1 in Tacoma. We are a licensed Puget Sound crew and would like to get on your bid list before work starts."><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copy Intro Script</button><a class="btn text-action sm" href="permit-tacoma-mechanical-hvac-job-on-s-35th-st-b1-5425b6.html">View dossier</a><a class="btn text-action sm" href="https://aca-prod.accela.com/TACOMA/urlrouting.ashx?type=1000&amp;Module=Permits&amp;capID1=DUB26&amp;capID2=00000&amp;capID3=00QX4&amp;agencyCode=TACOMA" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg> City Permit</a></div>
   
-  <details class="more-details">
-    <summary>Permit &amp; property details</summary>
-    <dl class="detail-grid"><div class="detail-item"><dt>Permit Number</dt><dd class="tabular">MECH26-0350</dd></div><div class="detail-item"><dt>City Status</dt><dd class="tabular">Permit Fees Due</dd></div><div class="detail-item"><dt>Job Site Address</dt><dd class="tabular">3303 S 35TH ST # B1, Tacoma 98409</dd></div><div class="detail-item"><dt>Tax Mailing Address</dt><dd class="tabular">8149 SANTA MONICA BLVD UNIT 298, LOS ANGELES, CA, 90024</dd></div><div class="detail-item"><dt>Lot Size</dt><dd class="tabular">693,623 sq ft</dd></div><div class="detail-item"><dt>Zoning Code</dt><dd class="tabular">M2-STGPD-STMIC</dd></div><div class="detail-item"><dt>Property Type</dt><dd class="tabular">MARIJUANA GROW OPERATIONS</dd></div><div class="detail-item"><dt>Trades</dt><dd class="tabular">HVAC &amp; Mechanical, $100k+ Job, Off-Site Property Owner</dd></div><div class="detail-item"><dt>County Tax Record</dt><dd class="tabular"><a href="https://atip.piercecountywa.gov/app/v2/parcelDetail/0320073071/summary" target="_blank" rel="noopener">Open County Assessor</a></dd></div></dl>
-  </details>
 </article><article class="job-card type-gc">
   <div class="job-top">
     <div class="job-meta-line"><span class="score-badge tier-top">BidScore 82</span><span class="meta-loc tabular">Tacoma 98421</span> <span class="meta-sep" aria-hidden="true">&middot;</span> <span class="signal-gc">GC phone on file</span> <span class="meta-sep" aria-hidden="true">&middot;</span> <span class="signal-sample">Open sample</span></div>
     <span class="window-label">Bid window open</span>
   </div>
-  <div class="job-body">
-    <div>
-      <h3 class="job-title"><a href="https://aca-prod.accela.com/TACOMA/urlrouting.ashx?type=1000&amp;Module=Permits&amp;capID1=DUB26&amp;capID2=00000&amp;capID3=00QX2&amp;agencyCode=TACOMA" target="_blank" rel="noopener">Commercial Project at 202 E F ST</a></h3>
-      <p class="score-reasons">Ranked for: Active WA L&amp;I phone &middot; Off-site owner &middot; $6.9M parcel</p>
-      <p class="job-why">Listed builder: SUPERIOR BUILDERS, INC. Active WA L&amp;I registry phone on file.</p>
-      <p class="job-desc">Est. $68,000 | Applicant: SUPERIOR BUILDERS, INC | Status: Plan Review in Process | Filed: 2026-12-24. Scope of work is to build out a Unisex restroom with private water closet and private urinal stall in warehouse space. *IF PLUMBING &amp; MECHANICAL PLANS WERE SUBMITTED, THE BUILDING PERMIT ONLY COVERS PLAN REVIEW. SEPARATE PERMITS WILL BE REQUIRED FOR FEES &amp; INSPECTION.**</p>
-    </div>
-    <div class="money-col">
-      <div class="money-row">Estimated budget<strong>$68,000</strong></div>
-      <div class="money-row">County parcel value<strong>$6,907,700</strong></div>
-      <div class="money-row tabular">161,111 sq ft &middot; Zone ST-Port Industrial-SH</div>
-    </div>
-  </div>
-  <div class="job-actions">
-    <a class="btn call sm" href="tel:(253) 922-7180"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg> Call (253) 922-7180</a><a class="btn secondary sm" href="sms:+12539227180?&amp;body=Hi%2C%20I%20saw%20Superior%20Builders%20listed%20on%20the%20permit%20at%20202%20E%20F%20ST%20in%20Tacoma.%20We%20have%20a%20licensed%20crew%20nearby%20with%20room%20on%20the%20schedule.%20Mind%20if%20I%20send%20a%20quick%20quote%20for%20our%20scope%3F"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> Text GC</a><button class="btn secondary sm copy-script-btn" type="button" data-script="Hi, I saw Superior Builders listed on the permit at 202 E F ST in Tacoma. We have a licensed crew nearby with room on the schedule. Mind if I send a quick quote for our scope?"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copy Intro Script</button><a class="btn text-action sm" href="https://www.google.com/maps/search/?api=1&amp;query=202+E+F+ST%2C+Tacoma%2C+WA+98421" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> Street View</a><a class="btn text-action sm" href="https://aca-prod.accela.com/TACOMA/urlrouting.ashx?type=1000&amp;Module=Permits&amp;capID1=DUB26&amp;capID2=00000&amp;capID3=00QX2&amp;agencyCode=TACOMA" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg> City Permit</a>
-  </div>
+  <h3 class="job-title"><a href="permit-tacoma-commercial-project-on-e-f-st-d8f453.html">Commercial Project at 202 E F ST</a></h3>
+  <p class="job-why">Listed builder: SUPERIOR BUILDERS, INC. Active WA L&amp;I registry phone on file.</p>
+  <p class="job-desc">Scope of work is to build out a Unisex restroom with private water closet and private urinal stall in warehouse space. *IF PLUMBING &amp; MECHANICAL PLANS WERE SUBMITTED, THE BUILDING PERMIT ONLY COVERS PLAN REVIEW. SEPARATE PERMITS WILL BE REQUIRED FOR FEES &amp; INSPECTION.**</p>
+  <div class="compact-metrics"><span>Budget: <strong>$68,000</strong></span><span>Parcel: <strong>$6,907,700</strong></span><span>Lot: <strong>161,111 sq ft</strong></span></div>
+  <div class="job-actions"><a class="btn call sm" href="tel:(253) 922-7180"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg> Call (253) 922-7180</a><a class="btn secondary sm" href="sms:+12539227180?&amp;body=Hi%2C%20I%20saw%20Superior%20Builders%20listed%20on%20the%20permit%20at%20202%20E%20F%20ST%20in%20Tacoma.%20We%20have%20a%20licensed%20crew%20nearby%20with%20room%20on%20the%20schedule.%20Mind%20if%20I%20send%20a%20quick%20quote%20for%20our%20scope%3F"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> Text GC</a><button class="btn secondary sm copy-script-btn" type="button" data-script="Hi, I saw Superior Builders listed on the permit at 202 E F ST in Tacoma. We have a licensed crew nearby with room on the schedule. Mind if I send a quick quote for our scope?"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copy Intro Script</button><a class="btn text-action sm" href="permit-tacoma-commercial-project-on-e-f-st-d8f453.html">View dossier</a><a class="btn text-action sm" href="https://aca-prod.accela.com/TACOMA/urlrouting.ashx?type=1000&amp;Module=Permits&amp;capID1=DUB26&amp;capID2=00000&amp;capID3=00QX2&amp;agencyCode=TACOMA" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg> City Permit</a></div>
   <div class="dnc-note">Phone from active WA L&amp;I public business registry. Not DNC-scrubbed; manual B2B inquiries only.</div>
-  <details class="more-details">
-    <summary>Permit &amp; property details</summary>
-    <dl class="detail-grid"><div class="detail-item"><dt>Permit Number</dt><dd class="tabular">BLDCA26-0401</dd></div><div class="detail-item"><dt>City Status</dt><dd class="tabular">Plan Review in Process</dd></div><div class="detail-item"><dt>Job Site Address</dt><dd class="tabular">202 E F ST, Tacoma 98421</dd></div><div class="detail-item"><dt>Entity / Business Owner</dt><dd class="tabular">CAPITAL LUMBER</dd></div><div class="detail-item"><dt>Listed Contractor / Applicant</dt><dd class="tabular">SUPERIOR BUILDERS, INC</dd></div><div class="detail-item"><dt>WA L&I License #</dt><dd class="tabular">SUPERBI112D2</dd></div><div class="detail-item"><dt>Tax Mailing Address</dt><dd class="tabular">1201 PACIFIC AVE STE 1400, TACOMA, WA, 98402-4322</dd></div><div class="detail-item"><dt>Lot Size</dt><dd class="tabular">161,111 sq ft</dd></div><div class="detail-item"><dt>Zoning Code</dt><dd class="tabular">ST-Port Industrial-SH</dd></div><div class="detail-item"><dt>Property Type</dt><dd class="tabular">WHOLESALE TRADE</dd></div><div class="detail-item"><dt>Trades</dt><dd class="tabular">HVAC &amp; Mechanical, Plumbing, Commercial Build-Outs, $25k+ Job, Off-Site Property Owner</dd></div><div class="detail-item"><dt>County Tax Record</dt><dd class="tabular"><a href="https://atip.piercecountywa.gov/app/v2/parcelDetail/8950000612/summary" target="_blank" rel="noopener">Open County Assessor</a></dd></div></dl>
-  </details>
 </article><article class="job-card type-plan is-shielded">
   <div class="job-top">
     <div class="job-meta-line"><span class="score-badge tier-top">BidScore 82</span><span class="meta-loc tabular">Tacoma 98402</span> <span class="meta-sep" aria-hidden="true">&middot;</span> <span class="signal-inv">Off-site owner</span></div>
     <span class="window-label">Bid window open</span>
   </div>
-  <div class="job-body">
-    <div>
-      <h3 class="job-title">Building/Plumbing on MARKET ST</h3>
-      <p class="score-reasons">Ranked for: Off-site owner &middot; $7.8M parcel</p>
-      <p class="job-why">Off-site property owner detected. Unlock to view their county tax mailing address.</p>
-      <p class="job-desc">$51,968 | Status: Pending Intake Screening . Furnish and install Division 22 Plumbing systems to a new office building</p>
-    </div>
-    <div class="money-col">
-      <div class="money-row">Estimated budget<strong>$51,968</strong></div>
-      <div class="money-row">County parcel value<strong>$7,825,800</strong></div>
-      <div class="money-row tabular">18,300 sq ft &middot; Zone DCC</div>
-    </div>
-  </div>
+  <h3 class="job-title"><a href="permit-tacoma-building-plumbing-on-market-st-612e2a.html">Building/Plumbing on MARKET ST</a></h3>
+  <p class="job-why">Off-site property owner detected; county tax mailing address available on unlock.</p>
+  <p class="job-desc">Furnish and install Division 22 Plumbing systems to a new office building</p>
+  <div class="compact-metrics"><span>Budget: <strong>$51,968</strong></span><span>Parcel: <strong>$7,825,800</strong></span><span>Lot: <strong>18,300 sq ft</strong></span></div>
   <div class="shield-bar">
-    <div class="shield-items"><span class="shield-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> <span>Address: <span class="blur-mask" aria-hidden="true">14208</span> MARKET ST<span class="visually-hidden"> (house number hidden until email unlock)</span></span></span><span class="shield-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> <span>Business owner &amp; mailing address hidden</span></span></div>
-    <a class="btn sm" href="index.html#unlock"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Unlock full record</a>
+    <div class="shield-items"><span class="shield-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> <span><span class="blur-mask" aria-hidden="true">14208</span> MARKET ST<span class="visually-hidden"> (house number hidden until email unlock)</span></span></span></div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;">
+      <a class="btn text-action sm" href="permit-tacoma-building-plumbing-on-market-st-612e2a.html">View dossier</a>
+      <a class="btn sm" href="index.html#unlock"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Unlock</a>
+    </div>
   </div>
 </article><article class="job-card type-plan is-shielded">
   <div class="job-top">
     <div class="job-meta-line"><span class="score-badge tier-top">BidScore 80</span><span class="meta-loc tabular">Tacoma 98406</span> <span class="meta-sep" aria-hidden="true">&middot;</span> <span class="signal-inv">Off-site owner</span></div>
     <span class="window-label">Bid window open</span>
   </div>
-  <div class="job-body">
-    <div>
-      <h3 class="job-title">Site/Development on 6TH AVE</h3>
-      <p class="score-reasons">Ranked for: Off-site owner &middot; $650k sweet-spot budget &middot; $1.6M parcel</p>
-      <p class="job-why">Off-site property owner detected. Unlock to view their county tax mailing address.</p>
-      <p class="job-desc">$650,000 | Status: Pending Intake Screening . 8-Stall EV charging station in existing Zips parking lot to include (1) Supercharger cabinet, (8) Supercharger posts, (1) Switchboard assembly with integrated Tesla Site Controller and Primary Broadcast Unit, (1) Utility transformer, (1) Meter, and other associated utility equipment, (3) Pole-mounted luminaires, (1) Wireless access point, (1) Payment kiosk.</p>
-    </div>
-    <div class="money-col">
-      <div class="money-row">Estimated budget<strong>$650,000</strong></div>
-      <div class="money-row">County parcel value<strong>$1,560,700</strong></div>
-      <div class="money-row tabular">22,433 sq ft &middot; Zone C2</div>
-    </div>
-  </div>
+  <h3 class="job-title"><a href="permit-tacoma-site-development-on-6th-ave-7ce973.html">Site/Development on 6TH AVE</a></h3>
+  <p class="job-why">Off-site property owner detected; county tax mailing address available on unlock.</p>
+  <p class="job-desc">8-Stall EV charging station in existing Zips parking lot to include (1) Supercharger cabinet, (8) Supercharger posts, (1) Switchboard assembly with integrated Tesla Site Controller and Primary Broadcast Unit, (1) Utility transformer, (1) Meter, and other associated utility equipment, (3) Pole-mounted luminaires, (1) Wireless access point, (1) Payment kiosk.</p>
+  <div class="compact-metrics"><span>Budget: <strong>$650,000</strong></span><span>Parcel: <strong>$1,560,700</strong></span><span>Lot: <strong>22,433 sq ft</strong></span></div>
   <div class="shield-bar">
-    <div class="shield-items"><span class="shield-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> <span>Address: <span class="blur-mask" aria-hidden="true">14208</span> 6TH AVE<span class="visually-hidden"> (house number hidden until email unlock)</span></span></span><span class="shield-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> <span>Permit link &amp; contacts hidden</span></span></div>
-    <a class="btn sm" href="index.html#unlock"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Unlock full record</a>
+    <div class="shield-items"><span class="shield-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> <span><span class="blur-mask" aria-hidden="true">14208</span> 6TH AVE<span class="visually-hidden"> (house number hidden until email unlock)</span></span></span></div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;">
+      <a class="btn text-action sm" href="permit-tacoma-site-development-on-6th-ave-7ce973.html">View dossier</a>
+      <a class="btn sm" href="index.html#unlock"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Unlock</a>
+    </div>
   </div>
 </article><article class="job-card type-gc is-shielded">
   <div class="job-top">
     <div class="job-meta-line"><span class="score-badge tier-strong">BidScore 74</span><span class="meta-loc tabular">Tacoma 98422</span> <span class="meta-sep" aria-hidden="true">&middot;</span> <span class="signal-gc">GC phone on file</span></div>
     <span class="window-label">Bid window open</span>
   </div>
-  <div class="job-body">
-    <div>
-      <h3 class="job-title">Mechanical / HVAC Job on BROWNS POINT BLVD</h3>
-      <p class="score-reasons">Ranked for: Active WA L&amp;I phone &middot; $918k parcel</p>
-      <p class="job-why">Listed general contractor matched with a direct WA L&amp;I phone number. Unlock to call or text.</p>
-      <p class="job-desc">$28,234 | Applicant: listed party | Status: Pending Intake Screening . air handler and heat pump replacement</p>
-    </div>
-    <div class="money-col">
-      <div class="money-row">Estimated budget<strong>$28,234</strong></div>
-      <div class="money-row">County parcel value<strong>$917,700</strong></div>
-      <div class="money-row tabular">10,232 sq ft &middot; Zone UR1-VSD 25</div>
-    </div>
-  </div>
+  <h3 class="job-title">Mechanical / HVAC Job on BROWNS POINT BLVD</h3>
+  <p class="job-why">Listed general contractor matched with an active WA L&amp;I business phone.</p>
+  <p class="job-desc">air handler and heat pump replacement</p>
+  <div class="compact-metrics"><span>Budget: <strong>$28,234</strong></span><span>Parcel: <strong>$917,700</strong></span><span>Lot: <strong>10,232 sq ft</strong></span></div>
   <div class="shield-bar">
-    <div class="shield-items"><span class="shield-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> <span>Address: <span class="blur-mask" aria-hidden="true">14208</span> BROWNS POINT BLVD<span class="visually-hidden"> (house number hidden until email unlock)</span></span></span><span class="shield-item"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg> <span aria-hidden="true">(253) •••-••••</span><span class="visually-hidden">Area code 253 WA L&amp;I business phone hidden until email unlock</span></span></div>
-    <a class="btn sm" href="index.html#unlock"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Unlock full record</a>
+    <div class="shield-items"><span class="shield-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> <span><span class="blur-mask" aria-hidden="true">14208</span> BROWNS POINT BLVD<span class="visually-hidden"> (house number hidden until email unlock)</span></span></span><span class="shield-item"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg> <span aria-hidden="true">(253) •••-••••</span><span class="visually-hidden">Area code 253 WA L&amp;I business phone hidden until email unlock</span></span></div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;">
+      
+      <a class="btn sm" href="index.html#unlock"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Unlock</a>
+    </div>
   </div>
 </article><article class="job-card type-plan is-shielded">
   <div class="job-top">
     <div class="job-meta-line"><span class="score-badge tier-strong">BidScore 70</span><span class="meta-loc tabular">Tacoma 98405</span> <span class="meta-sep" aria-hidden="true">&middot;</span> <span class="signal-inv">Off-site owner</span> <span class="meta-sep" aria-hidden="true">&middot;</span> <span class="signal-stage">Permit Fees Due</span></div>
     <span class="window-label">Subs booking now</span>
   </div>
-  <div class="job-body">
-    <div>
-      <h3 class="job-title">Residential Build on S I ST (+7 related permits on site)</h3>
-      <p class="score-reasons">Ranked for: Off-site owner &middot; $235k sweet-spot budget</p>
-      <p class="job-why">Off-site property owner detected. Unlock to view their county tax mailing address.</p>
-      <p class="job-desc">$235,255 | Applicant: listed party | Status: Permit Fees Due . Construction of a 1389 sq ft, 3- level duplex. **Plumbing and Mechanical included**</p>
-    </div>
-    <div class="money-col">
-      <div class="money-row">Estimated budget<strong>$235,255</strong></div>
-      <div class="money-row">County parcel value<strong>$369,600</strong></div>
-      <div class="money-row tabular">6,499 sq ft &middot; Zone RCX</div>
-    </div>
-  </div>
+  <h3 class="job-title">Residential Build on S I ST (+7 related permits on site)</h3>
+  <p class="job-why">Off-site property owner detected; county tax mailing address available on unlock.</p>
+  <p class="job-desc">Construction of a 1389 sq ft, 3- level duplex. **Plumbing and Mechanical included**</p>
+  <div class="compact-metrics"><span>Budget: <strong>$235,255</strong></span><span>Parcel: <strong>$369,600</strong></span><span>Lot: <strong>6,499 sq ft</strong></span></div>
   <div class="shield-bar">
-    <div class="shield-items"><span class="shield-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> <span>Address: <span class="blur-mask" aria-hidden="true">14208</span> S I ST<span class="visually-hidden"> (house number hidden until email unlock)</span></span></span><span class="shield-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> <span>Business owner &amp; mailing address hidden</span></span></div>
-    <a class="btn sm" href="index.html#unlock"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Unlock full record</a>
+    <div class="shield-items"><span class="shield-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> <span><span class="blur-mask" aria-hidden="true">14208</span> S I ST<span class="visually-hidden"> (house number hidden until email unlock)</span></span></span></div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;">
+      
+      <a class="btn sm" href="index.html#unlock"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Unlock</a>
+    </div>
   </div>
 </article><article class="job-card type-plan is-shielded">
   <div class="job-top">
     <div class="job-meta-line"><span class="score-badge tier-strong">BidScore 70</span><span class="meta-loc tabular">Tacoma 98409</span> <span class="meta-sep" aria-hidden="true">&middot;</span> <span class="signal-inv">Off-site owner</span></div>
     <span class="window-label">Bid window open</span>
   </div>
-  <div class="job-body">
-    <div>
-      <h3 class="job-title">Residential Build on S OAKES ST</h3>
-      <p class="score-reasons">Ranked for: Off-site owner &middot; $217k sweet-spot budget</p>
-      <p class="job-why">Off-site property owner detected. Unlock to view their county tax mailing address.</p>
-      <p class="job-desc">$217,012 | Status: Plan Review in Process . NEW FULL 2ND STORY ADDITION (3 BED / 2 BATH + LAUNDRY) OVER EXISTING 1ST FLOOR. INTERIOR REMODEL OF 1ST FLOOR (1 BED / 1 BATH), NEW ROOF FRAMING.</p>
-    </div>
-    <div class="money-col">
-      <div class="money-row">Estimated budget<strong>$217,012</strong></div>
-      <div class="money-row">County parcel value<strong>$319,100</strong></div>
-      <div class="money-row tabular">5,998 sq ft &middot; Zone UR3-STGPD</div>
-    </div>
-  </div>
+  <h3 class="job-title">Residential Build on S OAKES ST</h3>
+  <p class="job-why">Off-site property owner detected; county tax mailing address available on unlock.</p>
+  <p class="job-desc">New full 2nd story addition (3 bed / 2 bath + laundry) over existing 1st floor. Interior remodel of 1st floor (1 bed / 1 bath), new roof framing.</p>
+  <div class="compact-metrics"><span>Budget: <strong>$217,012</strong></span><span>Parcel: <strong>$319,100</strong></span><span>Lot: <strong>5,998 sq ft</strong></span></div>
   <div class="shield-bar">
-    <div class="shield-items"><span class="shield-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> <span>Address: <span class="blur-mask" aria-hidden="true">14208</span> S OAKES ST<span class="visually-hidden"> (house number hidden until email unlock)</span></span></span><span class="shield-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> <span>Permit link &amp; contacts hidden</span></span></div>
-    <a class="btn sm" href="index.html#unlock"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Unlock full record</a>
+    <div class="shield-items"><span class="shield-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> <span><span class="blur-mask" aria-hidden="true">14208</span> S OAKES ST<span class="visually-hidden"> (house number hidden until email unlock)</span></span></span></div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;">
+      
+      <a class="btn sm" href="index.html#unlock"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Unlock</a>
+    </div>
   </div>
 </article><article class="job-card  is-shielded">
   <div class="job-top">
     <div class="job-meta-line"><span class="score-badge tier-strong">BidScore 70</span><span class="meta-loc tabular">Tacoma 98422</span> <span class="meta-sep" aria-hidden="true">&middot;</span> <span>Active permit</span> <span class="meta-sep" aria-hidden="true">&middot;</span> <span class="signal-stage">Permit Fees Due</span></div>
     <span class="window-label">Subs booking now</span>
   </div>
-  <div class="job-body">
-    <div>
-      <h3 class="job-title">Residential Build on BROAD VIEW AVE NE</h3>
-      <p class="score-reasons">Ranked for: $80k sweet-spot budget &middot; $949k parcel</p>
-      <p class="job-why">Active permit filing. Unlock to see the exact address, owner record, and permit link.</p>
-      <p class="job-desc">$80,000 | Applicant: listed party | Status: Permit Fees Due . Removal and replacement of a structural beam in-like-kind and attachment of beam to existing posts at SFD. *No Plumbing or mechanical*</p>
-    </div>
-    <div class="money-col">
-      <div class="money-row">Estimated budget<strong>$80,000</strong></div>
-      <div class="money-row">County parcel value<strong>$948,600</strong></div>
-      <div class="money-row tabular">10,520 sq ft &middot; Zone UR1-VSD 20</div>
-    </div>
-  </div>
+  <h3 class="job-title">Residential Build on BROAD VIEW AVE NE</h3>
+  <p class="job-why">Active permit filing in Tacoma.</p>
+  <p class="job-desc">Removal and replacement of a structural beam in-like-kind and attachment of beam to existing posts at SFD. *No Plumbing or mechanical*</p>
+  <div class="compact-metrics"><span>Budget: <strong>$80,000</strong></span><span>Parcel: <strong>$948,600</strong></span><span>Lot: <strong>10,520 sq ft</strong></span></div>
   <div class="shield-bar">
-    <div class="shield-items"><span class="shield-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> <span>Address: <span class="blur-mask" aria-hidden="true">14208</span> BROAD VIEW AVE NE<span class="visually-hidden"> (house number hidden until email unlock)</span></span></span><span class="shield-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> <span>Permit link &amp; contacts hidden</span></span></div>
-    <a class="btn sm" href="index.html#unlock"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Unlock full record</a>
+    <div class="shield-items"><span class="shield-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> <span><span class="blur-mask" aria-hidden="true">14208</span> BROAD VIEW AVE NE<span class="visually-hidden"> (house number hidden until email unlock)</span></span></span></div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;">
+      
+      <a class="btn sm" href="index.html#unlock"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Unlock</a>
+    </div>
   </div>
 </article><article class="job-card  is-shielded">
   <div class="job-top">
     <div class="job-meta-line"><span class="score-badge tier-strong">BidScore 68</span><span class="meta-loc tabular">Tacoma 98404</span> <span class="meta-sep" aria-hidden="true">&middot;</span> <span>Active permit</span></div>
     <span class="window-label">Bid window open</span>
   </div>
-  <div class="job-body">
-    <div>
-      <h3 class="job-title">Residential Build on E E ST</h3>
-      <p class="score-reasons">Ranked for: $110k sweet-spot budget</p>
-      <p class="job-why">Active permit filing. Unlock to see the exact address, owner record, and permit link.</p>
-      <p class="job-desc">$110,000 | Status: Pending Intake Screening . Second floor addition above existing garage. 540 SF new heated space. Roof to be demolished and rebuilt.</p>
-    </div>
-    <div class="money-col">
-      <div class="money-row">Estimated budget<strong>$110,000</strong></div>
-      <div class="money-row">County parcel value<strong>$458,000</strong></div>
-      <div class="money-row tabular">5,062 sq ft &middot; Zone UR1</div>
-    </div>
-  </div>
+  <h3 class="job-title">Residential Build on E E ST</h3>
+  <p class="job-why">Active permit filing in Tacoma.</p>
+  <p class="job-desc">Second floor addition above existing garage. 540 SF new heated space. Roof to be demolished and rebuilt.</p>
+  <div class="compact-metrics"><span>Budget: <strong>$110,000</strong></span><span>Parcel: <strong>$458,000</strong></span><span>Lot: <strong>5,062 sq ft</strong></span></div>
   <div class="shield-bar">
-    <div class="shield-items"><span class="shield-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> <span>Address: <span class="blur-mask" aria-hidden="true">14208</span> E E ST<span class="visually-hidden"> (house number hidden until email unlock)</span></span></span><span class="shield-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> <span>Permit link &amp; contacts hidden</span></span></div>
-    <a class="btn sm" href="index.html#unlock"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Unlock full record</a>
+    <div class="shield-items"><span class="shield-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> <span><span class="blur-mask" aria-hidden="true">14208</span> E E ST<span class="visually-hidden"> (house number hidden until email unlock)</span></span></span></div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;">
+      
+      <a class="btn sm" href="index.html#unlock"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Unlock</a>
+    </div>
   </div>
 </article><article class="job-card  is-shielded">
   <div class="job-top">
     <div class="job-meta-line"><span class="score-badge tier-strong">BidScore 68</span><span class="meta-loc tabular">Tacoma 98403</span> <span class="meta-sep" aria-hidden="true">&middot;</span> <span>Active permit</span></div>
     <span class="window-label">Bid window open</span>
   </div>
-  <div class="job-body">
-    <div>
-      <h3 class="job-title">Residential Build on N G ST</h3>
-      <p class="score-reasons">Ranked for: $960k parcel</p>
-      <p class="job-why">Active permit filing. Unlock to see the exact address, owner record, and permit link.</p>
-      <p class="job-desc">$60,000 | Status: Pending Intake Screening . Interior alteration of the main floor of an existing single-family dwelling. (1) Kitchen: replace plumbing for the sink and dishwasher, and install new plumbing for pot filler; remove the electric range and install a gas range at a different location; duct the range hood outdoors. (2) Convert the powder room to a walk-in pantry. (3) Convert the existing sunroom to a bathroom a…</p>
-    </div>
-    <div class="money-col">
-      <div class="money-row">Estimated budget<strong>$60,000</strong></div>
-      <div class="money-row">County parcel value<strong>$960,400</strong></div>
-      <div class="money-row tabular">6,499 sq ft &middot; Zone UR2-VSD 25</div>
-    </div>
-  </div>
+  <h3 class="job-title">Residential Build on N G ST</h3>
+  <p class="job-why">Active permit filing in Tacoma.</p>
+  <p class="job-desc">Interior alteration of the main floor of an existing single-family dwelling. (1) Kitchen: replace plumbing for the sink and dishwasher, and install new plumbing for pot filler; remove the electric range and install a gas range at a different location; duct the range hood outdoors. (2) Convert the powder room to a walk-in pantry. (3) Convert the existing sunroom to a bathroom a…</p>
+  <div class="compact-metrics"><span>Budget: <strong>$60,000</strong></span><span>Parcel: <strong>$960,400</strong></span><span>Lot: <strong>6,499 sq ft</strong></span></div>
   <div class="shield-bar">
-    <div class="shield-items"><span class="shield-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> <span>Address: <span class="blur-mask" aria-hidden="true">14208</span> N G ST<span class="visually-hidden"> (house number hidden until email unlock)</span></span></span><span class="shield-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> <span>Permit link &amp; contacts hidden</span></span></div>
-    <a class="btn sm" href="index.html#unlock"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Unlock full record</a>
+    <div class="shield-items"><span class="shield-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> <span><span class="blur-mask" aria-hidden="true">14208</span> N G ST<span class="visually-hidden"> (house number hidden until email unlock)</span></span></span></div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;">
+      
+      <a class="btn sm" href="index.html#unlock"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Unlock</a>
+    </div>
   </div>
 </article><article class="job-card type-gc is-shielded">
   <div class="job-top">
     <div class="job-meta-line"><span class="score-badge tier-strong">BidScore 68</span><span class="meta-loc tabular">Tacoma</span> <span class="meta-sep" aria-hidden="true">&middot;</span> <span class="signal-gc">GC phone on file</span></div>
     <span class="window-label">Bid window open</span>
   </div>
-  <div class="job-body">
-    <div>
-      <h3 class="job-title">Building/Commercial</h3>
-      <p class="score-reasons">Ranked for: Active WA L&amp;I phone &middot; Off-site owner</p>
-      <p class="job-why">Listed general contractor matched with a direct WA L&amp;I phone number. Unlock to call or text.</p>
-      <p class="job-desc">$50,000 | Applicant: listed party | Status: Plans Routed for Review . 13R fire sprinkler in an apartment</p>
-    </div>
-    <div class="money-col">
-      <div class="money-row">Estimated budget<strong>$50,000</strong></div>
-      <div class="money-row">County parcel value<strong>$199,200</strong></div>
-      <div class="money-row tabular">6,499 sq ft &middot; Zone URX-STGPD</div>
-    </div>
-  </div>
+  <h3 class="job-title">Building/Commercial</h3>
+  <p class="job-why">Listed general contractor matched with an active WA L&amp;I business phone.</p>
+  <p class="job-desc">13R fire sprinkler in an apartment</p>
+  <div class="compact-metrics"><span>Budget: <strong>$50,000</strong></span><span>Parcel: <strong>$199,200</strong></span><span>Lot: <strong>6,499 sq ft</strong></span></div>
   <div class="shield-bar">
-    <div class="shield-items"><span class="shield-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> <span>Address: <span class="blur-mask" aria-hidden="true">14208</span> local street<span class="visually-hidden"> (house number hidden until email unlock)</span></span></span><span class="shield-item"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg> <span aria-hidden="true">(253) •••-••••</span><span class="visually-hidden">Area code 253 WA L&amp;I business phone hidden until email unlock</span></span></div>
-    <a class="btn sm" href="index.html#unlock"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Unlock full record</a>
+    <div class="shield-items"><span class="shield-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> <span><span class="blur-mask" aria-hidden="true">14208</span> local street<span class="visually-hidden"> (house number hidden until email unlock)</span></span></span><span class="shield-item"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg> <span aria-hidden="true">(253) •••-••••</span><span class="visually-hidden">Area code 253 WA L&amp;I business phone hidden until email unlock</span></span></div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;">
+      
+      <a class="btn sm" href="index.html#unlock"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Unlock</a>
+    </div>
   </div>
 </article><article class="job-card type-plan is-shielded">
   <div class="job-top">
     <div class="job-meta-line"><span class="score-badge tier-strong">BidScore 68</span><span class="meta-loc tabular">Tacoma 98403</span> <span class="meta-sep" aria-hidden="true">&middot;</span> <span class="signal-inv">Off-site owner</span></div>
     <span class="window-label">Bid window open</span>
   </div>
-  <div class="job-body">
-    <div>
-      <h3 class="job-title">Commercial Project on N 2ND ST</h3>
-      <p class="score-reasons">Ranked for: Off-site owner</p>
-      <p class="job-why">Off-site property owner detected. Unlock to view their county tax mailing address.</p>
-      <p class="job-desc">$40,000 | Status: Plan Review in Process . Remodel former cabinet display/sales office for corporate offices. One office space existing and the rest of the floor area is display. Add two additional offices on the main floor. Carve out two parking stalls on the lower level and frame in an unconditioned storage area to store seasonal appliances for restaurant in Commercial building.</p>
-    </div>
-    <div class="money-col">
-      <div class="money-row">Estimated budget<strong>$40,000</strong></div>
-      <div class="money-row">County parcel value<strong>$598,800</strong></div>
-      <div class="money-row tabular">2,997 sq ft &middot; Zone NCX</div>
-    </div>
-  </div>
+  <h3 class="job-title">Commercial Project on N 2ND ST</h3>
+  <p class="job-why">Off-site property owner detected; county tax mailing address available on unlock.</p>
+  <p class="job-desc">Remodel former cabinet display/sales office for corporate offices. One office space existing and the rest of the floor area is display. Add two additional offices on the main floor. Carve out two parking stalls on the lower level and frame in an unconditioned storage area to store seasonal appliances for restaurant in Commercial building.</p>
+  <div class="compact-metrics"><span>Budget: <strong>$40,000</strong></span><span>Parcel: <strong>$598,800</strong></span><span>Lot: <strong>2,997 sq ft</strong></span></div>
   <div class="shield-bar">
-    <div class="shield-items"><span class="shield-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> <span>Address: <span class="blur-mask" aria-hidden="true">14208</span> N 2ND ST<span class="visually-hidden"> (house number hidden until email unlock)</span></span></span><span class="shield-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> <span>Permit link &amp; contacts hidden</span></span></div>
-    <a class="btn sm" href="index.html#unlock"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Unlock full record</a>
+    <div class="shield-items"><span class="shield-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> <span><span class="blur-mask" aria-hidden="true">14208</span> N 2ND ST<span class="visually-hidden"> (house number hidden until email unlock)</span></span></span></div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;">
+      
+      <a class="btn sm" href="index.html#unlock"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Unlock</a>
+    </div>
   </div>
 </article><article class="job-card type-gc is-shielded">
   <div class="job-top">
     <div class="job-meta-line"><span class="score-badge tier-strong">BidScore 66</span><span class="meta-loc tabular">Tacoma 98409</span> <span class="meta-sep" aria-hidden="true">&middot;</span> <span class="signal-gc">GC phone on file</span></div>
     <span class="window-label">Bid window open</span>
   </div>
-  <div class="job-body">
-    <div>
-      <h3 class="job-title">Mechanical / HVAC Job on S FIFE ST</h3>
-      <p class="score-reasons">Ranked for: Active WA L&amp;I phone</p>
-      <p class="job-why">Listed general contractor matched with a direct WA L&amp;I phone number. Unlock to call or text.</p>
-      <p class="job-desc">$25,500 | Applicant: listed party | Status: Pending Intake Screening . gas furnace replacement/ install new heat pump</p>
-    </div>
-    <div class="money-col">
-      <div class="money-row">Estimated budget<strong>$25,500</strong></div>
-      <div class="money-row">County parcel value<strong>$368,000</strong></div>
-      <div class="money-row tabular">5,998 sq ft &middot; Zone UR1-STGPD</div>
-    </div>
-  </div>
+  <h3 class="job-title">Mechanical / HVAC Job on S FIFE ST</h3>
+  <p class="job-why">Listed general contractor matched with an active WA L&amp;I business phone.</p>
+  <p class="job-desc">gas furnace replacement/ install new heat pump</p>
+  <div class="compact-metrics"><span>Budget: <strong>$25,500</strong></span><span>Parcel: <strong>$368,000</strong></span><span>Lot: <strong>5,998 sq ft</strong></span></div>
   <div class="shield-bar">
-    <div class="shield-items"><span class="shield-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> <span>Address: <span class="blur-mask" aria-hidden="true">14208</span> S FIFE ST<span class="visually-hidden"> (house number hidden until email unlock)</span></span></span><span class="shield-item"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg> <span aria-hidden="true">(253) •••-••••</span><span class="visually-hidden">Area code 253 WA L&amp;I business phone hidden until email unlock</span></span></div>
-    <a class="btn sm" href="index.html#unlock"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Unlock full record</a>
+    <div class="shield-items"><span class="shield-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> <span><span class="blur-mask" aria-hidden="true">14208</span> S FIFE ST<span class="visually-hidden"> (house number hidden until email unlock)</span></span></span><span class="shield-item"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg> <span aria-hidden="true">(253) •••-••••</span><span class="visually-hidden">Area code 253 WA L&amp;I business phone hidden until email unlock</span></span></div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;">
+      
+      <a class="btn sm" href="index.html#unlock"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Unlock</a>
+    </div>
   </div>
 </article><article class="job-card  is-shielded">
   <div class="job-top">
     <div class="job-meta-line"><span class="score-badge tier-strong">BidScore 64</span><span class="meta-loc tabular">Tacoma 98407</span> <span class="meta-sep" aria-hidden="true">&middot;</span> <span>Active permit</span></div>
     <span class="window-label">Bid window open</span>
   </div>
-  <div class="job-body">
-    <div>
-      <h3 class="job-title">Residential Build on N JUNETT ST</h3>
-      <p class="score-reasons">Ranked for: $1.3M parcel</p>
-      <p class="job-why">Active permit filing. Unlock to see the exact address, owner record, and permit link.</p>
-      <p class="job-desc">$34,088 | Status: Pending Intake Screening . like for like replacement of 8 windows</p>
-    </div>
-    <div class="money-col">
-      <div class="money-row">Estimated budget<strong>$34,088</strong></div>
-      <div class="money-row">County parcel value<strong>$1,313,700</strong></div>
-      <div class="money-row tabular">11,996 sq ft &middot; Zone UR1-VSD 25</div>
-    </div>
-  </div>
+  <h3 class="job-title">Residential Build on N JUNETT ST</h3>
+  <p class="job-why">Active permit filing in Tacoma.</p>
+  <p class="job-desc">like for like replacement of 8 windows</p>
+  <div class="compact-metrics"><span>Budget: <strong>$34,088</strong></span><span>Parcel: <strong>$1,313,700</strong></span><span>Lot: <strong>11,996 sq ft</strong></span></div>
   <div class="shield-bar">
-    <div class="shield-items"><span class="shield-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> <span>Address: <span class="blur-mask" aria-hidden="true">14208</span> N JUNETT ST<span class="visually-hidden"> (house number hidden until email unlock)</span></span></span><span class="shield-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> <span>Permit link &amp; contacts hidden</span></span></div>
-    <a class="btn sm" href="index.html#unlock"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Unlock full record</a>
+    <div class="shield-items"><span class="shield-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> <span><span class="blur-mask" aria-hidden="true">14208</span> N JUNETT ST<span class="visually-hidden"> (house number hidden until email unlock)</span></span></span></div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;">
+      
+      <a class="btn sm" href="index.html#unlock"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Unlock</a>
+    </div>
   </div>
 </article><article class="job-card  is-shielded">
   <div class="job-top">
     <div class="job-meta-line"><span class="score-badge tier-strong">BidScore 62</span><span class="meta-loc tabular">Tacoma 98406</span> <span class="meta-sep" aria-hidden="true">&middot;</span> <span>Active permit</span></div>
     <span class="window-label">Bid window open</span>
   </div>
-  <div class="job-body">
-    <div>
-      <h3 class="job-title">Residential Build on N PUGET SOUND AVE (+1 related permit on site)</h3>
-      <p class="score-reasons">Ranked for: $694k parcel</p>
-      <p class="job-why">Active permit filing. Unlock to see the exact address, owner record, and permit link.</p>
-      <p class="job-desc">$37,271 | Applicant: listed party | Status: Plan Review in Process . Construct 80 SF sunroom addition to rear of existing SFD. **No Plumbing or Mechanical**</p>
-    </div>
-    <div class="money-col">
-      <div class="money-row">Estimated budget<strong>$37,271</strong></div>
-      <div class="money-row">County parcel value<strong>$693,900</strong></div>
-      <div class="money-row tabular">6,247 sq ft &middot; Zone UR2</div>
-    </div>
-  </div>
+  <h3 class="job-title">Residential Build on N PUGET SOUND AVE (+1 related permit on site)</h3>
+  <p class="job-why">Active permit filing in Tacoma.</p>
+  <p class="job-desc">Construct 80 SF sunroom addition to rear of existing SFD. **No Plumbing or Mechanical**</p>
+  <div class="compact-metrics"><span>Budget: <strong>$37,271</strong></span><span>Parcel: <strong>$693,900</strong></span><span>Lot: <strong>6,247 sq ft</strong></span></div>
   <div class="shield-bar">
-    <div class="shield-items"><span class="shield-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> <span>Address: <span class="blur-mask" aria-hidden="true">14208</span> N PUGET SOUND AVE<span class="visually-hidden"> (house number hidden until email unlock)</span></span></span><span class="shield-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> <span>Permit link &amp; contacts hidden</span></span></div>
-    <a class="btn sm" href="index.html#unlock"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Unlock full record</a>
+    <div class="shield-items"><span class="shield-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> <span><span class="blur-mask" aria-hidden="true">14208</span> N PUGET SOUND AVE<span class="visually-hidden"> (house number hidden until email unlock)</span></span></span></div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;">
+      
+      <a class="btn sm" href="index.html#unlock"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Unlock</a>
+    </div>
   </div>
 </article><article class="job-card type-plan is-shielded">
   <div class="job-top">
     <div class="job-meta-line"><span class="score-badge tier-strong">BidScore 62</span><span class="meta-loc tabular">Tacoma 98409</span> <span class="meta-sep" aria-hidden="true">&middot;</span> <span class="signal-inv">Off-site owner</span> <span class="meta-sep" aria-hidden="true">&middot;</span> <span class="signal-stage">Permit Fees Due</span></div>
     <span class="window-label">Subs booking now</span>
   </div>
-  <div class="job-body">
-    <div>
-      <h3 class="job-title">Commercial Project on S 56TH ST</h3>
-      <p class="score-reasons">Ranked for: Off-site owner</p>
-      <p class="job-why">Off-site property owner detected. Unlock to view their county tax mailing address.</p>
-      <p class="job-desc">$30,000 | Status: Permit Fees Due . T-Mobile modification to existing wireless facility (SE05392A / ATC 207112). Remove (3) AHLOA RRUs, install (3) AHLOB RRUs, and modify antenna mounts at 82 ft. Existing antennas, AHFIG RRUs, pendants and cables to remain. No ground work and no height increase.</p>
-    </div>
-    <div class="money-col">
-      <div class="money-row">Estimated budget<strong>$30,000</strong></div>
-      <div class="money-row">County parcel value<strong>$510,000</strong></div>
-      <div class="money-row tabular">81,022 sq ft &middot; Zone UR1-STGPD</div>
-    </div>
-  </div>
+  <h3 class="job-title">Commercial Project on S 56TH ST</h3>
+  <p class="job-why">Off-site property owner detected; county tax mailing address available on unlock.</p>
+  <p class="job-desc">T-Mobile modification to existing wireless facility (SE05392A / ATC 207112). Remove (3) AHLOA RRUs, install (3) AHLOB RRUs, and modify antenna mounts at 82 ft. Existing antennas, AHFIG RRUs, pendants and cables to remain. No ground work and no height increase.</p>
+  <div class="compact-metrics"><span>Budget: <strong>$30,000</strong></span><span>Parcel: <strong>$510,000</strong></span><span>Lot: <strong>81,022 sq ft</strong></span></div>
   <div class="shield-bar">
-    <div class="shield-items"><span class="shield-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> <span>Address: <span class="blur-mask" aria-hidden="true">14208</span> S 56TH ST<span class="visually-hidden"> (house number hidden until email unlock)</span></span></span><span class="shield-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> <span>Permit link &amp; contacts hidden</span></span></div>
-    <a class="btn sm" href="index.html#unlock"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Unlock full record</a>
+    <div class="shield-items"><span class="shield-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> <span><span class="blur-mask" aria-hidden="true">14208</span> S 56TH ST<span class="visually-hidden"> (house number hidden until email unlock)</span></span></span></div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;">
+      
+      <a class="btn sm" href="index.html#unlock"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Unlock</a>
+    </div>
   </div>
 </article>
     </div>
@@ -1576,6 +1480,7 @@
     <div class="footer-links">
       <a href="mailto:wongtyler1@gmail.com">wongtyler1@gmail.com</a>
       <a href="builders.html">Active WA Builders</a>
+      <a href="llms.txt">llms.txt</a>
       <a href="mailto:wongtyler1%40gmail.com?subject=BuildFilings%20Listing%20Removal%20Request&amp;body=Please%20remove%20the%20following%20permit%20or%20business%20contact%20from%20BuildFilings%3A%5Cn%5CnPermit%20or%20address%3A%5CnReason%3A%5Cn">Request listing removal</a>
       <a href="terms.html">Terms</a>
       <a href="privacy.html">Privacy</a>

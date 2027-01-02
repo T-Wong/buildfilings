@@ -1,0 +1,57 @@
+# BuildFilings
+
+> Puget Sound building permit map and lead index combining 7 official municipal/county feeds (Seattle, Seattle Land Use, Bellevue, Kirkland, Tacoma, Kent, and Pierce County) with King and Pierce County Assessor parcel valuations and active Washington State L&I business contractor registrations.
+
+## Live Coverage
+- Active permits indexed: 90
+- Combined listed project value: $20,628,573
+- Owner-builder filings (no GC listed): 13
+- Active WA L&I business phones matched: 5
+- Interactive map & live filter: https://t-wong.github.io/buildfilings/index.html
+
+## BidScore (0-100) Ranking
+- Direct decision-maker access (up to 30 pts): prioritizes owner-builder filings and active WA L&I business phones.
+- Pre-lock timing (up to 36 pts): prioritizes early land-use filings, plan review, and status flips.
+- Sweet-spot local crew budget (up to 20 pts): emphasizes $75k to $1.8M projects and strips public agencies.
+- County parcel equity (up to 14 pts): weighs King and Pierce County tax assessments when city portals omit budgets.
+
+## City & County Permit Feeds
+- [Bellevue Building Permits](https://t-wong.github.io/buildfilings/bellevue-building-permits.html): 13 active permits
+- [Buckley Building Permits](https://t-wong.github.io/buildfilings/buckley-building-permits.html): 1 active permit
+- [Kent Building Permits](https://t-wong.github.io/buildfilings/kent-building-permits.html): 2 active permits
+- [Kirkland Building Permits](https://t-wong.github.io/buildfilings/kirkland-building-permits.html): 19 active permits
+- [Pierce County Building Permits](https://t-wong.github.io/buildfilings/pierce-county-building-permits.html): 19 active permits
+- [Seattle Building Permits](https://t-wong.github.io/buildfilings/seattle-building-permits.html): 18 active permits
+- [Tacoma Building Permits](https://t-wong.github.io/buildfilings/tacoma-building-permits.html): 18 active permits
+
+## Active WA Business Builders
+- [Active WA Builders Directory](https://t-wong.github.io/buildfilings/builders.html): 7 public business entities
+- [PACIFIC HEATING & COOLING](https://t-wong.github.io/buildfilings/builder-pacific-heating-cooling.html): 2 active permits (Tacoma)
+- [AGA Real Estate LLC](https://t-wong.github.io/buildfilings/builder-aga-real-estate-llc.html): 1 active permit (Seattle)
+- [SUPERIOR BUILDERS, INC](https://t-wong.github.io/buildfilings/builder-superior-builders-inc.html): 1 active permit (Tacoma)
+- [EVERGREEN FIRE PROTECTION, INC.](https://t-wong.github.io/buildfilings/builder-evergreen-fire-protection-inc.html): 1 active permit (Tacoma)
+- [AMENTO GROUP, INC.](https://t-wong.github.io/buildfilings/builder-amento-group-inc.html): 1 active permit (Tacoma)
+- [MD ARCHITECTS](https://t-wong.github.io/buildfilings/builder-md-architects.html): 1 active permit (Tacoma)
+- [YOUR GIRL FRIDAY, LLC](https://t-wong.github.io/buildfilings/builder-your-girl-friday-llc.html): 1 active permit (Tacoma)
+
+## Featured Job Dossiers
+- [Predevelopment Services on SE 6th St (Bellevue)](https://t-wong.github.io/buildfilings/permit-bellevue-predevelopment-services-on-se-6th-st-239f19.html): BidScore 86, Bid window open
+- [New on NE 117TH ST (+1 related permit on site) (Seattle)](https://t-wong.github.io/buildfilings/permit-seattle-new-on-ne-117th-st-1-related-permit-on-site-645dfd.html): BidScore 82, Bid window open
+- [Commercial Build-Out on SE 6th St (Bellevue)](https://t-wong.github.io/buildfilings/permit-bellevue-commercial-build-out-on-se-6th-st-04585b.html): BidScore 86, Bid window open
+- [Commercial Build-Out on NE 8th St (Bellevue)](https://t-wong.github.io/buildfilings/permit-bellevue-commercial-build-out-on-ne-8th-st-9ef44d.html): BidScore 86, Bid window open
+- [Commercial Build-Out on 118th Ave SE (Bellevue)](https://t-wong.github.io/buildfilings/permit-bellevue-commercial-build-out-on-118th-ave-se-20f77d.html): BidScore 86, Bid window open
+- [Utility Extensions on NE Bellevue-Redmond Rd (+4 related permits on site) (Bellevue)](https://t-wong.github.io/buildfilings/permit-bellevue-utility-extensions-on-ne-bellevue-redmond-rd-4-r-f3aa26.html): BidScore 86, Bid window open
+- [Major Commercial Project on 116th Ave NE (Bellevue)](https://t-wong.github.io/buildfilings/permit-bellevue-major-commercial-project-on-116th-ave-ne-966c1f.html): BidScore 86, Bid window open
+- [Single Family Addition on 158th Pl SE (Bellevue)](https://t-wong.github.io/buildfilings/permit-bellevue-single-family-addition-on-158th-pl-se-e38cf1.html): BidScore 86, Bid window open
+- [Construction Commercial / New Structure on MOUNTAIN HWY E (Pierce County)](https://t-wong.github.io/buildfilings/permit-pierce-county-construction-commercial-new-structure-on-mountai-af7021.html): BidScore 84, Bid window open
+- [Mechanical / HVAC Job on S 35TH ST # B1 (Tacoma)](https://t-wong.github.io/buildfilings/permit-tacoma-mechanical-hvac-job-on-s-35th-st-b1-5425b6.html): BidScore 84, Subs booking now
+- [Remodel / Addition on 42ND AVE SW (Seattle)](https://t-wong.github.io/buildfilings/permit-seattle-remodel-addition-on-42nd-ave-sw-f9d938.html): BidScore 82, Bid window open
+- [New on ELLIOTT AVE W (Seattle)](https://t-wong.github.io/buildfilings/permit-seattle-new-on-elliott-ave-w-e5160d.html): BidScore 82, Bid window open
+- [Remodel / Addition on 11TH AVE E (Seattle)](https://t-wong.github.io/buildfilings/permit-seattle-remodel-addition-on-11th-ave-e-1212f4.html): BidScore 82, Bid window open
+- [Remodel / Addition on NE 70TH ST (Seattle)](https://t-wong.github.io/buildfilings/permit-seattle-remodel-addition-on-ne-70th-st-a67ae1.html): BidScore 82, Bid window open
+- [Remodel / Addition on 3RD AVE W (Seattle)](https://t-wong.github.io/buildfilings/permit-seattle-remodel-addition-on-3rd-ave-w-5c7c9d.html): BidScore 82, Bid window open
+
+## Compliance & Policies
+- [Terms of Service](https://t-wong.github.io/buildfilings/terms.html): Public records notice, TCPA/DNC compliance, RCW 42.56.070
+- [Privacy Policy](https://t-wong.github.io/buildfilings/privacy.html): Personal homeowner and individual principal names omitted; listing removal instructions
+- [XML Sitemap](https://t-wong.github.io/buildfilings/sitemap.xml)
