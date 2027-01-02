@@ -2,7 +2,7 @@
 
 Daylight PNW Architectural Blueprint workspace combining OpenWashington-inspired
 clarity with authoritative, deduplicated Puget Sound permit data:
-  - Canonical tokens from DESIGN.md (Fraunces + Plus Jakarta Sans + tabular-nums,
+  - Canonical tokens from DESIGN.md (Space Grotesk + Plus Jakarta Sans + tabular-nums,
     strict 3-size body scale, WCAG AA contrast across every component pair)
   - Split-screen desktop workspace: Esri Light Gray Puget Sound Leaflet map on the
     left paired with a compact, calm, paginated permit feed on the right, plus
@@ -79,11 +79,14 @@ PRESERVE_ACRONYMS = {
     "L&I", "STFI", "SFR", "MFR", "LED", "RTU", "HOA", "USA", "AMI", "GIS",
 }
 
-LOGO_SVG = """<svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-  <rect width="28" height="28" rx="6" fill="#B8421A"/>
-  <path d="M5.5 14.5L14 7L22.5 14.5" stroke="#FFFDF9" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M8.5 13V21H19.5V13" stroke="#FFFDF9" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M12.5 21V16.5H15.5V21" stroke="#FFFDF9" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+LOGO_SVG = """<svg width="30" height="30" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+  <rect x="8" y="2.5" width="19" height="23" rx="3" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="1.6"/>
+  <path d="M5 7.5C5 6.4 5.9 5.5 7 5.5H18.5L24.5 11.5V27.5C24.5 28.6 23.6 29.5 22.5 29.5H7C5.9 29.5 5 28.6 5 27.5V7.5Z" fill="#0F172A"/>
+  <path d="M18.5 5.5V11.5H24.5L18.5 5.5Z" fill="#2563EB"/>
+  <rect x="8.5" y="17.5" width="3.2" height="7" rx="0.8" fill="#FFFFFF"/>
+  <rect x="13.2" y="13.5" width="3.2" height="11" rx="0.8" fill="#38BDF8"/>
+  <rect x="17.9" y="16" width="3.2" height="8.5" rx="0.8" fill="#FFFFFF"/>
+  <line x1="7.5" y1="26" x2="22" y2="26" stroke="#60A5FA" stroke-width="1.4" stroke-linecap="round"/>
 </svg>"""
 
 PHONE_SVG = """<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>"""
@@ -108,35 +111,38 @@ LOC_SVG = """<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke=
 
 SHARED_CSS = """
   :root {
-    /* Canonical tokens synced with DESIGN.md */
-    --surface: #F5F2EB;
+    /* Canonical tokens synced with DESIGN.md (Pacific Architectural Slate & Blueprint Cobalt) */
+    --surface: #F8FAFC;
     --surface-card: #FFFFFF;
-    --surface-subtle: #EFECE3;
-    --outline: #DDD7CB;
-    --outline-strong: #8A8172;
-    --primary: #102A23;
-    --on-primary: #FFFDF9;
-    --primary-soft: #1D4B3E;
-    --secondary: #B8421A;
-    --secondary-hover: #9A3512;
-    --secondary-container: #FDF1EC;
-    --on-secondary: #FFFDF9;
-    --on-secondary-container: #9A3512;
-    --on-surface: #1A1F1D;
-    --on-surface-muted: #47524E;
-    --call: #16573D;
-    --call-hover: #10412D;
-    --call-container: #E3F3EC;
-    --on-call-container: #124832;
-    --info-container: #EBF1F6;
-    --on-info-container: #1D4263;
-    --warning-container: #FEF3C7;
-    --on-warning-container: #7C360A;
-    --danger-container: #FEE2E2;
+    --surface-subtle: #F1F5F9;
+    --outline: #E2E8F0;
+    --outline-strong: #64748B;
+    --primary: #0F172A;
+    --on-primary: #FFFFFF;
+    --primary-soft: #1D4ED8;
+    --secondary: #1D4ED8;
+    --secondary-hover: #1E40AF;
+    --secondary-container: #EFF6FF;
+    --on-secondary: #FFFFFF;
+    --on-secondary-container: #1E40AF;
+    --on-surface: #0F172A;
+    --on-surface-muted: #475569;
+    --call: #047857;
+    --call-hover: #065F46;
+    --call-container: #ECFDF5;
+    --on-call-container: #065F46;
+    --ob-accent: #C2410C;
+    --ob-container: #FFF7ED;
+    --on-ob-container: #9A3412;
+    --info-container: #EFF6FF;
+    --on-info-container: #1E40AF;
+    --warning-container: #FFFBEB;
+    --on-warning-container: #92400E;
+    --danger-container: #FEF2F2;
     --on-danger-container: #991B1B;
 
-    /* Strict 2-font system + 3-size body scale */
-    --serif: "Fraunces", "Fraunces Fallback", Georgia, "Times New Roman", serif;
+    /* Strict 2-font architectural system + 3-size body scale */
+    --serif: "Space Grotesk", "Space Grotesk Fallback", system-ui, -apple-system, "Segoe UI", sans-serif;
     --sans: "Plus Jakarta Sans", "Jakarta Fallback", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     --text-heading: 1.25rem;
     --text-body: 1rem;
@@ -150,9 +156,9 @@ SHARED_CSS = """
   }
 
   @font-face {
-    font-family: "Fraunces Fallback";
-    src: local("Georgia"), local("Times New Roman");
-    size-adjust: 105%;
+    font-family: "Space Grotesk Fallback";
+    src: local("Segoe UI"), local("Arial");
+    size-adjust: 103%;
     ascent-override: 96%;
     descent-override: 24%;
     line-gap-override: 0%;
@@ -205,7 +211,21 @@ SHARED_CSS = """
     border-radius: 4px;
   }
 
-  .visually-hidden:where(:not(:focus-within, :active)) {
+  /* Always-hidden input class for custom segmented radios/checkboxes (never pops up native control on click/focus) */
+  .sr-input {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip-path: inset(50%) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+  .visually-hidden {
     position: absolute !important;
     clip-path: inset(50%) !important;
     overflow: hidden !important;
@@ -217,12 +237,17 @@ SHARED_CSS = """
     white-space: nowrap !important;
   }
   .skip-link:focus-visible {
-    position: fixed;
+    position: fixed !important;
+    clip-path: none !important;
+    overflow: visible !important;
+    width: auto !important;
+    height: auto !important;
+    margin: 0 !important;
     top: 10px;
     left: 12px;
     z-index: 1000;
-    background: var(--secondary);
-    color: var(--on-secondary);
+    background: var(--primary);
+    color: var(--on-primary);
     padding: 10px 16px;
     border-radius: var(--radius-md);
     font-weight: 600;
@@ -236,10 +261,11 @@ SHARED_CSS = """
   .wrap.narrow { max-width: 1060px; }
   .tabular { font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; }
 
-  /* Sticky Single-Line Architectural Header */
+  /* Light-First Crisp Architectural Header */
   .site-header {
-    background: var(--primary);
-    border-bottom: 3px solid var(--secondary);
+    background: var(--surface-card);
+    border-bottom: 1px solid var(--outline);
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
     position: sticky;
     top: 0;
     z-index: 500;
@@ -248,7 +274,7 @@ SHARED_CSS = """
     display: flex;
     align-items: center;
     gap: 8px;
-    min-height: 64px;
+    min-height: 66px;
     flex-wrap: wrap;
     padding: 8px 0;
   }
@@ -257,22 +283,23 @@ SHARED_CSS = """
     align-items: center;
     gap: 10px;
     text-decoration: none;
-    color: var(--on-primary);
+    color: var(--on-surface);
     font-family: var(--serif);
-    font-size: 1.25rem;
+    font-size: 1.3rem;
     font-weight: 700;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.03em;
     margin-right: auto;
     min-height: var(--target-min);
   }
-  .brand:hover { color: var(--on-primary); }
+  .brand-accent { color: var(--secondary); }
+  .brand:hover { color: var(--on-surface); }
   .nav-links { display: flex; gap: 4px; align-items: center; flex-wrap: wrap; }
   .nav-links a, .nav-links button.nav-btn {
-    color: rgba(255, 253, 249, 0.88);
+    color: var(--on-surface-muted);
     text-decoration: none;
     font-family: var(--sans);
     font-size: var(--text-meta);
-    font-weight: 500;
+    font-weight: 600;
     padding: 9px 13px;
     border-radius: var(--radius-md);
     min-height: var(--target-min);
@@ -288,32 +315,32 @@ SHARED_CSS = """
     transition: background-color var(--dur-state) var(--ease-out), color var(--dur-state) var(--ease-out);
   }
   .nav-links a:hover, .nav-links button.nav-btn:hover {
-    background: rgba(255, 255, 255, 0.12);
-    color: var(--on-primary);
+    background: var(--surface-subtle);
+    color: var(--on-surface);
   }
   .nav-links button.nav-btn.nav-cta,
   .nav-links a.nav-cta {
-    background: var(--secondary);
-    color: var(--on-secondary);
+    background: var(--primary);
+    color: var(--on-primary);
     font-weight: 600;
-    margin-left: 4px;
+    margin-left: 6px;
   }
   .nav-links button.nav-btn.nav-cta:hover,
-  .nav-links a.nav-cta:hover { background: var(--secondary-hover); color: var(--on-secondary); }
+  .nav-links a.nav-cta:hover { background: var(--secondary); color: var(--on-secondary); }
   .nav-links button.nav-btn.nav-cta.is-unlocked,
   .nav-links a.nav-cta.is-unlocked { background: var(--call); color: var(--on-primary); }
   .nav-links button.nav-btn.nav-cta.is-unlocked:hover,
   .nav-links a.nav-cta.is-unlocked:hover { background: var(--call-hover); }
 
-  /* Masthead & Typography */
+  /* Architectural Blueprint Masthead & Typography */
   main { padding: 20px 0 64px; }
   h1 {
     font-family: var(--serif);
-    font-size: clamp(1.65rem, 2.7vw, 2.15rem);
+    font-size: clamp(1.75rem, 2.8vw, 2.3rem);
     font-weight: 700;
-    line-height: 1.14;
-    letter-spacing: -0.025em;
-    margin: 0 0 6px;
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+    margin: 0 0 8px;
     color: var(--on-surface);
     text-wrap: balance;
   }
@@ -321,8 +348,8 @@ SHARED_CSS = """
     font-family: var(--serif);
     font-size: var(--text-heading);
     font-weight: 700;
-    letter-spacing: -0.015em;
-    line-height: 1.25;
+    letter-spacing: -0.02em;
+    line-height: 1.24;
     margin: 0 0 6px;
     color: var(--on-surface);
     text-wrap: balance;
@@ -331,8 +358,8 @@ SHARED_CSS = """
     font-family: var(--serif);
     font-size: var(--text-heading);
     font-weight: 700;
-    letter-spacing: -0.015em;
-    line-height: 1.25;
+    letter-spacing: -0.02em;
+    line-height: 1.24;
     margin: 0 0 6px;
     color: var(--on-surface);
     text-wrap: balance;
@@ -346,25 +373,32 @@ SHARED_CSS = """
     flex-wrap: wrap;
     font-size: var(--text-meta);
     color: var(--on-surface-muted);
-    margin: 0 0 10px;
+    margin: 0 0 12px;
   }
 
   .masthead {
-    padding-bottom: 14px;
-    margin-bottom: 16px;
-    border-bottom: 1px solid var(--outline);
+    position: relative;
+    padding: 20px 24px 18px;
+    margin-bottom: 18px;
+    background-color: var(--surface-card);
+    background-image:
+      linear-gradient(to right, rgba(29, 78, 216, 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(29, 78, 216, 0.045) 1px, transparent 1px);
+    background-size: 28px 28px;
+    border: 1px solid var(--outline);
+    border-radius: var(--radius-lg);
   }
   .masthead-sub {
     font-size: var(--text-body);
     color: var(--on-surface-muted);
-    margin: 0 0 12px;
-    max-width: 72ch;
+    margin: 0 0 14px;
+    max-width: 68ch;
   }
   .trade-summary {
     font-size: var(--text-meta);
     font-weight: 600;
     color: var(--primary-soft);
-    margin: 10px 0 0;
+    margin: 12px 0 0;
   }
 
   /* Buttons */
@@ -509,16 +543,16 @@ SHARED_CSS = """
     color: var(--on-primary);
   }
   .seg-option.seg-ob:has(input:checked) {
-    background: var(--secondary);
-    color: var(--on-secondary);
+    background: var(--ob-accent);
+    color: var(--on-primary);
   }
   .seg-option.seg-gc:has(input:checked) {
     background: var(--call);
     color: var(--on-primary);
   }
   .seg-option.seg-watch:has(input:checked) {
-    background: var(--on-info-container);
-    color: var(--on-primary);
+    background: var(--secondary);
+    color: var(--on-secondary);
   }
   .seg-option:has(input:focus-visible) {
     outline: 3px solid var(--secondary);
@@ -660,7 +694,7 @@ SHARED_CSS = """
   }
   .results-count { font-weight: 700; color: var(--on-surface); }
 
-  /* Compact Scannable Permit Feed Cards */
+  /* Clean Uniform Hairline Permit Cards (Zero AI Left-Edge Colored Stripes) */
   .jobs-grid {
     display: grid;
     grid-template-columns: 1fr;
@@ -670,17 +704,18 @@ SHARED_CSS = """
   .job-card {
     background: var(--surface-card);
     border: 1px solid var(--outline);
-    border-left: 5px solid var(--primary);
     border-radius: var(--radius-lg);
-    padding: 16px 18px;
+    padding: 18px 20px;
+    transition: border-color var(--dur-state) var(--ease-out), box-shadow var(--dur-state) var(--ease-out);
+  }
+  .job-card:hover {
+    border-color: #94A3B8;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
   }
   .job-card:nth-child(n+5) {
     content-visibility: auto;
     contain-intrinsic-size: auto none auto 240px;
   }
-  .job-card.type-ob { border-left-color: var(--secondary); }
-  .job-card.type-gc { border-left-color: var(--call); }
-  .job-card.type-plan { border-left-color: var(--on-info-container); }
   .job-card.is-highlighted {
     border-color: var(--secondary);
     box-shadow: 0 0 0 2px var(--secondary-container);
@@ -702,11 +737,28 @@ SHARED_CSS = """
     flex-wrap: wrap;
     align-items: center;
   }
-  .meta-sep { color: var(--outline-strong); }
+  .meta-sep { color: #CBD5E1; }
   .meta-loc { font-weight: 700; color: var(--on-surface); }
-  .signal-ob { color: var(--on-secondary-container); font-weight: 700; }
+  .sig-inline {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 600;
+  }
+  .sig-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    background: currentColor;
+  }
+  .signal-ob { color: var(--on-ob-container); font-weight: 700; }
+  .signal-ob .sig-dot { background: var(--ob-accent); }
   .signal-gc { color: var(--on-call-container); font-weight: 700; }
+  .signal-gc .sig-dot { background: var(--call); }
   .signal-inv { color: var(--on-info-container); font-weight: 700; }
+  .signal-inv .sig-dot { background: var(--secondary); }
+  .signal-std { color: var(--on-surface-muted); font-weight: 600; }
   .signal-stage { color: var(--on-warning-container); font-weight: 700; }
   .signal-sample { color: var(--primary-soft); font-weight: 700; }
   .window-label { font-weight: 700; color: var(--on-surface); }
@@ -821,32 +873,43 @@ SHARED_CSS = """
     color: var(--on-surface-muted);
   }
 
-  /* Calm Below-the-Workspace Newsletter Unlock Strip */
+  /* Deep Slate Architectural Unlock Band (Zero Left Stripe) */
   .unlock-strip {
     margin-top: 32px;
-    background: var(--surface-card);
-    border: 1px solid var(--outline);
-    border-left: 5px solid var(--secondary);
+    background-color: var(--primary);
+    background-image:
+      linear-gradient(to right, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+    background-size: 28px 28px;
+    border: 1px solid #1E293B;
     border-radius: var(--radius-lg);
-    padding: 20px 24px;
+    padding: 26px 28px;
+    color: var(--on-primary);
   }
   .unlock-strip.is-open {
-    border-left-color: var(--call);
-    background: var(--call-container);
+    background-color: var(--call-container);
+    background-image: none;
+    border: 1px solid #A7F3D0;
+    color: var(--on-call-container);
   }
   .unlock-strip-head h2 {
     font-family: var(--serif);
     font-size: var(--text-heading);
-    line-height: 1.25;
-    margin: 0 0 4px;
-    color: var(--on-surface);
+    line-height: 1.24;
+    margin: 0 0 6px;
+    color: var(--on-primary);
   }
+  .unlock-strip.is-open .unlock-strip-head h2 { color: var(--on-call-container); }
   .unlock-strip-copy {
     font-size: var(--text-meta);
-    color: var(--on-surface-muted);
-    margin: 0 0 14px;
+    color: #CBD5E1;
+    margin: 0 0 16px;
     max-width: 68ch;
   }
+  .unlock-strip.is-open .unlock-strip-copy { color: var(--on-call-container); }
+  .unlock-strip:not(.is-open) .field-group label { color: #E2E8F0; }
+  .unlock-strip:not(.is-open) .btn { background: #2563EB; border-color: #3B82F6; color: #FFFFFF; }
+  .unlock-strip:not(.is-open) .btn:hover { background: #1D4ED8; }
   .unlock-inline-form {
     display: grid;
     grid-template-columns: minmax(220px, 1.3fr) minmax(180px, 0.9fr) auto;
@@ -1100,8 +1163,8 @@ SHARED_CSS = """
     flex-direction: column;
     justify-content: space-between;
   }
-  .plan-card.featured { border: 2px solid var(--secondary); }
-  .plan-card.pro { border: 2px solid var(--primary); }
+  .plan-card.featured { border: 1.5px solid var(--secondary); box-shadow: 0 8px 24px rgba(29, 78, 216, 0.08); }
+  .plan-card.pro { border: 1px solid var(--outline-strong); }
   .plan-price {
     font-size: var(--text-heading);
     font-weight: 700;
@@ -1282,12 +1345,16 @@ SHARED_CSS = """
   .builder-card {
     background: var(--surface-card);
     border: 1px solid var(--outline);
-    border-left: 4px solid var(--call);
     border-radius: var(--radius-lg);
     padding: 18px 20px;
     display: flex;
     flex-direction: column;
     gap: 6px;
+    transition: border-color var(--dur-state) var(--ease-out), box-shadow var(--dur-state) var(--ease-out);
+  }
+  .builder-card:hover {
+    border-color: #94A3B8;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
   }
   .builder-card h3 { font-size: var(--text-body); font-family: var(--sans); font-weight: 700; margin: 0; }
   .builder-meta { font-size: var(--text-meta); color: var(--on-surface-muted); }
@@ -1301,12 +1368,12 @@ SHARED_CSS = """
     width: calc(100% - 28px);
     background: var(--surface);
     color: var(--on-surface);
-    box-shadow: 0 24px 60px rgba(16, 42, 35, 0.28);
+    box-shadow: 0 24px 60px rgba(15, 23, 42, 0.28);
   }
   dialog.pc-dialog.narrow { max-width: 470px; }
   dialog.pc-dialog:modal { overscroll-behavior: contain; }
   dialog.pc-dialog::backdrop {
-    background: rgba(16, 42, 35, 0.58);
+    background: rgba(15, 23, 42, 0.56);
     overflow: hidden;
     overscroll-behavior: contain;
   }
@@ -1387,10 +1454,10 @@ SHARED_CSS = """
   }
 """
 
-FONT_HEAD = """<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' rx='6' fill='%23B8421A'/%3E%3Cpath d='M5.5 14.5L14 7L22.5 14.5M8.5 13V21H19.5V13' fill='none' stroke='%23FFFDF9' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+FONT_HEAD = """<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='8' y='2.5' width='19' height='23' rx='3' fill='%23DBEAFE' stroke='%231D4ED8' stroke-width='1.8'/%3E%3Cpath d='M5 7.5C5 6.4 5.9 5.5 7 5.5H18.5L24.5 11.5V27.5C24.5 28.6 23.6 29.5 22.5 29.5H7C5.9 29.5 5 28.6 5 27.5V7.5Z' fill='%230F172A'/%3E%3Cpath d='M18.5 5.5V11.5H24.5L18.5 5.5Z' fill='%232563EB'/%3E%3Crect x='8.5' y='17.5' width='3.2' height='7' rx='0.8' fill='%23FFFFFF'/%3E%3Crect x='13.2' y='13.5' width='3.2' height='11' rx='0.8' fill='%2338BDF8'/%3E%3Crect x='17.9' y='16' width='3.2' height='8.5' rx='0.8' fill='%23FFFFFF'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=optional" rel="stylesheet">"""
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=optional" rel="stylesheet">"""
 
 LEAFLET_HEAD = """<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
 <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>"""
@@ -1675,7 +1742,7 @@ def _header_html(is_index: bool = False) -> str:
 <header class="site-header">
   <div class="wrap">
     <div class="nav-bar">
-      <a class="brand" href="index.html">{LOGO_SVG}<span>BuildFilings</span></a>
+      <a class="brand" href="index.html">{LOGO_SVG}<span>Build<span class="brand-accent">Filings</span></span></a>
       <nav class="nav-links" aria-label="Primary">
         <a href="index.html#jobs">Live map</a>
         <a href="index.html#compare">vs. City Portals</a>
@@ -1746,7 +1813,8 @@ def _job_card_html(
     if loc_label:
         meta_parts.append(f'<span class="meta-loc tabular">{loc_label}</span>')
     if sig_label:
-        meta_parts.append(f'<span class="{sig_cls}">{sig_label}</span>' if sig_cls else f"<span>{sig_label}</span>")
+        scls = sig_cls or "signal-std"
+        meta_parts.append(f'<span class="sig-inline {scls}"><span class="sig-dot" aria-hidden="true"></span>{sig_label}</span>')
     if is_sample:
         meta_parts.append('<span class="signal-sample">Open sample</span>')
     if _is_greenlit_status(p) and p.get("status"):
@@ -2071,7 +2139,7 @@ def _render_permit_dossier_page(
           <span class="score-badge {score_tier}">BidScore {score}</span>
           <span class="meta-loc tabular">{html.escape(f"{city} {zipcode}".strip())}</span>
           <span class="meta-sep" aria-hidden="true">&middot;</span>
-          <span class="{sig_cls}">{html.escape(sig_label)}</span>
+          <span class="sig-inline {sig_cls or 'signal-std'}"><span class="sig-dot" aria-hidden="true"></span>{html.escape(sig_label)}</span>
           <span class="meta-sep" aria-hidden="true">&middot;</span>
           <span class="window-label">{html.escape(action_win)}</span>
         </div>
@@ -2498,7 +2566,7 @@ def _render_interactive_index(
     )
     city_radios_html = "".join(
         f'<label class="seg-option">'
-        f'<input class="visually-hidden" type="radio" name="area-filter" value="{html.escape(c)}">'
+        f'<input class="sr-input" type="radio" name="area-filter" value="{html.escape(c)}">'
         f'{html.escape(c)}</label>'
         for c in present_cities
     )
@@ -2650,15 +2718,15 @@ def _render_interactive_index(
       <fieldset class="seg-fieldset">
         <legend class="seg-legend">Your trade</legend>
         <div class="seg-track">
-          <label class="seg-option"><input class="visually-hidden" type="radio" name="trade-start" value="" checked>All trades</label>
-          <label class="seg-option"><input class="visually-hidden" type="radio" name="trade-start" value="remodel">Remodels</label>
-          <label class="seg-option"><input class="visually-hidden" type="radio" name="trade-start" value="adu">ADUs</label>
-          <label class="seg-option"><input class="visually-hidden" type="radio" name="trade-start" value="commercial_ti">Commercial TI</label>
-          <label class="seg-option"><input class="visually-hidden" type="radio" name="trade-start" value="hvac">HVAC</label>
-          <label class="seg-option"><input class="visually-hidden" type="radio" name="trade-start" value="electrical">Electrical</label>
-          <label class="seg-option"><input class="visually-hidden" type="radio" name="trade-start" value="foundation">Foundation</label>
-          <label class="seg-option"><input class="visually-hidden" type="radio" name="trade-start" value="roof">Roofing</label>
-          <label class="seg-option"><input class="visually-hidden" type="radio" name="trade-start" value="pre_construction">Early Land Use</label>
+          <label class="seg-option"><input class="sr-input" type="radio" name="trade-start" value="" checked>All trades</label>
+          <label class="seg-option"><input class="sr-input" type="radio" name="trade-start" value="remodel">Remodels</label>
+          <label class="seg-option"><input class="sr-input" type="radio" name="trade-start" value="adu">ADUs</label>
+          <label class="seg-option"><input class="sr-input" type="radio" name="trade-start" value="commercial_ti">Commercial TI</label>
+          <label class="seg-option"><input class="sr-input" type="radio" name="trade-start" value="hvac">HVAC</label>
+          <label class="seg-option"><input class="sr-input" type="radio" name="trade-start" value="electrical">Electrical</label>
+          <label class="seg-option"><input class="sr-input" type="radio" name="trade-start" value="foundation">Foundation</label>
+          <label class="seg-option"><input class="sr-input" type="radio" name="trade-start" value="roof">Roofing</label>
+          <label class="seg-option"><input class="sr-input" type="radio" name="trade-start" value="pre_construction">Early Land Use</label>
         </div>
       </fieldset>
       <p class="trade-summary tabular" id="trade-summary">{html.escape(summary_init)}</p>
@@ -2669,7 +2737,7 @@ def _render_interactive_index(
         <fieldset class="seg-fieldset">
           <legend class="seg-legend">Area</legend>
           <div class="seg-track">
-            <label class="seg-option"><input class="visually-hidden" type="radio" name="area-filter" value="" checked>All</label>
+            <label class="seg-option"><input class="sr-input" type="radio" name="area-filter" value="" checked>All</label>
             {city_radios_html}
           </div>
         </fieldset>
@@ -2677,10 +2745,10 @@ def _render_interactive_index(
         <fieldset class="seg-fieldset">
           <legend class="seg-legend">Signal</legend>
           <div class="seg-track">
-            <label class="seg-option seg-ob"><input class="visually-hidden" type="checkbox" id="chk-ob">Owner-builder ({ob_count})</label>
-            <label class="seg-option seg-gc"><input class="visually-hidden" type="checkbox" id="chk-gc">GC phone on file ({gc_phone_count})</label>
-            <label class="seg-option"><input class="visually-hidden" type="checkbox" id="chk-greenlit">Subs booking now ({greenlit_count})</label>
-            <label class="seg-option seg-watch"><input class="visually-hidden" type="checkbox" id="chk-saved"><span id="saved-count-label">Saved &amp; Watched (0)</span></label>
+            <label class="seg-option seg-ob"><input class="sr-input" type="checkbox" id="chk-ob">Owner-builder ({ob_count})</label>
+            <label class="seg-option seg-gc"><input class="sr-input" type="checkbox" id="chk-gc">GC phone on file ({gc_phone_count})</label>
+            <label class="seg-option"><input class="sr-input" type="checkbox" id="chk-greenlit">Subs booking now ({greenlit_count})</label>
+            <label class="seg-option seg-watch"><input class="sr-input" type="checkbox" id="chk-saved"><span id="saved-count-label">Saved &amp; Watched (0)</span></label>
           </div>
         </fieldset>
 
@@ -2722,10 +2790,10 @@ def _render_interactive_index(
           <div class="map-panel" id="permit-map-wrap">
             <div class="map-bar">
               <div class="map-legend">
-                <span class="legend-item"><span class="legend-swatch" style="background:#B8421A;"></span>Owner-builder</span>
-                <span class="legend-item"><span class="legend-swatch" style="background:#16573D;"></span>WA L&amp;I phone</span>
-                <span class="legend-item"><span class="legend-swatch" style="background:#1D4263;"></span>Early land use</span>
-                <span class="legend-item"><span class="legend-swatch" style="background:#102A23;"></span>Active</span>
+                <span class="legend-item"><span class="legend-swatch" style="background:#C2410C;"></span>Owner-builder</span>
+                <span class="legend-item"><span class="legend-swatch" style="background:#047857;"></span>WA L&amp;I phone</span>
+                <span class="legend-item"><span class="legend-swatch" style="background:#1D4ED8;"></span>Early land use</span>
+                <span class="legend-item"><span class="legend-swatch" style="background:#334155;"></span>Active</span>
               </div>
               <button class="btn secondary sm" id="toggle-map-btn" type="button" aria-expanded="true" aria-controls="permit-map">Hide map</button>
             </div>
@@ -3271,11 +3339,11 @@ function updateSavedPillCount() {{
   if (lbl) lbl.textContent = "Saved & Watched (" + RAW_PERMITS.filter(isSavedOrWatched).length + ")";
 }}
 function signalFor(p) {{
-  if (p.owner_builder) return ["type-ob", "signal-ob", "Owner-builder (no GC)", "#B8421A"];
-  if (p.has_gc_phone) return ["type-gc", "signal-gc", "GC phone on file", "#16573D"];
-  if ((p.tags || []).includes("pre_construction")) return ["type-plan", "signal-inv", "Early land use", "#1D4263"];
-  if (p.absentee_owner) return ["type-plan", "signal-inv", "Off-site owner", "#1D4263"];
-  return ["", "", "Active permit", "#102A23"];
+  if (p.owner_builder) return ["type-ob", "signal-ob", "Owner-builder (no GC)", "#C2410C"];
+  if (p.has_gc_phone) return ["type-gc", "signal-gc", "GC phone on file", "#047857"];
+  if ((p.tags || []).includes("pre_construction")) return ["type-plan", "signal-inv", "Early land use", "#1D4ED8"];
+  if (p.absentee_owner) return ["type-plan", "signal-inv", "Off-site owner", "#1D4ED8"];
+  return ["", "signal-std", "Active permit", "#334155"];
 }}
 
 function syncUnlockUI() {{
@@ -3397,8 +3465,8 @@ function updateMap(rows) {{
   if (state.userCoords) {{
     userMarker = window.L.circleMarker([state.userCoords.lat, state.userCoords.lon], {{
       radius: 8,
-      fillColor: "#1D4263",
-      color: "#FFFDF9",
+      fillColor: "#1D4ED8",
+      color: "#FFFFFF",
       weight: 3,
       fillOpacity: 1
     }}).bindPopup("<strong>Your location</strong>").addTo(leafletMap);
@@ -3414,15 +3482,15 @@ function updateMap(rows) {{
     const marker = window.L.circleMarker([lat, lon], {{
       radius,
       fillColor: color,
-      color: "#FFFDF9",
+      color: "#FFFFFF",
       weight: 2,
       opacity: 1,
-      fillOpacity: 0.9
+      fillOpacity: 0.92
     }});
     const head = priv ? esc(priv.title) : esc(p.masked_title);
     const dist = distanceFor(p);
     const distTxt = dist !== null ? (" &middot; " + dist.toFixed(1) + " mi") : "";
-    const areaNote = priv ? "" : '<div style="color:#47524E;margin-top:2px;">Approximate neighborhood pin (unlock for exact parcel)</div>';
+    const areaNote = priv ? "" : '<div style="color:#475569;margin-top:2px;">Approximate neighborhood pin (unlock for exact parcel)</div>';
     const budgetLine = "Budget: <strong>" + fmtMoney(p.valuation) + "</strong> &middot; Parcel: <strong>" + fmtMoney(p.assessed_value) + "</strong>";
     const dossierLink = p.dossier ? ('<a class="btn secondary sm map-pop-btn" href="' + esc(p.dossier) + '">Open job dossier</a>') : "";
     const actionBtn = priv
@@ -3430,7 +3498,7 @@ function updateMap(rows) {{
       : '<button class="btn sm map-pop-btn js-map-unlock" type="button">Unlock exact address</button>';
     marker.bindPopup(
       '<div style="min-width:210px;">'
-      + '<div style="font-weight:700;color:#102A23;margin-bottom:3px;">BidScore ' + Number(p.lead_score) + ' &middot; ' + esc(sigLabel) + distTxt + '</div>'
+      + '<div style="font-weight:700;color:#0F172A;margin-bottom:3px;">BidScore ' + Number(p.lead_score) + ' &middot; ' + esc(sigLabel) + distTxt + '</div>'
       + '<div style="font-weight:700;margin-bottom:4px;">' + head + '</div>'
       + '<div>' + budgetLine + '</div>'
       + areaNote
@@ -3556,7 +3624,7 @@ function render(rows) {{
     const metaParts = [];
     if (loc) metaParts.push('<span class="meta-loc tabular">' + esc(loc) + '</span>');
     if (distBadge) metaParts.push(distBadge);
-    if (sigLabel) metaParts.push(sigCls ? ('<span class="' + sigCls + '">' + sigLabel + '</span>') : ('<span>' + sigLabel + '</span>'));
+    if (sigLabel) metaParts.push('<span class="sig-inline ' + (sigCls || "signal-std") + '"><span class="sig-dot" aria-hidden="true"></span>' + sigLabel + '</span>');
     if (!unlocked && p.sample) metaParts.push('<span class="signal-sample">Open sample</span>');
 
     if (!isOpen) {{
@@ -3706,11 +3774,11 @@ function renderPostcardPreview() {{
     ? ("We saw the permit filing for your property. " + angle.pitch.charAt(0).toUpperCase() + angle.pitch.slice(1) + ".")
     : "We saw the permit filing for your property. We are a licensed crew working nearby and can give you a clear second quote or take on a phase you have not booked yet.";
   document.getElementById("pc-preview-mount").innerHTML =
-    '<div class="pc-card-preview" style="background:#102A23;color:#FFFDF9;padding:22px;">'
-    + '<div style="color:#F4C4A8;font-size:14px;font-weight:700;">Local ' + esc(p.city || "Puget Sound") + (angle ? (" " + esc(angle.label)) : " builder") + '</div>'
+    '<div class="pc-card-preview" style="background:#0F172A;color:#FFFFFF;padding:22px;">'
+    + '<div style="color:#93C5FD;font-size:14px;font-weight:700;">Local ' + esc(p.city || "Puget Sound") + (angle ? (" " + esc(angle.label)) : " builder") + '</div>'
     + '<div style="font-family:var(--serif);font-size:1.25rem;font-weight:700;margin:8px 0 10px;">' + esc(cardHeadline) + '</div>'
-    + '<p style="margin:0 0 14px;font-size:0.875rem;color:rgba(255,253,249,0.88);">' + esc(cardBody) + '</p>'
-    + '<div style="background:#B8421A;color:#FFFDF9;display:inline-block;padding:7px 12px;border-radius:6px;font-size:0.875rem;font-weight:700;">' + esc(co) + ' | ' + esc(contact) + '</div>'
+    + '<p style="margin:0 0 14px;font-size:0.875rem;color:#CBD5E1;">' + esc(cardBody) + '</p>'
+    + '<div style="background:#1D4ED8;color:#FFFFFF;display:inline-block;padding:7px 12px;border-radius:6px;font-size:0.875rem;font-weight:700;">' + esc(co) + ' | ' + esc(contact) + '</div>'
     + '</div>'
     + '<div class="pc-card-preview" style="padding:20px;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;">'
     +   '<div style="flex:1 1 240px;font-size:0.875rem;border-right:1px solid var(--outline);padding-right:14px;">'
