@@ -27,7 +27,7 @@ def main() -> int:
     parser.add_argument("--days", type=int, default=14)
     parser.add_argument("--min-value", type=float, default=20000.0)
     parser.add_argument("--max-value", type=float, default=2500000.0)
-    parser.add_argument("--limit", type=int, default=90)
+    parser.add_argument("--limit", type=int, default=120)
     parser.add_argument("--out-dir", default=".")
     parser.add_argument("--base-url", default="https://t-wong.github.io/buildfilings")
     parser.add_argument("--contact-email", default="wongtyler1@gmail.com")
@@ -47,7 +47,7 @@ def main() -> int:
         min_value=args.min_value,
         max_value=args.max_value,
         early_only=True,
-        limit=max(args.limit + 25, 110),
+        limit=max(args.limit + 45, 165),
     )
     if len(ranked) < 5:
         print(f"[refresh] ERROR: only {len(ranked)} permits ranked; aborting fail-closed.")

@@ -429,7 +429,10 @@
     min-height: var(--target-min);
     min-width: var(--target-min);
     padding: 6px 11px;
+    border: 0;
+    background: transparent;
     border-radius: var(--radius-sm);
+    font-family: var(--sans);
     font-size: var(--text-meta);
     font-weight: 600;
     color: var(--on-surface);
@@ -438,7 +441,8 @@
     transition: background-color var(--dur-state) var(--ease-out), color var(--dur-state) var(--ease-out);
   }
   .seg-option:hover { background: var(--surface-card); }
-  .seg-option:has(input:checked) {
+  .seg-option:has(input:checked),
+  .seg-option[aria-pressed="true"] {
     background: var(--primary);
     color: var(--on-primary);
   }
@@ -1382,12 +1386,12 @@
 <main id="main-content" tabindex="-1">
   <div class="wrap narrow">
     <h1 style="margin-bottom:18px;">Privacy Policy</h1>
-    <div class="legal-panel"><p><strong>1. What we collect.</strong> We do not run ad trackers or sell visitor data. When you enter your email to follow a permit or unlock full permit records, we store your email address and selected trade.</p><p><strong>2. How we use it.</strong> We send permit updates and answer support replies. We never sell or rent subscriber emails.</p><p><strong>3. Public data &amp; personal privacy hygiene.</strong> Permit filings, property assessments, and active business contractor registrations come from public City of Seattle, City of Bellevue, City of Kirkland, City of Tacoma, City of Kent, Pierce County, King County Assessor, Pierce County Assessor, and Washington State L&amp;I open-data portals. We filter out private homeowner personal names and individual principal names so only business entity records and property addresses are displayed.</p><p><strong>4. Opt-out &amp; listing removal.</strong> Email <a href="mailto:wongtyler1@gmail.com">wongtyler1@gmail.com</a> anytime to unsubscribe, delete your email, or request prompt removal of a specific listing or phone number.</p></div>
+    <div class="legal-panel"><p><strong>1. What we collect.</strong> We do not run ad trackers or sell visitor data. When you enter your email to follow a permit or unlock full permit records, we store your email address and selected trade.</p><p><strong>2. How we use it.</strong> We send permit updates and answer support replies. We never sell or rent subscriber emails.</p><p><strong>3. Public data &amp; personal privacy hygiene.</strong> Permit filings, property assessments, and active business contractor registrations come from public City of Seattle, City of Bellevue, City of Kirkland, City of Tacoma, City of Kent, Pierce County, Snohomish County, Kitsap County, Clark County, and Washington State L&amp;I open-data portals. We filter out private homeowner personal names and individual principal names so only business entity records and property addresses are displayed.</p><p><strong>4. Opt-out &amp; listing removal.</strong> Email <a href="mailto:wongtyler1@gmail.com">wongtyler1@gmail.com</a> anytime to unsubscribe, delete your email, or request prompt removal of a specific listing or phone number.</p></div>
   </div>
 </main>
 <footer class="site-footer">
   <div class="wrap footer-inner">
-    <div><strong>BuildFilings</strong>: Puget Sound building permits paired with county tax records and active Washington L&amp;I business registrations. Public records only; verify with the issuing city and confirm TCPA/DNC compliance before contacting any business.</div>
+    <div><strong>BuildFilings</strong>: Western Washington building permits across King, Snohomish, Pierce, Kitsap, and Clark Counties paired with county tax records and active Washington L&amp;I business registrations. Public records only; verify with the issuing jurisdiction and confirm TCPA/DNC compliance before contacting any business.</div>
     <div class="footer-links">
       <a href="mailto:wongtyler1@gmail.com">wongtyler1@gmail.com</a>
       <a href="builders.html">Active WA Builders</a>

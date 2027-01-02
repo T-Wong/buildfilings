@@ -437,7 +437,10 @@
     min-height: var(--target-min);
     min-width: var(--target-min);
     padding: 6px 11px;
+    border: 0;
+    background: transparent;
     border-radius: var(--radius-sm);
+    font-family: var(--sans);
     font-size: var(--text-meta);
     font-weight: 600;
     color: var(--on-surface);
@@ -446,7 +449,8 @@
     transition: background-color var(--dur-state) var(--ease-out), color var(--dur-state) var(--ease-out);
   }
   .seg-option:hover { background: var(--surface-card); }
-  .seg-option:has(input:checked) {
+  .seg-option:has(input:checked),
+  .seg-option[aria-pressed="true"] {
     background: var(--primary);
     color: var(--on-primary);
   }
@@ -1411,7 +1415,7 @@
     <div class="jobs-grid">
       <article class="job-card type-ob">
   <div class="job-top">
-    <div class="job-meta-line"><span class="score-badge tier-top">BidScore 86</span><span class="meta-loc tabular">Bellevue 98006</span> <span class="meta-sep" aria-hidden="true">&middot;</span> <span class="sig-inline signal-ob"><span class="sig-dot" aria-hidden="true"></span>Owner-builder (no GC)</span> <span class="meta-sep" aria-hidden="true">&middot;</span> <span class="signal-sample">Open sample</span></div>
+    <div class="job-meta-line"><span class="score-badge tier-top">BidScore 86</span><span class="meta-loc tabular">Bellevue, King Co. 98006</span> <span class="meta-sep" aria-hidden="true">&middot;</span> <span class="sig-inline signal-ob"><span class="sig-dot" aria-hidden="true"></span>Owner-builder (no GC)</span> <span class="meta-sep" aria-hidden="true">&middot;</span> <span class="signal-sample">Open sample</span></div>
     <span class="window-label">Bid window open</span>
   </div>
   <h3 class="job-title"><a href="permit-bellevue-single-family-addition-on-158th-pl-se-e38cf1.html">Single Family Addition at 4836 158th Pl SE</a></h3>
@@ -1430,13 +1434,13 @@
 
     <section aria-labelledby="other-areas-heading" style="margin-top:36px;">
       <h2 class="section-title" id="other-areas-heading">Other Puget Sound areas &amp; trades</h2>
-      <div class="browse-links"><a class="browse-chip" href="bellevue-building-permits.html">Active building permits in Bellevue</a><a class="browse-chip" href="bellevue-commercial-ti-permits.html">Bellevue: Commercial Build-Outs</a><a class="browse-chip" href="bellevue-foundation-permits.html">Bellevue: Foundation &amp; Structural</a><a class="browse-chip" href="bellevue-plumbing-permits.html">Bellevue: Plumbing</a><a class="browse-chip" href="bellevue-owner-builder-permits.html">Bellevue: Owner-Builder (No GC Listed)</a><a class="browse-chip" href="buckley-building-permits.html">Active building permits in Buckley</a><a class="browse-chip" href="buckley-remodel-permits.html">Buckley: Home Remodels &amp; Additions</a><a class="browse-chip" href="kent-building-permits.html">Active building permits in Kent</a><a class="browse-chip" href="kent-pre-construction-permits.html">Kent: Early Planning &amp; Land Use</a><a class="browse-chip" href="kirkland-building-permits.html">Active building permits in Kirkland</a><a class="browse-chip" href="kirkland-remodel-permits.html">Kirkland: Home Remodels &amp; Additions</a><a class="browse-chip" href="kirkland-commercial-ti-permits.html">Kirkland: Commercial Build-Outs</a><a class="browse-chip" href="kirkland-hvac-permits.html">Kirkland: HVAC &amp; Mechanical</a><a class="browse-chip" href="kirkland-electrical-permits.html">Kirkland: Electrical &amp; Panels</a><a class="browse-chip" href="kirkland-foundation-permits.html">Kirkland: Foundation &amp; Structural</a><a class="browse-chip" href="pierce-county-building-permits.html">Active building permits in Pierce County</a><a class="browse-chip" href="pierce-county-adu-permits.html">Pierce County: ADUs &amp; Backyard Cottages</a><a class="browse-chip" href="pierce-county-commercial-ti-permits.html">Pierce County: Commercial Build-Outs</a><a class="browse-chip" href="builders.html">Active WA Builders</a></div>
+      <div class="browse-links"><a class="browse-chip" href="king-county-building-permits.html">Active building permits in King County</a><a class="browse-chip" href="snohomish-county-building-permits.html">Active building permits in Snohomish County</a><a class="browse-chip" href="pierce-county-building-permits.html">Active building permits in Pierce County</a><a class="browse-chip" href="kitsap-county-building-permits.html">Active building permits in Kitsap County</a><a class="browse-chip" href="clark-county-building-permits.html">Active building permits in Clark County</a><a class="browse-chip" href="arlington-building-permits.html">Active building permits in Arlington</a><a class="browse-chip" href="arlington-remodel-permits.html">Arlington: Home Remodels &amp; Additions</a><a class="browse-chip" href="battle-ground-building-permits.html">Active building permits in Battle Ground</a><a class="browse-chip" href="battle-ground-remodel-permits.html">Battle Ground: Home Remodels &amp; Additions</a><a class="browse-chip" href="bellevue-building-permits.html">Active building permits in Bellevue</a><a class="browse-chip" href="bellevue-commercial-ti-permits.html">Bellevue: Commercial Build-Outs</a><a class="browse-chip" href="bellevue-foundation-permits.html">Bellevue: Foundation &amp; Structural</a><a class="browse-chip" href="bellevue-plumbing-permits.html">Bellevue: Plumbing</a><a class="browse-chip" href="bellevue-owner-builder-permits.html">Bellevue: Owner-Builder (No GC Listed)</a><a class="browse-chip" href="bothell-building-permits.html">Active building permits in Bothell</a><a class="browse-chip" href="bothell-remodel-permits.html">Bothell: Home Remodels &amp; Additions</a><a class="browse-chip" href="bothell-commercial-ti-permits.html">Bothell: Commercial Build-Outs</a><a class="browse-chip" href="bothell-pre-construction-permits.html">Bothell: Early Planning &amp; Land Use</a><a class="browse-chip" href="builders.html">Active WA Builders</a></div>
     </section>
   </div>
 </main>
 <footer class="site-footer">
   <div class="wrap footer-inner">
-    <div><strong>BuildFilings</strong>: Puget Sound building permits paired with county tax records and active Washington L&amp;I business registrations. Public records only; verify with the issuing city and confirm TCPA/DNC compliance before contacting any business.</div>
+    <div><strong>BuildFilings</strong>: Western Washington building permits across King, Snohomish, Pierce, Kitsap, and Clark Counties paired with county tax records and active Washington L&amp;I business registrations. Public records only; verify with the issuing jurisdiction and confirm TCPA/DNC compliance before contacting any business.</div>
     <div class="footer-links">
       <a href="mailto:wongtyler1@gmail.com">wongtyler1@gmail.com</a>
       <a href="builders.html">Active WA Builders</a>

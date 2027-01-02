@@ -1,35 +1,63 @@
 {
   "schema": "https://schema.org/Dataset",
-  "name": "Puget Sound Active Building Permits & BidScore Index",
+  "name": "Western Washington Active Building Permits & BidScore Index",
   "publisher": "BuildFilings",
   "url": "https://t-wong.github.io/buildfilings/index.html",
   "privacy_notice": "Exact house numbers, business phone numbers, and private homeowner names are omitted from this public JSON index.",
   "summary": {
-    "active_permits": 90,
-    "total_listed_valuation_usd": 20628573,
-    "owner_builder_count": 13,
-    "wa_li_phone_matched_count": 5,
+    "active_permits": 120,
+    "total_listed_valuation_usd": 16426804,
+    "owner_builder_count": 8,
+    "wa_li_phone_matched_count": 18,
+    "by_county": {
+      "Clark": 25,
+      "King": 25,
+      "Kitsap": 21,
+      "Pierce": 25,
+      "Snohomish": 24
+    },
     "by_city": {
-      "Bellevue": 13,
-      "Buckley": 1,
+      "Arlington": 2,
+      "Battle Ground": 1,
+      "Bellevue": 8,
+      "Bothell": 5,
+      "Bremerton": 5,
+      "Camas": 1,
+      "Everett": 4,
+      "Indianola": 1,
       "Kent": 2,
-      "Kirkland": 19,
-      "Pierce County": 19,
-      "Seattle": 18,
-      "Tacoma": 18
+      "Kingston": 1,
+      "Kirkland": 8,
+      "Lynnwood": 4,
+      "Marysville": 2,
+      "Pierce County": 13,
+      "Port Orchard": 6,
+      "Poulsbo": 3,
+      "Seabeck": 1,
+      "Seattle": 7,
+      "Silverdale": 4,
+      "Snohomish": 4,
+      "Stanwood": 3,
+      "Tacoma": 12,
+      "Vancouver": 22,
+      "Woodland": 1
     },
     "by_source": {
-      "bellevue": 13,
+      "bellevue": 8,
+      "clark_county": 25,
       "kent": 2,
-      "kirkland": 19,
-      "pierce_county": 20,
-      "seattle": 18,
-      "tacoma": 18
+      "kirkland": 8,
+      "kitsap_county": 21,
+      "pierce_county": 13,
+      "seattle": 7,
+      "snohomish_county": 24,
+      "tacoma": 12
     }
   },
   "permits": [
     {
       "bidscore": 86,
+      "county": "King",
       "city": "Bellevue",
       "zip": "98004",
       "masked_title": "Predevelopment Services on SE 6th St",
@@ -50,6 +78,7 @@
     },
     {
       "bidscore": 82,
+      "county": "King",
       "city": "Seattle",
       "zip": "98125",
       "masked_title": "New on NE 117TH ST (+1 related permit on site)",
@@ -69,6 +98,7 @@
     },
     {
       "bidscore": 86,
+      "county": "King",
       "city": "Bellevue",
       "zip": "98004",
       "masked_title": "Commercial Build-Out on SE 6th St",
@@ -89,6 +119,7 @@
     },
     {
       "bidscore": 86,
+      "county": "King",
       "city": "Bellevue",
       "zip": "98004",
       "masked_title": "Commercial Build-Out on NE 8th St",
@@ -109,6 +140,7 @@
     },
     {
       "bidscore": 86,
+      "county": "King",
       "city": "Bellevue",
       "zip": "98005",
       "masked_title": "Commercial Build-Out on 118th Ave SE",
@@ -129,6 +161,7 @@
     },
     {
       "bidscore": 86,
+      "county": "King",
       "city": "Bellevue",
       "zip": "98005",
       "masked_title": "Utility Extensions on NE Bellevue-Redmond Rd (+4 related permits on site)",
@@ -150,6 +183,7 @@
     },
     {
       "bidscore": 86,
+      "county": "King",
       "city": "Bellevue",
       "zip": "98004",
       "masked_title": "Major Commercial Project on 116th Ave NE",
@@ -170,6 +204,7 @@
     },
     {
       "bidscore": 86,
+      "county": "King",
       "city": "Bellevue",
       "zip": "98006",
       "masked_title": "Single Family Addition on 158th Pl SE",
@@ -190,6 +225,7 @@
     },
     {
       "bidscore": 84,
+      "county": "Pierce",
       "city": "Pierce County",
       "zip": "",
       "masked_title": "Construction Commercial / New Structure on MOUNTAIN HWY E",
@@ -210,6 +246,50 @@
     },
     {
       "bidscore": 84,
+      "county": "Kitsap",
+      "city": "Silverdale",
+      "zip": "98383",
+      "masked_title": "Re-roof and/or Re-siding - Commercial on NW BUCKLIN HILL RD",
+      "masked_street": "NW BUCKLIN HILL RD",
+      "status": "Approved",
+      "action_window": "Subs booking now",
+      "valuation_usd": 348718,
+      "county_parcel_value_usd": 31661059,
+      "lot_sqft": 586753,
+      "owner_builder": false,
+      "has_wa_li_business_phone": false,
+      "trades": [
+        "Commercial Build-Outs",
+        "Off-Site Property Owner",
+        "Roofing"
+      ],
+      "masked_scope": "Comm - Alter/Reno/Add Commercial Reroof (See Project Description)",
+      "dossier_url": "https://t-wong.github.io/buildfilings/permit-silverdale-re-roof-and-or-re-siding-commercial-on-nw-buckli-5a08ab.html"
+    },
+    {
+      "bidscore": 84,
+      "county": "Kitsap",
+      "city": "Bremerton",
+      "zip": "98311",
+      "masked_title": "Commercial Tenant Improvement on ALMIRA DR NE",
+      "masked_street": "ALMIRA DR NE",
+      "status": "Processing",
+      "action_window": "Bid window open",
+      "valuation_usd": 200000,
+      "county_parcel_value_usd": 7496300,
+      "lot_sqft": 62726,
+      "owner_builder": false,
+      "has_wa_li_business_phone": false,
+      "trades": [
+        "Commercial Build-Outs",
+        "Off-Site Property Owner"
+      ],
+      "masked_scope": "Comm - Alter/Reno/Add listed party - Interior Tenant Improvement",
+      "dossier_url": "https://t-wong.github.io/buildfilings/permit-bremerton-commercial-tenant-improvement-on-almira-dr-ne-198c99.html"
+    },
+    {
+      "bidscore": 84,
+      "county": "Pierce",
       "city": "Tacoma",
       "zip": "98409",
       "masked_title": "Mechanical / HVAC Job on S 35TH ST # B1",
@@ -229,7 +309,29 @@
       "dossier_url": "https://t-wong.github.io/buildfilings/permit-tacoma-mechanical-hvac-job-on-s-35th-st-b1-5425b6.html"
     },
     {
+      "bidscore": 84,
+      "county": "Kitsap",
+      "city": "Silverdale",
+      "zip": "98383",
+      "masked_title": "Commercial Tenant Improvement on PACIFIC CREST PL NW SUITE C109",
+      "masked_street": "PACIFIC CREST PL NW SUITE C109",
+      "status": "Processing",
+      "action_window": "Bid window open",
+      "valuation_usd": 75000,
+      "county_parcel_value_usd": 45480360,
+      "lot_sqft": 1244945,
+      "owner_builder": false,
+      "has_wa_li_business_phone": false,
+      "trades": [
+        "Commercial Build-Outs",
+        "Off-Site Property Owner"
+      ],
+      "masked_scope": "Comm - Alter/Reno/Add Altering the dressing room from an ACT ceiling to hard lid ceiling and dividing dressing room stalls with full height framed walls",
+      "dossier_url": "https://t-wong.github.io/buildfilings/permit-silverdale-commercial-tenant-improvement-on-pacific-crest-p-487240.html"
+    },
+    {
       "bidscore": 82,
+      "county": "King",
       "city": "Seattle",
       "zip": "98116",
       "masked_title": "Remodel / Addition on 42ND AVE SW",
@@ -249,6 +351,7 @@
     },
     {
       "bidscore": 82,
+      "county": "King",
       "city": "Seattle",
       "zip": "98119",
       "masked_title": "New on ELLIOTT AVE W",
@@ -269,6 +372,7 @@
     },
     {
       "bidscore": 82,
+      "county": "King",
       "city": "Seattle",
       "zip": "98102",
       "masked_title": "Remodel / Addition on 11TH AVE E",
@@ -289,6 +393,7 @@
     },
     {
       "bidscore": 82,
+      "county": "King",
       "city": "Seattle",
       "zip": "98115",
       "masked_title": "Remodel / Addition on NE 70TH ST",
@@ -308,6 +413,7 @@
     },
     {
       "bidscore": 82,
+      "county": "King",
       "city": "Seattle",
       "zip": "98119",
       "masked_title": "Remodel / Addition on 3RD AVE W",
@@ -327,6 +433,7 @@
     },
     {
       "bidscore": 82,
+      "county": "Pierce",
       "city": "Tacoma",
       "zip": "98421",
       "masked_title": "Commercial Project on E F ST",
@@ -349,6 +456,7 @@
     },
     {
       "bidscore": 82,
+      "county": "Pierce",
       "city": "Tacoma",
       "zip": "98402",
       "masked_title": "Building/Plumbing on MARKET ST",
@@ -370,6 +478,7 @@
     },
     {
       "bidscore": 80,
+      "county": "Pierce",
       "city": "Tacoma",
       "zip": "98406",
       "masked_title": "Site/Development on 6TH AVE",
@@ -389,6 +498,7 @@
     },
     {
       "bidscore": 80,
+      "county": "King",
       "city": "Kent",
       "zip": "98042",
       "masked_title": "Edgewater Preliminary Subdivision on 135th Lane Southeast",
@@ -408,49 +518,8 @@
       "dossier_url": "https://t-wong.github.io/buildfilings/permit-kent-edgewater-preliminary-subdivision-on-135th-lane-1aada2.html"
     },
     {
-      "bidscore": 78,
-      "city": "Pierce County",
-      "zip": "",
-      "masked_title": "Construction Residential / New Structure on 82ND AV NW",
-      "masked_street": "82ND AV NW",
-      "status": "Accepted",
-      "action_window": "Bid window open",
-      "valuation_usd": 255632,
-      "county_parcel_value_usd": 931400,
-      "lot_sqft": 432986,
-      "owner_builder": false,
-      "has_wa_li_business_phone": false,
-      "trades": [
-        "New Construction",
-        "ADUs & Backyard Cottages",
-        "Off-Site Property Owner"
-      ],
-      "masked_scope": "House/plex Construct 1-story 2-bedroom 1981 sq ft Accessory Dwelling Unit (1250 sq ft of living space)",
-      "dossier_url": "https://t-wong.github.io/buildfilings/permit-pierce-county-construction-residential-new-structure-on-82nd-a-34fb49.html"
-    },
-    {
       "bidscore": 76,
-      "city": "Seattle",
-      "zip": "98118",
-      "masked_title": "Remodel / Addition on M L KING JR WAY S",
-      "masked_street": "M L KING JR WAY S",
-      "status": "Reviews In Process",
-      "action_window": "Bid window open",
-      "valuation_usd": 1250000,
-      "county_parcel_value_usd": 1754800,
-      "lot_sqft": 13634,
-      "owner_builder": false,
-      "has_wa_li_business_phone": false,
-      "trades": [
-        "Foundation & Structural",
-        "Commercial Build-Outs",
-        "Home Remodels & Additions"
-      ],
-      "masked_scope": "shoring and excavation to remove petroleum contaminated materials. Backfill excavations upon completion and restore surface to existing conditions",
-      "dossier_url": "https://t-wong.github.io/buildfilings/permit-seattle-remodel-addition-on-m-l-king-jr-way-s-faf20f.html"
-    },
-    {
-      "bidscore": 76,
+      "county": "King",
       "city": "Seattle",
       "zip": "98126",
       "masked_title": "New on 36TH AVE SW (+1 related permit on site)",
@@ -470,182 +539,7 @@
     },
     {
       "bidscore": 76,
-      "city": "Seattle",
-      "zip": "98109",
-      "masked_title": "Remodel / Addition on ROY ST",
-      "masked_street": "ROY ST",
-      "status": "Reviews In Process",
-      "action_window": "Bid window open",
-      "valuation_usd": 600000,
-      "county_parcel_value_usd": 17800600,
-      "lot_sqft": 29603,
-      "owner_builder": false,
-      "has_wa_li_business_phone": false,
-      "trades": [
-        "Commercial Build-Outs",
-        "Home Remodels & Additions"
-      ],
-      "masked_scope": "Change use from eating and drinking to medical services per land use code. Construct initial tenant improvement in mixed use building at ground level south tenant space (LWPT) occupy per plan.",
-      "dossier_url": "https://t-wong.github.io/buildfilings/permit-seattle-remodel-addition-on-roy-st-c40898.html"
-    },
-    {
-      "bidscore": 76,
-      "city": "Seattle",
-      "zip": "98121",
-      "masked_title": "Remodel / Addition on 3RD AVE",
-      "masked_street": "3RD AVE",
-      "status": "Reviews In Process",
-      "action_window": "Bid window open",
-      "valuation_usd": 600000,
-      "county_parcel_value_usd": 3100500,
-      "lot_sqft": 4770,
-      "owner_builder": false,
-      "has_wa_li_business_phone": false,
-      "trades": [
-        "HVAC & Mechanical",
-        "Home Remodels & Additions"
-      ],
-      "masked_scope": "Construct interior alterations and exterior repairs to existing mixed-use building per plan. Mechanical is included.",
-      "dossier_url": "https://t-wong.github.io/buildfilings/permit-seattle-remodel-addition-on-3rd-ave-a11a39.html"
-    },
-    {
-      "bidscore": 76,
-      "city": "Seattle",
-      "zip": "98115",
-      "masked_title": "Remodel / Addition on NE 77TH ST",
-      "masked_street": "NE 77TH ST",
-      "status": "Reviews In Process",
-      "action_window": "Bid window open",
-      "valuation_usd": 550000,
-      "county_parcel_value_usd": 831000,
-      "lot_sqft": 5702,
-      "owner_builder": false,
-      "has_wa_li_business_phone": false,
-      "trades": [
-        "Home Remodels & Additions"
-      ],
-      "masked_scope": "Construct addition and some interior alterations to one-family dwelling per plan.",
-      "dossier_url": "https://t-wong.github.io/buildfilings/permit-seattle-remodel-addition-on-ne-77th-st-d2df59.html"
-    },
-    {
-      "bidscore": 76,
-      "city": "Seattle",
-      "zip": "98109",
-      "masked_title": "Remodel / Addition on EASTLAKE AVE E",
-      "masked_street": "EASTLAKE AVE E",
-      "status": "Reviews In Process",
-      "action_window": "Bid window open",
-      "valuation_usd": 500000,
-      "county_parcel_value_usd": 52065000,
-      "lot_sqft": 60512,
-      "owner_builder": false,
-      "has_wa_li_business_phone": false,
-      "trades": [
-        "Commercial Build-Outs",
-        "Home Remodels & Additions"
-      ],
-      "masked_scope": "Construct alterations to parking and bicycle enclosure at existing parking level of existing office building per plan.",
-      "dossier_url": "https://t-wong.github.io/buildfilings/permit-seattle-remodel-addition-on-eastlake-ave-e-2c63c6.html"
-    },
-    {
-      "bidscore": 76,
-      "city": "Seattle",
-      "zip": "98122",
-      "masked_title": "Remodel / Addition on 13TH AVE",
-      "masked_street": "13TH AVE",
-      "status": "Reviews In Process",
-      "action_window": "Bid window open",
-      "valuation_usd": 500000,
-      "county_parcel_value_usd": 8065000,
-      "lot_sqft": 15360,
-      "owner_builder": false,
-      "has_wa_li_business_phone": false,
-      "trades": [
-        "Commercial Build-Outs",
-        "Home Remodels & Additions"
-      ],
-      "masked_scope": "Construct seismic upgrades to existing commercial building per plan",
-      "dossier_url": "https://t-wong.github.io/buildfilings/permit-seattle-remodel-addition-on-13th-ave-ef0d63.html"
-    },
-    {
-      "bidscore": 76,
-      "city": "Seattle",
-      "zip": "98101",
-      "masked_title": "Commercial Build-Out on UNIVERSITY ST",
-      "masked_street": "UNIVERSITY ST",
-      "status": "Ready for Issuance",
-      "action_window": "Bid window open",
-      "valuation_usd": 468140,
-      "county_parcel_value_usd": 176540000,
-      "lot_sqft": 36592,
-      "owner_builder": false,
-      "has_wa_li_business_phone": false,
-      "trades": [
-        "Commercial Build-Outs"
-      ],
-      "masked_scope": "Construct blanket permit tenant improvements to HDR on the fourth and fifth floors of existing commercial building per plan.",
-      "dossier_url": "https://t-wong.github.io/buildfilings/permit-seattle-commercial-build-out-on-university-st-dc3f2f.html"
-    },
-    {
-      "bidscore": 76,
-      "city": "Seattle",
-      "zip": "98109",
-      "masked_title": "Remodel / Addition on QUEEN ANNE AVE N",
-      "masked_street": "QUEEN ANNE AVE N",
-      "status": "Reviews In Process",
-      "action_window": "Bid window open",
-      "valuation_usd": 300000,
-      "county_parcel_value_usd": 22894000,
-      "lot_sqft": 16200,
-      "owner_builder": false,
-      "has_wa_li_business_phone": false,
-      "trades": [
-        "Commercial Build-Outs",
-        "Home Remodels & Additions"
-      ],
-      "masked_scope": "Construct tenant improvements to existing mixed use building at ground level north suite (Joe and the Juice) occupy per plan.",
-      "dossier_url": "https://t-wong.github.io/buildfilings/permit-seattle-remodel-addition-on-queen-anne-ave-n-3f2683.html"
-    },
-    {
-      "bidscore": 76,
-      "city": "Seattle",
-      "zip": "98144",
-      "masked_title": "Remodel / Addition on 25TH AVE S",
-      "masked_street": "25TH AVE S",
-      "status": "Reviews In Process",
-      "action_window": "Bid window open",
-      "valuation_usd": 263414,
-      "county_parcel_value_usd": 874000,
-      "lot_sqft": 3760,
-      "owner_builder": false,
-      "has_wa_li_business_phone": false,
-      "trades": [
-        "Home Remodels & Additions"
-      ],
-      "masked_scope": "Construct single family dwelling on partially existing slab on grade per plan. Remove detached garage slab on grade to remain. (Allow housing for one new detached dwelling unit and for conversion of existing structure into duplex per land use code. Construct single family dwelling and construct alterations to convert existing one-family dwelling into a two-family dwelling per\u2026",
-      "dossier_url": "https://t-wong.github.io/buildfilings/permit-seattle-remodel-addition-on-25th-ave-s-5e614c.html"
-    },
-    {
-      "bidscore": 76,
-      "city": "Seattle",
-      "zip": "98117",
-      "masked_title": "Remodel / Addition on EARL AVE NW",
-      "masked_street": "EARL AVE NW",
-      "status": "Issued",
-      "action_window": "Active job site",
-      "valuation_usd": 100000,
-      "county_parcel_value_usd": 966000,
-      "lot_sqft": 3880,
-      "owner_builder": false,
-      "has_wa_li_business_phone": false,
-      "trades": [
-        "Home Remodels & Additions"
-      ],
-      "masked_scope": "Construct interior alterations to one family dwelling subject to field inspection STFI.",
-      "dossier_url": "https://t-wong.github.io/buildfilings/index.html"
-    },
-    {
-      "bidscore": 76,
+      "county": "King",
       "city": "Bellevue",
       "zip": "98007",
       "masked_title": "Programmatic Vegetation on NE Bellevue-Redmond Rd",
@@ -661,106 +555,11 @@
         "Owner-Builder (No GC Listed)"
       ],
       "masked_scope": "Government This site includes wetland area and a stream. The proposed work is to remove hazardous trees that have died due to beaver activity. Several were girdled but most died due to high water caused by an off-site beaver dam. Highland Park is over 11 acres. These trees posed hazard to the adjacent roadway, powerlines, park structures, and pedestrian boardwalk. This project aims to re\u2026",
-      "dossier_url": "https://t-wong.github.io/buildfilings/index.html"
-    },
-    {
-      "bidscore": 76,
-      "city": "Bellevue",
-      "zip": "98005",
-      "masked_title": "Temporary Use on NE Bellevue-Redmond Rd",
-      "masked_street": "NE Bellevue-Redmond Rd",
-      "status": "Completeness Check",
-      "action_window": "Bid window open",
-      "valuation_usd": 0,
-      "county_parcel_value_usd": 8109700,
-      "lot_sqft": 60065,
-      "owner_builder": true,
-      "has_wa_li_business_phone": false,
-      "trades": [
-        "Owner-Builder (No GC Listed)"
-      ],
-      "masked_scope": "Nonresidential Placing a mobile security trailer with a salaried employee of Wades Eastside Gun Shop and Bellevue Indoor Range on the property located in 13570 NE Bel-Red Rd, Bellevue, WA 98005, for a duration of 12 months (with a potential for extension if needed).",
-      "dossier_url": "https://t-wong.github.io/buildfilings/index.html"
-    },
-    {
-      "bidscore": 76,
-      "city": "Bellevue",
-      "zip": "98008",
-      "masked_title": "Shoreline Exemption on W Lake Sammamish Pkwy NE (+1 related permit on site)",
-      "masked_street": "W Lake Sammamish Pkwy NE",
-      "status": "Completeness Check",
-      "action_window": "Bid window open",
-      "valuation_usd": 0,
-      "county_parcel_value_usd": 4849000,
-      "lot_sqft": 12002,
-      "owner_builder": true,
-      "has_wa_li_business_phone": false,
-      "trades": [
-        "Owner-Builder (No GC Listed)"
-      ],
-      "masked_scope": "Shoreline Exemption for permit 26 114895 GA, 26 114895 GA",
-      "dossier_url": "https://t-wong.github.io/buildfilings/index.html"
-    },
-    {
-      "bidscore": 76,
-      "city": "Bellevue",
-      "zip": "98006",
-      "masked_title": "Preapplication Conference on SE Newport Way",
-      "masked_street": "SE Newport Way",
-      "status": "Pending",
-      "action_window": "Bid window open",
-      "valuation_usd": 0,
-      "county_parcel_value_usd": 1487000,
-      "lot_sqft": 52707,
-      "owner_builder": true,
-      "has_wa_li_business_phone": false,
-      "trades": [
-        "Plumbing",
-        "Owner-Builder (No GC Listed)"
-      ],
-      "masked_scope": "The conceptual layout creates six single-family residential lots served by a shared internal access and utility corridor, with associated frontage, water, sanitary sewer, and stormwater improvements.",
-      "dossier_url": "https://t-wong.github.io/buildfilings/index.html"
-    },
-    {
-      "bidscore": 76,
-      "city": "Bellevue",
-      "zip": "98006",
-      "masked_title": "ROW Single Family on 147th Pl SE",
-      "masked_street": "147th Pl SE",
-      "status": "Open",
-      "action_window": "Bid window open",
-      "valuation_usd": 0,
-      "county_parcel_value_usd": 1109000,
-      "lot_sqft": 9900,
-      "owner_builder": true,
-      "has_wa_li_business_phone": false,
-      "trades": [
-        "Owner-Builder (No GC Listed)"
-      ],
-      "masked_scope": "Removal of two existing trees located within the City right-of-way adjacent to site address SE, Bellevue, WA. One tree is dead, while the root system of the second tree has caused pavement damage and created a pedestrian tripping hazard. Removal of both trees is proposed to address these safety concerns and prevent further damage to the surrounding pavement. As discussed with\u2026",
-      "dossier_url": "https://t-wong.github.io/buildfilings/index.html"
-    },
-    {
-      "bidscore": 76,
-      "city": "Bellevue",
-      "zip": "98006",
-      "masked_title": "Predevelopment Services on SE 44th St",
-      "masked_street": "SE 44th St",
-      "status": "Pending",
-      "action_window": "Bid window open",
-      "valuation_usd": 0,
-      "county_parcel_value_usd": 1027000,
-      "lot_sqft": 20473,
-      "owner_builder": true,
-      "has_wa_li_business_phone": false,
-      "trades": [
-        "Owner-Builder (No GC Listed)"
-      ],
-      "masked_scope": "Akers Pre-App Off-site Creek Question",
-      "dossier_url": "https://t-wong.github.io/buildfilings/index.html"
+      "dossier_url": "https://t-wong.github.io/buildfilings/permit-bellevue-programmatic-vegetation-on-ne-bellevue-redmond-r-fbb553.html"
     },
     {
       "bidscore": 74,
+      "county": "Pierce",
       "city": "Tacoma",
       "zip": "98422",
       "masked_title": "Mechanical / HVAC Job on BROWNS POINT BLVD",
@@ -776,10 +575,137 @@
         "HVAC & Mechanical"
       ],
       "masked_scope": "air handler and heat pump replacement",
+      "dossier_url": "https://t-wong.github.io/buildfilings/permit-tacoma-mechanical-hvac-job-on-browns-point-blvd-25ca13.html"
+    },
+    {
+      "bidscore": 72,
+      "county": "Snohomish",
+      "city": "Lynnwood",
+      "zip": "98087",
+      "masked_title": "Land-Use Review on 132ND ST SW",
+      "masked_street": "132ND ST SW",
+      "status": "In Review",
+      "action_window": "Pitch early (land use)",
+      "valuation_usd": 0,
+      "county_parcel_value_usd": 2259500,
+      "lot_sqft": 7054,
+      "owner_builder": false,
+      "has_wa_li_business_phone": false,
+      "trades": [
+        "Early Planning & Land Use",
+        "Off-Site Property Owner"
+      ],
+      "masked_scope": "Land Use Active land-use review filed with Snohomish PDS (In Review).",
+      "dossier_url": "https://t-wong.github.io/buildfilings/permit-lynnwood-land-use-review-on-132nd-st-sw-f0b160.html"
+    },
+    {
+      "bidscore": 72,
+      "county": "Snohomish",
+      "city": "Lynnwood",
+      "zip": "98036",
+      "masked_title": "Land-Use Review on LARCH WAY",
+      "masked_street": "LARCH WAY",
+      "status": "In Review",
+      "action_window": "Pitch early (land use)",
+      "valuation_usd": 0,
+      "county_parcel_value_usd": 1757200,
+      "lot_sqft": 68008,
+      "owner_builder": false,
+      "has_wa_li_business_phone": false,
+      "trades": [
+        "Early Planning & Land Use",
+        "Off-Site Property Owner"
+      ],
+      "masked_scope": "Land Use Active land-use review filed with Snohomish PDS (In Review).",
+      "dossier_url": "https://t-wong.github.io/buildfilings/permit-lynnwood-land-use-review-on-larch-way-b15b4f.html"
+    },
+    {
+      "bidscore": 72,
+      "county": "Snohomish",
+      "city": "Lynnwood",
+      "zip": "98087",
+      "masked_title": "Land-Use Review on 140TH ST SW",
+      "masked_street": "140TH ST SW",
+      "status": "In Review",
+      "action_window": "Pitch early (land use)",
+      "valuation_usd": 0,
+      "county_parcel_value_usd": 1541700,
+      "lot_sqft": 62206,
+      "owner_builder": false,
+      "has_wa_li_business_phone": false,
+      "trades": [
+        "Early Planning & Land Use",
+        "Off-Site Property Owner"
+      ],
+      "masked_scope": "Land Use Active land-use review filed with Snohomish PDS (In Review).",
+      "dossier_url": "https://t-wong.github.io/buildfilings/permit-lynnwood-land-use-review-on-140th-st-sw-45a8fb.html"
+    },
+    {
+      "bidscore": 72,
+      "county": "Snohomish",
+      "city": "Lynnwood",
+      "zip": "98037",
+      "masked_title": "Land-Use Review on LARCH WAY",
+      "masked_street": "LARCH WAY",
+      "status": "In Review",
+      "action_window": "Pitch early (land use)",
+      "valuation_usd": 0,
+      "county_parcel_value_usd": 1505000,
+      "lot_sqft": 22562,
+      "owner_builder": false,
+      "has_wa_li_business_phone": false,
+      "trades": [
+        "Early Planning & Land Use",
+        "Off-Site Property Owner"
+      ],
+      "masked_scope": "Land Use Active land-use review filed with Snohomish PDS (In Review).",
+      "dossier_url": "https://t-wong.github.io/buildfilings/permit-lynnwood-land-use-review-on-larch-way-1d974b.html"
+    },
+    {
+      "bidscore": 72,
+      "county": "Snohomish",
+      "city": "Bothell",
+      "zip": "98012",
+      "masked_title": "Land-Use Review on 3RD AVE SE",
+      "masked_street": "3RD AVE SE",
+      "status": "In Review",
+      "action_window": "Pitch early (land use)",
+      "valuation_usd": 0,
+      "county_parcel_value_usd": 1136900,
+      "lot_sqft": 19195,
+      "owner_builder": false,
+      "has_wa_li_business_phone": false,
+      "trades": [
+        "Early Planning & Land Use",
+        "Off-Site Property Owner"
+      ],
+      "masked_scope": "Land Use Active land-use review filed with Snohomish PDS (In Review).",
+      "dossier_url": "https://t-wong.github.io/buildfilings/permit-bothell-land-use-review-on-3rd-ave-se-d9d209.html"
+    },
+    {
+      "bidscore": 72,
+      "county": "Snohomish",
+      "city": "Everett",
+      "zip": "98204",
+      "masked_title": "Land-Use Review on ADMIRALTY WAY",
+      "masked_street": "ADMIRALTY WAY",
+      "status": "In Review",
+      "action_window": "Pitch early (land use)",
+      "valuation_usd": 0,
+      "county_parcel_value_usd": 776200,
+      "lot_sqft": 41719,
+      "owner_builder": false,
+      "has_wa_li_business_phone": true,
+      "trades": [
+        "Early Planning & Land Use",
+        "Off-Site Property Owner"
+      ],
+      "masked_scope": "Land Use Active land-use review filed with Snohomish PDS (In Review).",
       "dossier_url": "https://t-wong.github.io/buildfilings/index.html"
     },
     {
       "bidscore": 70,
+      "county": "Pierce",
       "city": "Pierce County",
       "zip": "",
       "masked_title": "Construction Residential / New Structure on 330TH STCT E (+1 related permit on site)",
@@ -801,6 +727,7 @@
     },
     {
       "bidscore": 70,
+      "county": "Pierce",
       "city": "Pierce County",
       "zip": "",
       "masked_title": "Construction Residential / New Structure on 72ND ST SW",
@@ -821,6 +748,29 @@
     },
     {
       "bidscore": 70,
+      "county": "Kitsap",
+      "city": "Bremerton",
+      "zip": "98311",
+      "masked_title": "Single Family Residence - New on NE TOTEM PL",
+      "masked_street": "NE TOTEM PL",
+      "status": "Processing",
+      "action_window": "Bid window open",
+      "valuation_usd": 666526,
+      "county_parcel_value_usd": 139900,
+      "lot_sqft": 30928,
+      "owner_builder": false,
+      "has_wa_li_business_phone": false,
+      "trades": [
+        "New Construction",
+        "Off-Site Property Owner",
+        "Foundation & Structural"
+      ],
+      "masked_scope": "Res - New Construction Single-Family Residence w/ Attached Garage on Existing Foundation",
+      "dossier_url": "https://t-wong.github.io/buildfilings/index.html"
+    },
+    {
+      "bidscore": 70,
+      "county": "Pierce",
       "city": "Pierce County",
       "zip": "",
       "masked_title": "Construction Residential / New Structure on 180TH STREET CT E",
@@ -841,6 +791,7 @@
     },
     {
       "bidscore": 70,
+      "county": "Pierce",
       "city": "Pierce County",
       "zip": "",
       "masked_title": "Construction Residential / New Structure on 180TH STCT E",
@@ -861,6 +812,7 @@
     },
     {
       "bidscore": 70,
+      "county": "Pierce",
       "city": "Pierce County",
       "zip": "",
       "masked_title": "Construction Residential / New Structure on 180TH STCT E",
@@ -881,6 +833,7 @@
     },
     {
       "bidscore": 70,
+      "county": "Pierce",
       "city": "Pierce County",
       "zip": "",
       "masked_title": "Construction Residential / New Structure on 180TH STREET CT E",
@@ -901,6 +854,7 @@
     },
     {
       "bidscore": 70,
+      "county": "Pierce",
       "city": "Pierce County",
       "zip": "",
       "masked_title": "Construction Residential / New Structure on 36th AV E",
@@ -921,6 +875,7 @@
     },
     {
       "bidscore": 70,
+      "county": "Pierce",
       "city": "Pierce County",
       "zip": "",
       "masked_title": "Construction Residential / New Structure on 180TH STCT E",
@@ -941,6 +896,7 @@
     },
     {
       "bidscore": 70,
+      "county": "Pierce",
       "city": "Pierce County",
       "zip": "",
       "masked_title": "Construction Residential / New Structure on 187TH STCT E",
@@ -961,6 +917,7 @@
     },
     {
       "bidscore": 70,
+      "county": "Pierce",
       "city": "Pierce County",
       "zip": "",
       "masked_title": "Construction Residential / New Structure on 178TH ST E",
@@ -981,6 +938,7 @@
     },
     {
       "bidscore": 70,
+      "county": "Pierce",
       "city": "Pierce County",
       "zip": "",
       "masked_title": "Construction Residential / New Structure on 161ST ST E",
@@ -1001,6 +959,7 @@
     },
     {
       "bidscore": 70,
+      "county": "Pierce",
       "city": "Pierce County",
       "zip": "",
       "masked_title": "Construction Residential / New Structure on 179TH ST E",
@@ -1021,125 +980,29 @@
     },
     {
       "bidscore": 70,
-      "city": "Pierce County",
-      "zip": "",
-      "masked_title": "Construction Residential / New Structure on 178TH STCT E",
-      "masked_street": "178TH STCT E",
-      "status": "Accepted",
+      "county": "Kitsap",
+      "city": "Bremerton",
+      "zip": "98312",
+      "masked_title": "Single Family Residence - New on 3RD AVE W (+1 related permit on site)",
+      "masked_street": "3RD AVE W",
+      "status": "Processing",
       "action_window": "Bid window open",
-      "valuation_usd": 447998,
-      "county_parcel_value_usd": 137200,
-      "lot_sqft": 3798,
+      "valuation_usd": 245850,
+      "county_parcel_value_usd": 39370,
+      "lot_sqft": 3920,
       "owner_builder": false,
       "has_wa_li_business_phone": false,
       "trades": [
         "New Construction",
-        "Off-Site Property Owner"
+        "Off-Site Property Owner",
+        "ADUs & Backyard Cottages"
       ],
-      "masked_scope": "House/plex Construct 2-story 5-bdrm single family residence Base Plan #1074983",
+      "masked_scope": "Res - New Construction New Single-Family Residence",
       "dossier_url": "https://t-wong.github.io/buildfilings/index.html"
     },
     {
       "bidscore": 70,
-      "city": "Pierce County",
-      "zip": "",
-      "masked_title": "Construction Residential / New Structure on 178TH STREET CT E",
-      "masked_street": "178TH STREET CT E",
-      "status": "Accepted",
-      "action_window": "Bid window open",
-      "valuation_usd": 447998,
-      "county_parcel_value_usd": 137200,
-      "lot_sqft": 3798,
-      "owner_builder": false,
-      "has_wa_li_business_phone": false,
-      "trades": [
-        "New Construction",
-        "Off-Site Property Owner"
-      ],
-      "masked_scope": "House/plex Construct 2-story 5-bedroom single family residence Base Plan#1074983",
-      "dossier_url": "https://t-wong.github.io/buildfilings/index.html"
-    },
-    {
-      "bidscore": 70,
-      "city": "Pierce County",
-      "zip": "",
-      "masked_title": "Construction Residential / New Structure on 178TH STREET CT E",
-      "masked_street": "178TH STREET CT E",
-      "status": "Accepted",
-      "action_window": "Bid window open",
-      "valuation_usd": 447998,
-      "county_parcel_value_usd": 137200,
-      "lot_sqft": 3798,
-      "owner_builder": false,
-      "has_wa_li_business_phone": false,
-      "trades": [
-        "New Construction",
-        "Off-Site Property Owner"
-      ],
-      "masked_scope": "House/plex Construct 2-story 5-bedroom Single Family Residence Base Plan #1074983",
-      "dossier_url": "https://t-wong.github.io/buildfilings/index.html"
-    },
-    {
-      "bidscore": 70,
-      "city": "Pierce County",
-      "zip": "",
-      "masked_title": "Construction Residential / New Structure on 162ND ST E",
-      "masked_street": "162ND ST E",
-      "status": "Accepted",
-      "action_window": "Bid window open",
-      "valuation_usd": 431270,
-      "county_parcel_value_usd": 189400,
-      "lot_sqft": 4491,
-      "owner_builder": false,
-      "has_wa_li_business_phone": false,
-      "trades": [
-        "New Construction",
-        "Off-Site Property Owner"
-      ],
-      "masked_scope": "House/plex Construct 2-story 5-bedroom Single Family Residence Base Plan #1063669",
-      "dossier_url": "https://t-wong.github.io/buildfilings/index.html"
-    },
-    {
-      "bidscore": 70,
-      "city": "Pierce County",
-      "zip": "",
-      "masked_title": "Construction Residential / New Structure on 161ST ST E",
-      "masked_street": "161ST ST E",
-      "status": "Accepted",
-      "action_window": "Bid window open",
-      "valuation_usd": 385029,
-      "county_parcel_value_usd": 183100,
-      "lot_sqft": 3729,
-      "owner_builder": false,
-      "has_wa_li_business_phone": false,
-      "trades": [
-        "New Construction",
-        "Off-Site Property Owner"
-      ],
-      "masked_scope": "House/plex Construct 2-story 4-bedroom Single Family Residence Base Plan #1063671",
-      "dossier_url": "https://t-wong.github.io/buildfilings/index.html"
-    },
-    {
-      "bidscore": 70,
-      "city": "Seattle",
-      "zip": "98133",
-      "masked_title": "Remodel / Addition on COURTLAND PL N",
-      "masked_street": "COURTLAND PL N",
-      "status": "Reviews In Process",
-      "action_window": "Bid window open",
-      "valuation_usd": 332527,
-      "county_parcel_value_usd": 601000,
-      "lot_sqft": 4725,
-      "owner_builder": false,
-      "has_wa_li_business_phone": false,
-      "trades": [
-        "Home Remodels & Additions"
-      ],
-      "masked_scope": "Allow adult family home in existing detached dwelling unit per land use code. Construct addition and substantial alterations to existing Adult family home per plan.",
-      "dossier_url": "https://t-wong.github.io/buildfilings/index.html"
-    },
-    {
-      "bidscore": 70,
+      "county": "Pierce",
       "city": "Tacoma",
       "zip": "98405",
       "masked_title": "Residential Build on S I ST (+7 related permits on site)",
@@ -1161,6 +1024,7 @@
     },
     {
       "bidscore": 70,
+      "county": "Pierce",
       "city": "Tacoma",
       "zip": "98409",
       "masked_title": "Residential Build on S OAKES ST",
@@ -1182,25 +1046,7 @@
     },
     {
       "bidscore": 70,
-      "city": "Buckley",
-      "zip": "98321",
-      "masked_title": "Construction Residential / Remodel on 92ND ST E",
-      "masked_street": "92ND ST E",
-      "status": "Accepted",
-      "action_window": "Bid window open",
-      "valuation_usd": 214183,
-      "county_parcel_value_usd": 648700,
-      "lot_sqft": 5976,
-      "owner_builder": false,
-      "has_wa_li_business_phone": false,
-      "trades": [
-        "Home Remodels & Additions"
-      ],
-      "masked_scope": "House/plex Fire Damage- Replace walls, attic and windows of existing single family residence",
-      "dossier_url": "https://t-wong.github.io/buildfilings/index.html"
-    },
-    {
-      "bidscore": 70,
+      "county": "Pierce",
       "city": "Tacoma",
       "zip": "98422",
       "masked_title": "Residential Build on BROAD VIEW AVE NE",
@@ -1219,7 +1065,29 @@
       "dossier_url": "https://t-wong.github.io/buildfilings/index.html"
     },
     {
+      "bidscore": 70,
+      "county": "Snohomish",
+      "city": "Everett",
+      "zip": "98204",
+      "masked_title": "Commercial Construction Permit on HIGHWAY 99 S",
+      "masked_street": "HIGHWAY 99 S",
+      "status": "In Review",
+      "action_window": "Bid window open",
+      "valuation_usd": 0,
+      "county_parcel_value_usd": 2009000,
+      "lot_sqft": 116082,
+      "owner_builder": false,
+      "has_wa_li_business_phone": true,
+      "trades": [
+        "Commercial Build-Outs",
+        "Off-Site Property Owner"
+      ],
+      "masked_scope": "Active commercial construction permit filed with Snohomish PDS (In Review).",
+      "dossier_url": "https://t-wong.github.io/buildfilings/index.html"
+    },
+    {
       "bidscore": 68,
+      "county": "Pierce",
       "city": "Tacoma",
       "zip": "98404",
       "masked_title": "Residential Build on E E ST",
@@ -1240,6 +1108,7 @@
     },
     {
       "bidscore": 68,
+      "county": "Pierce",
       "city": "Tacoma",
       "zip": "98403",
       "masked_title": "Residential Build on N G ST",
@@ -1260,6 +1129,7 @@
     },
     {
       "bidscore": 68,
+      "county": "Pierce",
       "city": "Tacoma",
       "zip": "",
       "masked_title": "Building/Commercial",
@@ -1280,6 +1150,7 @@
     },
     {
       "bidscore": 68,
+      "county": "Pierce",
       "city": "Tacoma",
       "zip": "98403",
       "masked_title": "Commercial Project on N 2ND ST",
@@ -1301,25 +1172,48 @@
     },
     {
       "bidscore": 66,
-      "city": "Tacoma",
-      "zip": "98409",
-      "masked_title": "Mechanical / HVAC Job on S FIFE ST",
-      "masked_street": "S FIFE ST",
-      "status": "Pending Intake Screening",
+      "county": "Kitsap",
+      "city": "Bremerton",
+      "zip": "98310",
+      "masked_title": "Fire Alarm - New System or Major Modification on NE RIDDELL RD",
+      "masked_street": "NE RIDDELL RD",
+      "status": "Processing",
       "action_window": "Bid window open",
-      "valuation_usd": 25500,
-      "county_parcel_value_usd": 368000,
-      "lot_sqft": 5998,
+      "valuation_usd": 32000,
+      "county_parcel_value_usd": 3672090,
+      "lot_sqft": 216493,
       "owner_builder": false,
-      "has_wa_li_business_phone": true,
+      "has_wa_li_business_phone": false,
       "trades": [
-        "HVAC & Mechanical"
+        "Off-Site Property Owner"
       ],
-      "masked_scope": "gas furnace replacement/ install new heat pump",
+      "masked_scope": "Other Permit Activity listed party - Fire alarm panel in the three portables; will be tied into the existing school panel",
       "dossier_url": "https://t-wong.github.io/buildfilings/index.html"
     },
     {
       "bidscore": 66,
+      "county": "Snohomish",
+      "city": "Everett",
+      "zip": "98204",
+      "masked_title": "Land-Use Review on E GIBSON RD",
+      "masked_street": "E GIBSON RD",
+      "status": "In Review",
+      "action_window": "Pitch early (land use)",
+      "valuation_usd": 0,
+      "county_parcel_value_usd": 742100,
+      "lot_sqft": 21011,
+      "owner_builder": false,
+      "has_wa_li_business_phone": false,
+      "trades": [
+        "Early Planning & Land Use",
+        "Off-Site Property Owner"
+      ],
+      "masked_scope": "Land Use Active land-use review filed with Snohomish PDS (In Review).",
+      "dossier_url": "https://t-wong.github.io/buildfilings/index.html"
+    },
+    {
+      "bidscore": 66,
+      "county": "King",
       "city": "Kent",
       "zip": "",
       "masked_title": "Schimming Preliminary Subdivision Hearing on Military Road South",
@@ -1340,82 +1234,196 @@
     },
     {
       "bidscore": 64,
-      "city": "Tacoma",
-      "zip": "98407",
-      "masked_title": "Residential Build on N JUNETT ST",
-      "masked_street": "N JUNETT ST",
-      "status": "Pending Intake Screening",
+      "county": "Snohomish",
+      "city": "Everett",
+      "zip": "98204",
+      "masked_title": "Commercial Construction Permit on HIGHWAY 99 S",
+      "masked_street": "HIGHWAY 99 S",
+      "status": "In Review",
       "action_window": "Bid window open",
-      "valuation_usd": 34088,
-      "county_parcel_value_usd": 1313700,
-      "lot_sqft": 11996,
-      "owner_builder": false,
-      "has_wa_li_business_phone": false,
-      "trades": [],
-      "masked_scope": "like for like replacement of 8 windows",
-      "dossier_url": "https://t-wong.github.io/buildfilings/index.html"
-    },
-    {
-      "bidscore": 62,
-      "city": "Tacoma",
-      "zip": "98406",
-      "masked_title": "Residential Build on N PUGET SOUND AVE (+1 related permit on site)",
-      "masked_street": "N PUGET SOUND AVE",
-      "status": "Plan Review in Process",
-      "action_window": "Bid window open",
-      "valuation_usd": 37271,
-      "county_parcel_value_usd": 693900,
-      "lot_sqft": 6247,
-      "owner_builder": false,
-      "has_wa_li_business_phone": false,
-      "trades": [
-        "Home Remodels & Additions"
-      ],
-      "masked_scope": "Construct 80 SF sunroom addition to rear of existing SFD. **No Plumbing or Mechanical**",
-      "dossier_url": "https://t-wong.github.io/buildfilings/index.html"
-    },
-    {
-      "bidscore": 62,
-      "city": "Tacoma",
-      "zip": "98409",
-      "masked_title": "Commercial Project on S 56TH ST",
-      "masked_street": "S 56TH ST",
-      "status": "Permit Fees Due",
-      "action_window": "Subs booking now",
-      "valuation_usd": 30000,
-      "county_parcel_value_usd": 510000,
-      "lot_sqft": 81022,
+      "valuation_usd": 0,
+      "county_parcel_value_usd": 5120700,
+      "lot_sqft": 64189,
       "owner_builder": false,
       "has_wa_li_business_phone": false,
       "trades": [
         "Commercial Build-Outs",
         "Off-Site Property Owner"
       ],
-      "masked_scope": "T-Mobile modification to existing wireless facility (SE05392A / ATC 207112). Remove (3) AHLOA RRUs, install (3) AHLOB RRUs, and modify antenna mounts at 82 ft. Existing antennas, AHFIG RRUs, pendants and cables to remain. No ground work and no height increase.",
+      "masked_scope": "Active commercial construction permit filed with Snohomish PDS (In Review).",
       "dossier_url": "https://t-wong.github.io/buildfilings/index.html"
     },
     {
-      "bidscore": 62,
-      "city": "Tacoma",
-      "zip": "98404",
-      "masked_title": "Residential Build on E SONIA ST",
-      "masked_street": "E SONIA ST",
-      "status": "Permit Fees Due",
-      "action_window": "Subs booking now",
-      "valuation_usd": 26000,
-      "county_parcel_value_usd": 524800,
-      "lot_sqft": 8921,
+      "bidscore": 64,
+      "county": "Snohomish",
+      "city": "Bothell",
+      "zip": "98012",
+      "masked_title": "Land-Use Review on FILBERT RD",
+      "masked_street": "FILBERT RD",
+      "status": "In Review",
+      "action_window": "Pitch early (land use)",
+      "valuation_usd": 0,
+      "county_parcel_value_usd": 1450000,
+      "lot_sqft": 42934,
+      "owner_builder": false,
+      "has_wa_li_business_phone": false,
+      "trades": [
+        "Early Planning & Land Use"
+      ],
+      "masked_scope": "Land Use Active land-use review filed with Snohomish PDS (In Review).",
+      "dossier_url": "https://t-wong.github.io/buildfilings/index.html"
+    },
+    {
+      "bidscore": 64,
+      "county": "Snohomish",
+      "city": "Marysville",
+      "zip": "98271",
+      "masked_title": "Residential Construction Permit on 66TH AVE NW",
+      "masked_street": "66TH AVE NW",
+      "status": "In Review",
+      "action_window": "Bid window open",
+      "valuation_usd": 0,
+      "county_parcel_value_usd": 1196500,
+      "lot_sqft": 5834,
       "owner_builder": false,
       "has_wa_li_business_phone": false,
       "trades": [
         "Home Remodels & Additions",
         "Off-Site Property Owner"
       ],
-      "masked_scope": "1. Convert garage to living room, (1) bedroom, (1) bathroom & laundry area at sfd. Afh conversion",
+      "masked_scope": "Active residential construction permit filed with Snohomish PDS (In Review).",
+      "dossier_url": "https://t-wong.github.io/buildfilings/index.html"
+    },
+    {
+      "bidscore": 64,
+      "county": "Snohomish",
+      "city": "Marysville",
+      "zip": "98271",
+      "masked_title": "Residential Construction Permit on TULALIP SHORES RD",
+      "masked_street": "TULALIP SHORES RD",
+      "status": "In Review",
+      "action_window": "Bid window open",
+      "valuation_usd": 0,
+      "county_parcel_value_usd": 1063500,
+      "lot_sqft": 7366,
+      "owner_builder": false,
+      "has_wa_li_business_phone": false,
+      "trades": [
+        "Home Remodels & Additions",
+        "Off-Site Property Owner"
+      ],
+      "masked_scope": "Active residential construction permit filed with Snohomish PDS (In Review).",
+      "dossier_url": "https://t-wong.github.io/buildfilings/index.html"
+    },
+    {
+      "bidscore": 64,
+      "county": "Snohomish",
+      "city": "Arlington",
+      "zip": "98223",
+      "masked_title": "Residential Construction Permit on 73RD AVE NE",
+      "masked_street": "73RD AVE NE",
+      "status": "In Review",
+      "action_window": "Bid window open",
+      "valuation_usd": 0,
+      "county_parcel_value_usd": 707800,
+      "lot_sqft": 77624,
+      "owner_builder": false,
+      "has_wa_li_business_phone": true,
+      "trades": [
+        "Home Remodels & Additions",
+        "Off-Site Property Owner"
+      ],
+      "masked_scope": "Active residential construction permit filed with Snohomish PDS (In Review).",
       "dossier_url": "https://t-wong.github.io/buildfilings/index.html"
     },
     {
       "bidscore": 62,
+      "county": "Kitsap",
+      "city": "Poulsbo",
+      "zip": "98370",
+      "masked_title": "Remodel - Residential on AMMON LN NW",
+      "masked_street": "AMMON LN NW",
+      "status": "Processing",
+      "action_window": "Bid window open",
+      "valuation_usd": 154059,
+      "county_parcel_value_usd": 385840,
+      "lot_sqft": 210395,
+      "owner_builder": false,
+      "has_wa_li_business_phone": false,
+      "trades": [
+        "Decks & Fences",
+        "Home Remodels & Additions"
+      ],
+      "masked_scope": "Res - Alter/Reno/Add Replacement windows, exterior doors, and decks; new deck at primary bedroom; reside",
+      "dossier_url": "https://t-wong.github.io/buildfilings/index.html"
+    },
+    {
+      "bidscore": 62,
+      "county": "Kitsap",
+      "city": "Silverdale",
+      "zip": "98383",
+      "masked_title": "Garage/Carport/Shed or Accessory Structure - Residential on NW SEGERMAN LN",
+      "masked_street": "NW SEGERMAN LN",
+      "status": "Processing",
+      "action_window": "Bid window open",
+      "valuation_usd": 34917,
+      "county_parcel_value_usd": 134470,
+      "lot_sqft": 54014,
+      "owner_builder": false,
+      "has_wa_li_business_phone": false,
+      "trades": [
+        "Off-Site Property Owner",
+        "Home Remodels & Additions"
+      ],
+      "masked_scope": "Res - Other Construction Addition to Detached Garage - Unfinished, Unheated, Half Bathroom",
+      "dossier_url": "https://t-wong.github.io/buildfilings/index.html"
+    },
+    {
+      "bidscore": 62,
+      "county": "Kitsap",
+      "city": "Indianola",
+      "zip": "98342",
+      "masked_title": "Accessory Dwelling Unit - Detached on NE MIDWAY AVE",
+      "masked_street": "NE MIDWAY AVE",
+      "status": "Processing",
+      "action_window": "Bid window open",
+      "valuation_usd": 34815,
+      "county_parcel_value_usd": 417230,
+      "lot_sqft": 16988,
+      "owner_builder": false,
+      "has_wa_li_business_phone": false,
+      "trades": [
+        "Off-Site Property Owner",
+        "ADUs & Backyard Cottages",
+        "New Construction",
+        "Home Remodels & Additions"
+      ],
+      "masked_scope": "Res - New Construction Convert Existing Guest House to ADU with an Addition for an Art Studio",
+      "dossier_url": "https://t-wong.github.io/buildfilings/index.html"
+    },
+    {
+      "bidscore": 62,
+      "county": "Kitsap",
+      "city": "Seabeck",
+      "zip": "98380",
+      "masked_title": "Remodel - Residential on MANLEY RD NW",
+      "masked_street": "MANLEY RD NW",
+      "status": "Approved",
+      "action_window": "Subs booking now",
+      "valuation_usd": 27318,
+      "county_parcel_value_usd": 613350,
+      "lot_sqft": 57935,
+      "owner_builder": false,
+      "has_wa_li_business_phone": false,
+      "trades": [
+        "Home Remodels & Additions"
+      ],
+      "masked_scope": "Res - Alter/Reno/Add Replacing 1 patio door, like for like",
+      "dossier_url": "https://t-wong.github.io/buildfilings/index.html"
+    },
+    {
+      "bidscore": 62,
+      "county": "King",
       "city": "Kirkland",
       "zip": "98034",
       "masked_title": "Electrical Single Family (Replacement) on HOLMES POINT DR NE",
@@ -1436,87 +1444,130 @@
     },
     {
       "bidscore": 60,
-      "city": "Tacoma",
-      "zip": "98466",
-      "masked_title": "Residential Build on S 19TH ST",
-      "masked_street": "S 19TH ST",
-      "status": "Plan Review in Process",
+      "county": "Kitsap",
+      "city": "Silverdale",
+      "zip": "98383",
+      "masked_title": "Miscellaneous Construction or Building - Commercial on CLEAR CREEK RD NW",
+      "masked_street": "CLEAR CREEK RD NW",
+      "status": "Processing",
       "action_window": "Bid window open",
-      "valuation_usd": 388917,
-      "county_parcel_value_usd": 293000,
-      "lot_sqft": 10799,
+      "valuation_usd": 2189617,
+      "county_parcel_value_usd": 221330,
+      "lot_sqft": 143312,
       "owner_builder": false,
       "has_wa_li_business_phone": false,
+      "trades": [
+        "Commercial Build-Outs",
+        "Off-Site Property Owner"
+      ],
+      "masked_scope": "Comm - Other Construction listed party - Building A - Shell Building, No Tenants",
+      "dossier_url": "https://t-wong.github.io/buildfilings/index.html"
+    },
+    {
+      "bidscore": 58,
+      "county": "Kitsap",
+      "city": "Port Orchard",
+      "zip": "98366",
+      "masked_title": "Fire Sprinkler - Above Ground New System or Major Modification on FIRCREST DR SE",
+      "masked_street": "FIRCREST DR SE",
+      "status": "Processing",
+      "action_window": "Bid window open",
+      "valuation_usd": 48500,
+      "county_parcel_value_usd": 364040,
+      "lot_sqft": 127631,
+      "owner_builder": false,
+      "has_wa_li_business_phone": true,
       "trades": [
         "Off-Site Property Owner"
       ],
-      "masked_scope": "Reconstruction of fire-damaged residence over existing undamaged structure. Damaged portions of the main and upper levels were removed under seperate permit demo26-0032. The undamaged lower level and main level floor framing are to remain.",
+      "masked_scope": "Other Permit Activity Building D - Fire Sprinkler System",
       "dossier_url": "https://t-wong.github.io/buildfilings/index.html"
     },
     {
-      "bidscore": 56,
-      "city": "Kirkland",
-      "zip": "98034",
-      "masked_title": "Building Non-Residential (Interior Alteration) on 128TH LN NE",
-      "masked_street": "128TH LN NE",
+      "bidscore": 58,
+      "county": "Kitsap",
+      "city": "Port Orchard",
+      "zip": "98366",
+      "masked_title": "Fire Sprinkler - Above Ground New System or Major Modification on FIRCREST DR SE",
+      "masked_street": "FIRCREST DR SE",
+      "status": "Processing",
+      "action_window": "Bid window open",
+      "valuation_usd": 48500,
+      "county_parcel_value_usd": 76700,
+      "lot_sqft": 36590,
+      "owner_builder": false,
+      "has_wa_li_business_phone": true,
+      "trades": [
+        "Off-Site Property Owner"
+      ],
+      "masked_scope": "Other Permit Activity Building E - Fire Sprinkler",
+      "dossier_url": "https://t-wong.github.io/buildfilings/index.html"
+    },
+    {
+      "bidscore": 58,
+      "county": "Snohomish",
+      "city": "Bothell",
+      "zip": "98012",
+      "masked_title": "Residential Construction Permit on HARVEST RD",
+      "masked_street": "HARVEST RD",
       "status": "In Review",
       "action_window": "Bid window open",
       "valuation_usd": 0,
-      "county_parcel_value_usd": 49987200,
-      "lot_sqft": 418386,
+      "county_parcel_value_usd": 864300,
+      "lot_sqft": 70654,
+      "owner_builder": false,
+      "has_wa_li_business_phone": false,
+      "trades": [
+        "Home Remodels & Additions",
+        "Off-Site Property Owner"
+      ],
+      "masked_scope": "Active residential construction permit filed with Snohomish PDS (In Review).",
+      "dossier_url": "https://t-wong.github.io/buildfilings/index.html"
+    },
+    {
+      "bidscore": 58,
+      "county": "Snohomish",
+      "city": "Snohomish",
+      "zip": "98296",
+      "masked_title": "Commercial Construction Permit on 99TH AVE SE",
+      "masked_street": "99TH AVE SE",
+      "status": "In Review",
+      "action_window": "Bid window open",
+      "valuation_usd": 0,
+      "county_parcel_value_usd": 799200,
+      "lot_sqft": 48782,
       "owner_builder": false,
       "has_wa_li_business_phone": false,
       "trades": [
         "Commercial Build-Outs",
-        "Electrical & Panels",
-        "Home Remodels & Additions"
+        "Off-Site Property Owner"
       ],
-      "masked_scope": "Skywalker phase 3 (phone booth): scope of work includes new proposed (5) new phone booths at ground level. No changes to occupancy, egress paths or exits. Not exterior work. Sprinkler and fire alarm modifications required for this work will be by contractor and submitted under separate permit application to ahj . Electrical work to be by contractor and submitted under separate\u2026",
+      "masked_scope": "Active commercial construction permit filed with Snohomish PDS (In Review).",
       "dossier_url": "https://t-wong.github.io/buildfilings/index.html"
     },
     {
       "bidscore": 56,
-      "city": "Kirkland",
-      "zip": "98033",
-      "masked_title": "Building Non-Residential (Repair) on LAKESHORE PLZ",
-      "masked_street": "LAKESHORE PLZ",
-      "status": "In Review",
+      "county": "Clark",
+      "city": "Vancouver",
+      "zip": "98664",
+      "masked_title": "Residential Building Permit on SE 17TH ST",
+      "masked_street": "SE 17TH ST",
+      "status": "Open",
       "action_window": "Bid window open",
       "valuation_usd": 0,
-      "county_parcel_value_usd": 26968600,
-      "lot_sqft": 337108,
+      "county_parcel_value_usd": 6973980,
+      "lot_sqft": 49968,
       "owner_builder": false,
       "has_wa_li_business_phone": false,
       "trades": [
-        "Commercial Build-Outs",
-        "Foundation & Structural",
         "Home Remodels & Additions"
       ],
-      "masked_scope": "COK Project - Marina Park Renovation North Upland and Flatwork: Renovations of upland ADA flatwork & circulation path around pavilion. Replacing picnic tables and portion of existing waterfront concrete stairs along north arc. Renovating ADA parking stalls near pier.",
+      "masked_scope": "Platted Residential Residential (Remodel)",
       "dossier_url": "https://t-wong.github.io/buildfilings/index.html"
     },
     {
       "bidscore": 56,
-      "city": "Kirkland",
-      "zip": "98034",
-      "masked_title": "Building Non-Residential (Exterior Alteration) on 132ND AVE NE",
-      "masked_street": "132ND AVE NE",
-      "status": "In Review",
-      "action_window": "Bid window open",
-      "valuation_usd": 0,
-      "county_parcel_value_usd": 3461700,
-      "lot_sqft": 384635,
-      "owner_builder": false,
-      "has_wa_li_business_phone": false,
-      "trades": [
-        "Commercial Build-Outs",
-        "Home Remodels & Additions"
-      ],
-      "masked_scope": "Lake Washington Institute of Technology (T214): The project consists of demolition of (1) automatic sliding door system and installation of new storefront and swinging doors with accessible operators and door control.",
-      "dossier_url": "https://t-wong.github.io/buildfilings/index.html"
-    },
-    {
-      "bidscore": 56,
+      "county": "King",
       "city": "Kirkland",
       "zip": "98033",
       "masked_title": "Electrical Single Family (Addition to Structure) on 114TH AVE NE",
@@ -1537,6 +1588,7 @@
     },
     {
       "bidscore": 56,
+      "county": "King",
       "city": "Kirkland",
       "zip": "98033",
       "masked_title": "Mechanical Single Family (Alteration to Structure or System) on 3RD ST",
@@ -1557,6 +1609,27 @@
     },
     {
       "bidscore": 56,
+      "county": "Clark",
+      "city": "Vancouver",
+      "zip": "98663",
+      "masked_title": "New Home Construction on NE 24TH AVE",
+      "masked_street": "NE 24TH AVE",
+      "status": "Open",
+      "action_window": "Bid window open",
+      "valuation_usd": 0,
+      "county_parcel_value_usd": 2592363,
+      "lot_sqft": 39245,
+      "owner_builder": false,
+      "has_wa_li_business_phone": false,
+      "trades": [
+        "New Construction"
+      ],
+      "masked_scope": "Rural Residential Residential (New building)",
+      "dossier_url": "https://t-wong.github.io/buildfilings/index.html"
+    },
+    {
+      "bidscore": 56,
+      "county": "King",
       "city": "Kirkland",
       "zip": "98034",
       "masked_title": "Building Single Family (Addition to Structure) on HOLMES POINT DR NE",
@@ -1576,46 +1649,7 @@
     },
     {
       "bidscore": 56,
-      "city": "Kirkland",
-      "zip": "98033",
-      "masked_title": "Electrical Single Family (Alteration to Structure or System) on SLATER ST S",
-      "masked_street": "SLATER ST S",
-      "status": "Issued",
-      "action_window": "Active job site",
-      "valuation_usd": 0,
-      "county_parcel_value_usd": 2345000,
-      "lot_sqft": 12526,
-      "owner_builder": false,
-      "has_wa_li_business_phone": false,
-      "trades": [
-        "Electrical & Panels",
-        "Home Remodels & Additions"
-      ],
-      "masked_scope": "KOSS: installing 1 Feeder.",
-      "dossier_url": "https://t-wong.github.io/buildfilings/index.html"
-    },
-    {
-      "bidscore": 56,
-      "city": "Kirkland",
-      "zip": "98033",
-      "masked_title": "Electrical Single Family (Alteration to Structure or System) on 132ND AVE NE",
-      "masked_street": "132ND AVE NE",
-      "status": "Issued",
-      "action_window": "Active job site",
-      "valuation_usd": 0,
-      "county_parcel_value_usd": 2191000,
-      "lot_sqft": 7308,
-      "owner_builder": false,
-      "has_wa_li_business_phone": false,
-      "trades": [
-        "Electrical & Panels",
-        "Home Remodels & Additions"
-      ],
-      "masked_scope": "SCHULMAN: installing 5 Light Fixture - circuit; 2 Receptacle - circuit; 2 Switch - circuit.",
-      "dossier_url": "https://t-wong.github.io/buildfilings/index.html"
-    },
-    {
-      "bidscore": 56,
+      "county": "King",
       "city": "Kirkland",
       "zip": "98034",
       "masked_title": "Electrical Single Family (Alteration to Structure or System) on NE 120TH ST",
@@ -1636,27 +1670,7 @@
     },
     {
       "bidscore": 56,
-      "city": "Kirkland",
-      "zip": "98033",
-      "masked_title": "Building Single Family (Addition to Structure) on NE 48TH PL",
-      "masked_street": "NE 48TH PL",
-      "status": "Applied",
-      "action_window": "Bid window open",
-      "valuation_usd": 0,
-      "county_parcel_value_usd": 1840000,
-      "lot_sqft": 12350,
-      "owner_builder": false,
-      "has_wa_li_business_phone": false,
-      "trades": [
-        "Home Remodels & Additions",
-        "Foundation & Structural",
-        "Decks & Fences"
-      ],
-      "masked_scope": "Harris (ele work requested/included) : expand basement floor to add bedroom and extend bonus room with waterproof deck above",
-      "dossier_url": "https://t-wong.github.io/buildfilings/index.html"
-    },
-    {
-      "bidscore": 56,
+      "county": "King",
       "city": "Kirkland",
       "zip": "98033",
       "masked_title": "Mechanical Single Family (Replacement) on 105TH AVE NE",
@@ -1677,45 +1691,27 @@
     },
     {
       "bidscore": 56,
-      "city": "Kirkland",
-      "zip": "98034",
-      "masked_title": "Electrical Single Family (Addition to Structure) on NE CHAMPAGNE POINT PL",
-      "masked_street": "NE CHAMPAGNE POINT PL",
-      "status": "Issued",
-      "action_window": "Active job site",
-      "valuation_usd": 0,
-      "county_parcel_value_usd": 1527000,
-      "lot_sqft": 18050,
-      "owner_builder": false,
-      "has_wa_li_business_phone": false,
-      "trades": [
-        "Electrical & Panels",
-        "Home Remodels & Additions"
-      ],
-      "masked_scope": "LANGEVIN (BSF26-00085): installing 1 Feeder; 1 Subpanel; 2 Dishwasher - circuit; 2 Range or Oven - circuit; 2 Clothes Dryer - circuit; 2 Clothes Washer - circuit; 1 Garbage Disposal - circuit; 15 Light Fixture - circuit; 20 Receptacle - circuit; 16 Switch - circuit; Adding or Altering Circuits - Aluminum to Copper. Work Site Location (Living Room; Kitchen; Garage; Bathroom; At\u2026",
-      "dossier_url": "https://t-wong.github.io/buildfilings/index.html"
-    },
-    {
-      "bidscore": 56,
-      "city": "Kirkland",
-      "zip": "98034",
-      "masked_title": "Building Single Family (Addition to Structure) on NE 133RD CT",
-      "masked_street": "NE 133RD CT",
+      "county": "Snohomish",
+      "city": "Bothell",
+      "zip": "98012",
+      "masked_title": "Commercial Construction Permit on FILBERT DR",
+      "masked_street": "FILBERT DR",
       "status": "In Review",
       "action_window": "Bid window open",
       "valuation_usd": 0,
-      "county_parcel_value_usd": 1518000,
-      "lot_sqft": 5617,
+      "county_parcel_value_usd": 1623300,
+      "lot_sqft": 20981,
       "owner_builder": false,
       "has_wa_li_business_phone": false,
       "trades": [
-        "Home Remodels & Additions"
+        "Commercial Build-Outs"
       ],
-      "masked_scope": "Damayanti: Adding a 6 feet tall catio. (COM26-00354)",
+      "masked_scope": "Active commercial construction permit filed with Snohomish PDS (In Review).",
       "dossier_url": "https://t-wong.github.io/buildfilings/index.html"
     },
     {
       "bidscore": 56,
+      "county": "King",
       "city": "Kirkland",
       "zip": "98034",
       "masked_title": "Electrical Single Family (Replacement) on NE 142ND ST",
@@ -1736,45 +1732,7 @@
     },
     {
       "bidscore": 56,
-      "city": "Kirkland",
-      "zip": "98033",
-      "masked_title": "Building Single Family (New) on NE 73RD ST",
-      "masked_street": "NE 73RD ST",
-      "status": "In Review",
-      "action_window": "Bid window open",
-      "valuation_usd": 0,
-      "county_parcel_value_usd": 1399000,
-      "lot_sqft": 8580,
-      "owner_builder": false,
-      "has_wa_li_business_phone": false,
-      "trades": [
-        "New Construction"
-      ],
-      "masked_scope": "Skilton-Paleo : New SFR.",
-      "dossier_url": "https://t-wong.github.io/buildfilings/index.html"
-    },
-    {
-      "bidscore": 56,
-      "city": "Kirkland",
-      "zip": "98034",
-      "masked_title": "Electrical Single Family (Alteration to Structure or System) on NE 135TH LN",
-      "masked_street": "NE 135TH LN",
-      "status": "Issued",
-      "action_window": "Active job site",
-      "valuation_usd": 0,
-      "county_parcel_value_usd": 1381000,
-      "lot_sqft": 7200,
-      "owner_builder": false,
-      "has_wa_li_business_phone": false,
-      "trades": [
-        "Electrical & Panels",
-        "Home Remodels & Additions"
-      ],
-      "masked_scope": "MERKEL: installing 1 Feeder.",
-      "dossier_url": "https://t-wong.github.io/buildfilings/index.html"
-    },
-    {
-      "bidscore": 56,
+      "county": "King",
       "city": "Kirkland",
       "zip": "98033",
       "masked_title": "Mechanical Single Family (Replacement) on 129TH AVE NE",
@@ -1793,23 +1751,793 @@
       "dossier_url": "https://t-wong.github.io/buildfilings/index.html"
     },
     {
-      "bidscore": 56,
-      "city": "Kirkland",
-      "zip": "98034",
-      "masked_title": "Electrical Single Family (Alteration to Structure or System) on NE 140TH ST",
-      "masked_street": "NE 140TH ST",
-      "status": "Applied",
+      "bidscore": 54,
+      "county": "Kitsap",
+      "city": "Port Orchard",
+      "zip": "98366",
+      "masked_title": "Single Family Residence - Addition on E BEAVER CREEK RD",
+      "masked_street": "E BEAVER CREEK RD",
+      "status": "Processing",
       "action_window": "Bid window open",
-      "valuation_usd": 0,
-      "county_parcel_value_usd": 1259000,
-      "lot_sqft": 7700,
+      "valuation_usd": 62572,
+      "county_parcel_value_usd": 518280,
+      "lot_sqft": 294030,
       "owner_builder": false,
       "has_wa_li_business_phone": false,
       "trades": [
-        "Electrical & Panels",
+        "Decks & Fences",
         "Home Remodels & Additions"
       ],
-      "masked_scope": "A (Single Family Residential Alteration) project installing (Electric Vehicle Charging Station; Altering or adding less than 100 amps to the service or feeder; Garage - Attached; Installation of equipment; No - I do not have an existing permit). Additional Info (). Work Site Location ()",
+      "masked_scope": "Res - Alter/Reno/Add Convert portion of existing garage into a laundry room; addition for dining room, porch and deck",
+      "dossier_url": "https://t-wong.github.io/buildfilings/index.html"
+    },
+    {
+      "bidscore": 54,
+      "county": "Kitsap",
+      "city": "Bremerton",
+      "zip": "98311",
+      "masked_title": "Remodel - Residential on NW OAKMONT WAY",
+      "masked_street": "NW OAKMONT WAY",
+      "status": "Approved",
+      "action_window": "Subs booking now",
+      "valuation_usd": 40206,
+      "county_parcel_value_usd": 260070,
+      "lot_sqft": 7841,
+      "owner_builder": false,
+      "has_wa_li_business_phone": false,
+      "trades": [
+        "Home Remodels & Additions"
+      ],
+      "masked_scope": "Res - Alter/Reno/Add Replacing 16 windows, like for like",
+      "dossier_url": "https://t-wong.github.io/buildfilings/index.html"
+    },
+    {
+      "bidscore": 54,
+      "county": "Kitsap",
+      "city": "Port Orchard",
+      "zip": "98366",
+      "masked_title": "Remodel - Residential on SE CEDAR CT",
+      "masked_street": "SE CEDAR CT",
+      "status": "Approved",
+      "action_window": "Subs booking now",
+      "valuation_usd": 33821,
+      "county_parcel_value_usd": 209450,
+      "lot_sqft": 11326,
+      "owner_builder": false,
+      "has_wa_li_business_phone": false,
+      "trades": [
+        "Home Remodels & Additions"
+      ],
+      "masked_scope": "Res - Alter/Reno/Add Replace (6) Windows and (1) Patio Door Like for Like",
+      "dossier_url": "https://t-wong.github.io/buildfilings/index.html"
+    },
+    {
+      "bidscore": 50,
+      "county": "Snohomish",
+      "city": "Bothell",
+      "zip": "98012",
+      "masked_title": "Residential Construction Permit on 4TH DR SE",
+      "masked_street": "4TH DR SE",
+      "status": "In Review",
+      "action_window": "Bid window open",
+      "valuation_usd": 0,
+      "county_parcel_value_usd": 963800,
+      "lot_sqft": 11255,
+      "owner_builder": false,
+      "has_wa_li_business_phone": false,
+      "trades": [
+        "Home Remodels & Additions"
+      ],
+      "masked_scope": "Active residential construction permit filed with Snohomish PDS (In Review).",
+      "dossier_url": "https://t-wong.github.io/buildfilings/index.html"
+    },
+    {
+      "bidscore": 50,
+      "county": "Clark",
+      "city": "Vancouver",
+      "zip": "98660",
+      "masked_title": "Residential Building Permit on W 20TH ST",
+      "masked_street": "W 20TH ST",
+      "status": "Open",
+      "action_window": "Bid window open",
+      "valuation_usd": 0,
+      "county_parcel_value_usd": 903959,
+      "lot_sqft": 4525,
+      "owner_builder": false,
+      "has_wa_li_business_phone": false,
+      "trades": [
+        "Home Remodels & Additions"
+      ],
+      "masked_scope": "Platted Residential Residential (Remodel)",
+      "dossier_url": "https://t-wong.github.io/buildfilings/index.html"
+    },
+    {
+      "bidscore": 50,
+      "county": "Clark",
+      "city": "Camas",
+      "zip": "98607",
+      "masked_title": "New Home Construction on NE WYLIE RD",
+      "masked_street": "NE WYLIE RD",
+      "status": "ISSUED",
+      "action_window": "Active job site",
+      "valuation_usd": 0,
+      "county_parcel_value_usd": 742817,
+      "lot_sqft": 1092397,
+      "owner_builder": false,
+      "has_wa_li_business_phone": false,
+      "trades": [
+        "New Construction"
+      ],
+      "masked_scope": "Rural Residential Replacement dwelling 2,815 SF, 2 bed, 3 bath.",
+      "dossier_url": "https://t-wong.github.io/buildfilings/index.html"
+    },
+    {
+      "bidscore": 50,
+      "county": "Clark",
+      "city": "Vancouver",
+      "zip": "98663",
+      "masked_title": "Residential Building Permit on NE 42ND CIR",
+      "masked_street": "NE 42ND CIR",
+      "status": "Open",
+      "action_window": "Bid window open",
+      "valuation_usd": 0,
+      "county_parcel_value_usd": 722989,
+      "lot_sqft": 27852,
+      "owner_builder": false,
+      "has_wa_li_business_phone": false,
+      "trades": [
+        "Home Remodels & Additions"
+      ],
+      "masked_scope": "Platted Residential Residential (Remodel)",
+      "dossier_url": "https://t-wong.github.io/buildfilings/index.html"
+    },
+    {
+      "bidscore": 50,
+      "county": "Clark",
+      "city": "Vancouver",
+      "zip": "98683",
+      "masked_title": "Residential Building Permit on SE 32ND ST",
+      "masked_street": "SE 32ND ST",
+      "status": "Open",
+      "action_window": "Bid window open",
+      "valuation_usd": 0,
+      "county_parcel_value_usd": 688883,
+      "lot_sqft": 8771,
+      "owner_builder": false,
+      "has_wa_li_business_phone": false,
+      "trades": [
+        "Home Remodels & Additions"
+      ],
+      "masked_scope": "Platted Residential Residential (Addition)",
+      "dossier_url": "https://t-wong.github.io/buildfilings/index.html"
+    },
+    {
+      "bidscore": 50,
+      "county": "Clark",
+      "city": "Vancouver",
+      "zip": "98664",
+      "masked_title": "New Home Construction on SE MIDDLE WAY",
+      "masked_street": "SE MIDDLE WAY",
+      "status": "Open",
+      "action_window": "Bid window open",
+      "valuation_usd": 0,
+      "county_parcel_value_usd": 677394,
+      "lot_sqft": 13256,
+      "owner_builder": false,
+      "has_wa_li_business_phone": false,
+      "trades": [
+        "New Construction"
+      ],
+      "masked_scope": "Platted Residential Residential (New building)",
+      "dossier_url": "https://t-wong.github.io/buildfilings/index.html"
+    },
+    {
+      "bidscore": 50,
+      "county": "Clark",
+      "city": "Vancouver",
+      "zip": "98683",
+      "masked_title": "Residential Building Permit on SE 15TH ST",
+      "masked_street": "SE 15TH ST",
+      "status": "Open",
+      "action_window": "Bid window open",
+      "valuation_usd": 0,
+      "county_parcel_value_usd": 618074,
+      "lot_sqft": 9222,
+      "owner_builder": false,
+      "has_wa_li_business_phone": false,
+      "trades": [
+        "Home Remodels & Additions"
+      ],
+      "masked_scope": "Platted Residential Residential (ADD/REM)",
+      "dossier_url": "https://t-wong.github.io/buildfilings/index.html"
+    },
+    {
+      "bidscore": 50,
+      "county": "Snohomish",
+      "city": "Stanwood",
+      "zip": "98292",
+      "masked_title": "Residential Construction Permit on EVERGREEN WAY",
+      "masked_street": "EVERGREEN WAY",
+      "status": "In Review",
+      "action_window": "Bid window open",
+      "valuation_usd": 0,
+      "county_parcel_value_usd": 538100,
+      "lot_sqft": 4941,
+      "owner_builder": false,
+      "has_wa_li_business_phone": false,
+      "trades": [
+        "Home Remodels & Additions",
+        "Off-Site Property Owner"
+      ],
+      "masked_scope": "Active residential construction permit filed with Snohomish PDS (In Review).",
+      "dossier_url": "https://t-wong.github.io/buildfilings/index.html"
+    },
+    {
+      "bidscore": 50,
+      "county": "Snohomish",
+      "city": "Arlington",
+      "zip": "98223",
+      "masked_title": "New Residential Construction on 73RD AVE NE",
+      "masked_street": "73RD AVE NE",
+      "status": "In Review",
+      "action_window": "Bid window open",
+      "valuation_usd": 0,
+      "county_parcel_value_usd": 259300,
+      "lot_sqft": 67773,
+      "owner_builder": false,
+      "has_wa_li_business_phone": false,
+      "trades": [
+        "New Construction",
+        "Off-Site Property Owner"
+      ],
+      "masked_scope": "Active new residential construction filed with Snohomish PDS (In Review).",
+      "dossier_url": "https://t-wong.github.io/buildfilings/index.html"
+    },
+    {
+      "bidscore": 50,
+      "county": "Snohomish",
+      "city": "Snohomish",
+      "zip": "98290",
+      "masked_title": "Commercial Construction Permit on S LAKE ROESIGER RD",
+      "masked_street": "S LAKE ROESIGER RD",
+      "status": "In Review",
+      "action_window": "Bid window open",
+      "valuation_usd": 0,
+      "county_parcel_value_usd": 166800,
+      "lot_sqft": 70706,
+      "owner_builder": false,
+      "has_wa_li_business_phone": false,
+      "trades": [
+        "Commercial Build-Outs",
+        "Off-Site Property Owner"
+      ],
+      "masked_scope": "Active commercial construction permit filed with Snohomish PDS (In Review).",
+      "dossier_url": "https://t-wong.github.io/buildfilings/index.html"
+    },
+    {
+      "bidscore": 50,
+      "county": "Snohomish",
+      "city": "Snohomish",
+      "zip": "98290",
+      "masked_title": "Commercial Construction Permit on S LAKE ROESIGER RD",
+      "masked_street": "S LAKE ROESIGER RD",
+      "status": "In Review",
+      "action_window": "Bid window open",
+      "valuation_usd": 0,
+      "county_parcel_value_usd": 163300,
+      "lot_sqft": 55502,
+      "owner_builder": false,
+      "has_wa_li_business_phone": false,
+      "trades": [
+        "Commercial Build-Outs",
+        "Off-Site Property Owner"
+      ],
+      "masked_scope": "Active commercial construction permit filed with Snohomish PDS (In Review).",
+      "dossier_url": "https://t-wong.github.io/buildfilings/index.html"
+    },
+    {
+      "bidscore": 50,
+      "county": "Snohomish",
+      "city": "Snohomish",
+      "zip": "98290",
+      "masked_title": "Commercial Construction Permit on S LAKE ROESIGER RD",
+      "masked_street": "S LAKE ROESIGER RD",
+      "status": "In Review",
+      "action_window": "Bid window open",
+      "valuation_usd": 0,
+      "county_parcel_value_usd": 163200,
+      "lot_sqft": 55062,
+      "owner_builder": false,
+      "has_wa_li_business_phone": false,
+      "trades": [
+        "Commercial Build-Outs",
+        "Off-Site Property Owner"
+      ],
+      "masked_scope": "Active commercial construction permit filed with Snohomish PDS (In Review).",
+      "dossier_url": "https://t-wong.github.io/buildfilings/index.html"
+    },
+    {
+      "bidscore": 50,
+      "county": "Snohomish",
+      "city": "Stanwood",
+      "zip": "98292",
+      "masked_title": "New Residential Construction on 84TH DR NW",
+      "masked_street": "84TH DR NW",
+      "status": "In Review",
+      "action_window": "Bid window open",
+      "valuation_usd": 0,
+      "county_parcel_value_usd": 142100,
+      "lot_sqft": 25150,
+      "owner_builder": false,
+      "has_wa_li_business_phone": false,
+      "trades": [
+        "New Construction",
+        "Off-Site Property Owner"
+      ],
+      "masked_scope": "Active new residential construction filed with Snohomish PDS (In Review).",
+      "dossier_url": "https://t-wong.github.io/buildfilings/index.html"
+    },
+    {
+      "bidscore": 48,
+      "county": "Clark",
+      "city": "Vancouver",
+      "zip": "98682",
+      "masked_title": "Residential Building Permit on NE 155TH AVE",
+      "masked_street": "NE 155TH AVE",
+      "status": "Open",
+      "action_window": "Bid window open",
+      "valuation_usd": 0,
+      "county_parcel_value_usd": 526219,
+      "lot_sqft": 7120,
+      "owner_builder": false,
+      "has_wa_li_business_phone": true,
+      "trades": [
+        "Home Remodels & Additions",
+        "Roofing"
+      ],
+      "masked_scope": "Platted Residential Residential (REROOF)",
+      "dossier_url": "https://t-wong.github.io/buildfilings/index.html"
+    },
+    {
+      "bidscore": 48,
+      "county": "Clark",
+      "city": "Vancouver",
+      "zip": "98663",
+      "masked_title": "Residential Building Permit on E 19TH ST",
+      "masked_street": "E 19TH ST",
+      "status": "Open",
+      "action_window": "Bid window open",
+      "valuation_usd": 0,
+      "county_parcel_value_usd": 523924,
+      "lot_sqft": 4450,
+      "owner_builder": false,
+      "has_wa_li_business_phone": true,
+      "trades": [
+        "Home Remodels & Additions"
+      ],
+      "masked_scope": "Platted Residential Residential (ADD/REM)",
+      "dossier_url": "https://t-wong.github.io/buildfilings/index.html"
+    },
+    {
+      "bidscore": 48,
+      "county": "Clark",
+      "city": "Vancouver",
+      "zip": "98683",
+      "masked_title": "Residential Building Permit on SE 130TH CT",
+      "masked_street": "SE 130TH CT",
+      "status": "Open",
+      "action_window": "Bid window open",
+      "valuation_usd": 0,
+      "county_parcel_value_usd": 420661,
+      "lot_sqft": 5986,
+      "owner_builder": false,
+      "has_wa_li_business_phone": true,
+      "trades": [
+        "Home Remodels & Additions"
+      ],
+      "masked_scope": "Platted Residential Residential (ADD/REM)",
+      "dossier_url": "https://t-wong.github.io/buildfilings/index.html"
+    },
+    {
+      "bidscore": 48,
+      "county": "Clark",
+      "city": "Vancouver",
+      "zip": "98684",
+      "masked_title": "New Home Construction on NE 16TH ST",
+      "masked_street": "NE 16TH ST",
+      "status": "Open",
+      "action_window": "Bid window open",
+      "valuation_usd": 0,
+      "county_parcel_value_usd": 175000,
+      "lot_sqft": 3211,
+      "owner_builder": false,
+      "has_wa_li_business_phone": true,
+      "trades": [
+        "New Construction"
+      ],
+      "masked_scope": "New Construction Residential (New building)",
+      "dossier_url": "https://t-wong.github.io/buildfilings/index.html"
+    },
+    {
+      "bidscore": 48,
+      "county": "Clark",
+      "city": "Vancouver",
+      "zip": "98684",
+      "masked_title": "New Home Construction on NE 16TH ST",
+      "masked_street": "NE 16TH ST",
+      "status": "Open",
+      "action_window": "Bid window open",
+      "valuation_usd": 0,
+      "county_parcel_value_usd": 175000,
+      "lot_sqft": 4514,
+      "owner_builder": false,
+      "has_wa_li_business_phone": true,
+      "trades": [
+        "New Construction"
+      ],
+      "masked_scope": "New Construction Residential (New building)",
+      "dossier_url": "https://t-wong.github.io/buildfilings/index.html"
+    },
+    {
+      "bidscore": 48,
+      "county": "Clark",
+      "city": "Vancouver",
+      "zip": "98684",
+      "masked_title": "New Home Construction on NE 16TH ST",
+      "masked_street": "NE 16TH ST",
+      "status": "Open",
+      "action_window": "Bid window open",
+      "valuation_usd": 0,
+      "county_parcel_value_usd": 175000,
+      "lot_sqft": 3745,
+      "owner_builder": false,
+      "has_wa_li_business_phone": true,
+      "trades": [
+        "New Construction"
+      ],
+      "masked_scope": "New Construction Residential (New building)",
+      "dossier_url": "https://t-wong.github.io/buildfilings/index.html"
+    },
+    {
+      "bidscore": 48,
+      "county": "Clark",
+      "city": "Vancouver",
+      "zip": "98684",
+      "masked_title": "New Home Construction on NE 17TH ST",
+      "masked_street": "NE 17TH ST",
+      "status": "Open",
+      "action_window": "Bid window open",
+      "valuation_usd": 0,
+      "county_parcel_value_usd": 175000,
+      "lot_sqft": 3224,
+      "owner_builder": false,
+      "has_wa_li_business_phone": true,
+      "trades": [
+        "New Construction"
+      ],
+      "masked_scope": "New Construction Residential (New building)",
+      "dossier_url": "https://t-wong.github.io/buildfilings/index.html"
+    },
+    {
+      "bidscore": 48,
+      "county": "Clark",
+      "city": "Vancouver",
+      "zip": "98684",
+      "masked_title": "New Home Construction on NE 17TH ST",
+      "masked_street": "NE 17TH ST",
+      "status": "Open",
+      "action_window": "Bid window open",
+      "valuation_usd": 0,
+      "county_parcel_value_usd": 175000,
+      "lot_sqft": 3195,
+      "owner_builder": false,
+      "has_wa_li_business_phone": true,
+      "trades": [
+        "New Construction"
+      ],
+      "masked_scope": "New Construction Residential (New building)",
+      "dossier_url": "https://t-wong.github.io/buildfilings/index.html"
+    },
+    {
+      "bidscore": 48,
+      "county": "Clark",
+      "city": "Vancouver",
+      "zip": "98684",
+      "masked_title": "New Home Construction on NE 17TH ST",
+      "masked_street": "NE 17TH ST",
+      "status": "Open",
+      "action_window": "Bid window open",
+      "valuation_usd": 0,
+      "county_parcel_value_usd": 175000,
+      "lot_sqft": 3230,
+      "owner_builder": false,
+      "has_wa_li_business_phone": true,
+      "trades": [
+        "New Construction"
+      ],
+      "masked_scope": "New Construction Residential (New building)",
+      "dossier_url": "https://t-wong.github.io/buildfilings/index.html"
+    },
+    {
+      "bidscore": 44,
+      "county": "Kitsap",
+      "city": "Port Orchard",
+      "zip": "98367",
+      "masked_title": "Garage/Carport/Shed or Accessory Structure - Residential on BETHEL BURLEY RD SE",
+      "masked_street": "BETHEL BURLEY RD SE",
+      "status": "Processing",
+      "action_window": "Bid window open",
+      "valuation_usd": 66829,
+      "county_parcel_value_usd": 196770,
+      "lot_sqft": 29621,
+      "owner_builder": false,
+      "has_wa_li_business_phone": false,
+      "trades": [],
+      "masked_scope": "Res - Other Construction Detached Garage w/ Carport - Unfinished, Unheated, No Plumbing",
+      "dossier_url": "https://t-wong.github.io/buildfilings/index.html"
+    },
+    {
+      "bidscore": 44,
+      "county": "Kitsap",
+      "city": "Kingston",
+      "zip": "98346",
+      "masked_title": "Garage/Carport/Shed or Accessory Structure - Residential on NE WEST KINGSTON RD",
+      "masked_street": "NE WEST KINGSTON RD",
+      "status": "Processing",
+      "action_window": "Bid window open",
+      "valuation_usd": 59857,
+      "county_parcel_value_usd": 0,
+      "lot_sqft": 0,
+      "owner_builder": false,
+      "has_wa_li_business_phone": false,
+      "trades": [],
+      "masked_scope": "Res - Other Construction Detached Garage - Unfinished, Unheated, No Plumbing",
+      "dossier_url": "https://t-wong.github.io/buildfilings/index.html"
+    },
+    {
+      "bidscore": 42,
+      "county": "Kitsap",
+      "city": "Poulsbo",
+      "zip": "98370",
+      "masked_title": "Mechanical & Plumbing - Residential on GREENWOOD ST NW",
+      "masked_street": "GREENWOOD ST NW",
+      "status": "Processing",
+      "action_window": "Bid window open",
+      "valuation_usd": 23161,
+      "county_parcel_value_usd": 277960,
+      "lot_sqft": 4792,
+      "owner_builder": false,
+      "has_wa_li_business_phone": false,
+      "trades": [
+        "HVAC & Mechanical",
+        "Plumbing"
+      ],
+      "masked_scope": "Res - Other Construction Replacing the Furnace and Ducts",
+      "dossier_url": "https://t-wong.github.io/buildfilings/index.html"
+    },
+    {
+      "bidscore": 42,
+      "county": "Kitsap",
+      "city": "Port Orchard",
+      "zip": "98366",
+      "masked_title": "Mechanical & Plumbing - Residential on HARBOR HEIGHTS LN E",
+      "masked_street": "HARBOR HEIGHTS LN E",
+      "status": "Approved",
+      "action_window": "Subs booking now",
+      "valuation_usd": 21656,
+      "county_parcel_value_usd": 273800,
+      "lot_sqft": 20038,
+      "owner_builder": false,
+      "has_wa_li_business_phone": false,
+      "trades": [
+        "HVAC & Mechanical",
+        "Plumbing"
+      ],
+      "masked_scope": "Res - Other Construction Replacement of Gas Furnace and New AC/HP System",
+      "dossier_url": "https://t-wong.github.io/buildfilings/index.html"
+    },
+    {
+      "bidscore": 42,
+      "county": "Kitsap",
+      "city": "Poulsbo",
+      "zip": "98370",
+      "masked_title": "Mechanical & Plumbing - Residential on NE ROVA RD",
+      "masked_street": "NE ROVA RD",
+      "status": "Approved",
+      "action_window": "Subs booking now",
+      "valuation_usd": 20272,
+      "county_parcel_value_usd": 423610,
+      "lot_sqft": 217800,
+      "owner_builder": false,
+      "has_wa_li_business_phone": false,
+      "trades": [
+        "HVAC & Mechanical",
+        "Plumbing"
+      ],
+      "masked_scope": "Res - Other Construction Install New York HP and Air Handler",
+      "dossier_url": "https://t-wong.github.io/buildfilings/index.html"
+    },
+    {
+      "bidscore": 42,
+      "county": "Clark",
+      "city": "Vancouver",
+      "zip": "98660",
+      "masked_title": "Residential Building Permit on W 36TH ST",
+      "masked_street": "W 36TH ST",
+      "status": "Open",
+      "action_window": "Bid window open",
+      "valuation_usd": 0,
+      "county_parcel_value_usd": 563614,
+      "lot_sqft": 5000,
+      "owner_builder": false,
+      "has_wa_li_business_phone": false,
+      "trades": [
+        "Home Remodels & Additions"
+      ],
+      "masked_scope": "Platted Residential Residential (Remodel)",
+      "dossier_url": "https://t-wong.github.io/buildfilings/index.html"
+    },
+    {
+      "bidscore": 42,
+      "county": "Clark",
+      "city": "Vancouver",
+      "zip": "98682",
+      "masked_title": "Residential Building Permit on NE 138TH PL",
+      "masked_street": "NE 138TH PL",
+      "status": "Open",
+      "action_window": "Bid window open",
+      "valuation_usd": 0,
+      "county_parcel_value_usd": 555132,
+      "lot_sqft": 10246,
+      "owner_builder": false,
+      "has_wa_li_business_phone": false,
+      "trades": [
+        "Home Remodels & Additions"
+      ],
+      "masked_scope": "Platted Residential Residential (Remodel)",
+      "dossier_url": "https://t-wong.github.io/buildfilings/index.html"
+    },
+    {
+      "bidscore": 42,
+      "county": "Clark",
+      "city": "Vancouver",
+      "zip": "98684",
+      "masked_title": "Residential Building Permit on NE VILLAGE GREEN DR",
+      "masked_street": "NE VILLAGE GREEN DR",
+      "status": "Open",
+      "action_window": "Bid window open",
+      "valuation_usd": 0,
+      "county_parcel_value_usd": 526349,
+      "lot_sqft": 12870,
+      "owner_builder": false,
+      "has_wa_li_business_phone": false,
+      "trades": [
+        "Home Remodels & Additions"
+      ],
+      "masked_scope": "Platted Residential Residential (INSPONLY)",
+      "dossier_url": "https://t-wong.github.io/buildfilings/index.html"
+    },
+    {
+      "bidscore": 42,
+      "county": "Snohomish",
+      "city": "Stanwood",
+      "zip": "98292",
+      "masked_title": "Residential Construction Permit on 188TH ST NW",
+      "masked_street": "188TH ST NW",
+      "status": "In Review",
+      "action_window": "Bid window open",
+      "valuation_usd": 0,
+      "county_parcel_value_usd": 496800,
+      "lot_sqft": 9000,
+      "owner_builder": false,
+      "has_wa_li_business_phone": false,
+      "trades": [
+        "Home Remodels & Additions"
+      ],
+      "masked_scope": "Active residential construction permit filed with Snohomish PDS (In Review).",
+      "dossier_url": "https://t-wong.github.io/buildfilings/index.html"
+    },
+    {
+      "bidscore": 42,
+      "county": "Clark",
+      "city": "Vancouver",
+      "zip": "98682",
+      "masked_title": "New Home Construction on NE 68TH ST",
+      "masked_street": "NE 68TH ST",
+      "status": "ISSUED",
+      "action_window": "Active job site",
+      "valuation_usd": 0,
+      "county_parcel_value_usd": 487396,
+      "lot_sqft": 192536,
+      "owner_builder": false,
+      "has_wa_li_business_phone": false,
+      "trades": [
+        "New Construction",
+        "Home Remodels & Additions"
+      ],
+      "masked_scope": "Rural Residential NEW SFR - Two-Story, 5 Bedroom, 5 Bathroom, 4-Car",
+      "dossier_url": "https://t-wong.github.io/buildfilings/index.html"
+    },
+    {
+      "bidscore": 42,
+      "county": "Clark",
+      "city": "Vancouver",
+      "zip": "98664",
+      "masked_title": "Residential Building Permit on NE 102ND AVE",
+      "masked_street": "NE 102ND AVE",
+      "status": "Open",
+      "action_window": "Bid window open",
+      "valuation_usd": 0,
+      "county_parcel_value_usd": 483368,
+      "lot_sqft": 13314,
+      "owner_builder": false,
+      "has_wa_li_business_phone": false,
+      "trades": [
+        "Home Remodels & Additions"
+      ],
+      "masked_scope": "Platted Residential Residential (Remodel)",
+      "dossier_url": "https://t-wong.github.io/buildfilings/index.html"
+    },
+    {
+      "bidscore": 42,
+      "county": "Clark",
+      "city": "Vancouver",
+      "zip": "98663",
+      "masked_title": "Residential Building Permit on E 27TH ST",
+      "masked_street": "E 27TH ST",
+      "status": "Open",
+      "action_window": "Bid window open",
+      "valuation_usd": 0,
+      "county_parcel_value_usd": 478222,
+      "lot_sqft": 12966,
+      "owner_builder": false,
+      "has_wa_li_business_phone": false,
+      "trades": [
+        "Home Remodels & Additions",
+        "Roofing"
+      ],
+      "masked_scope": "Platted Residential Residential (REROOF)",
+      "dossier_url": "https://t-wong.github.io/buildfilings/index.html"
+    },
+    {
+      "bidscore": 42,
+      "county": "Clark",
+      "city": "Battle Ground",
+      "zip": "98604",
+      "masked_title": "New Home Construction on NE 281ST ST",
+      "masked_street": "NE 281ST ST",
+      "status": "ISSUED",
+      "action_window": "Active job site",
+      "valuation_usd": 0,
+      "county_parcel_value_usd": 410021,
+      "lot_sqft": 56561,
+      "owner_builder": false,
+      "has_wa_li_business_phone": false,
+      "trades": [
+        "New Construction",
+        "Home Remodels & Additions"
+      ],
+      "masked_scope": "Rural Residential New SFR - Two-Story, 4 Bedroom, 3.5 Bathroom, 3-C",
+      "dossier_url": "https://t-wong.github.io/buildfilings/index.html"
+    },
+    {
+      "bidscore": 42,
+      "county": "Clark",
+      "city": "Woodland",
+      "zip": "98674",
+      "masked_title": "New Home Construction on NW 389TH ST",
+      "masked_street": "NW 389TH ST",
+      "status": "ISSUED",
+      "action_window": "Active job site",
+      "valuation_usd": 0,
+      "county_parcel_value_usd": 317240,
+      "lot_sqft": 95372,
+      "owner_builder": false,
+      "has_wa_li_business_phone": false,
+      "trades": [
+        "New Construction"
+      ],
+      "masked_scope": "Rural Residential Single family home construction. 3 Bed/ 3.5 Bath.",
       "dossier_url": "https://t-wong.github.io/buildfilings/index.html"
     }
   ]

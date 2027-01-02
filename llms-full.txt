@@ -1,48 +1,79 @@
-# BuildFilings: Puget Sound Building Permit Market Brief
+# BuildFilings: Western Washington Building Permit Market Brief
 
-> Machine-readable overview of active building and land-use permits across Puget Sound, Washington. Synthesizes 7 official municipal and county portals with King and Pierce County Assessor parcel records and active Washington State L&I business registrations. Locked street numbers, phone numbers, and personal homeowner names are intentionally excluded from this public brief.
+> Machine-readable overview of active building and land-use permits across King, Snohomish, Pierce, Kitsap, and Clark Counties, Washington. Synthesizes 10 official municipal and county portals with official county assessor parcel records and active Washington State L&I business registrations. Locked street numbers, phone numbers, and personal homeowner names are intentionally excluded from this public brief.
 
 ## Aggregate Market Snapshot
-- Active permits indexed: 90
-- Combined listed construction value: $20,628,573
-- Median listed job budget (where published): $394,868
-- Average county assessed parcel value: $9,025,476
-- Owner-builder filings (no GC listed): 13
-- Active WA L&I business phones matched: 5
-- Interactive map & natural-language filter: https://t-wong.github.io/buildfilings/index.html
+- Active permits indexed: 120
+- Counties indexed: King County, Snohomish County, Pierce County, Kitsap County, Clark County
+- Combined listed construction value: $16,426,804
+- Median listed job budget (where published): $150,000
+- Average county assessed parcel value: $4,591,691
+- Owner-builder filings (no GC listed): 8
+- Active WA L&I business phones matched: 18
+- Interactive cross-county map & natural-language filter: https://t-wong.github.io/buildfilings/index.html
 - Structured JSON dataset: https://t-wong.github.io/buildfilings/permits-index.json
 
-## Jurisdiction Breakdown
-- **Bellevue** (https://t-wong.github.io/buildfilings/bellevue-building-permits.html): 13 active permits, $0 listed value, 13 owner-builder, 0 WA L&I phones.
-- **Buckley** (https://t-wong.github.io/buildfilings/buckley-building-permits.html): 1 active permit, $214,183 listed value, 0 owner-builder, 0 WA L&I phones.
+## County Breakdown
+- **King County** (https://t-wong.github.io/buildfilings/king-county-building-permits.html): 25 active permits, $2,448,602 listed value, 8 owner-builder, 1 WA L&I phones.
+- **Snohomish County** (https://t-wong.github.io/buildfilings/snohomish-county-building-permits.html): 24 active permits, $0 listed value, 0 owner-builder, 3 WA L&I phones.
+- **Pierce County** (https://t-wong.github.io/buildfilings/pierce-county-building-permits.html): 25 active permits, $9,544,003 listed value, 0 owner-builder, 3 WA L&I phones.
+- **Kitsap County** (https://t-wong.github.io/buildfilings/kitsap-county-building-permits.html): 21 active permits, $4,434,200 listed value, 0 owner-builder, 2 WA L&I phones.
+- **Clark County** (https://t-wong.github.io/buildfilings/clark-county-building-permits.html): 25 active permits, $0 listed value, 0 owner-builder, 9 WA L&I phones.
+
+## City Breakdown
+- **Arlington** (https://t-wong.github.io/buildfilings/arlington-building-permits.html): 2 active permits, $0 listed value, 0 owner-builder, 1 WA L&I phones.
+- **Battle Ground** (https://t-wong.github.io/buildfilings/battle-ground-building-permits.html): 1 active permit, $0 listed value, 0 owner-builder, 0 WA L&I phones.
+- **Bellevue** (https://t-wong.github.io/buildfilings/bellevue-building-permits.html): 8 active permits, $0 listed value, 8 owner-builder, 0 WA L&I phones.
+- **Bothell** (https://t-wong.github.io/buildfilings/bothell-building-permits.html): 5 active permits, $0 listed value, 0 owner-builder, 0 WA L&I phones.
+- **Bremerton** (https://t-wong.github.io/buildfilings/bremerton-building-permits.html): 5 active permits, $1,184,584 listed value, 0 owner-builder, 0 WA L&I phones.
+- **Camas** (https://t-wong.github.io/buildfilings/camas-building-permits.html): 1 active permit, $0 listed value, 0 owner-builder, 0 WA L&I phones.
+- **Everett** (https://t-wong.github.io/buildfilings/everett-building-permits.html): 4 active permits, $0 listed value, 0 owner-builder, 2 WA L&I phones.
+- **Indianola** (https://t-wong.github.io/buildfilings/indianola-building-permits.html): 1 active permit, $34,815 listed value, 0 owner-builder, 0 WA L&I phones.
 - **Kent** (https://t-wong.github.io/buildfilings/kent-building-permits.html): 2 active permits, $0 listed value, 0 owner-builder, 0 WA L&I phones.
-- **Kirkland** (https://t-wong.github.io/buildfilings/kirkland-building-permits.html): 19 active permits, $0 listed value, 0 owner-builder, 0 WA L&I phones.
-- **Pierce County** (https://t-wong.github.io/buildfilings/pierce-county-building-permits.html): 19 active permits, $10,269,462 listed value, 0 owner-builder, 0 WA L&I phones.
-- **Seattle** (https://t-wong.github.io/buildfilings/seattle-building-permits.html): 18 active permits, $7,912,683 listed value, 0 owner-builder, 1 WA L&I phones.
-- **Tacoma** (https://t-wong.github.io/buildfilings/tacoma-building-permits.html): 18 active permits, $2,232,245 listed value, 0 owner-builder, 4 WA L&I phones.
+- **Kingston** (https://t-wong.github.io/buildfilings/kingston-building-permits.html): 1 active permit, $59,858 listed value, 0 owner-builder, 0 WA L&I phones.
+- **Kirkland** (https://t-wong.github.io/buildfilings/kirkland-building-permits.html): 8 active permits, $0 listed value, 0 owner-builder, 0 WA L&I phones.
+- **Lynnwood** (https://t-wong.github.io/buildfilings/lynnwood-building-permits.html): 4 active permits, $0 listed value, 0 owner-builder, 0 WA L&I phones.
+- **Marysville** (https://t-wong.github.io/buildfilings/marysville-building-permits.html): 2 active permits, $0 listed value, 0 owner-builder, 0 WA L&I phones.
+- **Port Orchard** (https://t-wong.github.io/buildfilings/port-orchard-building-permits.html): 6 active permits, $281,879 listed value, 0 owner-builder, 2 WA L&I phones.
+- **Poulsbo** (https://t-wong.github.io/buildfilings/poulsbo-building-permits.html): 3 active permits, $197,493 listed value, 0 owner-builder, 0 WA L&I phones.
+- **Seabeck** (https://t-wong.github.io/buildfilings/seabeck-building-permits.html): 1 active permit, $27,318 listed value, 0 owner-builder, 0 WA L&I phones.
+- **Seattle** (https://t-wong.github.io/buildfilings/seattle-building-permits.html): 7 active permits, $2,448,602 listed value, 0 owner-builder, 1 WA L&I phones.
+- **Silverdale** (https://t-wong.github.io/buildfilings/silverdale-building-permits.html): 4 active permits, $2,648,253 listed value, 0 owner-builder, 0 WA L&I phones.
+- **Snohomish** (https://t-wong.github.io/buildfilings/snohomish-building-permits.html): 4 active permits, $0 listed value, 0 owner-builder, 0 WA L&I phones.
+- **Stanwood** (https://t-wong.github.io/buildfilings/stanwood-building-permits.html): 3 active permits, $0 listed value, 0 owner-builder, 0 WA L&I phones.
+- **Tacoma** (https://t-wong.github.io/buildfilings/tacoma-building-permits.html): 12 active permits, $1,690,469 listed value, 0 owner-builder, 3 WA L&I phones.
+- **Vancouver** (https://t-wong.github.io/buildfilings/vancouver-building-permits.html): 22 active permits, $0 listed value, 0 owner-builder, 9 WA L&I phones.
+- **Woodland** (https://t-wong.github.io/buildfilings/woodland-building-permits.html): 1 active permit, $0 listed value, 0 owner-builder, 0 WA L&I phones.
 
 ## Trade Distribution
-- Home Remodels & Additions: 40 active filings
-- Off-Site Property Owner: 30 active filings
-- Commercial Build-Outs: 21 active filings
-- New Construction: 21 active filings
-- Owner-Builder (No GC Listed): 13 active filings
-- Electrical & Panels: 12 active filings
-- HVAC & Mechanical: 9 active filings
-- Foundation & Structural: 6 active filings
-- Plumbing: 6 active filings
-- Early Planning & Land Use: 2 active filings
-- ADUs & Backyard Cottages: 2 active filings
-- Roofing: 2 active filings
+- Off-Site Property Owner: 52 active filings
+- Home Remodels & Additions: 46 active filings
+- New Construction: 31 active filings
+- Commercial Build-Outs: 22 active filings
+- HVAC & Mechanical: 10 active filings
+- Early Planning & Land Use: 10 active filings
+- Owner-Builder (No GC Listed): 8 active filings
+- Plumbing: 8 active filings
+- Electrical & Panels: 6 active filings
+- Roofing: 5 active filings
+- Foundation & Structural: 4 active filings
+- ADUs & Backyard Cottages: 3 active filings
 
 ## Active WA Business Builders (Public Entities Only)
-- **PACIFIC HEATING & COOLING** (WA L&I #PACIFHC741KE): 2 active permits in Tacoma -> https://t-wong.github.io/buildfilings/builder-pacific-heating-cooling.html
+- **NEW TRADITION HOMES INC** (WA L&I #NEWTRTH903B7): 3 active permits in Vancouver -> https://t-wong.github.io/buildfilings/builder-new-tradition-homes-inc.html
+- **WEEKLEY HOMES LLC 1** (WA L&I #WEEKLHL831BU): 3 active permits in Vancouver -> https://t-wong.github.io/buildfilings/builder-weekley-homes-llc-1.html
+- **NORTH CASCADE GROUP LLC** (WA L&I #NORTHCS748MT): 2 active permits in Port Orchard -> https://t-wong.github.io/buildfilings/builder-north-cascade-group-llc.html
+- **ENVIRONMENTAL WORKS NW LLC** (WA L&I #ENVIRWN906CS): 2 active permits in Vancouver -> https://t-wong.github.io/buildfilings/builder-environmental-works-nw-llc.html
 - **AGA Real Estate LLC** (WA L&I #AGARERE848DC): 1 active permit in Seattle -> https://t-wong.github.io/buildfilings/builder-aga-real-estate-llc.html
 - **SUPERIOR BUILDERS, INC** (WA L&I #SUPERBI112D2): 1 active permit in Tacoma -> https://t-wong.github.io/buildfilings/builder-superior-builders-inc.html
+- **PACIFIC HEATING & COOLING** (WA L&I #PACIFHC741KE): 1 active permit in Tacoma -> https://t-wong.github.io/buildfilings/builder-pacific-heating-cooling.html
+- **KEYSTONE LAND LLC** (WA L&I #KEYSTLL943OH): 1 active permit in Everett -> https://t-wong.github.io/buildfilings/builder-keystone-land-llc.html
+- **PACIFIC RIDGE-DRH LLC** (WA L&I #PACIFRD851JB): 1 active permit in Everett -> https://t-wong.github.io/buildfilings/builder-pacific-ridge-drh-llc.html
 - **EVERGREEN FIRE PROTECTION, INC.** (WA L&I #EVERGFP967LZ): 1 active permit in Tacoma -> https://t-wong.github.io/buildfilings/builder-evergreen-fire-protection-inc.html
+- **MODERN HOMES NORTHWEST LLC** (WA L&I #TOPMOMH780QP): 1 active permit in Arlington -> https://t-wong.github.io/buildfilings/builder-modern-homes-northwest-llc.html
+- **MATRIX ROOFING** (WA L&I #MATRIR*921K1): 1 active permit in Vancouver -> https://t-wong.github.io/buildfilings/builder-matrix-roofing.html
 - **AMENTO GROUP, INC.**: 1 active permit in Tacoma -> https://t-wong.github.io/buildfilings/builder-amento-group-inc.html
 - **MD ARCHITECTS**: 1 active permit in Tacoma -> https://t-wong.github.io/buildfilings/builder-md-architects.html
-- **YOUR GIRL FRIDAY, LLC**: 1 active permit in Tacoma -> https://t-wong.github.io/buildfilings/builder-your-girl-friday-llc.html
 
 ## Top 30 Privacy-Shielded Job Dossiers
 ### Predevelopment Services on SE 6th St (Bellevue 98004)
@@ -99,11 +130,29 @@
 - Scope: Other Structure Install electric vehicle chargers in the existing listed party parking lot to provide public EV charging stalls.
 - Dossier URL: https://t-wong.github.io/buildfilings/permit-pierce-county-construction-commercial-new-structure-on-mountai-af7021.html
 
+### Re-roof and/or Re-siding - Commercial on NW BUCKLIN HILL RD (Silverdale 98383)
+- BidScore: 84/100 | Hiring Window: Subs booking now | Stage: Approved
+- Budget: $348,718 | County Parcel Value: $31,661,059 | Owner-Builder: No | WA L&I Phone Matched: No
+- Scope: Comm - Alter/Reno/Add Commercial Reroof (See Project Description)
+- Dossier URL: https://t-wong.github.io/buildfilings/permit-silverdale-re-roof-and-or-re-siding-commercial-on-nw-buckli-5a08ab.html
+
+### Commercial Tenant Improvement on ALMIRA DR NE (Bremerton 98311)
+- BidScore: 84/100 | Hiring Window: Bid window open | Stage: Processing
+- Budget: $200,000 | County Parcel Value: $7,496,300 | Owner-Builder: No | WA L&I Phone Matched: No
+- Scope: Comm - Alter/Reno/Add listed party - Interior Tenant Improvement
+- Dossier URL: https://t-wong.github.io/buildfilings/permit-bremerton-commercial-tenant-improvement-on-almira-dr-ne-198c99.html
+
 ### Mechanical / HVAC Job on S 35TH ST # B1 (Tacoma 98409)
 - BidScore: 84/100 | Hiring Window: Subs booking now | Stage: Permit Fees Due
 - Budget: $100,000 | County Parcel Value: $39,491,200 | Owner-Builder: No | WA L&I Phone Matched: No
 - Scope: Installing one walk-in cooler and freezer combo unit
 - Dossier URL: https://t-wong.github.io/buildfilings/permit-tacoma-mechanical-hvac-job-on-s-35th-st-b1-5425b6.html
+
+### Commercial Tenant Improvement on PACIFIC CREST PL NW SUITE C109 (Silverdale 98383)
+- BidScore: 84/100 | Hiring Window: Bid window open | Stage: Processing
+- Budget: $75,000 | County Parcel Value: $45,480,360 | Owner-Builder: No | WA L&I Phone Matched: No
+- Scope: Comm - Alter/Reno/Add Altering the dressing room from an ACT ceiling to hard lid ceiling and dividing dressing room stalls with full height framed walls
+- Dossier URL: https://t-wong.github.io/buildfilings/permit-silverdale-commercial-tenant-improvement-on-pacific-crest-p-487240.html
 
 ### Remodel / Addition on 42ND AVE SW (Seattle 98116)
 - BidScore: 82/100 | Hiring Window: Bid window open | Stage: Reviews In Process
@@ -159,68 +208,50 @@
 - Scope: Subdivide a 5.8 acre parcel on the Lake Meridian shoreline into 16 single family residential lots, a private vehicle access tract, a stormwater and open space tract, landscape buffer tract, and critical areas tract. The applicant proposes a Planned Unit Development to deviate from the standard development requirements in order to achieve an optimal site design and open space c…
 - Dossier URL: https://t-wong.github.io/buildfilings/permit-kent-edgewater-preliminary-subdivision-on-135th-lane-1aada2.html
 
-### Construction Residential / New Structure on 82ND AV NW (Pierce County )
-- BidScore: 78/100 | Hiring Window: Bid window open | Stage: Accepted
-- Budget: $255,632 | County Parcel Value: $931,400 | Owner-Builder: No | WA L&I Phone Matched: No
-- Scope: House/plex Construct 1-story 2-bedroom 1981 sq ft Accessory Dwelling Unit (1250 sq ft of living space)
-- Dossier URL: https://t-wong.github.io/buildfilings/permit-pierce-county-construction-residential-new-structure-on-82nd-a-34fb49.html
-
-### Remodel / Addition on M L KING JR WAY S (Seattle 98118)
-- BidScore: 76/100 | Hiring Window: Bid window open | Stage: Reviews In Process
-- Budget: $1,250,000 | County Parcel Value: $1,754,800 | Owner-Builder: No | WA L&I Phone Matched: No
-- Scope: shoring and excavation to remove petroleum contaminated materials. Backfill excavations upon completion and restore surface to existing conditions
-- Dossier URL: https://t-wong.github.io/buildfilings/permit-seattle-remodel-addition-on-m-l-king-jr-way-s-faf20f.html
-
 ### New on 36TH AVE SW (+1 related permit on site) (Seattle 98126)
 - BidScore: 76/100 | Hiring Window: Bid window open | Stage: Reviews In Process
 - Budget: $658,132 | County Parcel Value: $705,000 | Owner-Builder: No | WA L&I Phone Matched: No
 - Scope: Construct additions and substantial alterations to convert one-family dwelling into two-family dwelling per plan. (Allow housing for one new detached dwelling unit and for one attached dwelling unit at an existing structure per land use code. Construct west one-family dwelling and construct addition and substantial alterations for a two-family dwelling per plan. Review and pro…
 - Dossier URL: https://t-wong.github.io/buildfilings/permit-seattle-new-on-36th-ave-sw-1-related-permit-on-site-1c2e08.html
 
-### Remodel / Addition on ROY ST (Seattle 98109)
-- BidScore: 76/100 | Hiring Window: Bid window open | Stage: Reviews In Process
-- Budget: $600,000 | County Parcel Value: $17,800,600 | Owner-Builder: No | WA L&I Phone Matched: No
-- Scope: Change use from eating and drinking to medical services per land use code. Construct initial tenant improvement in mixed use building at ground level south tenant space (LWPT) occupy per plan.
-- Dossier URL: https://t-wong.github.io/buildfilings/permit-seattle-remodel-addition-on-roy-st-c40898.html
+### Programmatic Vegetation on NE Bellevue-Redmond Rd (Bellevue 98007)
+- BidScore: 76/100 | Hiring Window: Bid window open | Stage: Pending
+- Budget: Unlisted | County Parcel Value: $49,568,600 | Owner-Builder: Yes | WA L&I Phone Matched: No
+- Scope: Government This site includes wetland area and a stream. The proposed work is to remove hazardous trees that have died due to beaver activity. Several were girdled but most died due to high water caused by an off-site beaver dam. Highland Park is over 11 acres. These trees posed hazard to the adjacent roadway, powerlines, park structures, and pedestrian boardwalk. This project aims to re…
+- Dossier URL: https://t-wong.github.io/buildfilings/permit-bellevue-programmatic-vegetation-on-ne-bellevue-redmond-r-fbb553.html
 
-### Remodel / Addition on 3RD AVE (Seattle 98121)
-- BidScore: 76/100 | Hiring Window: Bid window open | Stage: Reviews In Process
-- Budget: $600,000 | County Parcel Value: $3,100,500 | Owner-Builder: No | WA L&I Phone Matched: No
-- Scope: Construct interior alterations and exterior repairs to existing mixed-use building per plan. Mechanical is included.
-- Dossier URL: https://t-wong.github.io/buildfilings/permit-seattle-remodel-addition-on-3rd-ave-a11a39.html
+### Mechanical / HVAC Job on BROWNS POINT BLVD (Tacoma 98422)
+- BidScore: 74/100 | Hiring Window: Bid window open | Stage: Pending Intake Screening
+- Budget: $28,234 | County Parcel Value: $917,700 | Owner-Builder: No | WA L&I Phone Matched: Yes
+- Scope: air handler and heat pump replacement
+- Dossier URL: https://t-wong.github.io/buildfilings/permit-tacoma-mechanical-hvac-job-on-browns-point-blvd-25ca13.html
 
-### Remodel / Addition on NE 77TH ST (Seattle 98115)
-- BidScore: 76/100 | Hiring Window: Bid window open | Stage: Reviews In Process
-- Budget: $550,000 | County Parcel Value: $831,000 | Owner-Builder: No | WA L&I Phone Matched: No
-- Scope: Construct addition and some interior alterations to one-family dwelling per plan.
-- Dossier URL: https://t-wong.github.io/buildfilings/permit-seattle-remodel-addition-on-ne-77th-st-d2df59.html
+### Land-Use Review on 132ND ST SW (Lynnwood 98087)
+- BidScore: 72/100 | Hiring Window: Pitch early (land use) | Stage: In Review
+- Budget: Unlisted | County Parcel Value: $2,259,500 | Owner-Builder: No | WA L&I Phone Matched: No
+- Scope: Land Use Active land-use review filed with Snohomish PDS (In Review).
+- Dossier URL: https://t-wong.github.io/buildfilings/permit-lynnwood-land-use-review-on-132nd-st-sw-f0b160.html
 
-### Remodel / Addition on EASTLAKE AVE E (Seattle 98109)
-- BidScore: 76/100 | Hiring Window: Bid window open | Stage: Reviews In Process
-- Budget: $500,000 | County Parcel Value: $52,065,000 | Owner-Builder: No | WA L&I Phone Matched: No
-- Scope: Construct alterations to parking and bicycle enclosure at existing parking level of existing office building per plan.
-- Dossier URL: https://t-wong.github.io/buildfilings/permit-seattle-remodel-addition-on-eastlake-ave-e-2c63c6.html
+### Land-Use Review on LARCH WAY (Lynnwood 98036)
+- BidScore: 72/100 | Hiring Window: Pitch early (land use) | Stage: In Review
+- Budget: Unlisted | County Parcel Value: $1,757,200 | Owner-Builder: No | WA L&I Phone Matched: No
+- Scope: Land Use Active land-use review filed with Snohomish PDS (In Review).
+- Dossier URL: https://t-wong.github.io/buildfilings/permit-lynnwood-land-use-review-on-larch-way-b15b4f.html
 
-### Remodel / Addition on 13TH AVE (Seattle 98122)
-- BidScore: 76/100 | Hiring Window: Bid window open | Stage: Reviews In Process
-- Budget: $500,000 | County Parcel Value: $8,065,000 | Owner-Builder: No | WA L&I Phone Matched: No
-- Scope: Construct seismic upgrades to existing commercial building per plan
-- Dossier URL: https://t-wong.github.io/buildfilings/permit-seattle-remodel-addition-on-13th-ave-ef0d63.html
+### Land-Use Review on 140TH ST SW (Lynnwood 98087)
+- BidScore: 72/100 | Hiring Window: Pitch early (land use) | Stage: In Review
+- Budget: Unlisted | County Parcel Value: $1,541,700 | Owner-Builder: No | WA L&I Phone Matched: No
+- Scope: Land Use Active land-use review filed with Snohomish PDS (In Review).
+- Dossier URL: https://t-wong.github.io/buildfilings/permit-lynnwood-land-use-review-on-140th-st-sw-45a8fb.html
 
-### Commercial Build-Out on UNIVERSITY ST (Seattle 98101)
-- BidScore: 76/100 | Hiring Window: Bid window open | Stage: Ready for Issuance
-- Budget: $468,140 | County Parcel Value: $176,540,000 | Owner-Builder: No | WA L&I Phone Matched: No
-- Scope: Construct blanket permit tenant improvements to HDR on the fourth and fifth floors of existing commercial building per plan.
-- Dossier URL: https://t-wong.github.io/buildfilings/permit-seattle-commercial-build-out-on-university-st-dc3f2f.html
+### Land-Use Review on LARCH WAY (Lynnwood 98037)
+- BidScore: 72/100 | Hiring Window: Pitch early (land use) | Stage: In Review
+- Budget: Unlisted | County Parcel Value: $1,505,000 | Owner-Builder: No | WA L&I Phone Matched: No
+- Scope: Land Use Active land-use review filed with Snohomish PDS (In Review).
+- Dossier URL: https://t-wong.github.io/buildfilings/permit-lynnwood-land-use-review-on-larch-way-1d974b.html
 
-### Remodel / Addition on QUEEN ANNE AVE N (Seattle 98109)
-- BidScore: 76/100 | Hiring Window: Bid window open | Stage: Reviews In Process
-- Budget: $300,000 | County Parcel Value: $22,894,000 | Owner-Builder: No | WA L&I Phone Matched: No
-- Scope: Construct tenant improvements to existing mixed use building at ground level north suite (Joe and the Juice) occupy per plan.
-- Dossier URL: https://t-wong.github.io/buildfilings/permit-seattle-remodel-addition-on-queen-anne-ave-n-3f2683.html
-
-### Remodel / Addition on 25TH AVE S (Seattle 98144)
-- BidScore: 76/100 | Hiring Window: Bid window open | Stage: Reviews In Process
-- Budget: $263,414 | County Parcel Value: $874,000 | Owner-Builder: No | WA L&I Phone Matched: No
-- Scope: Construct single family dwelling on partially existing slab on grade per plan. Remove detached garage slab on grade to remain. (Allow housing for one new detached dwelling unit and for conversion of existing structure into duplex per land use code. Construct single family dwelling and construct alterations to convert existing one-family dwelling into a two-family dwelling per…
-- Dossier URL: https://t-wong.github.io/buildfilings/permit-seattle-remodel-addition-on-25th-ave-s-5e614c.html
+### Land-Use Review on 3RD AVE SE (Bothell 98012)
+- BidScore: 72/100 | Hiring Window: Pitch early (land use) | Stage: In Review
+- Budget: Unlisted | County Parcel Value: $1,136,900 | Owner-Builder: No | WA L&I Phone Matched: No
+- Scope: Land Use Active land-use review filed with Snohomish PDS (In Review).
+- Dossier URL: https://t-wong.github.io/buildfilings/permit-bothell-land-use-review-on-3rd-ave-se-d9d209.html

@@ -8,7 +8,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from .config import get_settings
-from .live_sources import is_residential_record
+from .live_sources import infer_county, is_residential_record
 from .scoring import annotate_leads, is_public_agency_permit
 
 NOISE_TITLES = (
@@ -27,6 +27,7 @@ NOISE_TITLES = (
 
 CSV_COLUMNS = [
     "lead_score",
+    "county",
     "city",
     "permit_number",
     "filed_date",
@@ -167,21 +168,46 @@ def filter_and_rank(
 
     by_city: dict[str, list[dict]] = defaultdict(list)
     for p in filtered:
+        if not p.get("county"):
+            p["county"] = infer_county(str(p.get("source") or ""), str(p.get("city") or ""))
         by_city[p.get("city") or p.get("source", "Other")].append(p)
     for city_key, items in list(by_city.items()):
         items.sort(key=_rank_key, reverse=True)
         if dedupe_by_site:
             by_city[city_key] = _consolidate_site_permits(items)
 
-    # Round-robin across cities so mega-projects in one city don't crowd out others
+    # County-first round-robin across cities so every WA county gets fair representation
+    by_county: dict[str, list[dict]] = {}
+    cities_per_county: dict[str, list[str]] = defaultdict(list)
+    for city_key, items in by_city.items():
+        if not items:
+            continue
+        cty = str(items[0].get("county") or "Other")
+        cities_per_county[cty].append(city_key)
+
+    for cty, c_names in cities_per_county.items():
+        c_names.sort()
+        interleaved: list[dict] = []
+        c_idx = 0
+        while True:
+            progressed = False
+            for cn in c_names:
+                if c_idx < len(by_city[cn]):
+                    interleaved.append(by_city[cn][c_idx])
+                    progressed = True
+            if not progressed:
+                break
+            c_idx += 1
+        by_county[cty] = interleaved
+
     selected: list[dict] = []
-    city_names = sorted(by_city)
+    county_names = sorted(by_county)
     idx = 0
-    while len(selected) < limit and city_names:
+    while len(selected) < limit and county_names:
         progressed = False
-        for c in city_names:
-            if idx < len(by_city[c]) and len(selected) < limit:
-                selected.append(by_city[c][idx])
+        for cty in county_names:
+            if idx < len(by_county[cty]) and len(selected) < limit:
+                selected.append(by_county[cty][idx])
                 progressed = True
         if not progressed:
             break
@@ -200,6 +226,7 @@ def write_leads_csv(permits: list[dict], path: Path) -> Path:
             writer.writerow(
                 {
                     "lead_score": p.get("lead_score", ""),
+                    "county": p.get("county", ""),
                     "city": p.get("city", ""),
                     "permit_number": p.get("id", ""),
                     "filed_date": p.get("filed", ""),
@@ -265,7 +292,7 @@ def render_plain_digest(
         "Hi,",
         "",
         f"Here are {len(permits)} recent building and land-use permits from the last {days} days "
-        f"(pulled {today} from Seattle, Bellevue, Tacoma, and King and Pierce County Assessor records).",
+        f"(pulled {today} from King, Snohomish, Pierce, Kitsap, and Clark County permit portals and assessor records).",
         f"Filters: {', '.join(band) if band else 'all active'} | Combined est. value: ${total_val:,.0f} | "
         f"{enriched_count} matched to county parcels"
         + (f" | {owner_count} owner-builder filings" if owner_count else "")
@@ -470,7 +497,7 @@ def render_html_preview(
 <div class="wrap">
   <section class="hero">
     <h1>BuildFilings: Puget Sound Enriched Trade Leads</h1>
-    <p class="sub">Prepared {today}. Early-stage building and land-use permits from {", ".join(cities)}, joined to King and Pierce County Assessor records (appraised value, lot size, zoning, and business owner or tax mailing details).</p>
+    <p class="sub">Prepared {today}. Early-stage building and land-use permits from {", ".join(cities)}, joined to King, Snohomish, Pierce, Kitsap, and Clark County Assessor records (appraised value, lot size, zoning, and business owner or tax mailing details).</p>
     <div class="stats">
       <div class="stat"><strong>{len(permits)}</strong><span>Active permits</span></div>
       <div class="stat"><strong>{enriched_count}</strong><span>Matched to county parcels</span></div>
@@ -495,7 +522,7 @@ def render_html_preview(
   </div>
 
   <footer>
-    Sourced from official City of Seattle, City of Bellevue, City of Kirkland, City of Tacoma, City of Kent, Pierce County, King County Assessor, Pierce County Assessor, and WA L&amp;I open-data APIs. Informational only; verify permit details and TCPA/DNC compliance independently before contacting any business.
+    Sourced from official King, Snohomish, Pierce, Kitsap, and Clark County municipal/county permit feeds, county assessor records, and WA L&amp;I open-data APIs. Informational only; verify permit details and TCPA/DNC compliance independently before contacting any business.
   </footer>
 </div>
 </body>

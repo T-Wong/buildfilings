@@ -30,7 +30,7 @@ from pathlib import Path
 from statistics import median
 
 from .config import get_settings
-from .live_sources import filter_business_entity_name, is_business_entity
+from .live_sources import filter_business_entity_name, infer_county, is_business_entity
 from .scoring import bidscore_factors, format_sms_href, synthesize_outreach_script
 
 SEO_TRADES = [
@@ -59,19 +59,65 @@ TRADE_PLAIN_LABELS.update({
 })
 
 CITY_COORDS: dict[str, tuple[float, float]] = {
+    # King County
     "seattle": (47.6062, -122.3321),
     "bellevue": (47.6101, -122.2015),
     "kirkland": (47.6769, -122.2060),
-    "tacoma": (47.2529, -122.4443),
     "kent": (47.3809, -122.2348),
+    "redmond": (47.6740, -122.1215),
+    "renton": (47.4829, -122.2171),
+    "woodinville": (47.7543, -122.1635),
+    "king county": (47.5480, -122.1800),
+    # Snohomish County
+    "everett": (47.9790, -122.2021),
+    "lynnwood": (47.8209, -122.3151),
+    "bothell": (47.7623, -122.2054),
+    "snohomish": (47.9129, -122.0982),
+    "marysville": (48.0518, -122.1771),
+    "edmonds": (47.8107, -122.3774),
+    "mukilteo": (47.9445, -122.3046),
+    "stanwood": (48.2412, -122.3707),
+    "monroe": (47.8554, -121.9710),
+    "arlington": (48.1987, -122.1251),
+    "lake stevens": (48.0151, -122.0637),
+    "mill creek": (47.8601, -122.2043),
+    "mountlake terrace": (47.7882, -122.3087),
+    "snohomish county": (47.9500, -122.1500),
+    # Pierce County
+    "tacoma": (47.2529, -122.4443),
     "gig harbor": (47.3293, -122.5801),
     "puyallup": (47.1854, -122.2929),
     "spanaway": (47.1040, -122.4346),
     "graham": (47.0529, -122.2943),
     "bonney lake": (47.1770, -122.1865),
     "buckley": (47.1632, -122.0276),
+    "lakewood": (47.1718, -122.5185),
+    "sumner": (47.2032, -122.2404),
     "pierce county": (47.1520, -122.3800),
+    # Kitsap County
+    "silverdale": (47.6445, -122.6951),
+    "port orchard": (47.5404, -122.6363),
+    "poulsbo": (47.7359, -122.6465),
+    "kingston": (47.7965, -122.4993),
+    "bremerton": (47.5673, -122.6329),
+    "bainbridge island": (47.6262, -122.5212),
+    "central kitsap": (47.6250, -122.6600),
+    "indianola": (47.7468, -122.5238),
+    "seabeck": (47.6426, -122.8288),
+    "kitsap county": (47.6400, -122.6500),
+    # Clark County
+    "vancouver": (45.6387, -122.6615),
+    "camas": (45.5871, -122.3995),
+    "washougal": (45.5826, -122.3534),
+    "ridgefield": (45.8151, -122.7426),
+    "battle ground": (45.7809, -122.5334),
+    "la center": (45.8626, -122.6704),
+    "woodland": (45.9046, -122.7437),
+    "brush prairie": (45.7337, -122.5484),
+    "clark county": (45.7400, -122.5400),
 }
+
+COUNTY_ORDER = ["King", "Snohomish", "Pierce", "Kitsap", "Clark"]
 
 PRESERVE_ACRONYMS = {
     "ADU", "DADU", "AADU", "HVAC", "ADA", "LLC", "INC", "CORP", "WA",
@@ -529,7 +575,10 @@ SHARED_CSS = """
     min-height: var(--target-min);
     min-width: var(--target-min);
     padding: 6px 11px;
+    border: 0;
+    background: transparent;
     border-radius: var(--radius-sm);
+    font-family: var(--sans);
     font-size: var(--text-meta);
     font-weight: 600;
     color: var(--on-surface);
@@ -538,7 +587,8 @@ SHARED_CSS = """
     transition: background-color var(--dur-state) var(--ease-out), color var(--dur-state) var(--ease-out);
   }
   .seg-option:hover { background: var(--surface-card); }
-  .seg-option:has(input:checked) {
+  .seg-option:has(input:checked),
+  .seg-option[aria-pressed="true"] {
     background: var(--primary);
     color: var(--on-primary);
   }
@@ -1585,7 +1635,7 @@ def _resolve_coords(p: dict) -> tuple[float, float, float, float]:
         elon = float(lon) if lon is not None else fallback[1]
     except (TypeError, ValueError):
         elat, elon = fallback
-    if not (46.5 <= elat <= 48.5 and -123.5 <= elon <= -121.0):
+    if not (45.4 <= elat <= 49.0 and -124.8 <= elon <= -116.8):
         elat, elon = fallback
     digest = hashlib.sha256(str(p.get("id") or p.get("title") or "").encode("utf-8")).digest()
     dlat = ((digest[0] / 255.0) - 0.5) * 0.011
@@ -1770,7 +1820,7 @@ def _footer_html(contact_email: str) -> str:
     )
     return f"""<footer class="site-footer">
   <div class="wrap footer-inner">
-    <div><strong>BuildFilings</strong>: Puget Sound building permits paired with county tax records and active Washington L&amp;I business registrations. Public records only; verify with the issuing city and confirm TCPA/DNC compliance before contacting any business.</div>
+    <div><strong>BuildFilings</strong>: Western Washington building permits across King, Snohomish, Pierce, Kitsap, and Clark Counties paired with county tax records and active Washington L&amp;I business registrations. Public records only; verify with the issuing jurisdiction and confirm TCPA/DNC compliance before contacting any business.</div>
     <div class="footer-links">
       {mail}
       <a href="builders.html">Active WA Builders</a>
@@ -1800,8 +1850,9 @@ def _job_card_html(
     val_str = f"${val:,.0f}" if val > 0 else "Unlisted"
     assessed_str = f"${assessed:,.0f}" if assessed > 0 else "Unlisted"
     city = html.escape(str(p.get("city") or ""))
+    county = html.escape(str(p.get("county") or infer_county(str(p.get("source") or ""), str(p.get("city") or ""))))
     zipcode = html.escape(str(p.get("zip") or ""))
-    loc_label = f"{city} {zipcode}".strip()
+    loc_label = f"{city}, {county} Co. {zipcode}".strip() if (city and county and county.lower() not in city.lower()) else f"{city} {zipcode}".strip()
     stage = html.escape(str(p.get("status") or "Active"))
     action_win = html.escape(_action_window(p))
 
@@ -1932,7 +1983,7 @@ def _render_vs_city_portal_html(sample_permit: dict | None) -> str:
 
     return f"""<section class="vs-band" id="compare">
   <h2 class="section-title">Why not just check the {city} permit site?</h2>
-  <p class="section-sub" style="margin-bottom:0;">City portals are built for submitting your own permit, not finding new work across seven jurisdictions. Here is one live record from the map above compared side by side:</p>
+  <p class="section-sub" style="margin-bottom:0;">City and county portals are built for submitting your own permit, not tracking work across five Washington counties. Here is one live record from the map above compared side by side:</p>
   <div class="vs-grid">
     <div class="vs-col">
       <h3>What the raw {city} portal gives you</h3>
@@ -1942,7 +1993,7 @@ def _render_vs_city_portal_html(sample_permit: dict | None) -> str:
         <li><span>Listed project budget</span><span class="vs-miss tabular">{val_city}</span></li>
         <li><span>Property value &amp; zoning</span><span class="vs-miss">Not shown (separate county lookup)</span></li>
         <li><span>Builder phone / owner flag</span><span class="vs-miss">Not shown (search WA L&amp;I manually)</span></li>
-        <li><span>Outreach &amp; cross-city alerts</span><span class="vs-miss">None (check 7 portals by hand)</span></li>
+        <li><span>Outreach &amp; cross-county alerts</span><span class="vs-miss">None (check 10 portals by hand)</span></li>
       </ul>
     </div>
     <div class="vs-col is-bf">
@@ -1953,7 +2004,7 @@ def _render_vs_city_portal_html(sample_permit: dict | None) -> str:
         <li><span>County parcel equity</span><span class="vs-hit tabular">{assessed_str}</span></li>
         <li><span>Decision-maker path</span><span class="vs-hit">{contact_bf}</span></li>
         <li><span>Noise removal</span><span class="vs-hit">Government &amp; minor OTC filings stripped</span></li>
-        <li><span>Multi-city coverage</span><span class="vs-hit">7 King &amp; Pierce feeds in one map</span></li>
+        <li><span>Cross-county coverage</span><span class="vs-hit">5 WA counties (10 feeds) in one map</span></li>
       </ul>
     </div>
   </div>
@@ -2437,6 +2488,7 @@ def _render_interactive_index(
     permits: list[dict],
     dossier_map: dict[str, str],
     base_url: str,
+    county_links: list[tuple[str, str]],
     city_links: list[tuple[str, str]],
     trade_links: list[tuple[str, str]],
     zip_links: list[tuple[str, str]],
@@ -2444,10 +2496,11 @@ def _render_interactive_index(
     cta_url: str = "",
     contact_email: str = "",
 ) -> str:
-    title = "BuildFilings | Puget Sound Building Permits & Contractor Contacts"
+    title = "BuildFilings | Western WA Building Permits Across 5 Counties"
     description = (
-        "Live Puget Sound building permit map and index across Seattle, Bellevue, Kirkland, Tacoma, Kent, and Pierce County "
-        "with BidScore rankings, county parcel values, active WA L&I business phones, and 1-click postcards."
+        "Live Western Washington building permit map across King, Snohomish, Pierce, Kitsap, and Clark Counties "
+        "(Seattle, Bellevue, Kirkland, Everett, Lynnwood, Tacoma, Silverdale, Vancouver) with BidScore rankings, "
+        "county parcel values, active WA L&I business phones, and 1-click postcards."
     )
     canonical = f"{base_url.rstrip('/')}/index.html"
     ob_count = sum(1 for p in permits if p.get("owner_builder"))
@@ -2464,9 +2517,12 @@ def _render_interactive_index(
         "seattle_landuse": "Seattle Land Use",
         "bellevue": "Bellevue Permits",
         "kirkland": "Kirkland Open Data",
-        "tacoma": "Tacoma Accela",
-        "pierce_county": "Pierce County GIS",
         "kent": "Kent Open Data",
+        "tacoma": "Tacoma Accela",
+        "pierce_county": "Pierce County PALS",
+        "snohomish_county": "Snohomish County PDS",
+        "kitsap_county": "Kitsap County DCD",
+        "clark_county": "Clark County Permits",
     }
     source_counts = Counter(str(p.get("source") or "").strip().lower() for p in permits if p.get("source"))
     prov_items_html = "".join(
@@ -2475,12 +2531,23 @@ def _render_interactive_index(
         if source_counts.get(k, 0) > 0
     )
     if not prov_items_html:
-        prov_items_html = f'<div class="prov-item"><strong>{len(permits)}</strong>Puget Sound Feeds</div>'
+        prov_items_html = f'<div class="prov-item"><strong>{len(permits)}</strong>Washington Feeds</div>'
+
+    county_counts = Counter(
+        str(p.get("county") or infer_county(str(p.get("source") or ""), str(p.get("city") or ""))).strip()
+        for p in permits
+    )
+    county_counts.pop("", None)
+    present_counties = sorted(
+        county_counts.keys(),
+        key=lambda c: (COUNTY_ORDER.index(c) if c in COUNTY_ORDER else 99, c),
+    )
+    county_names_str = ", ".join(present_counties) if present_counties else "King, Snohomish, Pierce, Kitsap, and Clark"
 
     index_faqs = [
         (
-            "Where can contractors find Puget Sound building permits before construction starts?",
-            f"BuildFilings combines seven official city and county portals (Seattle, Seattle Land Use, Bellevue, Kirkland, Tacoma, Kent, and Pierce County) into one map, indexing {len(permits)} active filings totaling ${total_val:,.0f} alongside King and Pierce County tax values.",
+            "Where can contractors find Western Washington building permits across county lines?",
+            f"BuildFilings combines 10 official city and county portals across five Washington counties (King, Snohomish, Pierce, Kitsap, and Clark) into one cross-county map, indexing {len(permits)} active filings totaling ${total_val:,.0f} alongside official county tax assessments.",
         ),
         (
             "How does BidScore (0-100) rank contractor permit opportunities?",
@@ -2511,8 +2578,8 @@ def _render_interactive_index(
                 "@type": "Organization",
                 "name": "BuildFilings",
                 "url": f"{root_url}/index.html",
-                "description": "Puget Sound building permit map and BidScore index combining official municipal portals, county assessor records, and active Washington State L&I business registrations.",
-                "areaServed": "Puget Sound, Washington",
+                "description": "Western Washington building permit map and BidScore index combining 10 official municipal and county portals across King, Snohomish, Pierce, Kitsap, and Clark Counties with county assessor records and active WA L&I business registrations.",
+                "areaServed": "Western Washington (King, Snohomish, Pierce, Kitsap, and Clark Counties)",
             },
             {
                 "@type": "WebApplication",
@@ -2520,7 +2587,7 @@ def _render_interactive_index(
                 "description": description,
                 "url": canonical,
                 "applicationCategory": "BusinessApplication",
-                "areaServed": "Puget Sound, Washington",
+                "areaServed": "Western Washington (King, Snohomish, Pierce, Kitsap, and Clark Counties)",
                 "offers": [
                     {"@type": "Offer", "name": "Free Live Permit Radar", "price": "0", "priceCurrency": "USD"},
                     {"@type": "Offer", "name": "Pay-Per-Postcard Direct Mail", "price": "3", "priceCurrency": "USD"},
@@ -2529,18 +2596,19 @@ def _render_interactive_index(
             },
             {
                 "@type": "Dataset",
-                "name": "Puget Sound Active Building Permits & BidScore Index",
+                "name": "Western Washington Active Building Permits & BidScore Index",
                 "description": (
-                    f"{len(permits)} active Puget Sound building and land-use permits totaling ${total_val:,.0f} "
+                    f"{len(permits)} active building and land-use permits across {county_names_str} Counties totaling ${total_val:,.0f} "
                     f"(median listed budget ${med_val:,.0f}, {ob_count} owner-builder filings, {gc_phone_count} active WA L&I business phones)."
                 ),
                 "url": canonical,
-                "spatialCoverage": "Puget Sound, Washington",
+                "spatialCoverage": "Western Washington (King, Snohomish, Pierce, Kitsap, and Clark Counties)",
                 "creator": {"@type": "Organization", "name": "BuildFilings", "url": f"{root_url}/index.html"},
                 "variableMeasured": [
                     "BidScore (0-100)",
                     "Estimated Construction Valuation",
                     "County Assessed Parcel Value",
+                    "County & City Jurisdiction",
                     "Permit Stage",
                     "Owner-Builder Indicator",
                 ],
@@ -2559,16 +2627,26 @@ def _render_interactive_index(
         ],
     })
 
-    priority_cities = ["Seattle", "Bellevue", "Kirkland", "Tacoma", "Gig Harbor", "Puyallup", "Kent"]
+    priority_cities = [
+        "Seattle", "Bellevue", "Kirkland", "Everett", "Lynnwood", "Bothell",
+        "Tacoma", "Gig Harbor", "Silverdale", "Port Orchard", "Poulsbo", "Bremerton",
+        "Vancouver", "Camas", "Kent", "Puyallup",
+    ]
     present_cities = sorted(
         {str(p.get("city") or "").strip() for p in permits if str(p.get("city") or "").strip()},
         key=lambda c: (priority_cities.index(c) if c in priority_cities else 99, c),
     )
+    county_checks_html = "".join(
+        f'<label class="seg-option" for="county-chk-{_slug(cty)}">'
+        f'<input class="sr-input" id="county-chk-{_slug(cty)}" type="checkbox" name="county-filter" value="{html.escape(cty)}">'
+        f'{html.escape(cty)} ({county_counts[cty]})</label>'
+        for cty in present_counties
+    )
     city_radios_html = "".join(
-        f'<label class="seg-option">'
-        f'<input class="sr-input" type="radio" name="area-filter" value="{html.escape(c)}">'
+        f'<label class="seg-option" for="city-rad-{_slug(c)}">'
+        f'<input class="sr-input" id="city-rad-{_slug(c)}" type="radio" name="area-filter" value="{html.escape(c)}">'
         f'{html.escape(c)}</label>'
-        for c in present_cities
+        for c in present_cities[:12]
     )
 
     sample_ids = _pick_sample_ids(permits, count=2)
@@ -2638,6 +2716,7 @@ def _render_interactive_index(
             "lead_score": int(p.get("lead_score") or 0),
             "score_factors": list(p.get("score_factors") or bidscore_factors(p)),
             "action_window": _action_window(p),
+            "county": str(p.get("county") or infer_county(str(p.get("source") or ""), str(p.get("city") or ""))),
             "city": str(p.get("city") or ""),
             "zip": str(p.get("zip") or ""),
             "status": str(p.get("status") or "Active"),
@@ -2681,12 +2760,15 @@ def _render_interactive_index(
         for i, p in enumerate(ordered_permits[:8])
     )
 
+    county_chips = "".join(f'<a class="browse-chip" href="{html.escape(h)}">{html.escape(l)}</a>' for h, l in county_links)
     city_chips = "".join(f'<a class="browse-chip" href="{html.escape(h)}">{html.escape(l)}</a>' for h, l in city_links)
     trade_chips = "".join(f'<a class="browse-chip" href="{html.escape(h)}">{html.escape(l)}</a>' for h, l in trade_links[:16])
     zip_chips = "".join(f'<a class="browse-chip" href="{html.escape(h)}">{html.escape(l)}</a>' for h, l in zip_links[:14])
     signup_endpoint = f"https://formsubmit.co/ajax/{urllib.parse.quote(contact_email)}" if contact_email else ""
+    n_counties = len(present_counties) or 1
     summary_init = (
-        f"{len(permits)} active filings totaling ${total_val:,.0f} across {len(present_cities) or 3} Puget Sound areas "
+        f"{len(permits)} active filings totaling ${total_val:,.0f} across {n_counties} WA "
+        f"{'county' if n_counties == 1 else 'counties'} and {len(present_cities) or 1} cities "
         f"({ob_count} owner-builder, {gc_phone_count} with WA L&I business phones)."
     )
 
@@ -2710,9 +2792,9 @@ def _render_interactive_index(
 <main id="main-content" tabindex="-1">
   <div class="wrap">
     <div class="masthead">
-      <h1>Puget Sound building permits, ready to bid</h1>
+      <h1>Western Washington building permits, ready to bid</h1>
       <p class="masthead-sub">
-        Seven city and county portals combined into one map, ranked by <strong>BidScore (0–100)</strong> with county parcel values, active WA L&amp;I business phones, and 1-click postcards.
+        Ten city and county portals across King, Snohomish, Pierce, Kitsap, and Clark Counties in one cross-county map, ranked by <strong>BidScore (0–100)</strong> with county parcel values, active WA L&amp;I business phones, and 1-click postcards.
       </p>
 
       <fieldset class="seg-fieldset">
@@ -2735,9 +2817,17 @@ def _render_interactive_index(
     <section id="jobs" aria-label="Permit directory">
       <div class="filter-dock" role="search" aria-label="Filter building permits">
         <fieldset class="seg-fieldset">
-          <legend class="seg-legend">Area</legend>
-          <div class="seg-track">
-            <label class="seg-option"><input class="sr-input" type="radio" name="area-filter" value="" checked>All</label>
+          <legend class="seg-legend">Counties</legend>
+          <div class="seg-track" id="county-track">
+            <button class="seg-option" id="county-all-btn" type="button" aria-pressed="true">All counties</button>
+            {county_checks_html}
+          </div>
+        </fieldset>
+
+        <fieldset class="seg-fieldset">
+          <legend class="seg-legend">City</legend>
+          <div class="seg-track" id="city-track">
+            <label class="seg-option" for="city-rad-all"><input class="sr-input" id="city-rad-all" type="radio" name="area-filter" value="" checked>All cities</label>
             {city_radios_html}
           </div>
         </fieldset>
@@ -2745,16 +2835,16 @@ def _render_interactive_index(
         <fieldset class="seg-fieldset">
           <legend class="seg-legend">Signal</legend>
           <div class="seg-track">
-            <label class="seg-option seg-ob"><input class="sr-input" type="checkbox" id="chk-ob">Owner-builder ({ob_count})</label>
-            <label class="seg-option seg-gc"><input class="sr-input" type="checkbox" id="chk-gc">GC phone on file ({gc_phone_count})</label>
-            <label class="seg-option"><input class="sr-input" type="checkbox" id="chk-greenlit">Subs booking now ({greenlit_count})</label>
-            <label class="seg-option seg-watch"><input class="sr-input" type="checkbox" id="chk-saved"><span id="saved-count-label">Saved &amp; Watched (0)</span></label>
+            <label class="seg-option seg-ob" for="chk-ob"><input class="sr-input" type="checkbox" id="chk-ob">Owner-builder ({ob_count})</label>
+            <label class="seg-option seg-gc" for="chk-gc"><input class="sr-input" type="checkbox" id="chk-gc">GC phone on file ({gc_phone_count})</label>
+            <label class="seg-option" for="chk-greenlit"><input class="sr-input" type="checkbox" id="chk-greenlit">Subs booking now ({greenlit_count})</label>
+            <label class="seg-option seg-watch" for="chk-saved"><input class="sr-input" type="checkbox" id="chk-saved"><span id="saved-count-label">Saved &amp; Watched (0)</span></label>
           </div>
         </fieldset>
 
         <div class="utility-row">
-          <label class="visually-hidden" for="f-search">Search permits in plain English, ZIP, street, or keyword</label>
-          <input class="search-input" id="f-search" type="search" enterkeyhint="search" placeholder="Try &quot;bellevue over 200k&quot; or &quot;seattle owner builder&quot;...">
+          <label class="visually-hidden" for="f-search">Search permits by county, city, ZIP, budget, or keyword</label>
+          <input class="search-input" id="f-search" type="search" enterkeyhint="search" placeholder="Try &quot;kitsap over 200k&quot; or &quot;snohomish commercial&quot;...">
 
           <button class="btn secondary sm" id="btn-near-me" type="button" aria-pressed="false">{LOC_SVG} Near me</button>
 
@@ -2897,7 +2987,7 @@ def _render_interactive_index(
         <div class="bs-pillar">
           <div class="bs-pts">Up to 14 pts</div>
           <h3>County parcel equity</h3>
-          <p>King and Pierce County tax assessments lift $1M+ properties even when a city portal leaves the job valuation blank.</p>
+          <p>King, Snohomish, Pierce, Kitsap, and Clark County tax assessments lift $1M+ properties even when a portal leaves project budget blank.</p>
         </div>
       </div>
     </section>
@@ -2912,7 +3002,7 @@ def _render_interactive_index(
             <h3>Full board access</h3>
             <div class="plan-price">$0 <span>with email signup</span></div>
             <ul class="plan-list">
-              <li>Exact street addresses, parcel pins, and county values across all {len(present_cities) or 3} Puget Sound areas</li>
+              <li>Exact street addresses, parcel pins, and county values across all {n_counties} WA counties and {len(present_cities) or 3} cities</li>
               <li>Active WA L&amp;I business phones, tap-to-call links, and tailored intro text scripts</li>
               <li>Save permits, follow status changes, print 4&times;6 postcards, and export CSVs</li>
             </ul>
@@ -2952,7 +3042,7 @@ def _render_interactive_index(
 
     <section class="provenance-band" aria-labelledby="provenance-heading">
       <h2 class="section-title" id="provenance-heading">Official public-record sources indexed right now</h2>
-      <p class="section-sub" style="margin-bottom:0;">Every job card is built directly from public city portals, King and Pierce County tax parcel records, and active Washington State L&amp;I business registrations.</p>
+      <p class="section-sub" style="margin-bottom:0;">Every job card is built directly from public municipal portals, five Washington county tax parcel layers (King, Snohomish, Pierce, Kitsap, and Clark), and active WA State L&amp;I business registrations.</p>
       <div class="provenance-grid">
         {prov_items_html}
         <div class="prov-item"><strong>{gc_phone_count}</strong>WA L&amp;I Active Phones</div>
@@ -2964,17 +3054,21 @@ def _render_interactive_index(
     </section>
 
     <section class="faq-band" aria-labelledby="index-faq-heading">
-      <h2 class="section-title" id="index-faq-heading">Common questions from Puget Sound contractors</h2>
+      <h2 class="section-title" id="index-faq-heading">Common questions from Washington contractors</h2>
       <div class="faq-accordion">{faq_details_html}</div>
     </section>
 
     <section aria-labelledby="browse-areas-heading" style="margin-top:40px;">
       <h2 class="section-title" id="browse-areas-heading">Browse local permit pages &amp; active builders</h2>
-      <p class="section-sub" style="margin-bottom:12px;">Jump straight to market snapshots by city, trade, ZIP code, or active Washington business builders.</p>
+      <p class="section-sub" style="margin-bottom:12px;">Jump straight to market snapshots by county, city, trade, ZIP code, or active Washington business builders.</p>
       <div class="hub-groups">
         <div class="hub-group">
-          <h3>Cities &amp; Counties</h3>
-          <div class="browse-links">{city_chips}<a class="browse-chip" href="builders.html">Active WA Builders ({builder_count})</a></div>
+          <h3>Counties</h3>
+          <div class="browse-links">{county_chips}<a class="browse-chip" href="builders.html">Active WA Builders ({builder_count})</a></div>
+        </div>
+        <div class="hub-group">
+          <h3>Cities</h3>
+          <div class="browse-links">{city_chips}</div>
         </div>
         <div class="hub-group">
           <h3>Popular Trade Feeds</h3>
@@ -3098,7 +3192,7 @@ function buildTradeSmsHref(p, priv) {{
 
 function parseNaturalQuery(raw) {{
   const txt = String(raw || "").trim();
-  const out = {{ city: "", trade: "", ob: false, gc: false, greenlit: false, minBudget: 0, minParcel: 0, zip: "", residual: [], labels: [] }};
+  const out = {{ county: "", city: "", trade: "", ob: false, gc: false, greenlit: false, minBudget: 0, minParcel: 0, zip: "", residual: [], labels: [] }};
   if (!txt) return out;
   let rest = " " + txt.toLowerCase() + " ";
 
@@ -3122,10 +3216,32 @@ function parseNaturalQuery(raw) {{
     return m;
   }});
 
+  const countyMap = [
+    ["snohomish county", "Snohomish"], ["kitsap county", "Kitsap"], ["clark county", "Clark"],
+    ["pierce county", "Pierce"], ["king county", "King"],
+    ["snohomish", "Snohomish"], ["kitsap", "Kitsap"], ["clark", "Clark"],
+    ["pierce", "Pierce"], ["king", "King"]
+  ];
+  for (const [needle, canonicalCounty] of countyMap) {{
+    const rx = new RegExp("\\\\b" + needle + "\\\\b", "i");
+    if (rx.test(rest)) {{
+      out.county = canonicalCounty;
+      out.labels.push(canonicalCounty + " County");
+      rest = rest.replace(rx, " ");
+      break;
+    }}
+  }}
+
   const cityMap = [
-    ["pierce county", "Pierce County"], ["gig harbor", "Gig Harbor"], ["seattle", "Seattle"],
-    ["bellevue", "Bellevue"], ["kirkland", "Kirkland"], ["tacoma", "Tacoma"],
-    ["kent", "Kent"], ["puyallup", "Puyallup"], ["buckley", "Buckley"]
+    ["gig harbor", "Gig Harbor"], ["port orchard", "Port Orchard"], ["battle ground", "Battle Ground"],
+    ["bainbridge island", "Bainbridge Island"], ["central kitsap", "Central Kitsap"],
+    ["lake stevens", "Lake Stevens"], ["bonney lake", "Bonney Lake"], ["la center", "La Center"],
+    ["seattle", "Seattle"], ["bellevue", "Bellevue"], ["kirkland", "Kirkland"], ["kent", "Kent"],
+    ["tacoma", "Tacoma"], ["puyallup", "Puyallup"], ["buckley", "Buckley"],
+    ["everett", "Everett"], ["lynnwood", "Lynnwood"], ["bothell", "Bothell"],
+    ["marysville", "Marysville"], ["edmonds", "Edmonds"], ["stanwood", "Stanwood"], ["arlington", "Arlington"],
+    ["silverdale", "Silverdale"], ["poulsbo", "Poulsbo"], ["bremerton", "Bremerton"], ["kingston", "Kingston"],
+    ["vancouver", "Vancouver"], ["camas", "Camas"], ["washougal", "Washougal"], ["ridgefield", "Ridgefield"], ["woodland", "Woodland"]
   ];
   for (const [needle, canonicalCity] of cityMap) {{
     const rx = new RegExp("\\\\b" + needle + "\\\\b", "i");
@@ -3276,6 +3392,7 @@ function getPriv(p) {{
 }}
 
 const state = {{
+  counties: new Set(),
   city: "",
   trade: "",
   ob: false,
@@ -3530,11 +3647,66 @@ function updateTradeSummary(rows) {{
   const totalV = rows.reduce((acc, r) => acc + (r.valuation || 0), 0);
   const obC = rows.filter(r => r.owner_builder).length;
   const gcC = rows.filter(r => r.has_gc_phone).length;
+  const counties = new Set(rows.map(r => r.county).filter(Boolean)).size;
   const cities = new Set(rows.map(r => r.city).filter(Boolean)).size;
   const moneyStr = totalV > 0 ? (" totaling " + fmtShortMoney(totalV)) : "";
-  sumEl.textContent = rows.length + " matching filings" + moneyStr + " across " + (cities || 1)
-    + (cities === 1 ? " area" : " Puget Sound areas")
+  const geoStr = counties > 1
+    ? (counties + " WA counties (" + (cities || 1) + " cities)")
+    : ((cities || 1) + (cities === 1 ? " city" : " cities"));
+  sumEl.textContent = rows.length + " matching filings" + moneyStr + " across " + geoStr
     + " (" + obC + " owner-builder, " + gcC + " with WA L&I business phones).";
+}}
+
+function renderCityTrack() {{
+  const track = document.getElementById("city-track");
+  if (!track) return;
+  const pool = state.counties.size > 0
+    ? RAW_PERMITS.filter(p => state.counties.has(p.county))
+    : RAW_PERMITS;
+  const counts = new Map();
+  const byCounty = new Map();
+  pool.forEach(p => {{
+    if (!p.city) return;
+    counts.set(p.city, (counts.get(p.city) || 0) + 1);
+    const cty = p.county || "Other";
+    if (!byCounty.has(cty)) byCounty.set(cty, new Map());
+    byCounty.get(cty).set(p.city, (byCounty.get(cty).get(p.city) || 0) + 1);
+  }});
+  let cities = [];
+  if (state.counties.size > 0) {{
+    cities = Array.from(counts.keys()).sort((a, b) => (counts.get(b) - counts.get(a)) || a.localeCompare(b));
+  }} else {{
+    const picked = [];
+    const seen = new Set();
+    ["King", "Snohomish", "Pierce", "Kitsap", "Clark"].forEach(cty => {{
+      const m = byCounty.get(cty);
+      if (!m) return;
+      Array.from(m.entries()).sort((a, b) => (b[1] - a[1]) || a[0].localeCompare(b[0])).slice(0, 2).forEach(([cn]) => {{
+        if (!seen.has(cn)) {{ seen.add(cn); picked.push(cn); }}
+      }});
+    }});
+    Array.from(counts.keys()).sort((a, b) => (counts.get(b) - counts.get(a)) || a.localeCompare(b)).forEach(cn => {{
+      if (picked.length < 12 && !seen.has(cn)) {{ seen.add(cn); picked.push(cn); }}
+    }});
+    cities = picked;
+  }}
+  if (state.city && !counts.has(state.city)) state.city = "";
+  const allLbl = state.counties.size > 0 ? "All in selected" : "All cities";
+  const allHtml = '<label class="seg-option" for="city-rad-all"><input class="sr-input" id="city-rad-all" type="radio" name="area-filter" value=""' + (state.city === "" ? " checked" : "") + '>' + allLbl + '</label>';
+  const optsHtml = cities.map((c, i) => {{
+    const cid = "city-rad-dyn-" + i;
+    const chk = state.city === c ? " checked" : "";
+    return '<label class="seg-option" for="' + cid + '"><input class="sr-input" id="' + cid + '" type="radio" name="area-filter" value="' + esc(c) + '"' + chk + '>' + esc(c) + '</label>';
+  }}).join("");
+  track.innerHTML = allHtml + optsHtml;
+  track.querySelectorAll("input[name='area-filter']").forEach(radio => {{
+    radio.addEventListener("change", () => {{
+      if (radio.checked) {{
+        state.city = radio.value;
+        applyFilters(true);
+      }}
+    }});
+  }});
 }}
 
 function render(rows) {{
@@ -3605,7 +3777,10 @@ function render(rows) {{
 
   el.innerHTML = visibleRows.map((p, idx) => {{
     const [cardCls, sigCls, sigLabel] = signalFor(p);
-    const loc = (p.city + " " + p.zip).trim();
+    const locBase = (p.city && p.county && !p.city.toLowerCase().includes(p.county.toLowerCase()))
+      ? (p.city + ", " + p.county + " Co.")
+      : (p.city || p.county || "");
+    const loc = (locBase + " " + p.zip).trim();
     const priv = getPriv(p);
     const isOpen = Boolean(priv);
     const saved = savedJobs.has(p.key);
@@ -3811,7 +3986,7 @@ function exportFilteredCsv() {{
     openUnlockModal("");
     return;
   }}
-  const cols = ["city","zip","status","title","owner_builder","owner_name","contractor","gc_phone","gc_license","address","mailing_address","valuation","assessed_value","lot_sqft","zoning","nice_tags","outreach_script","url","assessor_url","maps_url"];
+  const cols = ["county","city","zip","status","title","owner_builder","owner_name","contractor","gc_phone","gc_license","address","mailing_address","valuation","assessed_value","lot_sqft","zoning","nice_tags","outreach_script","url","assessor_url","maps_url"];
   const csvCell = v => {{
     const s = String(v == null ? "" : v);
     return /[",\\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
@@ -3852,6 +4027,11 @@ function applyFilters(resetPage = true) {{
   render(RAW_PERMITS.filter(p => {{
     const effCity = state.city || parsed.city;
     const effTrade = state.trade || parsed.trade;
+    if (state.counties.size > 0) {{
+      if (!state.counties.has(p.county)) return false;
+    }} else if (parsed.county) {{
+      if (p.county !== parsed.county) return false;
+    }}
     if (effCity && p.city !== effCity) return false;
     if (effTrade && !(p.tags || []).includes(effTrade)) return false;
     if ((state.ob || parsed.ob) && !p.owner_builder) return false;
@@ -3863,7 +4043,7 @@ function applyFilters(resetPage = true) {{
     if (state.savedOnly && !isSavedOrWatched(p)) return false;
     if (parsed.residual.length) {{
       const priv = getPriv(p);
-      const hayParts = [p.city, p.zip, p.masked_street, p.masked_title, p.masked_summary, p.nice_tags, p.status];
+      const hayParts = [p.county, p.city, p.zip, p.masked_street, p.masked_title, p.masked_summary, p.nice_tags, p.status];
       if (priv) hayParts.push(priv.address, priv.title, priv.owner_name, priv.contractor, priv.summary);
       const hay = hayParts.join(" ").toLowerCase();
       for (const tok of parsed.residual) {{
@@ -3967,6 +4147,32 @@ document.getElementById("btn-show-all").addEventListener("click", () => {{
   render(CURRENT);
 }});
 
+function syncCountyAllBtn() {{
+  const btn = document.getElementById("county-all-btn");
+  if (btn) btn.setAttribute("aria-pressed", state.counties.size === 0 ? "true" : "false");
+}}
+const countyAllBtn = document.getElementById("county-all-btn");
+if (countyAllBtn) {{
+  countyAllBtn.addEventListener("click", () => {{
+    state.counties.clear();
+    document.querySelectorAll("input[name='county-filter']").forEach(chk => {{ chk.checked = false; }});
+    syncCountyAllBtn();
+    renderCityTrack();
+    applyFilters(true);
+    announce("Showing all counties.");
+  }});
+}}
+document.querySelectorAll("input[name='county-filter']").forEach(chk => {{
+  chk.addEventListener("change", () => {{
+    if (chk.checked) state.counties.add(chk.value);
+    else state.counties.delete(chk.value);
+    syncCountyAllBtn();
+    renderCityTrack();
+    applyFilters(true);
+    const chosen = Array.from(state.counties);
+    announce(chosen.length ? ("Filtered to " + chosen.join(" and ") + " County.") : "Showing all counties.");
+  }});
+}});
 document.querySelectorAll("input[name='trade-start']").forEach(radio => {{
   radio.addEventListener("change", () => {{
     if (radio.checked) {{
@@ -4013,8 +4219,11 @@ document.getElementById("f-sort").addEventListener("change", e => {{
   applyFilters(false);
 }});
 document.getElementById("f-reset").addEventListener("click", () => {{
-  state.city = ""; state.trade = ""; state.ob = false; state.gc = false; state.greenlit = false; state.savedOnly = false;
+  state.counties.clear(); state.city = ""; state.trade = ""; state.ob = false; state.gc = false; state.greenlit = false; state.savedOnly = false;
   state.sort = "bidscore"; state.q = ""; state.visibleLimit = INITIAL_PAGE_SIZE; state.highlightedKey = ""; state.userCoords = null;
+  document.querySelectorAll("input[name='county-filter']").forEach(chk => {{ chk.checked = false; }});
+  syncCountyAllBtn();
+  renderCityTrack();
   const allTrade = document.querySelector("input[name='trade-start'][value='']");
   if (allTrade) allTrade.checked = true;
   const allArea = document.querySelector("input[name='area-filter'][value='']");
@@ -4032,6 +4241,8 @@ document.getElementById("f-reset").addEventListener("click", () => {{
 }});
 
 syncUnlockUI();
+syncCountyAllBtn();
+renderCityTrack();
 render(RAW_PERMITS);
 window.addEventListener("load", () => updateMap(CURRENT));
 </script>
@@ -4306,10 +4517,10 @@ def _collect_business_builders(permits: list[dict]) -> list[dict]:
 
 
 def _render_builders_hub(builders: list[dict], base_url: str, contact_email: str) -> str:
-    title = "Active Puget Sound General Contractors & Builders | BuildFilings"
+    title = "Active Western Washington General Contractors & Builders | BuildFilings"
     description = (
         f"Directory of {len(builders)} active Washington business builders and contractors currently pulling building permits "
-        "across Seattle, Bellevue, Kirkland, Tacoma, Kent, and Pierce County."
+        "across King, Snohomish, Pierce, Kitsap, and Clark Counties."
     )
     canonical = f"{base_url.rstrip('/')}/builders.html"
     json_ld = json.dumps({
@@ -4361,9 +4572,9 @@ def _render_builders_hub(builders: list[dict], base_url: str, contact_email: str
       <span>Active WA Builders</span>
     </nav>
     <div class="masthead">
-      <h1>Active Puget Sound business builders</h1>
+      <h1>Active Western Washington business builders</h1>
       <p class="masthead-sub">
-        Public business entities currently pulling building permits across Seattle, the Eastside, and South Sound. Private homeowner names and individual principals are excluded; active WA L&amp;I business phones unlock free on the main board.
+        Public business entities currently pulling building permits across King, Snohomish, Pierce, Kitsap, and Clark Counties. Private homeowner names and individual principals are excluded; active WA L&amp;I business phones unlock free on the main board.
       </p>
       <a class="btn sm" href="index.html#unlock">{LOCK_SVG} Unlock WA L&amp;I business phones</a>
     </div>
@@ -4468,6 +4679,7 @@ def _render_builder_detail(b: dict, dossier_map: dict[str, str], base_url: str, 
 def _render_llms_txt(
     *,
     permits: list[dict],
+    county_pages: list[tuple[str, str, list[dict]]],
     city_pages: list[tuple[str, str, list[dict]]],
     builders: list[dict],
     dossier_entries: list[tuple[str, str, str]],
@@ -4480,25 +4692,31 @@ def _render_llms_txt(
     lines = [
         "# BuildFilings",
         "",
-        "> Puget Sound building permit map and lead index combining 7 official municipal/county feeds "
-        "(Seattle, Seattle Land Use, Bellevue, Kirkland, Tacoma, Kent, and Pierce County) with King and "
-        "Pierce County Assessor parcel valuations and active Washington State L&I business contractor registrations.",
+        "> Western Washington building permit map and lead index combining 10 official municipal and county feeds "
+        "across King, Snohomish, Pierce, Kitsap, and Clark Counties (Seattle, Seattle Land Use, Bellevue, Kirkland, "
+        "Kent, Tacoma, Pierce County, Snohomish County, Kitsap County, and Clark County) with official county assessor "
+        "parcel valuations and active Washington State L&I business contractor registrations.",
         "",
         "## Live Coverage",
         f"- Active permits indexed: {len(permits)}",
+        f"- Washington counties covered: {', '.join(lbl for _f, lbl, _r in county_pages) or 'King, Snohomish, Pierce, Kitsap, Clark'}",
         f"- Combined listed project value: ${total_val:,.0f}",
         f"- Owner-builder filings (no GC listed): {ob_count}",
         f"- Active WA L&I business phones matched: {gc_count}",
-        f"- Interactive map & live filter: {root}/index.html",
+        f"- Interactive cross-county map & live filter: {root}/index.html",
         "",
         "## BidScore (0-100) Ranking",
         "- Direct decision-maker access (up to 30 pts): prioritizes owner-builder filings and active WA L&I business phones.",
         "- Pre-lock timing (up to 36 pts): prioritizes early land-use filings, plan review, and status flips.",
         "- Sweet-spot local crew budget (up to 20 pts): emphasizes $75k to $1.8M projects and strips public agencies.",
-        "- County parcel equity (up to 14 pts): weighs King and Pierce County tax assessments when city portals omit budgets.",
+        "- County parcel equity (up to 14 pts): weighs King, Snohomish, Pierce, Kitsap, and Clark County tax assessments when city portals omit budgets.",
         "",
-        "## City & County Permit Feeds",
+        "## County Permit Feeds",
     ]
+    for fname, county_lbl, rows in county_pages:
+        unit = "permit" if len(rows) == 1 else "permits"
+        lines.append(f"- [{county_lbl} Building Permits]({root}/{fname}): {len(rows)} active {unit}")
+    lines.extend(["", "## City Permit Feeds"])
     for fname, city, rows in city_pages:
         unit = "permit" if len(rows) == 1 else "permits"
         lines.append(f"- [{city} Building Permits]({root}/{fname}): {len(rows)} active {unit}")
@@ -4531,6 +4749,7 @@ def _render_llms_txt(
 def _render_llms_full_txt(
     *,
     permits: list[dict],
+    county_pages: list[tuple[str, str, list[dict]]],
     city_pages: list[tuple[str, str, list[dict]]],
     builders: list[dict],
     dossier_permits: list[dict],
@@ -4548,25 +4767,36 @@ def _render_llms_full_txt(
     avg_parcel = (sum(assessed) / len(assessed)) if assessed else 0.0
 
     lines = [
-        "# BuildFilings: Puget Sound Building Permit Market Brief",
+        "# BuildFilings: Western Washington Building Permit Market Brief",
         "",
-        "> Machine-readable overview of active building and land-use permits across Puget Sound, Washington. "
-        "Synthesizes 7 official municipal and county portals with King and Pierce County Assessor parcel records "
-        "and active Washington State L&I business registrations. Locked street numbers, phone numbers, and "
-        "personal homeowner names are intentionally excluded from this public brief.",
+        "> Machine-readable overview of active building and land-use permits across King, Snohomish, Pierce, Kitsap, "
+        "and Clark Counties, Washington. Synthesizes 10 official municipal and county portals with official county "
+        "assessor parcel records and active Washington State L&I business registrations. Locked street numbers, "
+        "phone numbers, and personal homeowner names are intentionally excluded from this public brief.",
         "",
         "## Aggregate Market Snapshot",
         f"- Active permits indexed: {len(permits)}",
+        f"- Counties indexed: {', '.join(lbl for _f, lbl, _r in county_pages) or 'King, Snohomish, Pierce, Kitsap, Clark'}",
         f"- Combined listed construction value: ${total_val:,.0f}",
         f"- Median listed job budget (where published): ${med_val:,.0f}",
         f"- Average county assessed parcel value: ${avg_parcel:,.0f}",
         f"- Owner-builder filings (no GC listed): {ob_count}",
         f"- Active WA L&I business phones matched: {gc_count}",
-        f"- Interactive map & natural-language filter: {root}/index.html",
+        f"- Interactive cross-county map & natural-language filter: {root}/index.html",
         f"- Structured JSON dataset: {root}/permits-index.json",
         "",
-        "## Jurisdiction Breakdown",
+        "## County Breakdown",
     ]
+    for fname, county_lbl, rows in county_pages:
+        c_val = sum(float(r.get("valuation") or 0) for r in rows)
+        c_ob = sum(1 for r in rows if r.get("owner_builder"))
+        c_gc = sum(1 for r in rows if r.get("gc_phone"))
+        unit = "permit" if len(rows) == 1 else "permits"
+        lines.append(
+            f"- **{county_lbl}** ({root}/{fname}): {len(rows)} active {unit}, ${c_val:,.0f} listed value, "
+            f"{c_ob} owner-builder, {c_gc} WA L&I phones."
+        )
+    lines.extend(["", "## City Breakdown"])
     for fname, city, rows in city_pages:
         c_val = sum(float(r.get("valuation") or 0) for r in rows)
         c_ob = sum(1 for r in rows if r.get("owner_builder"))
@@ -4621,16 +4851,23 @@ def _render_permits_index_json(
     dossier_map: dict[str, str],
     base_url: str,
 ) -> str:
-    """Strictly privacy-shielded public JSON feed of active Puget Sound permits for AI agents and researchers."""
+    """Strictly privacy-shielded public JSON feed of active Western Washington permits for AI agents and researchers."""
     root = base_url.rstrip("/")
     source_counts = Counter(str(p.get("source") or "").strip().lower() for p in permits if p.get("source"))
     city_counts = Counter(str(p.get("city") or "").strip() for p in permits if p.get("city"))
+    county_counts = Counter(
+        str(p.get("county") or infer_county(str(p.get("source") or ""), str(p.get("city") or ""))).strip()
+        for p in permits
+    )
+    county_counts.pop("", None)
     records = []
     for idx, p in enumerate(permits):
         pid = str(p.get("id") or f"P-{idx}")
         fname = dossier_map.get(pid, "")
+        cty = str(p.get("county") or infer_county(str(p.get("source") or ""), str(p.get("city") or ""))).strip()
         records.append({
             "bidscore": int(p.get("lead_score") or 0),
+            "county": cty,
             "city": str(p.get("city") or ""),
             "zip": str(p.get("zip") or ""),
             "masked_title": _mask_title(p),
@@ -4648,7 +4885,7 @@ def _render_permits_index_json(
         })
     payload = {
         "schema": "https://schema.org/Dataset",
-        "name": "Puget Sound Active Building Permits & BidScore Index",
+        "name": "Western Washington Active Building Permits & BidScore Index",
         "publisher": "BuildFilings",
         "url": f"{root}/index.html",
         "privacy_notice": "Exact house numbers, business phone numbers, and private homeowner names are omitted from this public JSON index.",
@@ -4657,6 +4894,7 @@ def _render_permits_index_json(
             "total_listed_valuation_usd": int(sum(float(p.get("valuation") or 0) for p in permits)),
             "owner_builder_count": sum(1 for p in permits if p.get("owner_builder")),
             "wa_li_phone_matched_count": sum(1 for p in permits if p.get("gc_phone")),
+            "by_county": dict(sorted(county_counts.items())),
             "by_city": dict(sorted(city_counts.items())),
             "by_source": dict(sorted(source_counts.items())),
         },
@@ -4759,9 +4997,13 @@ def build_seo_site(
     builders = _collect_business_builders(permits)
     builder_href_by_slug = {b["slug"]: b["file"] for b in builders[:40]}
 
+    by_county: dict[str, list[dict]] = defaultdict(list)
     by_city: dict[str, list[dict]] = defaultdict(list)
     by_city_zip: dict[tuple[str, str], list[dict]] = defaultdict(list)
     for p in permits:
+        cty = str(p.get("county") or infer_county(str(p.get("source") or ""), str(p.get("city") or ""))).strip()
+        if cty:
+            by_county[cty].append(p)
         city = (p.get("city") or p.get("source") or "").strip().title()
         if city:
             by_city[city].append(p)
@@ -4770,51 +5012,85 @@ def build_seo_site(
                 by_city_zip[(city, z)].append(p)
 
     pages_spec: list[tuple[str, str, str, str, str, str, list[dict]]] = []
+    county_pages_for_llms: list[tuple[str, str, list[dict]]] = []
     city_pages_for_llms: list[tuple[str, str, list[dict]]] = []
+    used_page_fnames: set[str] = set()
+
+    ordered_counties = sorted(
+        by_county.keys(),
+        key=lambda c: (COUNTY_ORDER.index(c) if c in COUNTY_ORDER else 99, c),
+    )
+    for cty in ordered_counties:
+        cty_permits = by_county[cty]
+        cty_label = f"{cty} County"
+        cty_fname = f"{_slug(cty)}-county-building-permits.html"
+        used_page_fnames.add(cty_fname)
+        county_pages_for_llms.append((cty_fname, cty_label, cty_permits))
+        pages_spec.append(
+            (
+                cty_fname,
+                f"{cty_label} WA Building Permits | BuildFilings",
+                f"Active building permits in {cty_label}",
+                cty_label,
+                cty_fname,
+                "county",
+                cty_permits,
+            )
+        )
+
     for city in sorted(by_city):
         city_permits = by_city[city]
         city_fname = f"{_slug(city)}-building-permits.html"
-        city_pages_for_llms.append((city_fname, city, city_permits))
-        pages_spec.append(
-            (
-                city_fname,
-                f"{city} WA Building Permits | BuildFilings",
-                f"Active building permits in {city}",
-                city,
-                city_fname,
-                "city",
-                city_permits,
+        if city_fname not in used_page_fnames:
+            used_page_fnames.add(city_fname)
+            city_pages_for_llms.append((city_fname, city, city_permits))
+            pages_spec.append(
+                (
+                    city_fname,
+                    f"{city} WA Building Permits | BuildFilings",
+                    f"Active building permits in {city}",
+                    city,
+                    city_fname,
+                    "city",
+                    city_permits,
+                )
             )
-        )
         for trade_key, trade_label in SEO_TRADES:
             matched = [p for p in city_permits if trade_key in set(p.get("tags") or [])]
             if matched:
-                pages_spec.append(
-                    (
-                        f"{_slug(city)}-{_slug(trade_key)}-permits.html",
-                        f"{city} {trade_label} Permits | BuildFilings",
-                        f"{city}: {trade_label}",
-                        city,
-                        city_fname,
-                        "trade",
-                        matched,
+                tfname = f"{_slug(city)}-{_slug(trade_key)}-permits.html"
+                if tfname not in used_page_fnames:
+                    used_page_fnames.add(tfname)
+                    pages_spec.append(
+                        (
+                            tfname,
+                            f"{city} {trade_label} Permits | BuildFilings",
+                            f"{city}: {trade_label}",
+                            city,
+                            city_fname,
+                            "trade",
+                            matched,
+                        )
                     )
-                )
     for (city, z), z_rows in sorted(by_city_zip.items()):
         if len(z_rows) >= 2:
             city_fname = f"{_slug(city)}-building-permits.html"
-            pages_spec.append(
-                (
-                    f"{_slug(city)}-{z}-permits.html",
-                    f"{city} {z} Building Permits | BuildFilings",
-                    f"Building permits in {city} ({z})",
-                    city,
-                    city_fname,
-                    "zip",
-                    z_rows,
+            zfname = f"{_slug(city)}-{z}-permits.html"
+            if zfname not in used_page_fnames:
+                used_page_fnames.add(zfname)
+                pages_spec.append(
+                    (
+                        zfname,
+                        f"{city} {z} Building Permits | BuildFilings",
+                        f"Building permits in {city} ({z})",
+                        city,
+                        city_fname,
+                        "zip",
+                        z_rows,
+                    )
                 )
-            )
 
+    county_links = [(f, c) for f, _t, _h, c, _cf, k, _r in pages_spec if k == "county"]
     city_links = [(f, c) for f, _t, _h, c, _cf, k, _r in pages_spec if k == "city"]
     trade_links = [(f, h) for f, _t, h, _c, _cf, k, _r in pages_spec if k == "trade"]
     zip_links = [(f, h) for f, _t, h, _c, _cf, k, _r in pages_spec if k == "zip"]
@@ -4895,6 +5171,7 @@ def build_seo_site(
         permits=permits,
         dossier_map=dossier_map,
         base_url=base_url,
+        county_links=county_links,
         city_links=city_links,
         trade_links=trade_links,
         zip_links=zip_links,
@@ -4935,7 +5212,7 @@ def build_seo_site(
             "Privacy Policy",
             "<p><strong>1. What we collect.</strong> We do not run ad trackers or sell visitor data. When you enter your email to follow a permit or unlock full permit records, we store your email address and selected trade.</p>"
             "<p><strong>2. How we use it.</strong> We send permit updates and answer support replies. We never sell or rent subscriber emails.</p>"
-            "<p><strong>3. Public data &amp; personal privacy hygiene.</strong> Permit filings, property assessments, and active business contractor registrations come from public City of Seattle, City of Bellevue, City of Kirkland, City of Tacoma, City of Kent, Pierce County, King County Assessor, Pierce County Assessor, and Washington State L&amp;I open-data portals. We filter out private homeowner personal names and individual principal names so only business entity records and property addresses are displayed.</p>"
+            "<p><strong>3. Public data &amp; personal privacy hygiene.</strong> Permit filings, property assessments, and active business contractor registrations come from public City of Seattle, City of Bellevue, City of Kirkland, City of Tacoma, City of Kent, Pierce County, Snohomish County, Kitsap County, Clark County, and Washington State L&amp;I open-data portals. We filter out private homeowner personal names and individual principal names so only business entity records and property addresses are displayed.</p>"
             f"<p><strong>4. Opt-out &amp; listing removal.</strong> Email {contact_line} anytime to unsubscribe, delete your email, or request prompt removal of a specific listing or phone number.</p>",
             contact,
         ),
@@ -4948,6 +5225,7 @@ def build_seo_site(
     llms_path.write_text(
         _render_llms_txt(
             permits=permits,
+            county_pages=county_pages_for_llms,
             city_pages=city_pages_for_llms,
             builders=builders,
             dossier_entries=dossier_llms_entries,
@@ -4961,6 +5239,7 @@ def build_seo_site(
     llms_full_path.write_text(
         _render_llms_full_txt(
             permits=permits,
+            county_pages=county_pages_for_llms,
             city_pages=city_pages_for_llms,
             builders=builders,
             dossier_permits=dossier_permits,

@@ -437,7 +437,10 @@
     min-height: var(--target-min);
     min-width: var(--target-min);
     padding: 6px 11px;
+    border: 0;
+    background: transparent;
     border-radius: var(--radius-sm);
+    font-family: var(--sans);
     font-size: var(--text-meta);
     font-weight: 600;
     color: var(--on-surface);
@@ -446,7 +449,8 @@
     transition: background-color var(--dur-state) var(--ease-out), color var(--dur-state) var(--ease-out);
   }
   .seg-option:hover { background: var(--surface-card); }
-  .seg-option:has(input:checked) {
+  .seg-option:has(input:checked),
+  .seg-option[aria-pressed="true"] {
     background: var(--primary);
     color: var(--on-primary);
   }
@@ -1415,7 +1419,7 @@
     <h2 class="visually-hidden">Active permits for AGA Real Estate LLC</h2>
     <div class="jobs-grid"><article class="job-card type-gc is-shielded">
   <div class="job-top">
-    <div class="job-meta-line"><span class="score-badge tier-top">BidScore 82</span><span class="meta-loc tabular">Seattle 98125</span> <span class="meta-sep" aria-hidden="true">&middot;</span> <span class="sig-inline signal-gc"><span class="sig-dot" aria-hidden="true"></span>GC phone on file</span></div>
+    <div class="job-meta-line"><span class="score-badge tier-top">BidScore 82</span><span class="meta-loc tabular">Seattle, King Co. 98125</span> <span class="meta-sep" aria-hidden="true">&middot;</span> <span class="sig-inline signal-gc"><span class="sig-dot" aria-hidden="true"></span>GC phone on file</span></div>
     <span class="window-label">Bid window open</span>
   </div>
   <h3 class="job-title"><a href="permit-seattle-new-on-ne-117th-st-1-related-permit-on-site-645dfd.html">New on NE 117TH ST (+1 related permit on site)</a></h3>
@@ -1435,7 +1439,7 @@
 </main>
 <footer class="site-footer">
   <div class="wrap footer-inner">
-    <div><strong>BuildFilings</strong>: Puget Sound building permits paired with county tax records and active Washington L&amp;I business registrations. Public records only; verify with the issuing city and confirm TCPA/DNC compliance before contacting any business.</div>
+    <div><strong>BuildFilings</strong>: Western Washington building permits across King, Snohomish, Pierce, Kitsap, and Clark Counties paired with county tax records and active Washington L&amp;I business registrations. Public records only; verify with the issuing jurisdiction and confirm TCPA/DNC compliance before contacting any business.</div>
     <div class="footer-links">
       <a href="mailto:wongtyler1@gmail.com">wongtyler1@gmail.com</a>
       <a href="builders.html">Active WA Builders</a>
