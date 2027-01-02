@@ -64,8 +64,8 @@ def main() -> int:
     )
 
     out_dir = Path(args.out_dir).resolve()
-    # Clean previous dynamic *-permits.html pages before writing fresh set
-    for old_page in out_dir.glob("*-permits.html"):
+    # Clean previous dynamic *-permits.html and builder-*.html pages before writing fresh set
+    for old_page in list(out_dir.glob("*-permits.html")) + list(out_dir.glob("builder-*.html")):
         old_page.unlink(missing_ok=True)
 
     written = build_seo_site(

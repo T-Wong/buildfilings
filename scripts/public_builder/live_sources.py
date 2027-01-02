@@ -688,6 +688,9 @@ def _apply_pierce_parcel_attrs(permit: dict, attrs: dict) -> None:
     ex = str(attrs.get("Exemption_Code") or "").strip().upper()
     if ex.startswith("EX"):
         permit["tax_exempt"] = True
+    if not permit.get("latitude") and attrs.get("_lat") and attrs.get("_lon"):
+        permit["latitude"] = attrs["_lat"]
+        permit["longitude"] = attrs["_lon"]
     deliv = _clean_text(str(attrs.get("Delivery_Address") or ""), 120)
     cs = _clean_text(str(attrs.get("City_State") or ""), 50)
     z = _clean_text(str(attrs.get("Zipcode") or ""), 15)
@@ -744,13 +747,18 @@ def fetch_pierce_parcels_by_pins(pins: list[str], timeout: int = 12) -> dict[str
         quoted = ",".join(f"'{p}'" for p in batch)
         data = _http_get_json(
             PIERCE_COUNTY_PARCEL_ENDPOINT,
-            {"where": f"TaxParcelNumber IN ({quoted})", "outFields": PIERCE_OUT_FIELDS, "returnGeometry": "false", "f": "json"},
+            {"where": f"TaxParcelNumber IN ({quoted})", "outFields": PIERCE_OUT_FIELDS, "returnGeometry": "true", "outSR": "4326", "f": "json"},
             timeout=timeout,
         )
         for feat in data.get("features") or []:
             attrs = feat.get("attributes") or {}
             pin = re.sub(r"\D", "", str(attrs.get("TaxParcelNumber") or ""))
             if pin:
+                lat, lon = _extract_arcgis_lat_lon(feat.get("geometry"))
+                if lat is not None and lon is not None:
+                    attrs = dict(attrs)
+                    attrs["_lat"] = lat
+                    attrs["_lon"] = lon
                 out[pin] = attrs
     return out
 
@@ -990,6 +998,40 @@ def fetch_seattle_landuse_permits(days: int = 21, limit: int = 100) -> list[dict
     ]
 
 
+def _extract_arcgis_lat_lon(geom: dict | None) -> tuple[float | None, float | None]:
+    """Extract WGS84 (lat, lon) from an ArcGIS point, multipoint, or polygon geometry."""
+    if not isinstance(geom, dict):
+        return None, None
+    lat = lon = None
+    if geom.get("x") is not None and geom.get("y") is not None:
+        lon = _parse_float(geom.get("x"))
+        lat = _parse_float(geom.get("y"))
+    elif isinstance(geom.get("rings"), list) and geom["rings"] and geom["rings"][0]:
+        pts = [pt for pt in geom["rings"][0] if isinstance(pt, (list, tuple)) and len(pt) >= 2]
+        if pts:
+            lon = sum(float(pt[0]) for pt in pts) / len(pts)
+            lat = sum(float(pt[1]) for pt in pts) / len(pts)
+    elif isinstance(geom.get("points"), list) and geom["points"]:
+        pts = [pt for pt in geom["points"] if isinstance(pt, (list, tuple)) and len(pt) >= 2]
+        if pts:
+            lon = sum(float(pt[0]) for pt in pts) / len(pts)
+            lat = sum(float(pt[1]) for pt in pts) / len(pts)
+    if lat is not None and lon is not None and 46.5 <= lat <= 48.5 and -123.5 <= lon <= -121.0:
+        return round(lat, 6), round(lon, 6)
+    return None, None
+
+
+def _attach_feature_coords(rec: dict | None, feat: dict) -> dict | None:
+    if rec is None:
+        return None
+    if rec.get("latitude") is None or rec.get("longitude") is None:
+        lat, lon = _extract_arcgis_lat_lon(feat.get("geometry"))
+        if lat is not None and lon is not None:
+            rec["latitude"] = lat
+            rec["longitude"] = lon
+    return rec
+
+
 def fetch_bellevue_permits(days: int = 14, limit: int = 150) -> list[dict]:
     cutoff_date = (datetime.now(timezone.utc) - timedelta(days=days)).strftime("%Y-%m-%d")
     data = _http_get_json(
@@ -1004,12 +1046,18 @@ def fetch_bellevue_permits(days: int = 14, limit: int = 150) -> list[dict]:
             ),
             "orderByFields": "APPLIEDDATE DESC",
             "resultRecordCount": str(limit),
+            "returnGeometry": "true",
+            "outSR": "4326",
             "f": "json",
         },
     )
     if "error" in data:
         raise RuntimeError(f"Bellevue ArcGIS error: {data['error']}")
-    return [n for f in (data.get("features") or []) if (n := normalize_bellevue_record(f.get("attributes") or {}))]
+    return [
+        n
+        for f in (data.get("features") or [])
+        if (n := _attach_feature_coords(normalize_bellevue_record(f.get("attributes") or {}), f))
+    ]
 
 
 def fetch_tacoma_permits(days: int = 14, limit: int = 150) -> list[dict]:
@@ -1026,12 +1074,18 @@ def fetch_tacoma_permits(days: int = 14, limit: int = 150) -> list[dict]:
             ),
             "orderByFields": "application_date DESC",
             "resultRecordCount": str(limit),
+            "returnGeometry": "true",
+            "outSR": "4326",
             "f": "json",
         },
     )
     if "error" in data:
         raise RuntimeError(f"Tacoma ArcGIS error: {data['error']}")
-    return [n for f in (data.get("features") or []) if (n := normalize_tacoma_record(f.get("attributes") or {}))]
+    return [
+        n
+        for f in (data.get("features") or [])
+        if (n := _attach_feature_coords(normalize_tacoma_record(f.get("attributes") or {}), f))
+    ]
 
 
 def fetch_kirkland_permits(days: int = 14, limit: int = 150) -> list[dict]:
@@ -1056,6 +1110,8 @@ def fetch_kirkland_permits(days: int = 14, limit: int = 150) -> list[dict]:
             ),
             "orderByFields": "CaseNumber DESC",
             "resultRecordCount": str(max(limit * 2, 200)),
+            "returnGeometry": "true",
+            "outSR": "4326",
             "f": "json",
         },
     )
@@ -1064,7 +1120,7 @@ def fetch_kirkland_permits(days: int = 14, limit: int = 150) -> list[dict]:
     cutoff_iso = cutoff_dt.strftime("%Y-%m-%d")
     out: list[dict] = []
     for f in data.get("features") or []:
-        rec = normalize_kirkland_record(f.get("attributes") or {})
+        rec = _attach_feature_coords(normalize_kirkland_record(f.get("attributes") or {}), f)
         if rec and (not rec["filed"] or rec["filed"] >= cutoff_iso):
             out.append(rec)
             if len(out) >= limit:
@@ -1073,7 +1129,8 @@ def fetch_kirkland_permits(days: int = 14, limit: int = 150) -> list[dict]:
 
 
 def fetch_pierce_county_permits(days: int = 14, limit: int = 150) -> list[dict]:
-    cutoff_date = (datetime.now(timezone.utc) - timedelta(days=days)).strftime("%Y-%m-%d")
+    lookback = max(days, 28)
+    cutoff_date = (datetime.now(timezone.utc) - timedelta(days=lookback)).strftime("%Y-%m-%d")
     data = _http_get_json(
         PIERCE_COUNTY_PERMITS_ENDPOINT,
         {
@@ -1085,6 +1142,8 @@ def fetch_pierce_county_permits(days: int = 14, limit: int = 150) -> list[dict]:
             ),
             "orderByFields": "applicationDate DESC",
             "resultRecordCount": str(limit),
+            "returnGeometry": "true",
+            "outSR": "4326",
             "f": "json",
         },
     )
@@ -1093,7 +1152,7 @@ def fetch_pierce_county_permits(days: int = 14, limit: int = 150) -> list[dict]:
     return [
         n
         for f in (data.get("features") or [])
-        if (n := normalize_pierce_county_record(f.get("attributes") or {}))
+        if (n := _attach_feature_coords(normalize_pierce_county_record(f.get("attributes") or {}), f))
     ]
 
 
@@ -1111,12 +1170,18 @@ def fetch_kent_permits(days: int = 30, limit: int = 100) -> list[dict]:
             ),
             "orderByFields": "CreationDate DESC",
             "resultRecordCount": str(limit),
+            "returnGeometry": "true",
+            "outSR": "4326",
             "f": "json",
         },
     )
     if "error" in data:
         raise RuntimeError(f"Kent ArcGIS error: {data['error']}")
-    return [n for f in (data.get("features") or []) if (n := normalize_kent_record(f.get("attributes") or {}))]
+    return [
+        n
+        for f in (data.get("features") or [])
+        if (n := _attach_feature_coords(normalize_kent_record(f.get("attributes") or {}), f))
+    ]
 
 
 LIVE_ADAPTERS = {
