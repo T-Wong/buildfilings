@@ -5,80 +5,74 @@
 ## Live Coverage
 - Active permits indexed: 120
 - Washington counties covered: King County, Snohomish County, Pierce County, Kitsap County, Clark County
-- Combined listed project value: $16,426,804
-- Owner-builder filings (no GC listed): 8
-- Active WA L&I business phones matched: 18
+- Combined listed project value: $15,815,276
+- Owner-builder filings (no GC listed): 1
+- Active WA L&I business phones matched: 26
 - Interactive cross-county map & live filter: https://t-wong.github.io/buildfilings/index.html
 
 ## BidScore (0-100) Ranking
-- Direct decision-maker access (up to 30 pts): prioritizes owner-builder filings and active WA L&I business phones.
-- Pre-lock timing (up to 36 pts): prioritizes early land-use filings, plan review, and status flips.
-- Sweet-spot local crew budget (up to 20 pts): emphasizes $75k to $1.8M projects and strips public agencies.
-- County parcel equity (up to 14 pts): weighs King, Snohomish, Pierce, Kitsap, and Clark County tax assessments when city portals omit budgets.
+- Reachable builder / decision-maker access (up to 28 pts): prioritizes active WA L&I business phones and verified residential owner-builders.
+- Multi-trade build scope (up to 22 pts): prioritizes new homes, ADUs, commercial build-outs, and major remodels that hire multiple sub trades.
+- Published construction budget (up to 22 pts): prioritizes $75k to $1.8M funded construction projects and strips public agencies and non-biddable noise.
+- Stage, filing freshness, and county assessed parcel value (up to 28 pts): prioritizes pre-issue filings and fresh submissions across King, Snohomish, Pierce, Kitsap, and Clark Counties.
+- Full methodology & data sources: https://t-wong.github.io/buildfilings/about.html
 
 ## County Permit Feeds
 - [King County Building Permits](https://t-wong.github.io/buildfilings/king-county-building-permits.html): 25 active permits
-- [Snohomish County Building Permits](https://t-wong.github.io/buildfilings/snohomish-county-building-permits.html): 24 active permits
+- [Snohomish County Building Permits](https://t-wong.github.io/buildfilings/snohomish-county-building-permits.html): 25 active permits
 - [Pierce County Building Permits](https://t-wong.github.io/buildfilings/pierce-county-building-permits.html): 25 active permits
-- [Kitsap County Building Permits](https://t-wong.github.io/buildfilings/kitsap-county-building-permits.html): 21 active permits
+- [Kitsap County Building Permits](https://t-wong.github.io/buildfilings/kitsap-county-building-permits.html): 20 active permits
 - [Clark County Building Permits](https://t-wong.github.io/buildfilings/clark-county-building-permits.html): 25 active permits
 
 ## City Permit Feeds
 - [Arlington Building Permits](https://t-wong.github.io/buildfilings/arlington-building-permits.html): 2 active permits
-- [Battle Ground Building Permits](https://t-wong.github.io/buildfilings/battle-ground-building-permits.html): 1 active permit
 - [Bellevue Building Permits](https://t-wong.github.io/buildfilings/bellevue-building-permits.html): 8 active permits
 - [Bothell Building Permits](https://t-wong.github.io/buildfilings/bothell-building-permits.html): 5 active permits
-- [Bremerton Building Permits](https://t-wong.github.io/buildfilings/bremerton-building-permits.html): 5 active permits
-- [Camas Building Permits](https://t-wong.github.io/buildfilings/camas-building-permits.html): 1 active permit
-- [Everett Building Permits](https://t-wong.github.io/buildfilings/everett-building-permits.html): 4 active permits
-- [Indianola Building Permits](https://t-wong.github.io/buildfilings/indianola-building-permits.html): 1 active permit
-- [Kent Building Permits](https://t-wong.github.io/buildfilings/kent-building-permits.html): 2 active permits
-- [Kingston Building Permits](https://t-wong.github.io/buildfilings/kingston-building-permits.html): 1 active permit
+- [Bremerton Building Permits](https://t-wong.github.io/buildfilings/bremerton-building-permits.html): 4 active permits
+- [Everett Building Permits](https://t-wong.github.io/buildfilings/everett-building-permits.html): 5 active permits
 - [Kirkland Building Permits](https://t-wong.github.io/buildfilings/kirkland-building-permits.html): 8 active permits
 - [Lynnwood Building Permits](https://t-wong.github.io/buildfilings/lynnwood-building-permits.html): 4 active permits
 - [Marysville Building Permits](https://t-wong.github.io/buildfilings/marysville-building-permits.html): 2 active permits
 - [Port Orchard Building Permits](https://t-wong.github.io/buildfilings/port-orchard-building-permits.html): 6 active permits
 - [Poulsbo Building Permits](https://t-wong.github.io/buildfilings/poulsbo-building-permits.html): 3 active permits
-- [Seabeck Building Permits](https://t-wong.github.io/buildfilings/seabeck-building-permits.html): 1 active permit
-- [Seattle Building Permits](https://t-wong.github.io/buildfilings/seattle-building-permits.html): 7 active permits
+- [Seattle Building Permits](https://t-wong.github.io/buildfilings/seattle-building-permits.html): 8 active permits
 - [Silverdale Building Permits](https://t-wong.github.io/buildfilings/silverdale-building-permits.html): 4 active permits
 - [Snohomish Building Permits](https://t-wong.github.io/buildfilings/snohomish-building-permits.html): 4 active permits
 - [Stanwood Building Permits](https://t-wong.github.io/buildfilings/stanwood-building-permits.html): 3 active permits
 - [Tacoma Building Permits](https://t-wong.github.io/buildfilings/tacoma-building-permits.html): 12 active permits
 - [Vancouver Building Permits](https://t-wong.github.io/buildfilings/vancouver-building-permits.html): 22 active permits
-- [Woodland Building Permits](https://t-wong.github.io/buildfilings/woodland-building-permits.html): 1 active permit
 
 ## Active WA Business Builders
-- [Active WA Builders Directory](https://t-wong.github.io/buildfilings/builders.html): 14 public business entities
+- [Active WA Builders Directory](https://t-wong.github.io/buildfilings/builders.html): 22 public business entities
 - [NEW TRADITION HOMES INC](https://t-wong.github.io/buildfilings/builder-new-tradition-homes-inc.html): 3 active permits (Vancouver)
-- [WEEKLEY HOMES LLC 1](https://t-wong.github.io/buildfilings/builder-weekley-homes-llc-1.html): 3 active permits (Vancouver)
-- [NORTH CASCADE GROUP LLC](https://t-wong.github.io/buildfilings/builder-north-cascade-group-llc.html): 2 active permits (Port Orchard)
+- [WEEKLEY HOMES LLC](https://t-wong.github.io/buildfilings/builder-weekley-homes-llc.html): 3 active permits (Vancouver)
+- [CASCADIA FIRE PROTECTION LLC](https://t-wong.github.io/buildfilings/builder-cascadia-fire-protection-llc.html): 2 active permits (Bellevue)
+- [KEYSTONE LAND LLC](https://t-wong.github.io/buildfilings/builder-keystone-land-llc.html): 2 active permits (Everett)
 - [ENVIRONMENTAL WORKS NW LLC](https://t-wong.github.io/buildfilings/builder-environmental-works-nw-llc.html): 2 active permits (Vancouver)
+- [NORTH CASCADE GROUP LLC](https://t-wong.github.io/buildfilings/builder-north-cascade-group-llc.html): 2 active permits (Port Orchard)
 - [AGA Real Estate LLC](https://t-wong.github.io/buildfilings/builder-aga-real-estate-llc.html): 1 active permit (Seattle)
 - [SUPERIOR BUILDERS, INC](https://t-wong.github.io/buildfilings/builder-superior-builders-inc.html): 1 active permit (Tacoma)
-- [PACIFIC HEATING & COOLING](https://t-wong.github.io/buildfilings/builder-pacific-heating-cooling.html): 1 active permit (Tacoma)
-- [KEYSTONE LAND LLC](https://t-wong.github.io/buildfilings/builder-keystone-land-llc.html): 1 active permit (Everett)
-- [PACIFIC RIDGE-DRH LLC](https://t-wong.github.io/buildfilings/builder-pacific-ridge-drh-llc.html): 1 active permit (Everett)
 - [EVERGREEN FIRE PROTECTION, INC.](https://t-wong.github.io/buildfilings/builder-evergreen-fire-protection-inc.html): 1 active permit (Tacoma)
-- [MODERN HOMES NORTHWEST LLC](https://t-wong.github.io/buildfilings/builder-modern-homes-northwest-llc.html): 1 active permit (Arlington)
-- [MATRIX ROOFING](https://t-wong.github.io/buildfilings/builder-matrix-roofing.html): 1 active permit (Vancouver)
+- [GETCHELL ELECTRIC LLC](https://t-wong.github.io/buildfilings/builder-getchell-electric-llc.html): 1 active permit (Bellevue)
+- [MACPHERSON CONST & DESIGN LLC](https://t-wong.github.io/buildfilings/builder-macpherson-const-design-llc.html): 1 active permit (Bellevue)
+- [SEATTLE STYLE RMDL/LNDSCPG INC](https://t-wong.github.io/buildfilings/builder-seattle-style-rmdl-lndscpg-inc.html): 1 active permit (Bellevue)
 
 ## Featured Job Dossiers
-- [Predevelopment Services on SE 6th St (Bellevue)](https://t-wong.github.io/buildfilings/permit-bellevue-predevelopment-services-on-se-6th-st-239f19.html): BidScore 86, Bid window open
-- [New on NE 117TH ST (+1 related permit on site) (Seattle)](https://t-wong.github.io/buildfilings/permit-seattle-new-on-ne-117th-st-1-related-permit-on-site-645dfd.html): BidScore 82, Bid window open
-- [Commercial Build-Out on SE 6th St (Bellevue)](https://t-wong.github.io/buildfilings/permit-bellevue-commercial-build-out-on-se-6th-st-04585b.html): BidScore 86, Bid window open
-- [Commercial Build-Out on NE 8th St (Bellevue)](https://t-wong.github.io/buildfilings/permit-bellevue-commercial-build-out-on-ne-8th-st-9ef44d.html): BidScore 86, Bid window open
-- [Commercial Build-Out on 118th Ave SE (Bellevue)](https://t-wong.github.io/buildfilings/permit-bellevue-commercial-build-out-on-118th-ave-se-20f77d.html): BidScore 86, Bid window open
-- [Utility Extensions on NE Bellevue-Redmond Rd (+4 related permits on site) (Bellevue)](https://t-wong.github.io/buildfilings/permit-bellevue-utility-extensions-on-ne-bellevue-redmond-rd-4-r-f3aa26.html): BidScore 86, Bid window open
-- [Major Commercial Project on 116th Ave NE (Bellevue)](https://t-wong.github.io/buildfilings/permit-bellevue-major-commercial-project-on-116th-ave-ne-966c1f.html): BidScore 86, Bid window open
-- [Single Family Addition on 158th Pl SE (Bellevue)](https://t-wong.github.io/buildfilings/permit-bellevue-single-family-addition-on-158th-pl-se-e38cf1.html): BidScore 86, Bid window open
-- [Construction Commercial / New Structure on MOUNTAIN HWY E (Pierce County)](https://t-wong.github.io/buildfilings/permit-pierce-county-construction-commercial-new-structure-on-mountai-af7021.html): BidScore 84, Bid window open
+- [New Construction on NE 117TH ST (+1 related permit on site) (Seattle)](https://t-wong.github.io/buildfilings/permit-seattle-new-construction-on-ne-117th-st-1-related-permit-645dfd.html): BidScore 97, Bid window open
+- [Single Family Addition on 158th Pl SE (Bellevue)](https://t-wong.github.io/buildfilings/permit-bellevue-single-family-addition-on-158th-pl-se-e38cf1.html): BidScore 80, Bid window open
+- [Commercial Project on E F ST (Tacoma)](https://t-wong.github.io/buildfilings/permit-tacoma-commercial-project-on-e-f-st-d8f453.html): BidScore 95, Bid window open
+- [Building/Commercial (Tacoma)](https://t-wong.github.io/buildfilings/permit-tacoma-building-commercial-36ccff.html): BidScore 89, Bid window open
+- [Construction Commercial / New Structure on MOUNTAIN HWY E (Pierce County)](https://t-wong.github.io/buildfilings/permit-pierce-county-construction-commercial-new-structure-on-mountai-af7021.html): BidScore 86, Bid window open
+- [Construction Commercial / Tenant Improvement on PACIFIC AV S #M & N (Pierce County)](https://t-wong.github.io/buildfilings/permit-pierce-county-construction-commercial-tenant-improvement-on-pa-46b9d4.html): BidScore 86, Bid window open
+- [Electrical Plan Review on NE 10th St (Bellevue)](https://t-wong.github.io/buildfilings/permit-bellevue-electrical-plan-review-on-ne-10th-st-2b9eb8.html): BidScore 86, Bid window open
+- [Water Service on W Lake Sammamish Pkwy SE (Bellevue)](https://t-wong.github.io/buildfilings/permit-bellevue-water-service-on-w-lake-sammamish-pkwy-se-16c61d.html): BidScore 86, Bid window open
+- [Single Family Remodel Plan Review on 155th Pl SE (Bellevue)](https://t-wong.github.io/buildfilings/permit-bellevue-single-family-remodel-plan-review-on-155th-pl-se-fdb18d.html): BidScore 86, Bid window open
+- [Single Family Fire Sprinklers on 158th Pl SE (Bellevue)](https://t-wong.github.io/buildfilings/permit-bellevue-single-family-fire-sprinklers-on-158th-pl-se-1b2d44.html): BidScore 86, Bid window open
 - [Re-roof and/or Re-siding - Commercial on NW BUCKLIN HILL RD (Silverdale)](https://t-wong.github.io/buildfilings/permit-silverdale-re-roof-and-or-re-siding-commercial-on-nw-buckli-5a08ab.html): BidScore 84, Subs booking now
-- [Commercial Tenant Improvement on ALMIRA DR NE (Bremerton)](https://t-wong.github.io/buildfilings/permit-bremerton-commercial-tenant-improvement-on-almira-dr-ne-198c99.html): BidScore 84, Bid window open
-- [Mechanical / HVAC Job on S 35TH ST # B1 (Tacoma)](https://t-wong.github.io/buildfilings/permit-tacoma-mechanical-hvac-job-on-s-35th-st-b1-5425b6.html): BidScore 84, Subs booking now
 - [Commercial Tenant Improvement on PACIFIC CREST PL NW SUITE C109 (Silverdale)](https://t-wong.github.io/buildfilings/permit-silverdale-commercial-tenant-improvement-on-pacific-crest-p-487240.html): BidScore 84, Bid window open
-- [Remodel / Addition on 42ND AVE SW (Seattle)](https://t-wong.github.io/buildfilings/permit-seattle-remodel-addition-on-42nd-ave-sw-f9d938.html): BidScore 82, Bid window open
-- [New on ELLIOTT AVE W (Seattle)](https://t-wong.github.io/buildfilings/permit-seattle-new-on-elliott-ave-w-e5160d.html): BidScore 82, Bid window open
+- [Building/Plumbing on MARKET ST (Tacoma)](https://t-wong.github.io/buildfilings/permit-tacoma-building-plumbing-on-market-st-612e2a.html): BidScore 84, Bid window open
+- [Commercial Construction Permit on HIGHWAY 99 S (Everett)](https://t-wong.github.io/buildfilings/permit-everett-commercial-construction-permit-on-highway-99-s-7dd6b4.html): BidScore 84, Bid window open
+- [Commercial Construction Permit on 148TH ST SW (Lynnwood)](https://t-wong.github.io/buildfilings/permit-lynnwood-commercial-construction-permit-on-148th-st-sw-fafe40.html): BidScore 84, Bid window open
 
 ## Machine-Readable Feeds
 - [Full Markdown Market Brief (llms-full.txt)](https://t-wong.github.io/buildfilings/llms-full.txt): Complete city stats, trade mix, builders, and top 30 masked job dossiers

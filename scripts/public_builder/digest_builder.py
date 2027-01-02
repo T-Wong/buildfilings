@@ -14,14 +14,35 @@ from .scoring import annotate_leads, is_public_agency_permit
 NOISE_TITLES = (
     "row street use",
     "row franchise",
+    "row single family",
     "right of way",
+    "right-of-way",
     "oversized load",
     "reasonable accommodation",
     "special event",
     "banner",
     "film permit",
     "block party",
-    "tree removal only",
+    "tree removal",
+    "removal of two existing trees",
+    "programmatic vegetation",
+    "vegetation management",
+    "predevelopment services",
+    "preapplication conference",
+    "pre-application",
+    "shoreline exemption",
+    "peer review",
+    "third party",
+    "utility extension",
+    "utility extensions",
+    "critical area",
+    "boundary line",
+    "lot line",
+    "binding site plan",
+    "wireless",
+    "small cell",
+    "cell tower",
+    "antenna",
     "sign permit",
 )
 
@@ -132,6 +153,10 @@ def filter_and_rank(
             continue
         if early_only and p.get("early_stage") is False:
             continue
+        # Guardrail: never flag commercial/institutional/mega-parcels as residential owner-builders
+        if p.get("owner_builder") and (not is_residential_record(p) or float(p.get("assessed_value") or 0.0) >= 8_000_000):
+            p["owner_builder"] = False
+            p["tags"] = [t for t in (p.get("tags") or []) if t != "owner_builder"]
         if residential_only and not is_residential_record(p):
             continue
         val = float(p.get("valuation") or 0.0)

@@ -165,10 +165,21 @@ def is_business_entity(name: str) -> bool:
     return bool(BUSINESS_ENTITY_RE.search(s))
 
 
+TRAILING_CONTACT_AFTER_SUFFIX_RE = re.compile(
+    r"^(.+?\b(?:L\.L\.C\.|LLC|INCORPORATED|INC\.?|CORPORATION|CORP\.?|LIMITED|LTD\.?|PLLC|LLP|LP|P\.C\.|PC))(?:\s*[-/,|]\s*|\s+).+$",
+    re.IGNORECASE,
+)
+
+
 def filter_business_entity_name(name: str) -> str:
     """Keep business/corporate entity names and strip private individual names for public-records hygiene."""
     cleaned = _clean_text(str(name or ""), 90)
-    return cleaned if is_business_entity(cleaned) else ""
+    if not is_business_entity(cleaned):
+        return ""
+    m = TRAILING_CONTACT_AFTER_SUFFIX_RE.match(cleaned)
+    if m:
+        cleaned = m.group(1).strip(" ,-/|")
+    return cleaned
 KC_OUT_FIELDS = "PIN,ADDR_FULL,ZIP5,POSTALCTYNAME,LOTSQFT,APPRLNDVAL,APPR_IMPR,KCA_ZONING,PREUSE_DESC"
 PIERCE_OUT_FIELDS = (
     "TaxParcelNumber,Delivery_Address,City_State,Zipcode,Site_Address,"
@@ -193,8 +204,9 @@ TRADE_KEYWORDS: dict[str, tuple[str, ...]] = {
         "carriage house", "backyard cottage", "unit lot",
     ),
     "foundation": (
-        "foundation", "underpinning", "retaining wall", "seismic retrofit",
-        "shoring", "pier", "crawlspace", "basement", "structural",
+        "foundation", "footing", "footings", "stem wall", "underpinning",
+        "retaining wall", "seismic retrofit", "shoring", "concrete slab",
+        "slab on grade", "structural beam", "structural steel", "structural wall",
     ),
     "roof": ("roof", "reroof", "re-roof", "shingle", "standing seam", "tpo"),
     "hvac": (
@@ -202,7 +214,7 @@ TRADE_KEYWORDS: dict[str, tuple[str, ...]] = {
         "ductless", "mini-split", "mini split", "chiller", "boiler",
     ),
     "solar": ("solar", "photovoltaic", "pv array", "pv system", "battery storage"),
-    "electrical": ("electrical", "panel upgrade", "200a", "ev charger", "service upgrade", "generator"),
+    "electrical": ("electrical", "panel upgrade", "panel change", "service panel", "200a", "ev charger", "service upgrade", "generator"),
     "plumbing": ("plumbing", "sewer", "side sewer", "water heater", "repipe", "septic"),
     "fence_deck": ("fence", "deck", "porch", "patio cover", "pergola", "gazebo"),
     "pool": ("pool", "spa", "hot tub"),
@@ -210,9 +222,50 @@ TRADE_KEYWORDS: dict[str, tuple[str, ...]] = {
         "tenant improvement", "tenant fit-out", "fit-out", "commercial",
         "retail", "restaurant", "office", "warehouse", "storefront",
     ),
-    "new_build": ("new single", "new multifamily", "new residential", "new building", "new construction", "subdivide"),
+    "new_build": ("new single", "new multifamily", "new residential", "new building", "new construction", "new home", "subdivide"),
     "remodel": ("remodel", "renovation", "addition", "alteration", "kitchen", "bathroom"),
 }
+
+PREFIX_KEEP_WORDS = {
+    "PHASE", "BUILDING", "BLDG", "UNIT", "LOT", "SITE", "RESIDENTIAL", "COMMERCIAL",
+    "REMODEL", "ADDITION", "NEW", "REPAIR", "INTERIOR", "EXTERIOR", "HVAC", "ADU",
+    "DADU", "SOLAR", "ROOF", "ELECTRIC", "ELECTRICAL", "PLUMBING", "STRUCTURAL",
+    "SCOPE", "NOTE", "WORK", "DEMO", "FIRE", "PERMIT", "STATION", "SUITE", "FLOOR",
+    "LEVEL", "PROJECT", "PROPOSED", "EXISTING", "DETACHED", "ATTACHED", "SINGLE",
+    "MULTI", "TOWNHOUSE", "DUPLEX", "GARAGE", "TENANT", "SHELL", "OFFICE", "RETAIL",
+}
+
+
+def strip_personal_prefix(text: str) -> str:
+    """Remove leading homeowner surname prefixes like 'STENRETH: ...' or 'FASSIO-MEDINA - ...'."""
+    raw = _clean_text(text, 380)
+    if not raw:
+        return ""
+    # Pattern 1: "SURNAME: description..." or "LAST, FIRST: description..."
+    m = re.match(r"^([A-Za-z][A-Za-z'\-,\s&]{1,36}):\s+(.+)$", raw)
+    if m:
+        prefix, rest = m.group(1).strip(), m.group(2).strip()
+        words = [w.strip(",&") for w in prefix.split() if w.strip(",&")]
+        if (
+            rest
+            and 1 <= len(words) <= 3
+            and not is_business_entity(prefix)
+            and not any(w.upper() in PREFIX_KEEP_WORDS for w in words)
+        ):
+            return rest
+    # Pattern 2: "SURNAME - description..."
+    if " - " in raw:
+        prefix, rest = raw.split(" - ", 1)
+        p_clean = prefix.strip()
+        words = [w.strip(",&") for w in p_clean.split() if w.strip(",&")]
+        if (
+            rest.strip()
+            and 1 <= len(words) <= 3
+            and not is_business_entity(p_clean)
+            and not any(w.upper() in PREFIX_KEEP_WORDS for w in words)
+        ):
+            return rest.strip()
+    return raw
 
 
 def _http_get_json(url: str, params: dict[str, str], timeout: int = DEFAULT_TIMEOUT):
@@ -420,13 +473,28 @@ def normalize_bellevue_record(attrs: dict) -> dict | None:
     lot_sqft = int(_parse_float(attrs.get("LOTSIZE")))
     pdesc = _clean_text(str(attrs.get("PERMITTYPEDESCRIPTION") or attrs.get("PERMITTYPE") or "Permit"), 80)
     subtype = _clean_text(str(attrs.get("SUBTYPE") or ""), 60)
-    desc = _clean_text(str(attrs.get("PROJECTDESCRIPTION") or attrs.get("PROJECTNAME") or ""), 380)
+    desc = strip_personal_prefix(str(attrs.get("PROJECTDESCRIPTION") or attrs.get("PROJECTNAME") or ""))
     val = _parse_float(attrs.get("VALUATION"))
     applied = _epoch_ms_to_iso(attrs.get("APPLIEDDATE") or attrs.get("ISSUEDDATE"))
     status = _clean_text(str(attrs.get("PERMITSTATUS") or ""), 60)
     raw_contractor = _clean_text(str(attrs.get("CONTRACTOR") or ""), 80)
-    owner_builder = raw_contractor.upper() in ("", "OWNER", "SELF", "HOMEOWNER", "TBD", "N/A")
-    contractor = "" if owner_builder else filter_business_entity_name(raw_contractor)
+    scope_blob = f"{subtype} {pdesc} {desc}".lower()
+    is_residential_building = (
+        any(k in f"{subtype} {pdesc}".lower() for k in ("single family", "residential", "duplex", "adu", "townhouse"))
+        and not any(
+            k in scope_blob
+            for k in (
+                "nonresidential", "non-residential", "commercial", "government",
+                "predevelopment", "preapplication", "pre-application", "shoreline",
+                "row ", "right-of-way", "vegetation", "utility extension", "hotel",
+                "apartment", "multifamily", "peer review", "clearing", "tree removal",
+            )
+        )
+    )
+    explicit_owner = raw_contractor.upper() in ("OWNER", "SELF", "HOMEOWNER")
+    blank_contractor = raw_contractor.upper() in ("", "TBD", "N/A")
+    owner_builder = is_residential_building and (explicit_owner or blank_contractor)
+    contractor = "" if (explicit_owner or blank_contractor) else filter_business_entity_name(raw_contractor)
     is_adu = (
         _is_truthy(attrs.get("ADU"))
         or _parse_float(attrs.get("SQFOOTAGEADU")) > 0
@@ -469,7 +537,7 @@ def normalize_bellevue_record(attrs: dict) -> dict | None:
         summary=summary, address=addr, city="Bellevue", zip=zipcode,
         mailing_address=f"{addr}, Bellevue, WA {zipcode}".strip(", ") if addr else "",
         parcel_number=parcel, owner_name=owner, applicant_name=applicant,
-        valuation=val, lot_sqft=lot_sqft, present_use=subtype,
+        valuation=val, valuation_unlisted=(val <= 0), lot_sqft=lot_sqft, present_use=subtype,
         assessor_url=assessor_url, contractor=contractor, owner_builder=owner_builder,
         tags=tags,
     )
@@ -549,9 +617,8 @@ def normalize_kirkland_record(attrs: dict) -> dict | None:
         parcel = ""
     ctype = _clean_text(str(attrs.get("CaseType") or "Building Permit"), 70)
     wclass = _clean_text(str(attrs.get("CaseWorkClass") or ""), 60)
-    desc = _clean_text(
-        str(attrs.get("CaseDescription") or attrs.get("ProjectDescription") or attrs.get("ProjectName") or ""),
-        380,
+    desc = strip_personal_prefix(
+        str(attrs.get("CaseDescription") or attrs.get("ProjectDescription") or attrs.get("ProjectName") or "")
     )
     status = _clean_text(str(attrs.get("CaseStatus") or attrs.get("GISCaseStatus") or ""), 60)
     raw_app = _clean_text(str(attrs.get("Applicant_Owner") or ""), 90)
@@ -789,14 +856,9 @@ def _kitsap_city_from_jurisdiction(jur: str) -> str:
 
 def _sanitize_kitsap_project_name(proj_name: str) -> str:
     """Strip personal homeowner surname prefixes from Kitsap project names while keeping business entities."""
-    raw = _clean_text(proj_name, 220)
+    raw = strip_personal_prefix(proj_name)
     if not raw:
         return ""
-    if " - " in raw:
-        prefix, rest = raw.split(" - ", 1)
-        if rest.strip() and not is_business_entity(prefix.strip()):
-            return rest.strip()
-        return raw
     low = raw.lower()
     if is_business_entity(raw) or any(kw in low for kw in KITSAP_SCOPE_KEYWORDS):
         return raw
@@ -1108,6 +1170,9 @@ def _apply_kc_parcel_attrs(permit: dict, attrs: dict) -> None:
     impr = _parse_float(attrs.get("APPR_IMPR"))
     if land + impr > 0:
         permit["assessed_value"] = land + impr
+        if permit.get("owner_builder") and permit["assessed_value"] >= 8_000_000:
+            permit["owner_builder"] = False
+            permit["tags"] = [t for t in (permit.get("tags") or []) if t != "owner_builder"]
     lot = int(_parse_float(attrs.get("LOTSQFT")))
     if lot > 0:
         permit["lot_sqft"] = lot

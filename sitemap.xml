@@ -2,6 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://t-wong.github.io/buildfilings/index.html</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://t-wong.github.io/buildfilings/builders.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://t-wong.github.io/buildfilings/about.html</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://t-wong.github.io/buildfilings/terms.html</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://t-wong.github.io/buildfilings/privacy.html</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://t-wong.github.io/buildfilings/king-county-building-permits.html</loc><lastmod>2027-01-02</lastmod></url>
@@ -10,145 +11,192 @@
   <url><loc>https://t-wong.github.io/buildfilings/kitsap-county-building-permits.html</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://t-wong.github.io/buildfilings/clark-county-building-permits.html</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://t-wong.github.io/buildfilings/arlington-building-permits.html</loc><lastmod>2027-01-02</lastmod></url>
-  <url><loc>https://t-wong.github.io/buildfilings/arlington-remodel-permits.html</loc><lastmod>2027-01-02</lastmod></url>
-  <url><loc>https://t-wong.github.io/buildfilings/battle-ground-building-permits.html</loc><lastmod>2027-01-02</lastmod></url>
-  <url><loc>https://t-wong.github.io/buildfilings/battle-ground-remodel-permits.html</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://t-wong.github.io/buildfilings/bellevue-building-permits.html</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://t-wong.github.io/buildfilings/bellevue-remodel-permits.html</loc><lastmod>2027-01-02</lastmod></url>
-  <url><loc>https://t-wong.github.io/buildfilings/bellevue-commercial-ti-permits.html</loc><lastmod>2027-01-02</lastmod></url>
-  <url><loc>https://t-wong.github.io/buildfilings/bellevue-foundation-permits.html</loc><lastmod>2027-01-02</lastmod></url>
-  <url><loc>https://t-wong.github.io/buildfilings/bellevue-plumbing-permits.html</loc><lastmod>2027-01-02</lastmod></url>
-  <url><loc>https://t-wong.github.io/buildfilings/bellevue-owner-builder-permits.html</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://t-wong.github.io/buildfilings/bothell-building-permits.html</loc><lastmod>2027-01-02</lastmod></url>
-  <url><loc>https://t-wong.github.io/buildfilings/bothell-remodel-permits.html</loc><lastmod>2027-01-02</lastmod></url>
-  <url><loc>https://t-wong.github.io/buildfilings/bothell-commercial-ti-permits.html</loc><lastmod>2027-01-02</lastmod></url>
-  <url><loc>https://t-wong.github.io/buildfilings/bothell-pre-construction-permits.html</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://t-wong.github.io/buildfilings/bremerton-building-permits.html</loc><lastmod>2027-01-02</lastmod></url>
-  <url><loc>https://t-wong.github.io/buildfilings/bremerton-adu-permits.html</loc><lastmod>2027-01-02</lastmod></url>
-  <url><loc>https://t-wong.github.io/buildfilings/bremerton-remodel-permits.html</loc><lastmod>2027-01-02</lastmod></url>
-  <url><loc>https://t-wong.github.io/buildfilings/bremerton-commercial-ti-permits.html</loc><lastmod>2027-01-02</lastmod></url>
-  <url><loc>https://t-wong.github.io/buildfilings/bremerton-foundation-permits.html</loc><lastmod>2027-01-02</lastmod></url>
-  <url><loc>https://t-wong.github.io/buildfilings/camas-building-permits.html</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://t-wong.github.io/buildfilings/everett-building-permits.html</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://t-wong.github.io/buildfilings/everett-commercial-ti-permits.html</loc><lastmod>2027-01-02</lastmod></url>
-  <url><loc>https://t-wong.github.io/buildfilings/everett-pre-construction-permits.html</loc><lastmod>2027-01-02</lastmod></url>
-  <url><loc>https://t-wong.github.io/buildfilings/indianola-building-permits.html</loc><lastmod>2027-01-02</lastmod></url>
-  <url><loc>https://t-wong.github.io/buildfilings/indianola-adu-permits.html</loc><lastmod>2027-01-02</lastmod></url>
-  <url><loc>https://t-wong.github.io/buildfilings/indianola-remodel-permits.html</loc><lastmod>2027-01-02</lastmod></url>
-  <url><loc>https://t-wong.github.io/buildfilings/kent-building-permits.html</loc><lastmod>2027-01-02</lastmod></url>
-  <url><loc>https://t-wong.github.io/buildfilings/kent-pre-construction-permits.html</loc><lastmod>2027-01-02</lastmod></url>
-  <url><loc>https://t-wong.github.io/buildfilings/kingston-building-permits.html</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://t-wong.github.io/buildfilings/kirkland-building-permits.html</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://t-wong.github.io/buildfilings/kirkland-remodel-permits.html</loc><lastmod>2027-01-02</lastmod></url>
-  <url><loc>https://t-wong.github.io/buildfilings/kirkland-hvac-permits.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://t-wong.github.io/buildfilings/kirkland-commercial-ti-permits.html</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://t-wong.github.io/buildfilings/kirkland-electrical-permits.html</loc><lastmod>2027-01-02</lastmod></url>
-  <url><loc>https://t-wong.github.io/buildfilings/kirkland-foundation-permits.html</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://t-wong.github.io/buildfilings/lynnwood-building-permits.html</loc><lastmod>2027-01-02</lastmod></url>
-  <url><loc>https://t-wong.github.io/buildfilings/lynnwood-pre-construction-permits.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://t-wong.github.io/buildfilings/lynnwood-commercial-ti-permits.html</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://t-wong.github.io/buildfilings/marysville-building-permits.html</loc><lastmod>2027-01-02</lastmod></url>
-  <url><loc>https://t-wong.github.io/buildfilings/marysville-remodel-permits.html</loc><lastmod>2027-01-02</lastmod></url>
-  <url><loc>https://t-wong.github.io/buildfilings/pierce-county-adu-permits.html</loc><lastmod>2027-01-02</lastmod></url>
-  <url><loc>https://t-wong.github.io/buildfilings/pierce-county-commercial-ti-permits.html</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://t-wong.github.io/buildfilings/port-orchard-building-permits.html</loc><lastmod>2027-01-02</lastmod></url>
-  <url><loc>https://t-wong.github.io/buildfilings/port-orchard-remodel-permits.html</loc><lastmod>2027-01-02</lastmod></url>
-  <url><loc>https://t-wong.github.io/buildfilings/port-orchard-hvac-permits.html</loc><lastmod>2027-01-02</lastmod></url>
-  <url><loc>https://t-wong.github.io/buildfilings/port-orchard-plumbing-permits.html</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://t-wong.github.io/buildfilings/poulsbo-building-permits.html</loc><lastmod>2027-01-02</lastmod></url>
-  <url><loc>https://t-wong.github.io/buildfilings/poulsbo-remodel-permits.html</loc><lastmod>2027-01-02</lastmod></url>
-  <url><loc>https://t-wong.github.io/buildfilings/poulsbo-hvac-permits.html</loc><lastmod>2027-01-02</lastmod></url>
-  <url><loc>https://t-wong.github.io/buildfilings/poulsbo-plumbing-permits.html</loc><lastmod>2027-01-02</lastmod></url>
-  <url><loc>https://t-wong.github.io/buildfilings/seabeck-building-permits.html</loc><lastmod>2027-01-02</lastmod></url>
-  <url><loc>https://t-wong.github.io/buildfilings/seabeck-remodel-permits.html</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://t-wong.github.io/buildfilings/seattle-building-permits.html</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://t-wong.github.io/buildfilings/seattle-remodel-permits.html</loc><lastmod>2027-01-02</lastmod></url>
-  <url><loc>https://t-wong.github.io/buildfilings/seattle-commercial-ti-permits.html</loc><lastmod>2027-01-02</lastmod></url>
-  <url><loc>https://t-wong.github.io/buildfilings/seattle-electrical-permits.html</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://t-wong.github.io/buildfilings/silverdale-building-permits.html</loc><lastmod>2027-01-02</lastmod></url>
-  <url><loc>https://t-wong.github.io/buildfilings/silverdale-remodel-permits.html</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://t-wong.github.io/buildfilings/silverdale-commercial-ti-permits.html</loc><lastmod>2027-01-02</lastmod></url>
-  <url><loc>https://t-wong.github.io/buildfilings/silverdale-roof-permits.html</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://t-wong.github.io/buildfilings/snohomish-building-permits.html</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://t-wong.github.io/buildfilings/snohomish-commercial-ti-permits.html</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://t-wong.github.io/buildfilings/stanwood-building-permits.html</loc><lastmod>2027-01-02</lastmod></url>
-  <url><loc>https://t-wong.github.io/buildfilings/stanwood-remodel-permits.html</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://t-wong.github.io/buildfilings/tacoma-building-permits.html</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://t-wong.github.io/buildfilings/tacoma-remodel-permits.html</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://t-wong.github.io/buildfilings/tacoma-commercial-ti-permits.html</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://t-wong.github.io/buildfilings/tacoma-hvac-permits.html</loc><lastmod>2027-01-02</lastmod></url>
-  <url><loc>https://t-wong.github.io/buildfilings/tacoma-foundation-permits.html</loc><lastmod>2027-01-02</lastmod></url>
-  <url><loc>https://t-wong.github.io/buildfilings/tacoma-roof-permits.html</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://t-wong.github.io/buildfilings/tacoma-plumbing-permits.html</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://t-wong.github.io/buildfilings/vancouver-building-permits.html</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://t-wong.github.io/buildfilings/vancouver-remodel-permits.html</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://t-wong.github.io/buildfilings/vancouver-roof-permits.html</loc><lastmod>2027-01-02</lastmod></url>
-  <url><loc>https://t-wong.github.io/buildfilings/woodland-building-permits.html</loc><lastmod>2027-01-02</lastmod></url>
-  <url><loc>https://t-wong.github.io/buildfilings/arlington-98223-permits.html</loc><lastmod>2027-01-02</lastmod></url>
-  <url><loc>https://t-wong.github.io/buildfilings/bellevue-98004-permits.html</loc><lastmod>2027-01-02</lastmod></url>
-  <url><loc>https://t-wong.github.io/buildfilings/bellevue-98005-permits.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://t-wong.github.io/buildfilings/bellevue-98006-permits.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://t-wong.github.io/buildfilings/bellevue-98008-permits.html</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://t-wong.github.io/buildfilings/bothell-98012-permits.html</loc><lastmod>2027-01-02</lastmod></url>
-  <url><loc>https://t-wong.github.io/buildfilings/bremerton-98311-permits.html</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://t-wong.github.io/buildfilings/everett-98204-permits.html</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://t-wong.github.io/buildfilings/kirkland-98033-permits.html</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://t-wong.github.io/buildfilings/kirkland-98034-permits.html</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://t-wong.github.io/buildfilings/lynnwood-98087-permits.html</loc><lastmod>2027-01-02</lastmod></url>
-  <url><loc>https://t-wong.github.io/buildfilings/marysville-98271-permits.html</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://t-wong.github.io/buildfilings/port-orchard-98366-permits.html</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://t-wong.github.io/buildfilings/poulsbo-98370-permits.html</loc><lastmod>2027-01-02</lastmod></url>
-  <url><loc>https://t-wong.github.io/buildfilings/seattle-98119-permits.html</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://t-wong.github.io/buildfilings/silverdale-98383-permits.html</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://t-wong.github.io/buildfilings/snohomish-98290-permits.html</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://t-wong.github.io/buildfilings/stanwood-98292-permits.html</loc><lastmod>2027-01-02</lastmod></url>
-  <url><loc>https://t-wong.github.io/buildfilings/tacoma-98403-permits.html</loc><lastmod>2027-01-02</lastmod></url>
-  <url><loc>https://t-wong.github.io/buildfilings/tacoma-98409-permits.html</loc><lastmod>2027-01-02</lastmod></url>
-  <url><loc>https://t-wong.github.io/buildfilings/tacoma-98422-permits.html</loc><lastmod>2027-01-02</lastmod></url>
-  <url><loc>https://t-wong.github.io/buildfilings/vancouver-98660-permits.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://t-wong.github.io/buildfilings/vancouver-98662-permits.html</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://t-wong.github.io/buildfilings/vancouver-98663-permits.html</loc><lastmod>2027-01-02</lastmod></url>
-  <url><loc>https://t-wong.github.io/buildfilings/vancouver-98664-permits.html</loc><lastmod>2027-01-02</lastmod></url>
-  <url><loc>https://t-wong.github.io/buildfilings/vancouver-98682-permits.html</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://t-wong.github.io/buildfilings/vancouver-98683-permits.html</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://t-wong.github.io/buildfilings/vancouver-98684-permits.html</loc><lastmod>2027-01-02</lastmod></url>
-  <url><loc>https://t-wong.github.io/buildfilings/permit-bellevue-predevelopment-services-on-se-6th-st-239f19.html</loc><lastmod>2027-01-02</lastmod></url>
-  <url><loc>https://t-wong.github.io/buildfilings/permit-seattle-new-on-ne-117th-st-1-related-permit-on-site-645dfd.html</loc><lastmod>2027-01-02</lastmod></url>
-  <url><loc>https://t-wong.github.io/buildfilings/permit-bellevue-commercial-build-out-on-se-6th-st-04585b.html</loc><lastmod>2027-01-02</lastmod></url>
-  <url><loc>https://t-wong.github.io/buildfilings/permit-bellevue-commercial-build-out-on-ne-8th-st-9ef44d.html</loc><lastmod>2027-01-02</lastmod></url>
-  <url><loc>https://t-wong.github.io/buildfilings/permit-bellevue-commercial-build-out-on-118th-ave-se-20f77d.html</loc><lastmod>2027-01-02</lastmod></url>
-  <url><loc>https://t-wong.github.io/buildfilings/permit-bellevue-utility-extensions-on-ne-bellevue-redmond-rd-4-r-f3aa26.html</loc><lastmod>2027-01-02</lastmod></url>
-  <url><loc>https://t-wong.github.io/buildfilings/permit-bellevue-major-commercial-project-on-116th-ave-ne-966c1f.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://t-wong.github.io/buildfilings/permit-seattle-new-construction-on-ne-117th-st-1-related-permit-645dfd.html</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://t-wong.github.io/buildfilings/permit-bellevue-single-family-addition-on-158th-pl-se-e38cf1.html</loc><lastmod>2027-01-02</lastmod></url>
-  <url><loc>https://t-wong.github.io/buildfilings/permit-pierce-county-construction-commercial-new-structure-on-mountai-af7021.html</loc><lastmod>2027-01-02</lastmod></url>
-  <url><loc>https://t-wong.github.io/buildfilings/permit-silverdale-re-roof-and-or-re-siding-commercial-on-nw-buckli-5a08ab.html</loc><lastmod>2027-01-02</lastmod></url>
-  <url><loc>https://t-wong.github.io/buildfilings/permit-bremerton-commercial-tenant-improvement-on-almira-dr-ne-198c99.html</loc><lastmod>2027-01-02</lastmod></url>
-  <url><loc>https://t-wong.github.io/buildfilings/permit-tacoma-mechanical-hvac-job-on-s-35th-st-b1-5425b6.html</loc><lastmod>2027-01-02</lastmod></url>
-  <url><loc>https://t-wong.github.io/buildfilings/permit-silverdale-commercial-tenant-improvement-on-pacific-crest-p-487240.html</loc><lastmod>2027-01-02</lastmod></url>
-  <url><loc>https://t-wong.github.io/buildfilings/permit-seattle-remodel-addition-on-42nd-ave-sw-f9d938.html</loc><lastmod>2027-01-02</lastmod></url>
-  <url><loc>https://t-wong.github.io/buildfilings/permit-seattle-new-on-elliott-ave-w-e5160d.html</loc><lastmod>2027-01-02</lastmod></url>
-  <url><loc>https://t-wong.github.io/buildfilings/permit-seattle-remodel-addition-on-11th-ave-e-1212f4.html</loc><lastmod>2027-01-02</lastmod></url>
-  <url><loc>https://t-wong.github.io/buildfilings/permit-seattle-remodel-addition-on-ne-70th-st-a67ae1.html</loc><lastmod>2027-01-02</lastmod></url>
-  <url><loc>https://t-wong.github.io/buildfilings/permit-seattle-remodel-addition-on-3rd-ave-w-5c7c9d.html</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://t-wong.github.io/buildfilings/permit-tacoma-commercial-project-on-e-f-st-d8f453.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://t-wong.github.io/buildfilings/permit-tacoma-building-commercial-36ccff.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://t-wong.github.io/buildfilings/permit-pierce-county-construction-commercial-new-structure-on-mountai-af7021.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://t-wong.github.io/buildfilings/permit-pierce-county-construction-commercial-tenant-improvement-on-pa-46b9d4.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://t-wong.github.io/buildfilings/permit-bellevue-electrical-plan-review-on-ne-10th-st-2b9eb8.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://t-wong.github.io/buildfilings/permit-bellevue-water-service-on-w-lake-sammamish-pkwy-se-16c61d.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://t-wong.github.io/buildfilings/permit-bellevue-single-family-remodel-plan-review-on-155th-pl-se-fdb18d.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://t-wong.github.io/buildfilings/permit-bellevue-single-family-fire-sprinklers-on-158th-pl-se-1b2d44.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://t-wong.github.io/buildfilings/permit-silverdale-re-roof-and-or-re-siding-commercial-on-nw-buckli-5a08ab.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://t-wong.github.io/buildfilings/permit-silverdale-commercial-tenant-improvement-on-pacific-crest-p-487240.html</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://t-wong.github.io/buildfilings/permit-tacoma-building-plumbing-on-market-st-612e2a.html</loc><lastmod>2027-01-02</lastmod></url>
-  <url><loc>https://t-wong.github.io/buildfilings/permit-tacoma-site-development-on-6th-ave-7ce973.html</loc><lastmod>2027-01-02</lastmod></url>
-  <url><loc>https://t-wong.github.io/buildfilings/permit-kent-edgewater-preliminary-subdivision-on-135th-lane-1aada2.html</loc><lastmod>2027-01-02</lastmod></url>
-  <url><loc>https://t-wong.github.io/buildfilings/permit-seattle-new-on-36th-ave-sw-1-related-permit-on-site-1c2e08.html</loc><lastmod>2027-01-02</lastmod></url>
-  <url><loc>https://t-wong.github.io/buildfilings/permit-bellevue-programmatic-vegetation-on-ne-bellevue-redmond-r-fbb553.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://t-wong.github.io/buildfilings/permit-everett-commercial-construction-permit-on-highway-99-s-7dd6b4.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://t-wong.github.io/buildfilings/permit-lynnwood-commercial-construction-permit-on-148th-st-sw-fafe40.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://t-wong.github.io/buildfilings/permit-everett-commercial-construction-permit-on-e-gibson-rd-fafc7d.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://t-wong.github.io/buildfilings/permit-bellevue-single-family-fire-sprinklers-on-120th-ave-se-dadd17.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://t-wong.github.io/buildfilings/permit-everett-land-use-review-on-admiralty-way-93f778.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://t-wong.github.io/buildfilings/permit-arlington-residential-construction-permit-on-73rd-ave-ne-88e3d8.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://t-wong.github.io/buildfilings/permit-bellevue-electrical-plan-review-on-lake-bellevue-dr-unit-7202bb.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://t-wong.github.io/buildfilings/permit-vancouver-residential-building-permit-on-ne-155th-ave-2a8e2b.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://t-wong.github.io/buildfilings/permit-vancouver-residential-building-permit-on-e-19th-st-8fad97.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://t-wong.github.io/buildfilings/permit-vancouver-residential-building-permit-on-se-130th-ct-401e23.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://t-wong.github.io/buildfilings/permit-vancouver-new-home-construction-on-ne-16th-st-55a77c.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://t-wong.github.io/buildfilings/permit-vancouver-new-home-construction-on-ne-16th-st-ea350a.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://t-wong.github.io/buildfilings/permit-vancouver-new-home-construction-on-ne-16th-st-b63759.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://t-wong.github.io/buildfilings/permit-vancouver-new-home-construction-on-ne-17th-st-f7b627.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://t-wong.github.io/buildfilings/permit-vancouver-new-home-construction-on-ne-17th-st-86be47.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://t-wong.github.io/buildfilings/permit-vancouver-new-home-construction-on-ne-17th-st-ea872e.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://t-wong.github.io/buildfilings/permit-tacoma-residential-build-on-s-i-st-7-related-permits-on-21b0e7.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://t-wong.github.io/buildfilings/permit-tacoma-residential-build-on-broad-view-ave-ne-89fd4b.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://t-wong.github.io/buildfilings/permit-silverdale-miscellaneous-construction-or-building-commercia-4b9f78.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://t-wong.github.io/buildfilings/permit-seattle-remodel-addition-on-42nd-ave-sw-f9d938.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://t-wong.github.io/buildfilings/permit-seattle-remodel-addition-on-ne-77th-st-d2df59.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://t-wong.github.io/buildfilings/permit-seattle-new-construction-on-elliott-ave-w-e5160d.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://t-wong.github.io/buildfilings/permit-seattle-remodel-addition-on-25th-ave-s-5e614c.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://t-wong.github.io/buildfilings/permit-seattle-remodel-addition-on-e-edgar-st-c7f3b7.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://t-wong.github.io/buildfilings/permit-seattle-remodel-addition-on-n-46th-st-b12130.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://t-wong.github.io/buildfilings/permit-seattle-remodel-addition-on-ne-70th-st-a67ae1.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://t-wong.github.io/buildfilings/permit-tacoma-residential-build-on-n-puget-sound-ave-1-related-e74ead.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://t-wong.github.io/buildfilings/permit-bellevue-commercial-build-out-on-se-6th-st-04585b.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://t-wong.github.io/buildfilings/permit-lynnwood-commercial-construction-permit-on-35th-ave-w-1adbf1.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://t-wong.github.io/buildfilings/permit-lynnwood-commercial-construction-permit-on-148th-st-sw-1013b1.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://t-wong.github.io/buildfilings/permit-everett-commercial-construction-permit-on-highway-99-s-30a5d1.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://t-wong.github.io/buildfilings/permit-everett-commercial-construction-permit-on-128th-st-sw-2fb1ba.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://t-wong.github.io/buildfilings/permit-lynnwood-commercial-construction-permit-on-highway-99-8fa8ad.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://t-wong.github.io/buildfilings/permit-marysville-residential-construction-permit-on-66th-ave-nw-26e680.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://t-wong.github.io/buildfilings/permit-snohomish-commercial-construction-permit-on-99th-ave-se-c651eb.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://t-wong.github.io/buildfilings/permit-tacoma-residential-build-on-s-oakes-st-1c0a75.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://t-wong.github.io/buildfilings/permit-tacoma-residential-build-on-e-e-st-31e010.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://t-wong.github.io/buildfilings/permit-port-orchard-fire-sprinkler-above-ground-new-system-or-major-2a7136.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://t-wong.github.io/buildfilings/permit-port-orchard-fire-sprinkler-above-ground-new-system-or-major-29c487.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://t-wong.github.io/buildfilings/permit-tacoma-residential-build-on-s-19th-st-403688.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://t-wong.github.io/buildfilings/permit-tacoma-commercial-project-on-n-2nd-st-cbb5dc.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://t-wong.github.io/buildfilings/permit-bothell-commercial-construction-permit-on-filbert-dr-36edb8.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://t-wong.github.io/buildfilings/permit-pierce-county-construction-residential-new-structure-on-330th-281326.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://t-wong.github.io/buildfilings/permit-pierce-county-construction-residential-new-structure-on-72nd-s-95090e.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://t-wong.github.io/buildfilings/permit-pierce-county-construction-residential-new-structure-on-180th-041899.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://t-wong.github.io/buildfilings/permit-pierce-county-construction-residential-new-structure-on-180th-5009cb.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://t-wong.github.io/buildfilings/permit-pierce-county-construction-residential-new-structure-on-180th-1925b8.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://t-wong.github.io/buildfilings/permit-pierce-county-construction-residential-new-structure-on-180th-a66dda.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://t-wong.github.io/buildfilings/permit-pierce-county-construction-residential-new-structure-on-36th-a-fdbda3.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://t-wong.github.io/buildfilings/permit-pierce-county-construction-residential-new-structure-on-180th-75fbca.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://t-wong.github.io/buildfilings/permit-pierce-county-construction-residential-new-structure-on-187th-1f89fe.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://t-wong.github.io/buildfilings/permit-pierce-county-construction-residential-new-structure-on-178th-7f9d75.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://t-wong.github.io/buildfilings/permit-pierce-county-construction-residential-new-structure-on-161st-35b60f.html</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://t-wong.github.io/buildfilings/permit-tacoma-mechanical-hvac-job-on-browns-point-blvd-25ca13.html</loc><lastmod>2027-01-02</lastmod></url>
-  <url><loc>https://t-wong.github.io/buildfilings/permit-lynnwood-land-use-review-on-132nd-st-sw-f0b160.html</loc><lastmod>2027-01-02</lastmod></url>
-  <url><loc>https://t-wong.github.io/buildfilings/permit-lynnwood-land-use-review-on-larch-way-b15b4f.html</loc><lastmod>2027-01-02</lastmod></url>
-  <url><loc>https://t-wong.github.io/buildfilings/permit-lynnwood-land-use-review-on-140th-st-sw-45a8fb.html</loc><lastmod>2027-01-02</lastmod></url>
-  <url><loc>https://t-wong.github.io/buildfilings/permit-lynnwood-land-use-review-on-larch-way-1d974b.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://t-wong.github.io/buildfilings/permit-vancouver-residential-building-permit-on-se-17th-st-31a089.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://t-wong.github.io/buildfilings/permit-bremerton-single-family-residence-new-on-ne-totem-pl-5c5209.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://t-wong.github.io/buildfilings/permit-bremerton-single-family-residence-new-on-3rd-ave-w-1-relat-074755.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://t-wong.github.io/buildfilings/permit-tacoma-residential-build-on-n-g-st-811e63.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://t-wong.github.io/buildfilings/permit-snohomish-commercial-construction-permit-on-s-lake-roesige-0520fc.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://t-wong.github.io/buildfilings/permit-snohomish-commercial-construction-permit-on-s-lake-roesige-f9c991.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://t-wong.github.io/buildfilings/permit-snohomish-commercial-construction-permit-on-s-lake-roesige-155694.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://t-wong.github.io/buildfilings/permit-stanwood-new-residential-construction-on-84th-dr-nw-a6faf6.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://t-wong.github.io/buildfilings/permit-vancouver-residential-building-permit-on-se-32nd-st-c1d57d.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://t-wong.github.io/buildfilings/permit-vancouver-residential-building-permit-on-w-36th-st-0312ac.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://t-wong.github.io/buildfilings/permit-bothell-land-use-review-on-filbert-rd-70313d.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://t-wong.github.io/buildfilings/permit-bremerton-fire-alarm-new-system-or-major-modification-on-n-9cc397.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://t-wong.github.io/buildfilings/permit-vancouver-residential-building-permit-on-ne-4th-st-733a98.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://t-wong.github.io/buildfilings/permit-poulsbo-remodel-residential-on-ammon-ln-nw-e3ef91.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://t-wong.github.io/buildfilings/permit-kirkland-electrical-single-family-replacement-on-holmes-p-099e84.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://t-wong.github.io/buildfilings/permit-silverdale-garage-carport-shed-or-accessory-structure-resid-8eb2f7.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://t-wong.github.io/buildfilings/permit-indianola-accessory-dwelling-unit-detached-on-ne-midway-av-3722fa.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://t-wong.github.io/buildfilings/permit-marysville-residential-construction-permit-on-tulalip-shore-0e147b.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://t-wong.github.io/buildfilings/permit-bothell-residential-construction-permit-on-harvest-rd-e36b69.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://t-wong.github.io/buildfilings/permit-kirkland-building-non-residential-interior-alteration-on-ac738d.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://t-wong.github.io/buildfilings/permit-kirkland-building-non-residential-repair-on-lakeshore-plz-5d6ed3.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://t-wong.github.io/buildfilings/permit-kirkland-building-non-residential-exterior-alteration-on-99a6a8.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://t-wong.github.io/buildfilings/permit-kirkland-electrical-single-family-addition-to-structure-o-0af8ed.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://t-wong.github.io/buildfilings/permit-kirkland-mechanical-single-family-alteration-to-structure-6654e2.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://t-wong.github.io/buildfilings/permit-kirkland-building-single-family-addition-to-structure-on-0fcca1.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://t-wong.github.io/buildfilings/permit-kirkland-building-single-family-addition-to-structure-on-57ca5c.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://t-wong.github.io/buildfilings/permit-vancouver-new-home-construction-on-ne-105th-way-813ee7.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://t-wong.github.io/buildfilings/permit-vancouver-new-home-construction-on-ne-105th-way-bc99bc.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://t-wong.github.io/buildfilings/permit-vancouver-new-home-construction-on-ne-105th-way-6ffdbb.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://t-wong.github.io/buildfilings/permit-vancouver-new-home-construction-on-ne-105th-way-0612fc.html</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://t-wong.github.io/buildfilings/permit-bothell-land-use-review-on-3rd-ave-se-d9d209.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://t-wong.github.io/buildfilings/permit-port-orchard-single-family-residence-addition-on-e-beaver-cre-725540.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://t-wong.github.io/buildfilings/permit-seabeck-remodel-residential-on-manley-rd-nw-6a95dc.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://t-wong.github.io/buildfilings/permit-stanwood-residential-construction-permit-on-evergreen-way-1b2ec6.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://t-wong.github.io/buildfilings/permit-vancouver-new-home-construction-on-ne-24th-ave-0e3bf8.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://t-wong.github.io/buildfilings/permit-vancouver-residential-building-permit-on-w-20th-st-8b1444.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://t-wong.github.io/buildfilings/permit-kent-schimming-preliminary-subdivision-hearing-on-mil-7f2315.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://t-wong.github.io/buildfilings/permit-bremerton-remodel-residential-on-nw-oakmont-way-923cd6.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://t-wong.github.io/buildfilings/permit-port-orchard-remodel-residential-on-se-cedar-ct-6c04ad.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://t-wong.github.io/buildfilings/permit-bothell-commercial-construction-permit-on-filbert-dr-06a3b1.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://t-wong.github.io/buildfilings/permit-arlington-new-residential-construction-on-73rd-ave-ne-b64288.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://t-wong.github.io/buildfilings/permit-vancouver-residential-building-permit-on-ne-42nd-cir-09ffd5.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://t-wong.github.io/buildfilings/permit-vancouver-new-home-construction-on-se-middle-way-44181a.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://t-wong.github.io/buildfilings/permit-vancouver-residential-building-permit-on-se-15th-st-c4f283.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://t-wong.github.io/buildfilings/permit-stanwood-residential-construction-permit-on-188th-st-nw-5e6010.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://t-wong.github.io/buildfilings/permit-camas-new-home-construction-on-ne-wylie-rd-c1bf83.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://t-wong.github.io/buildfilings/permit-battle-ground-new-home-construction-on-ne-281st-st-69219e.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://t-wong.github.io/buildfilings/permit-woodland-new-home-construction-on-nw-389th-st-f9807d.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://t-wong.github.io/buildfilings/permit-port-orchard-garage-carport-shed-or-accessory-structure-resid-f8bc94.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://t-wong.github.io/buildfilings/permit-kingston-garage-carport-shed-or-accessory-structure-resid-a1b254.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://t-wong.github.io/buildfilings/permit-poulsbo-mechanical-plumbing-residential-on-greenwood-st-8b64bb.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://t-wong.github.io/buildfilings/permit-port-orchard-mechanical-plumbing-residential-on-harbor-height-075740.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://t-wong.github.io/buildfilings/permit-poulsbo-mechanical-plumbing-residential-on-ne-rova-rd-75cda8.html</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://t-wong.github.io/buildfilings/builder-new-tradition-homes-inc.html</loc><lastmod>2027-01-02</lastmod></url>
-  <url><loc>https://t-wong.github.io/buildfilings/builder-weekley-homes-llc-1.html</loc><lastmod>2027-01-02</lastmod></url>
-  <url><loc>https://t-wong.github.io/buildfilings/builder-north-cascade-group-llc.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://t-wong.github.io/buildfilings/builder-weekley-homes-llc.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://t-wong.github.io/buildfilings/builder-cascadia-fire-protection-llc.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://t-wong.github.io/buildfilings/builder-keystone-land-llc.html</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://t-wong.github.io/buildfilings/builder-environmental-works-nw-llc.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://t-wong.github.io/buildfilings/builder-north-cascade-group-llc.html</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://t-wong.github.io/buildfilings/builder-aga-real-estate-llc.html</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://t-wong.github.io/buildfilings/builder-superior-builders-inc.html</loc><lastmod>2027-01-02</lastmod></url>
-  <url><loc>https://t-wong.github.io/buildfilings/builder-pacific-heating-cooling.html</loc><lastmod>2027-01-02</lastmod></url>
-  <url><loc>https://t-wong.github.io/buildfilings/builder-keystone-land-llc.html</loc><lastmod>2027-01-02</lastmod></url>
-  <url><loc>https://t-wong.github.io/buildfilings/builder-pacific-ridge-drh-llc.html</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://t-wong.github.io/buildfilings/builder-evergreen-fire-protection-inc.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://t-wong.github.io/buildfilings/builder-getchell-electric-llc.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://t-wong.github.io/buildfilings/builder-macpherson-const-design-llc.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://t-wong.github.io/buildfilings/builder-seattle-style-rmdl-lndscpg-inc.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://t-wong.github.io/buildfilings/builder-cold-creek-homes-inc.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://t-wong.github.io/buildfilings/builder-pacific-ridge-drh-llc.html</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://t-wong.github.io/buildfilings/builder-modern-homes-northwest-llc.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://t-wong.github.io/buildfilings/builder-seattle-marysville-const-llc.html</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://t-wong.github.io/buildfilings/builder-matrix-roofing.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://t-wong.github.io/buildfilings/builder-pacific-heating-cooling.html</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://t-wong.github.io/buildfilings/builder-amento-group-inc.html</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://t-wong.github.io/buildfilings/builder-md-architects.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://t-wong.github.io/buildfilings/builder-your-girl-friday-llc.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://t-wong.github.io/buildfilings/builder-ledford-architecture.html</loc><lastmod>2027-01-02</lastmod></url>
 </urlset>
